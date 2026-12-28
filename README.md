@@ -4,7 +4,16 @@ A free web app that teaches French to complete beginners: grammar, spelling and 
 
 **Open the app:** https://learner-agent-sudo.github.io/Learn-French/ (works once GitHub Pages is switched on, see below)
 
-The plan, the ten units and the known limits are in [the approved specification](specs/0001-french-app.md).
+## What works today
+
+- **Unit 1, *Bonjour !*:** 17 phrases in three lessons, then a mixed check that asks the weakest phrases first
+- **Ten kinds of exercises:** listen, choose, pair, sort, build sentences, mark silent letters, and write with letter-by-letter corrections
+- **A normal and a slow recording** of every phrase
+- **Progress** that stays in your browser, so a lesson can be left and continued
+
+Still to come: reviews timed so that you remember, a backup file, pronunciation correction, and units 2 to 10. The plan and the known limits are in [the approved specification](specs/0001-french-app.md).
+
+It needs a browser from 2023 or later.
 
 ## Where things are
 
@@ -12,9 +21,10 @@ The plan, the ten units and the known limits are in [the approved specification]
 |---|---|
 | `site/` | The app itself. This is the only folder that is published. |
 | `site/units/` | The lessons, as plain text files |
+| `site/app/` | The code. A lesson runs in `lesson.js`; each kind of exercise is one file in `exercises/`. |
 | `site/audio/` | A normal and a slow recording of every phrase |
 | `tests/` | Automatic checks of the lessons, the code and the app |
-| `tools/` | A preview server, and the programs that make and check the recordings |
+| `tools/` | A preview server, and the programs that make the icons and make and check the recordings |
 | `specs/` | Approved plans |
 
 The app is plain HTML, CSS and JavaScript. It uses no framework and has no build step. The packages in `package.json` are only used for testing.
