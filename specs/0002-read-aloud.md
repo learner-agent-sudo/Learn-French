@@ -21,7 +21,7 @@ Everything runs on the phone. A sound-recognition model, the **listener**, says 
 
 The listener is one download of about **110 MB**, kept in the browser. The app asks first, shows the progress, and goes on where it stopped if the connection breaks. Without it, you can still record yourself and compare by ear.
 
-While you read, the page uses about 220 MB of memory, and up to 340 MB for the longest recording. This was measured in Chromium on a computer. On many Android phones, Chrome is a 32-bit program with less room for memory. The listener was also tried in a 32-bit version of Chrome's engine: it works, and gives the same answers.
+While you read, the page uses about 220 MB of memory, and up to 340 MB for the longest recording. This was measured in Chromium on a computer. On some Android phones, Chrome may be a 32-bit program, which has less room for memory. We only know this from reports of 2021. To be safe, the listener was also tried in a 32-bit version of Chrome's engine: it works, and gives the same answers.
 
 ## Privacy
 

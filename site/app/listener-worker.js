@@ -8,7 +8,7 @@ const ROOM = 5120; // the most memory for the runtime, in pieces of 64 kB: 320 M
 let session;
 
 // The runtime wants to be able to grow to 4 GB, and the browser sets as much room aside for it as it can. That is too much where the
-// browser is a 32-bit program, as on many Android phones: there, everything together has no more than 4 GB.
+// browser is a 32-bit program, as it may be on some Android phones: there, everything together has no more than 4 GB.
 const { Memory } = WebAssembly;
 WebAssembly.Memory = function Limited(size) {
   return new Memory({ ...size, maximum: Math.min(size.maximum, ROOM) });
