@@ -1,6 +1,6 @@
 # Spec 0002: read aloud, and get feedback
 
-**Status:** work item 5 of [spec 0001](0001-french-app.md), brought forward on 28 December 2026 at the learner's request.
+**Status:** built on 28 December 2026 for Unit 1. It is work item 5 of [spec 0001](0001-french-app.md), brought forward at the learner's request.
 
 ## Problem
 
@@ -12,7 +12,8 @@ Each unit gets a part called **Read aloud**, reached from the first screen and n
 
 1. A phrase appears, with silent letters in pencil. You tap the microphone and read it. The recording stops by itself.
 2. The app marks the letters: right, off, or not sure. It names at most two faults, says what it heard, and how to fix it: “*u* sounded like “oo”. Say “ee”, keep your tongue there, and round your lips.”
-3. You can hear the phrase, hear yourself, and say it again. Single words come first, then whole phrases, then your side of a conversation.
+3. You can hear the phrase, hear yourself, and say it again. Saying it again never makes a good result worse. Single words come first, then whole phrases, then your side of a conversation.
+4. The last screen names the sounds that were off more than once.
 
 ## How it works
 
@@ -40,7 +41,7 @@ The recording stays in the phone's memory and is dropped when you leave the scre
 - **It is guidance, not a verdict.** It misses about one mistake in four, and sometimes corrects a sound that was right.
 - **It does not judge the *r*.** French speakers often swallow it, and the model cannot tell an English *r* from a French one.
 - **It often misses *on* said as *an*,** and *v* said as *w*.
-- **No real learner was recorded for these tests,** and no phone was at hand. On a phone, an answer should take one or two seconds; this is an estimate.
+- **No real learner was recorded for these tests,** and no phone was at hand. On a phone, an answer should take one to four seconds, depending on the phone and the length of the phrase; this is an estimate.
 - **Noise makes it worse.** The app says so when it hears noise.
 
 ## Licences
