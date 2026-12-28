@@ -115,8 +115,12 @@ test('a pause between two sentences does not end a recording that expects one', 
 test('a recording without speech ends too, and says why', () => {
   const quiet = play(mix(9));
   assert.deepEqual(quiet.states, ['waiting', 'over']);
-  assert.deepEqual([quiet.sound, quiet.dead], [undefined, false]);
+  assert.equal(quiet.sound, undefined);
+  assert.ok(quiet.room < -60, 'a quiet room');
   near(quiet.seconds, 7, 0.1);
+  const loud = play(mix(9, [1, voice(1, 0.02)]).map((value) => value + 0.1 * (Math.random() - 0.5)));
+  assert.equal(loud.sound, undefined);
+  assert.ok(loud.room > -40, 'a voice that is lost in the noise');
   const dead = play(new Float32Array(6 * RATE));
   assert.deepEqual(dead.states, ['starting', 'over']);
   assert.equal(dead.dead, true);

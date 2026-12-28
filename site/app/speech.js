@@ -56,10 +56,13 @@ export function follow(rate, { pause = 1.1, patience = 7, limit = 12 } = {}) {
       if (silent || (now - on) * PIECE > limit) return 'over';
       return speech ? 'speaking' : 'waiting';
     },
-    /** What was said, with a little silence around it. clear: how far it stands out from the room, in decibels. dead: nothing but zeros came. */
+    /**
+     * What was said, with a little silence around it. clear: how far it stands out from the room, in decibels.
+     * If no speech was found: dead, when nothing but zeros came, or else room, how loud it was.
+     */
     result() {
       const found = speechIn(levels);
-      if (!found) return { dead: on < 0 };
+      if (!found) return on < 0 ? { dead: true } : { room: middle(levels.slice(on)) };
       const [before, after] = [0.3 / PIECE, 0.5 / PIECE]; // the last sounds of a word are soft, so more is kept after it
       return { sound: join(pieces.slice(Math.max(0, found.first - before), found.last + 1 + after), rate), clear: found.clear };
     },
