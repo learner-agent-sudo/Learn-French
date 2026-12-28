@@ -61,7 +61,7 @@ Three things are improved on the way:
 - All steps are played right and wrong in Chromium and in Safari’s engine, by touch and by keyboard, in light and dark.
 - A lesson saved before this change is continued at the same place, also after a quiz in between.
 - Every quiz question has three different answers, and every wrong one is explained.
-- The dictation is played on a screen as low as the one above an Android keyboard.
+- The dictation is played on a screen as low as the one above an Android keyboard, also while a small mistake is corrected. The word, the keys and the advice are then in view together.
 
 ## Sources
 

@@ -157,6 +157,36 @@ test.describe('help while writing', () => {
     await expect(button(page, 'Check')).toBeInViewport({ ratio: 1 });
     await expect(page.locator('meta[name="viewport"]'), 'asks Android to make room for the keyboard').toHaveAttribute('content', /interactive-widget=resizes-content/);
   });
+
+  for (const height of [471, 300]) {
+    test(`above the keyboard, a word can be corrected with the advice in view, on a screen of ${height} pixels`, async ({ page, isMobile }) => {
+      test.skip(!isMobile, 'phones only');
+      await page.setViewportSize({ width: 360, height });
+      await startAt(page, 2, stepAt(2, 'write', 'sil-vous-plait'));
+      const box = page.getByRole('textbox');
+      await box.fill('sil vous plait');
+      await box.evaluate((input) => input.addEventListener('blur', () => { input.dataset.left = 'the keyboard closes'; }));
+      await button(page, 'Check').tap();
+      await expect(verdict(page)).toHaveAttribute('data-verdict', 'nearly');
+      await expect(box).toBeFocused();
+      await expect(box).not.toHaveAttribute('data-left');
+      const needed = [box, button(page, 'î'), button(page, 'apostrophe'), page.locator('.remark'), ...(height > 400 ? [page.locator('.notes'), button(page, 'Check')] : [])];
+      const places = await Promise.all(needed.map((part) => part.boundingBox()));
+      expect(places[0].y).toBeGreaterThanOrEqual(0);
+      places.slice(1).forEach((place, i) => expect(place.y, `part ${i + 2} is below the one before`).toBeGreaterThanOrEqual(places[i].y + places[i].height - 8)); // the remark has a wide line
+      expect(places.at(-1).y + places.at(-1).height).toBeLessThanOrEqual(height + 0.5);
+      await button(page, 'apostrophe').tap();
+      await expect(box).toHaveValue('sil vous plait’');
+    });
+  }
+
+  test('on a low screen, help and the word are in view together', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phones only');
+    await page.setViewportSize({ width: 360, height: 300 });
+    await open(page);
+    await expect(page.locator('.boxes-row')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('textbox')).toBeInViewport({ ratio: 1 });
+  });
 });
 
 test.describe('the page with all letters', () => {

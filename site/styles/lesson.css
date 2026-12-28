@@ -276,7 +276,7 @@ input.written::placeholder { color: var(--ink-soft); font-size: 1.125rem; opacit
 [data-verdict="right"] { --pen: var(--green-pen); --wash: var(--green-wash); }
 [data-verdict="nearly"], [data-verdict="again"] { --pen: var(--amber-pen); --wash: var(--amber-wash); }
 [data-verdict="wrong"] { --pen: var(--red-pen); --wash: var(--red-wash); }
-[data-verdict="right"] .link, [data-verdict="wrong"] .link { display: none; }
+[data-verdict="right"] .link, [data-verdict="nearly"] .link, [data-verdict="wrong"] .link { display: none; }
 [data-verdict] .lesson-foot { background: var(--wash); border-top: 3px solid var(--pen); }
 .remark { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; margin-top: -0.4rem; color: var(--ink); }
 .remark b { font: 400 1.55rem/1.95 var(--cursive); color: var(--pen); }

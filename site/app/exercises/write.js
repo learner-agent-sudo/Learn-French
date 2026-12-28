@@ -36,7 +36,7 @@ export function write({ phrase }, lesson) {
   };
   const keys = h('div', { class: 'accents', id: 'accents', role: 'group', 'aria-label': 'Accents and signs' },
     LETTERS.map((letter) => h('button', { type: 'button', 'aria-label': NAMES[letter], onclick: () => insert(letter) }, letter)));
-  const more = h('button', { type: 'button', class: 'link', 'aria-controls': 'accents', onclick: () => showKeys(keys.hidden) }, 'Need an accent, like é or ç?');
+  const more = h('button', { type: 'button', class: 'link', 'aria-controls': 'accents', onclick: () => { showKeys(keys.hidden); bringUp(); } }, 'Need an accent, like é or ç?');
   const answer = h('div', { class: 'typed' }, input, more, keys);
   const top = quiet ? help && h('div', { class: 'listen' }, help) : sound.element; // while sound is off, the recording would give the answer away
   if (boxes) boxes.element.hidden = true;
@@ -59,7 +59,16 @@ export function write({ phrase }, lesson) {
   function open(yes) {
     boxes.element.hidden = !yes;
     help.setAttribute('aria-expanded', String(yes));
-    input.scrollIntoView({ block: 'nearest' });
+    bringUp();
+  }
+
+  /** The keyboard of a phone leaves little room. Keep the field and its keys in view above the buttons, and show the advice, if there is any. */
+  function bringUp(advice = false) {
+    const room = 8;
+    const field = answer.getBoundingClientRect();
+    const foot = document.querySelector('.lesson-foot').getBoundingClientRect(); // on a low screen, it is not fixed, and may be out of sight
+    const hidden = Math.max(0, field.bottom + room - Math.min(foot.top, innerHeight), advice ? foot.bottom - innerHeight : 0);
+    scrollBy(0, Math.min(hidden, field.top - room)); // but never past the field itself
   }
 
   return {
@@ -98,6 +107,9 @@ export function write({ phrase }, lesson) {
         results: { [phrase]: gaveUp || verdict === 'wrong' ? 0 : helped ? 0.5 : 1 },
       };
     },
-    retry: () => input.focus(),
+    retry() {
+      input.focus({ preventScroll: true });
+      bringUp(true);
+    },
   };
 }

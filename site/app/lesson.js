@@ -46,7 +46,7 @@ export function lesson(unit, part, { hears = false } = {}) {
   const giveUp = h('button', { type: 'button', class: 'button quiet', onclick: () => answer(exercise.check(true)) }, 'I don’t know');
   const again = h('button', { type: 'button', class: 'button', onclick: repeat }, 'Say it again');
   const go = h('button', { type: 'submit', class: 'button' });
-  const actions = h('div', { class: 'actions' }, giveUp, again, go);
+  const actions = h('div', { class: 'actions', onmousedown: (event) => event.preventDefault() }, giveUp, again, go); // a phone's keyboard stays open while a word is corrected
   const foot = h('div', {}, actions);
   const form = h('form', { class: 'lesson-form', novalidate: true, onsubmit: submit, onkeydown: (event) => {
     if (event.key === 'Enter' && event.repeat) event.preventDefault(); // holding the key down must not skip the correction
