@@ -1,0 +1,19 @@
+// Small line drawings. They are decoration: the words next to them, or an aria-label, carry the meaning.
+const SHAPES = {
+  sound: 'M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
+  muted: 'M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5l5 5M21 9.5l-5 5',
+  close: 'M6 6l12 12M18 6 6 18',
+  tick: 'M4 13c2 1.3 3.6 3.2 5 5.8C11.4 13 15 8 20.5 4.2', // a teacher's tick, drawn in one stroke
+  cross: 'M6 5.5c3.5 3.8 7.5 8.6 12 13M18.2 5C14 9.5 9.5 14 5.8 19',
+};
+const SVG = 'http://www.w3.org/2000/svg';
+
+export function icon(name) {
+  const drawing = document.createElementNS(SVG, 'svg');
+  const line = document.createElementNS(SVG, 'path');
+  for (const [key, value] of Object.entries({ viewBox: '0 0 24 24', class: 'icon', 'aria-hidden': 'true' })) drawing.setAttribute(key, value);
+  line.setAttribute('d', SHAPES[name]);
+  line.setAttribute('pathLength', '1'); // lets the stylesheet draw every shape at the same pace
+  drawing.append(line);
+  return drawing;
+}
