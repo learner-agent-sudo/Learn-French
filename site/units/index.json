@@ -1,5 +1,5 @@
 [
-  { "id": "01-bonjour", "number": 1, "title": "Bonjour !", "goal": "Greet people politely", "ready": false },
+  { "id": "01-bonjour", "number": 1, "title": "Bonjour !", "goal": "Greet people politely", "ready": true },
   { "id": "02-je-mappelle", "number": 2, "title": "Je m'appelle…", "goal": "Say who you are", "ready": false },
   { "id": "03-un-cafe", "number": 3, "title": "Un café, s'il vous plaît", "goal": "Order something", "ready": false },
   { "id": "04-le-la-les", "number": 4, "title": "Le, la, les", "goal": "Name things around you", "ready": false },

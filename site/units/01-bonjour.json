@@ -1,0 +1,308 @@
+{
+  "id": "01-bonjour",
+  "number": 1,
+  "title": "Bonjour !",
+  "goal": "Greet people politely",
+
+  "phrases": {
+    "bonjour": {
+      "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ",
+      "note": "Say it to anyone, until evening. In France it is the first thing you say when you walk into a shop.",
+      "how": "*on* is one sound, made partly through the nose. Do not say the n.",
+      "when": "You walk into a bakery in the morning. What do you say?",
+      "mix": ["salut", "au-revoir", "merci"], "like": ["salut", "bonsoir"], "near": ["bonsoir"]
+    },
+    "salut": {
+      "fr": "Salu[t] !", "en": "Hi! (also: Bye!)", "ipa": "saly",
+      "note": "Only for friends and family. It works when you arrive and when you leave.",
+      "how": "The last t is written but not said. Letters in grey pencil are silent.",
+      "when": "You run into a friend in the street. What do you say?",
+      "mix": ["au-revoir", "merci", "pardon"], "like": ["bonjour", "bonsoir", "au-revoir"], "near": ["ca-va"]
+    },
+    "au-revoir": {
+      "fr": "Au revoir !", "en": "Goodbye!", "ipa": "oʁəvwaʁ",
+      "note": "Say it to anyone when you leave. In France that includes leaving a shop.",
+      "how": "*oi* sounds like “wa”. In everyday speech the first e is very short.",
+      "when": "You leave a shop in the afternoon. What do you say?",
+      "mix": ["bonjour", "salut", "ca-va"], "like": ["salut"], "near": ["bonsoir"]
+    },
+    "bonsoir": {
+      "fr": "Bonsoir !", "en": "Good evening!", "ipa": "bɔ̃swaʁ",
+      "note": "It takes over from *Bonjour* in the evening. There is no fixed hour, but once it is dark, say *Bonsoir*.",
+      "how": "*oi* sounds like “wa” here too.",
+      "when": "You arrive at a restaurant at 8 in the evening. What do you say?",
+      "mix": ["bonjour", "salut", "au-revoir"], "like": ["bonjour", "salut"], "near": ["bonjour", "au-revoir"]
+    },
+    "madame": {
+      "fr": "Madam[e] !", "en": "Madam!", "ipa": "madam",
+      "note": "Polite, for a woman. Say it alone to get her attention, or add it to a greeting: *Bonjour, madam[e] !*",
+      "how": "The last e is silent. It tells you to say the m before it.",
+      "when": "A woman in the street drops her glove. How do you call out to her?",
+      "mix": ["monsieur", "salut", "au-revoir"], "like": [], "near": ["monsieur"]
+    },
+    "monsieur": {
+      "fr": "Monsieu[r] !", "en": "Sir!", "ipa": "məsjø",
+      "note": "Polite, for a man. Use it the same way: *Bonjour, monsieu[r] !*",
+      "how": "Say “muh-syuh”. The spelling breaks the usual rules, and even the r is silent.",
+      "when": "A man in the street drops his phone. How do you call out to him?",
+      "mix": ["madame", "salut", "au-revoir"], "like": [], "near": ["madame"]
+    },
+    "oui": {
+      "fr": "Oui.", "en": "Yes.", "ipa": "wi",
+      "note": "The same word for friends and strangers.",
+      "how": "Say it like the English word “we”.",
+      "when": "A waiter asks if you would like a coffee. You would. What do you say?",
+      "mix": ["non", "pardon", "bonjour"], "like": [], "near": ["merci"]
+    },
+    "non": {
+      "fr": "Non.", "en": "No.", "ipa": "nɔ̃",
+      "note": "On its own it can sound short. *Non, merci* is more polite.",
+      "how": "*on* goes through the nose, as in *Bonjour*. Do not say the last n.",
+      "when": "A waiter asks if you would like another coffee. You would not. What do you say?",
+      "mix": ["oui", "bonjour", "sil-vous-plait"], "like": [], "near": ["pardon"]
+    },
+    "merci": {
+      "fr": "Merci.", "en": "Thank you.", "ipa": "mɛʁsi",
+      "note": "For anyone. *Non, merci* is “No, thank you”.",
+      "how": "Before an i, the letter c sounds like s.",
+      "when": "Someone holds the door for you. How do you thank them?",
+      "mix": ["sil-vous-plait", "pardon", "bonjour"], "like": [], "near": ["oui"]
+    },
+    "sil-vous-plait": {
+      "fr": "S'il vou[s] plaî[t].", "en": "Please. (to a stranger)", "ipa": "silvuplɛ",
+      "note": "Word by word: “if it pleases you”. Here *vou[s]* is the polite “you”.",
+      "how": "The last letters of *vou[s]* and *plaî[t]* are silent.",
+      "when": "You ask a waiter for the menu. How do you say “please”?",
+      "mix": ["sil-te-plait", "merci", "pardon"], "like": ["sil-te-plait"], "near": ["sil-te-plait"]
+    },
+    "sil-te-plait": {
+      "fr": "S'il te plaî[t].", "en": "Please. (to a friend)", "ipa": "siltəplɛ",
+      "note": "The same “please”, for one person you know well: *te* takes the place of *vou[s]*.",
+      "how": "Say *te* as a very short “tuh”.",
+      "when": "You ask your sister to pass the salt. How do you say “please”?",
+      "mix": ["sil-vous-plait", "merci", "pardon"], "like": ["sil-vous-plait"], "near": ["sil-vous-plait"]
+    },
+    "pardon": {
+      "fr": "Pardon.", "en": "Sorry. (also: Excuse me.)", "ipa": "paʁdɔ̃",
+      "note": "Say it when you bump into someone, or when you need them to let you past.",
+      "how": "*on* again: through the nose, without saying the last n.",
+      "when": "You step on someone’s foot in the metro. What do you say?",
+      "mix": ["merci", "sil-vous-plait", "bonjour"], "like": [], "near": ["non"]
+    },
+    "ca-va": {
+      "fr": "Ça va ?", "en": "How’s it going?", "ipa": "sava",
+      "note": "The everyday way to ask. You can answer with the same two words: *Ça va !*",
+      "how": "*ç* always sounds like s.",
+      "when": "You ask a friend how they are. What do you say?",
+      "mix": ["comment-allez-vous", "ca-va-bien", "au-revoir"], "like": ["comment-allez-vous", "ca-va-bien"], "near": ["ca-va-bien"]
+    },
+    "ca-va-bien": {
+      "fr": "Ça va bien.", "en": "I’m fine.", "ipa": "savabjɛ̃",
+      "note": "Add *merci* to be polite: *Ça va bien, merci.*",
+      "how": "*ien* goes through the nose, like “yeh” with a blocked nose. Do not say the n.",
+      "when": "A friend asks how you are. All is well. What do you say?",
+      "mix": ["comment-allez-vous", "pardon", "sil-te-plait"], "like": ["ca-va"], "near": ["ca-va"]
+    },
+    "comment-allez-vous": {
+      "fr": "Comment alle[z]-vou[s] ?", "en": "How are you? (polite)", "ipa": "kɔmɑ̃talevu",
+      "note": "For a stranger, an older neighbour, your boss, or several people at once.",
+      "how": "The t of *commen[t]* is silent when the word is alone. Here you hear it: it links the two words.",
+      "when": "You politely ask an older neighbour how they are. What do you say?",
+      "mix": ["et-toi", "ca-va-bien", "sil-te-plait"], "like": ["ca-va", "et-vous"], "near": ["et-vous"]
+    },
+    "et-toi": {
+      "fr": "E[t] toi ?", "en": "And you? (to a friend)", "ipa": "etwa",
+      "note": "Answer first, then ask back: *Ça va bien, merci. E[t] toi ?*",
+      "how": "The t of *e[t]* is never said.",
+      "when": "A friend asks how you are. You answer. How do you ask them back?",
+      "mix": ["et-vous", "sil-te-plait", "pardon"], "like": ["et-vous"], "near": ["et-vous"]
+    },
+    "et-vous": {
+      "fr": "E[t] vou[s] ?", "en": "And you? (polite)", "ipa": "evu",
+      "note": "The same question for a stranger, or for more than one person.",
+      "how": "Both last letters are silent.",
+      "when": "Your boss asks how you are. You answer. How do you ask back?",
+      "mix": ["et-toi", "sil-vous-plait", "pardon"], "like": ["et-toi", "comment-allez-vous"], "near": ["et-toi"]
+    }
+  },
+
+  "lines": {
+    "bonjour-madame": { "fr": "Bonjour, madam[e] !", "en": "Hello, madam!", "ipa": "bɔ̃ʒuʁmadam" },
+    "bonjour-monsieur": { "fr": "Bonjour, monsieu[r] !", "en": "Hello, sir!", "ipa": "bɔ̃ʒuʁməsjø" },
+    "au-revoir-madame": { "fr": "Au revoir, madam[e] !", "en": "Goodbye, madam!", "ipa": "oʁəvwaʁmadam" },
+    "au-revoir-monsieur": { "fr": "Au revoir, monsieu[r] !", "en": "Goodbye, sir!", "ipa": "oʁəvwaʁməsjø" },
+    "non-merci": { "fr": "Non, merci.", "en": "No, thank you.", "ipa": "nɔ̃mɛʁsi" },
+    "oui-sil-vous-plait": { "fr": "Oui, s'il vou[s] plaî[t].", "en": "Yes, please. (to a stranger)", "ipa": "wisilvuplɛ" },
+    "oui-sil-te-plait": { "fr": "Oui, s'il te plaî[t].", "en": "Yes, please. (to a friend)", "ipa": "wisiltəplɛ" },
+    "merci-monsieur": { "fr": "Merci, monsieu[r].", "en": "Thank you, sir.", "ipa": "mɛʁsiməsjø" },
+    "un-cafe": { "fr": "Un café ?", "en": "A coffee?", "ipa": "œ̃kafe" },
+    "voila": { "fr": "Voilà.", "en": "Here you are.", "ipa": "vwala" },
+    "ca-va-bien-merci": { "fr": "Ça va bien, merci.", "en": "I’m fine, thank you.", "ipa": "savabjɛ̃mɛʁsi" },
+    "bien-et-toi": { "fr": "Ça va bien, merci. E[t] toi ?", "en": "I’m fine, thank you. And you? (to a friend)", "ipa": "savabjɛ̃mɛʁsietwa" },
+    "bien-et-vous": { "fr": "Ça va bien, merci. E[t] vou[s] ?", "en": "I’m fine, thank you. And you? (polite)", "ipa": "savabjɛ̃mɛʁsievu" },
+    "salut-ca-va": { "fr": "Salu[t] ! Ça va ?", "en": "Hi! How’s it going?", "ipa": "salysava" },
+    "ca-va-merci": { "fr": "Ça va, merci !", "en": "I’m OK, thanks!", "ipa": "savamɛʁsi" },
+    "bonjour-comment": { "fr": "Bonjour ! Comment alle[z]-vou[s] ?", "en": "Hello! How are you?", "ipa": "bɔ̃ʒuʁkɔmɑ̃talevu" },
+    "tres-bien-merci": { "fr": "Trè[s] bien, merci.", "en": "Very well, thank you.", "ipa": "tʁɛbjɛ̃mɛʁsi" }
+  },
+
+  "groups": {
+    "on": "the nasal “o” sound",
+    "ou": "the “oo” sound",
+    "oi": "the “wa” sound",
+    "oui": "“we”",
+    "au": "the “o” sound",
+    "aî": "the “e” sound of “bed”",
+    "en": "the nasal “ah” sound",
+    "ien": "the nasal “yeh” sound",
+    "ci": "the “see” sound",
+    "ç": "the “s” sound",
+    "j": "the “s” sound of “measure”",
+    "monsieur": "“muh-syuh”"
+  },
+
+  "variants": {
+    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaît*, the traditional way." }
+  },
+
+  "lessons": [
+    {
+      "title": "Hello and goodbye",
+      "minutes": 5,
+      "steps": [
+        { "do": "meet", "phrase": "bonjour" },
+        { "do": "meet", "phrase": "salut" },
+        { "do": "hear", "phrase": "salut", "options": ["bonjour", "salut"] },
+        { "do": "choose", "ask": "You walk into a bakery in the morning. What do you say?", "options": ["bonjour", "salut"], "answer": "bonjour",
+          "why": { "salut": "*Salu[t]* is for friends and family. The baker is a stranger, so say *Bonjour*." } },
+        { "do": "meet", "phrase": "au-revoir" },
+        { "do": "meet", "phrase": "bonsoir" },
+        { "do": "hear", "phrase": "bonsoir", "options": ["bonjour", "bonsoir"] },
+        { "do": "choose", "ask": "You arrive at a restaurant at 8 in the evening. What do you say?", "options": ["bonjour", "bonsoir", "au-revoir"], "answer": "bonsoir",
+          "why": { "bonjour": "In the evening, *Bonsoir* takes over from *Bonjour*.", "au-revoir": "*Au revoir* is for leaving. You have just arrived." } },
+        { "do": "match", "phrases": ["bonjour", "bonsoir", "salut", "au-revoir"] },
+        { "do": "rule", "title": "The last letter is often silent",
+          "text": ["Many French words end in a letter that nobody says, like the t of *Salu[t]*.", "Four letters are usually said at the end of a word: c, r, f and l. They are the consonants in “careful”."],
+          "examples": ["salut", "bonjour", "au-revoir"] },
+        { "do": "silent", "phrase": "salut" },
+        { "do": "meet", "phrase": "madame" },
+        { "do": "meet", "phrase": "monsieur" },
+        { "do": "silent", "phrase": "madame" },
+        { "do": "choose", "ask": "You greet the man at the ticket office. What do you say?", "options": ["bonjour-monsieur", "bonjour-madame", "salut"], "answer": "bonjour-monsieur",
+          "why": { "bonjour-madame": "*Madam[e]* is for a woman. For a man, say *monsieu[r]*.", "salut": "*Salu[t]* is for friends and family. You do not know this man." } },
+        { "do": "build", "line": "au-revoir-madame", "extra": ["monsieu[r]", "bonjour"] },
+        { "do": "write", "phrase": "bonjour" },
+        { "do": "write", "phrase": "salut" },
+        { "do": "talk", "scene": "You buy bread in the morning. The baker is a woman.", "lines": [
+          { "who": "Baker", "says": "bonjour" },
+          { "choices": ["bonjour-madame", "salut"], "answer": "bonjour-madame", "why": { "salut": "Too friendly: you do not know the baker." } },
+          { "then": "You have your bread. Time to go." },
+          { "who": "Baker", "says": "au-revoir" },
+          { "choices": ["bonsoir", "au-revoir-madame"], "answer": "au-revoir-madame", "why": { "bonsoir": "It is still morning, so *Bonsoir* does not fit." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Please and thank you",
+      "minutes": 6,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You leave a shop in the afternoon. What do you say?", "options": ["bonjour", "au-revoir", "salut"], "answer": "au-revoir",
+          "why": { "bonjour": "*Bonjour* is for arriving.", "salut": "*Salu[t]* can mean “Bye!”, but only between friends." } },
+        { "do": "write", "phrase": "bonsoir" },
+        { "do": "meet", "phrase": "oui" },
+        { "do": "meet", "phrase": "non" },
+        { "do": "meet", "phrase": "merci" },
+        { "do": "build", "line": "non-merci", "extra": ["oui", "bonjour"] },
+        { "do": "meet", "phrase": "sil-vous-plait" },
+        { "do": "meet", "phrase": "sil-te-plait" },
+        { "do": "hear", "phrase": "sil-te-plait", "options": ["sil-vous-plait", "sil-te-plait"] },
+        { "do": "rule", "title": "Two words for “you”",
+          "text": ["*tu* is for one person you know well: a friend, a relative, a child. In some phrases it becomes *te* or *toi*, the way “I” becomes “me”.", "*vou[s]* is for a stranger, and for any group of people, even friends.", "Not sure? Say *vou[s]*."],
+          "examples": ["sil-te-plait", "sil-vous-plait"] },
+        { "do": "gap", "ask": "You ask a waiter for the menu.", "line": "sil-vous-plait", "hide": "vou[s]", "options": ["te", "vou[s]"],
+          "why": { "te": "*te* is for someone you know well. The waiter is a stranger, so say *vou[s]*." } },
+        { "do": "gap", "ask": "You ask your sister to pass the salt.", "line": "sil-te-plait", "hide": "te", "options": ["te", "vou[s]"],
+          "why": { "vou[s]": "Your sister is family, and she is one person: say *te*." } },
+        { "do": "sort", "ask": "Who would you say this to?", "boxes": ["A friend", "A stranger"],
+          "items": { "salut": "A friend", "bonjour-madame": "A stranger", "sil-te-plait": "A friend", "sil-vous-plait": "A stranger" },
+          "why": { "salut": "*Salu[t]* is only for people you know well.", "bonjour-madame": "*Madam[e]* is a polite title for someone you do not know well.", "sil-te-plait": "*te* is the friendly “you”.", "sil-vous-plait": "*vou[s]* is the polite “you”." } },
+        { "do": "silent", "phrase": "sil-vous-plait" },
+        { "do": "meet", "phrase": "pardon" },
+        { "do": "choose", "ask": "You step on someone’s foot in the metro. What do you say?", "options": ["merci", "pardon", "sil-vous-plait"], "answer": "pardon",
+          "why": { "merci": "*Merci* means “Thank you”.", "sil-vous-plait": "*S'il vou[s] plaî[t]* means “Please”." } },
+        { "do": "write", "phrase": "merci" },
+        { "do": "write", "phrase": "sil-vous-plait" },
+        { "do": "talk", "scene": "You sit down in a café. The waiter is a man.", "lines": [
+          { "who": "Waiter", "says": "bonjour" },
+          { "choices": ["bonjour-monsieur", "bonjour-madame"], "answer": "bonjour-monsieur", "why": { "bonjour-madame": "*Madam[e]* is for a woman." } },
+          { "who": "Waiter", "says": "un-cafe" },
+          { "choices": ["oui-sil-te-plait", "oui-sil-vous-plait"], "answer": "oui-sil-vous-plait", "why": { "oui-sil-te-plait": "*te* is for someone you know well. Say *vou[s]* to a waiter." } },
+          { "who": "Waiter", "says": "voila" },
+          { "choices": ["merci-monsieur", "pardon"], "answer": "merci-monsieur", "why": { "pardon": "*Pardon* is for saying sorry. Here you say thank you." } }
+        ] }
+      ]
+    },
+    {
+      "title": "How are you?",
+      "minutes": 6,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Someone holds the door for you. How do you thank them?", "options": ["sil-vous-plait", "merci", "pardon"], "answer": "merci",
+          "why": { "sil-vous-plait": "*S'il vou[s] plaî[t]* means “Please”.", "pardon": "*Pardon* means “Sorry” or “Excuse me”." } },
+        { "do": "write", "phrase": "sil-te-plait" },
+        { "do": "meet", "phrase": "ca-va" },
+        { "do": "meet", "phrase": "ca-va-bien" },
+        { "do": "mean", "phrase": "ca-va", "options": ["ca-va-bien", "ca-va", "pardon"] },
+        { "do": "write", "phrase": "ca-va" },
+        { "do": "meet", "phrase": "et-toi" },
+        { "do": "build", "line": "ca-va-bien-merci", "extra": ["pardon", "toi"], "also": ["merci ça va bien"] },
+        { "do": "meet", "phrase": "comment-allez-vous" },
+        { "do": "rule", "title": "A silent letter can wake up",
+          "text": ["The t of *commen[t]* is silent when the word is alone. In *Comment alle[z]-vou[s] ?* you hear it.", "This can happen when the next word starts with a vowel: the two words link. You will meet more of these links in unit 5.", "The t of *e[t]* never wakes up, whatever comes next."],
+          "examples": ["comment-allez-vous", "et-toi"] },
+        { "do": "silent", "phrase": "comment-allez-vous" },
+        { "do": "meet", "phrase": "et-vous" },
+        { "do": "gap", "ask": "Your boss asks how you are. You answer and ask back.", "line": "bien-et-vous", "hide": "vou[s]", "options": ["toi", "vou[s]"],
+          "why": { "toi": "*toi* is for someone you know well. With your boss, start with *vou[s]*." } },
+        { "do": "gap", "ask": "A friend asks how you are. You answer and ask back.", "line": "bien-et-toi", "hide": "toi", "options": ["toi", "vou[s]"],
+          "why": { "vou[s]": "One friend: say *toi*. *vou[s]* would sound distant." } },
+        { "do": "gap", "ask": "Two friends ask how you are. You answer and ask back.", "line": "bien-et-vous", "hide": "vou[s]", "options": ["toi", "vou[s]"],
+          "why": { "toi": "*toi* is for one person. For two or more, always say *vou[s]*, even to friends." } },
+        { "do": "sort", "ask": "Who would you say this to?", "boxes": ["A friend", "A stranger"],
+          "items": { "et-toi": "A friend", "comment-allez-vous": "A stranger", "salut": "A friend", "et-vous": "A stranger" },
+          "why": { "et-toi": "*toi* is the friendly “you”.", "comment-allez-vous": "It has *vou[s]*, the polite “you”.", "salut": "*Salu[t]* is only for people you know well.", "et-vous": "*vou[s]* is the polite “you”." } },
+        { "do": "match", "phrases": ["ca-va", "ca-va-bien", "comment-allez-vous", "et-toi"] },
+        { "do": "write", "phrase": "et-toi" },
+        { "do": "write", "phrase": "ca-va-bien" },
+        { "do": "talk", "scene": "You meet your friend Emma.", "lines": [
+          { "who": "Emma", "says": "salut-ca-va" },
+          { "choices": ["bien-et-vous", "bien-et-toi"], "answer": "bien-et-toi", "why": { "bien-et-vous": "Emma is your friend: ask her back with *toi*." } },
+          { "who": "Emma", "says": "ca-va-merci" },
+          { "then": "Emma has to go." },
+          { "choices": ["salut", "comment-allez-vous"], "answer": "salut", "why": { "comment-allez-vous": "That asks how she is. To say “Bye!” to a friend, say *Salu[t]*." } }
+        ] },
+        { "do": "talk", "scene": "You meet your older neighbour, a man.", "lines": [
+          { "who": "Neighbour", "says": "bonjour-comment" },
+          { "choices": ["bien-et-vous", "bien-et-toi"], "answer": "bien-et-vous", "why": { "bien-et-toi": "He said *vou[s]* to you, so say *vou[s]* to him." } },
+          { "who": "Neighbour", "says": "tres-bien-merci" },
+          { "choices": ["salut", "au-revoir-monsieur"], "answer": "au-revoir-monsieur", "why": { "salut": "Too friendly for this neighbour. *Au revoir* fits." } }
+        ] }
+      ]
+    }
+  ],
+
+  "verbs": { "va": ["aller", "il"], "allez": ["aller", "vous"], "plaît": ["plaire", "il"] },
+  "nouns": { "café": "M" },
+  "confirmed": ["oui", "te", "ça", "voilà"],
+
+  "sources": [
+    { "for": "tu and vous", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/subject-pronouns-tu-vs-vous/" },
+    { "for": "Silent last letters, and c, r, f, l", "name": "Palomar College, on LibreTexts", "url": "https://human.libretexts.org/Courses/Palomar_College/FREN_140:_Basic_French_Pronunciation/02:_Written_vs._Spoken_French/2.02:_Silent_Letters_at_the_End_of_Words" },
+    { "for": "The silent r of monsieur (in French)", "name": "Dictionary of the Académie française", "url": "https://www.dictionnaire-academie.fr/article/A9M2724" },
+    { "for": "The t of et, never said (in French)", "name": "Dictionary of the Académie française", "url": "https://www.dictionnaire-academie.fr/article/A9E2769" },
+    { "for": "The link in Comment allez-vous", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/required-liaisons/" },
+    { "for": "ç and its s sound", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/c/" },
+    { "for": "plaît or plait, both right since 1990 (in French)", "name": "Office québécois de la langue française", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23190/lorthographe/rectifications-de-lorthographe/recommandations-generales-liees-aux-rectifications-de-lorthographe/liste-alphabetique-de-mots-touches-par-les-rectifications-de-lorthographe" },
+    { "for": "When Bonjour becomes Bonsoir", "name": "The Connexion", "url": "https://www.connexionfrance.com/practical/learning-french-when-do-we-say-bonjour-bonsoir-and-adieu/681734" },
+    { "for": "Greeting people in shops", "name": "The Connexion", "url": "https://www.connexionfrance.com/magazine/five-things-they-do-not-tell-you-about-shopping-in-france/669745" }
+  ]
+}

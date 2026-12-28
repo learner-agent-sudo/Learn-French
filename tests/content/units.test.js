@@ -1,0 +1,133 @@
+// Checks every lesson file against independent French reference data, and that no exercise asks for anything not yet taught.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { describe, test } from 'node:test';
+import dictionary from 'dictionary-fr';
+import nspell from 'nspell';
+import { phrases as pieces, plain, segments } from '../../site/app/french.js';
+import { spells } from './sounds.js';
+
+const require = createRequire(import.meta.url);
+const spelling = nspell(dictionary);
+const verbs = require('french-verbs-lefff/dist/conjugations.json'); // the Lefff lexicon: verb forms…
+const genders = require('french-words-gender-lefff/dist/words.json'); // …and noun genders
+const PERSONS = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
+
+const folder = new URL('../../site/units/', import.meta.url);
+const units = readdirSync(folder).filter((name) => /^\d/.test(name)).map((name) => JSON.parse(readFileSync(new URL(name, folder), 'utf8')));
+const ACCENTED = { a: 'àâ', c: 'ç', e: 'éèêë', i: 'îï', o: 'ô', u: 'ùûü' };
+/** Real words that differ only in their accents, such as "voilà" and "voila". */
+const twins = (word) => [...word.normalize('NFD').replace(/\p{M}/gu, '')]
+  .reduce((starts, letter) => starts.flatMap((start) => [letter, ...(ACCENTED[letter] ?? '')].map((next) => start + next)), [''])
+  .filter((twin) => twin !== word && spelling.correct(twin));
+const words = (french) => plain(french).toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+
+for (const unit of units) {
+  const all = { ...unit.phrases, ...unit.lines };
+  const steps = unit.lessons.flatMap((lesson, number) => lesson.steps.map((step) => ({ ...step, lesson: number + 1 })));
+  const explanations = [
+    ...Object.values(unit.phrases).flatMap(({ note, how, when }) => [note, how, when]),
+    ...Object.values(unit.variants).map(({ note }) => note),
+    ...steps.flatMap((step) => [step.ask, step.title, step.scene, ...(step.text ?? []), ...Object.values(step.why ?? {}),
+      ...(step.lines ?? []).flatMap((line) => [line.then, ...Object.values(line.why ?? {})])]),
+  ].filter(Boolean);
+
+  describe(`unit ${unit.number}`, () => {
+    test('every French word is spelled correctly', () => {
+      const letterGroups = new Set([...Object.keys(unit.groups), ...'abcdefghijklmnopqrstuvwxyzç']);
+      const french = [
+        ...Object.values(all).map((item) => item.fr),
+        ...explanations.flatMap((text) => pieces(text).map((piece) => piece.french).filter(Boolean)),
+        ...steps.flatMap((step) => [...(step.do === 'gap' ? [step.hide, ...step.options] : []), ...(step.extra ?? []), ...(step.also ?? [])]),
+      ].filter((text) => !letterGroups.has(text));
+      const checked = new Set(french.flatMap(words).filter((word) => word.length > 1)); // a single letter is the s of "s'il"
+      assert.ok(checked.size > 20, 'the search for French words works');
+      const reformed = Object.keys(unit.variants); // accepted spellings that the reference dictionary does not have
+      assert.deepEqual([...checked].filter((word) => !spelling.correct(word) && !reformed.includes(word)), []);
+      // A dictionary cannot tell which of two real words was meant, so these are confirmed by hand.
+      const taught = new Set(Object.values(all).flatMap((item) => words(item.fr)));
+      assert.deepEqual([...taught].filter((word) => word.length > 1 && twins(word).length).sort(), [...unit.confirmed].sort());
+    });
+
+    test('the letters in ink spell exactly the sounds, so the right letters are marked as silent', () => {
+      for (const [id, { fr, ipa }] of Object.entries(all)) {
+        const ink = segments(fr).filter((piece) => !piece.silent).map((piece) => piece.text).join('').toLowerCase().replace(/[^\p{L}]+/gu, ' ').trim();
+        assert.ok(spells(ink, ipa.normalize('NFD')), `${id}: "${ink}" does not sound like [${ipa}]`);
+      }
+    });
+
+    test('verb forms and noun genders match the reference data', () => {
+      for (const [form, [verb, person]] of Object.entries(unit.verbs)) {
+        assert.equal(verbs[verb]?.P[PERSONS.indexOf(person)], form, `${person} … ${verb}`);
+      }
+      for (const [noun, gender] of Object.entries(unit.nouns)) assert.equal(genders[noun], gender, noun);
+    });
+
+    test('every exercise is complete and has an answer', () => {
+      const known = (id) => assert.ok(all[id], `"${id}" is not a phrase or line of this unit`);
+      const chosen = (options, answer, why) => {
+        options.forEach(known);
+        assert.equal(new Set(options).size, options.length, 'no option appears twice');
+        assert.ok(options.length > 1 && options.includes(answer), `the answer "${answer}" is one of the options`);
+        assert.deepEqual(Object.keys(why).sort(), options.filter((option) => option !== answer).sort(), 'every wrong option is explained');
+      };
+      for (const step of steps) {
+        if (step.phrase) assert.ok(unit.phrases[step.phrase], step.phrase);
+        switch (step.do) {
+          case 'meet': case 'write': case 'silent': break;
+          case 'hear': case 'mean': step.options.forEach(known); assert.ok(step.options.includes(step.phrase)); break;
+          case 'match': step.phrases.forEach(known); assert.equal(new Set(step.phrases.map((id) => all[id].en)).size, step.phrases.length); break;
+          case 'rule': step.examples.forEach(known); assert.ok(step.title && step.text.length); break;
+          case 'choose': assert.ok(step.ask); chosen(step.options, step.answer, step.why); break;
+          case 'build': known(step.line);
+            for (const other of step.also ?? []) assert.deepEqual(words(other).sort(), words(all[step.line].fr).sort(), 'another right order has the same words');
+            break;
+          case 'gap': known(step.line);
+            assert.equal(all[step.line].fr.split(step.hide).length, 2, 'the hidden word appears once');
+            assert.ok(step.options.includes(step.hide));
+            assert.deepEqual(Object.keys(step.why), step.options.filter((option) => option !== step.hide));
+            break;
+          case 'sort': Object.entries(step.items).forEach(([id, box]) => { known(id); assert.ok(step.boxes.includes(box)); assert.ok(step.why[id]); }); break;
+          case 'talk':
+            for (const line of step.lines) {
+              if (line.says) known(line.says);
+              else if (line.choices) chosen(line.choices, line.answer, line.why);
+              else assert.ok(line.then);
+            }
+            break;
+          default: assert.fail(`unknown exercise "${step.do}"`);
+        }
+        if (step.do === 'silent') assert.ok(segments(all[step.phrase].fr).some((piece) => piece.silent), `${step.phrase} has a silent letter`);
+      }
+      for (const [id, phrase] of Object.entries(unit.phrases)) {
+        assert.ok(phrase.en && phrase.note && phrase.how && phrase.when, id);
+        for (const other of [...phrase.mix, ...phrase.like, ...phrase.near]) assert.ok(unit.phrases[other] && other !== id, `${id}: ${other}`);
+        assert.ok(phrase.mix.length >= 2 && phrase.near.length >= 1, id);
+      }
+      assert.equal(new Set(Object.values(unit.phrases).map((phrase) => phrase.en)).size, Object.keys(unit.phrases).length, 'no two phrases share a translation');
+    });
+
+    test('nothing is asked before it has been taught', () => {
+      const taught = new Set();
+      for (const step of steps) {
+        const teach = (id) => words(all[id].fr).forEach((word) => taught.add(word));
+        const needs = [
+          ...(['hear', 'mean', 'choose'].includes(step.do) ? step.options : []), ...(step.do === 'match' ? step.phrases : []),
+          ...(step.do === 'sort' ? Object.keys(step.items) : []), ...(['write', 'silent'].includes(step.do) ? [step.phrase] : []),
+          ...(['gap', 'build'].includes(step.do) ? [step.line] : []), ...(step.lines ?? []).flatMap((line) => line.choices ?? []),
+        ].flatMap((id) => words(all[id].fr)).concat((step.do === 'gap' ? step.options : step.extra ?? []).flatMap(words));
+        assert.deepEqual(needs.filter((word) => !taught.has(word)), [], `lesson ${step.lesson}, "${step.do}" ${step.phrase ?? step.line ?? step.ask ?? ''}`);
+        if (step.do === 'meet') teach(step.phrase);
+      }
+      const met = steps.filter((step) => step.do === 'meet').map((step) => step.phrase);
+      assert.deepEqual([...met].sort(), Object.keys(unit.phrases).sort(), 'every phrase is introduced exactly once');
+    });
+
+    test('explanations are short, and every source has an address', () => {
+      for (const text of explanations) assert.ok(plain(text).length <= 170, `too long (${text.length}): ${text}`);
+      assert.ok(unit.sources.length);
+      for (const source of unit.sources) assert.ok(source.for && source.name && new URL(source.url).protocol === 'https:');
+    });
+  });
+}

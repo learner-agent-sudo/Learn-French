@@ -5,8 +5,9 @@ import { checkSpelling } from '../../site/app/spelling.js';
 const groups = {
   ou: 'the “oo” sound', on: 'the nasal “o” sound', oi: 'the “wa” sound', au: 'the “o” sound', ci: 'the “see” sound',
 };
-const verdict = (typed, right) => checkSpelling(typed, right, groups).verdict;
-const notes = (typed, right) => checkSpelling(typed, right, groups).notes;
+const variants = { plait: { word: 'plaît', note: '*plait* is accepted too.' } };
+const verdict = (typed, right) => checkSpelling(typed, right, { groups }).verdict;
+const notes = (typed, right) => checkSpelling(typed, right, { groups }).notes;
 
 test('right answers are accepted however they are typed', () => {
   const same = [
@@ -53,7 +54,7 @@ test('a mistake inside a letter group names the sound it stands for', () => {
 
 test('the longest letter group explains the mistake', () => {
   const both = { en: 'the nasal “a” sound', ien: 'the “yen” sound' };
-  assert.deepEqual(checkSpelling('ca va bein', 'Ça va bien.', both).notes.at(-1), 'In *bien*, the “yen” sound is written *ien*.');
+  assert.deepEqual(checkSpelling('ca va bein', 'Ça va bien.', { groups: both }).notes.at(-1), 'In *bien*, the “yen” sound is written *ien*.');
 });
 
 test('other wrong letters are named, in the word they belong to', () => {
@@ -68,8 +69,16 @@ test('other wrong letters are named, in the word they belong to', () => {
   assert.deepEqual(notes('pardn', 'Pardon.'), ['In *pardon*, the nasal “o” sound is written *on*.']);
 });
 
+test('another accepted spelling is right, and is explained', () => {
+  const answer = (typed, right) => { const { verdict: result, notes: said } = checkSpelling(typed, right, { groups, variants }); return [result, said]; };
+  assert.deepEqual(answer("s'il vous plait", "S'il vou[s] plaî[t]."), ['right', ['*plait* is accepted too.']]);
+  assert.deepEqual(answer("s'il vou plait", "S'il vou[s] plaî[t]."), ['wrong', ['You cannot hear the s in *vous*, but it is written.', '*plait* is accepted too.']]);
+  assert.deepEqual(answer("s'il vous plaît", "S'il vou[s] plaî[t]."), ['right', []]);
+  assert.deepEqual(answer('comment allez-vous plait', 'Comment alle[z]-vou[s] ?')[1].includes('*plait* is accepted too.'), false, 'only where that word is the answer');
+});
+
 test('a completely different answer is not picked apart letter by letter', () => {
-  const answer = checkSpelling('hello', 'Bonjour !', groups);
+  const answer = checkSpelling('hello', 'Bonjour !', { groups });
   assert.equal(answer.verdict, 'wrong');
   assert.equal(answer.far, true);
   assert.deepEqual(answer.notes, []);
@@ -81,7 +90,7 @@ test('the marks rebuild both what was typed and the right answer', () => {
   const typed = ['', 'x', 'slaut', 'sil vou plait', 'coment ale vou', 'orevoir mesieur', 'ca va bein mersi', "s'il vous plaît", 'aaaaaaaaaaaaaaaaaaaa'];
   const letters = (text) => text.toLowerCase().replace(/[[\]]/g, '').replace(/[.,!?]/g, ' ').replace(/ +/g, ' ').trim();
   for (const right of rights) for (const answer of typed) {
-    const { marks } = checkSpelling(answer, right, groups);
+    const { marks } = checkSpelling(answer, right, { groups });
     assert.equal(marks.map((mark) => mark.typed).join(''), letters(answer));
     assert.equal(marks.map((mark) => mark.right).join(''), letters(right));
   }

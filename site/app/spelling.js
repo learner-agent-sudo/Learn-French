@@ -123,25 +123,41 @@ function explain(mark, groups) {
   return kind === 'missing' ? `The ${right} is missing in *${word}*.` : `*${word}* has ${right}, not ${typed}.`;
 }
 
+/** Replaces accepted other spellings, such as "plait", with the one this course uses, and collects what to say about them. */
+function standard(typed, right, variants) {
+  const notes = [];
+  for (const [variant, { word, note }] of Object.entries(variants)) {
+    const found = new RegExp(`(?<!\\p{L})${variant}(?!\\p{L})`, 'gu');
+    if (right.includes(word) && found.test(typed)) {
+      typed = typed.replace(found, word);
+      notes.push(note);
+    }
+  }
+  return { typed, notes };
+}
+
 /**
  * Check a typed answer.
  * @param {string} typed what the learner wrote
  * @param {string} marked the right answer, silent letters in brackets
- * @param {Object<string, string>} groups what each letter group stands for: { ou: 'the “oo” sound' }
+ * @param {{ groups?: Object<string, string>, variants?: Object<string, { word: string, note: string }> }} unit
+ *   groups: what each letter group stands for, { ou: 'the “oo” sound' }
+ *   variants: other spellings that are also right, { plait: { word: 'plaît', note: '…' } }
  * @returns {{ verdict: 'right'|'nearly'|'wrong', marks: object[], notes: string[], far: boolean }}
  *   nearly: every letter is right, only an accent, apostrophe, hyphen or space is not.
  *   far: the answer is so different that comparing letters would not help.
  */
-export function checkSpelling(typed, marked, groups = {}) {
+export function checkSpelling(typed, marked, { groups = {}, variants = {} } = {}) {
   const letters = target(marked);
-  const marks = align([...tidy(typed).replace(/ +/g, ' ').trim()], letters);
+  const answer = standard(tidy(typed).replace(/ +/g, ' ').trim(), letters.map((letter) => letter.right).join(''), variants);
+  const marks = align([...answer.typed], letters);
   const slips = marks.filter((mark) => mark.kind !== 'right');
   const wrongLetters = slips.filter((mark) => !['accent', 'sign'].includes(mark.kind));
   const far = wrongLetters.length > letters.length / 2;
   return {
     verdict: !slips.length ? 'right' : wrongLetters.length ? 'wrong' : 'nearly',
     marks,
-    notes: far ? [] : [...new Set(slips.map((mark) => explain(mark, groups)))],
+    notes: far ? [] : [...new Set(slips.map((mark) => explain(mark, groups))), ...answer.notes],
     far,
   };
 }
