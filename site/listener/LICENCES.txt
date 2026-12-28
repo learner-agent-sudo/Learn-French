@@ -1,0 +1,55 @@
+THE LISTENER: WHO MADE IT, AND ON WHICH TERMS IT MAY BE USED
+
+These files let the app hear which French sounds were said.
+The model may only be used in a way that is free of charge and not commercial. See "Where the model comes from".
+
+
+THE MODEL: model-1.bin to model-8.bin, which form one file in the ONNX format
+
+"wav2vec2-french-phonemizer", by Malo Olivier, Julien Hauret and Éric Bavu, Cnam-LMSSC, 2023.
+MIT licence, see below.
+https://huggingface.co/Cnam-LMSSC/wav2vec2-french-phonemizer
+
+As a graph of operations in the ONNX format, by baronx16.
+MIT licence, see below.
+https://huggingface.co/baronx16/wav2vec2-french-phonemizer-onnx
+
+Where the model comes from
+Its authors developed it from "Wav2Vec2-base-VoxPopuli-V2" (French), by Changhan Wang, Morgane Riviere, Ann Lee, Anne Wu,
+Chaitanya Talnikar, Daniel Haziza, Mary Williamson, Juan Pino and Emmanuel Dupoux, Facebook AI.
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0): https://creativecommons.org/licenses/by-nc/4.0/
+https://huggingface.co/facebook/wav2vec2-base-fr-voxpopuli-v2
+
+What was changed here
+The numbers of the model are stored in 8 bits instead of 32, and a small classifier was added to its sixth layer.
+tools/listener/build.py in the repository of this app does both: https://github.com/learner-agent-sudo/Learn-French
+
+Recordings that were used to train the classifier. They are not included here.
+- Multilingual LibriSpeech (French), by Vineel Pratap, Qiantong Xu, Anuroop Sriram, Gabriel Synnaeve and Ronan Collobert, 2020.
+  Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+  https://huggingface.co/datasets/facebook/multilingual_librispeech
+- African Accented French. Apache License 2.0. https://www.openslr.org/57
+
+
+THE PROGRAM THAT RUNS THE MODEL: ort.wasm.bundle.min.mjs and ort-wasm-simd-threaded.wasm
+
+ONNX Runtime Web 1.31.1, unchanged. Copyright (c) Microsoft Corporation.
+MIT licence, see below.
+https://www.npmjs.com/package/onnxruntime-web/v/1.31.1
+It contains other free software, listed in https://github.com/microsoft/onnxruntime/blob/v1.31.1/ThirdPartyNotices.txt
+
+
+THE MIT LICENCE
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

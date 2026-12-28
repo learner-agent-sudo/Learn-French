@@ -1,0 +1,11 @@
+[
+  {"name": "model-1.bin", "size": 11953359, "sha256": "93baeb64ff94a7fa5acea3ba3b815cf9b1bb4c16a4a20c64b368487ac2df339c"},
+  {"name": "model-2.bin", "size": 11953359, "sha256": "911c78bc7555178eb700e39b405bf54bda17bbc6c847e8404e68499910046219"},
+  {"name": "model-3.bin", "size": 11953359, "sha256": "3940976097d04b6bf1302187ec33dc8c47426e613faac927cb6bf83dec9625a1"},
+  {"name": "model-4.bin", "size": 11953359, "sha256": "6f48bd25863c8dbab08c08407e92882b953f9faf4bae9d2e4f9c65c99f1bb1a1"},
+  {"name": "model-5.bin", "size": 11953359, "sha256": "febabcf801ce26d88dc465b3cf29058d25ecfe7a16b5af47877e1ec74971d023"},
+  {"name": "model-6.bin", "size": 11953359, "sha256": "bda9082e6bc8d510dffb12479ab77882e5fa69e6f6e3a763e61a23c601e1409f"},
+  {"name": "model-7.bin", "size": 11953359, "sha256": "404a9ae21e6489d5a4bbf50f84e61b53414c583452b9bd317aaebe92c913279f"},
+  {"name": "model-8.bin", "size": 11953356, "sha256": "97053a580eb08febbffc1a54c2e01c49995dc1e32287a44b381fb8851765829b"},
+  {"name": "ort-wasm-simd-threaded.wasm", "size": 14848852, "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"}
+]
