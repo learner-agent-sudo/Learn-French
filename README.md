@@ -8,11 +8,12 @@ A free web app that teaches French to complete beginners: grammar, spelling, lis
 
 - **Unit 1, *Bonjour !*:** 17 phrases in three lessons, then a mixed check that asks the weakest phrases first
 - **Eleven kinds of exercises:** listen, choose, pair, sort, build sentences, mark silent letters, and write with letter-by-letter corrections
+- **Reading aloud, with feedback:** you read 16 phrases into your phone. The app marks each sound, and says what was off and how to fix it. Your voice is judged on the phone itself and is never saved or sent. It needs one download of 110 MB. It is guidance, not a verdict: see [how accurate it is](specs/0002-read-aloud.md#measured-accuracy).
 - **A normal and a slow recording** of every phrase
 - **A listening part with a YouTube video:** two neighbours meet in a lift, and you answer six questions about what they say. The video is only loaded when you ask for it.
 - **Progress** that stays in your browser, so a lesson can be left and continued
 
-Still to come: reviews timed so that you remember, a backup file, pronunciation correction, and units 2 to 10. The plan and the known limits are in [the approved specification](specs/0001-french-app.md).
+Still to come: reviews timed so that you remember, a backup file, and units 2 to 10. The plan and the known limits are in [the approved specification](specs/0001-french-app.md).
 
 It needs a browser from 2023 or later.
 
@@ -24,8 +25,9 @@ It needs a browser from 2023 or later.
 | `site/units/` | The lessons, as plain text files |
 | `site/app/` | The code. A lesson runs in `lesson.js`; each kind of exercise is one file in `exercises/`. |
 | `site/audio/` | A normal and a slow recording of every phrase |
+| `site/listener/` | The listener, which hears French sounds: a model in eight parts, and the program that runs it |
 | `tests/` | Automatic checks of the lessons, the code and the app |
-| `tools/` | A preview server, a check that the videos still exist, and the programs that make the icons and make and check the recordings |
+| `tools/` | A preview server, a check that the videos still exist, and the programs that make the icons, the recordings and the listener |
 | `specs/` | Approved plans |
 
 The app is plain HTML, CSS and JavaScript. It uses no framework and has no build step. The packages in `package.json` are only used for testing.
@@ -61,6 +63,20 @@ pip install -r tools/audio/requirements.txt
 ```bash
 python tools/audio/check.py
 ```
+
+To make the listener again from the original model (about five minutes, 620 MB of downloads):
+
+```bash
+pip install -r tools/listener/requirements.txt
+```
+
+```bash
+python tools/listener/build.py
+```
+
+## Licences
+
+**This app must stay free of charge and non-commercial.** The listener was developed from a model that is licensed for non-commercial use only ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)). Everybody whose work is used here is named on the app's About page, and for the listener in [LICENCES.txt](site/listener/LICENCES.txt).
 
 ## Publishing
 

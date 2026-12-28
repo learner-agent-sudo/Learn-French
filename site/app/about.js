@@ -1,21 +1,23 @@
 // What the app does with your data, what it cannot do, and who made the parts it uses.
 import { announce, h } from './dom.js';
+import { isHere, megabytes, remove } from './listener.js';
 import { forgetEverything } from './store.js';
 
 const link = (href, text) => h('a', { href }, text);
 
-/** A button that empties the learner's notebook, after asking. */
-function deleteProgress() {
+/** A button that deletes something, after asking. */
+function deleting(name, question, act, done) {
   const status = h('p', {});
-  return h('div', {}, h('button', { type: 'button', class: 'button quiet', onclick: () => {
-    if (!confirm('Delete all your progress in this browser? This cannot be undone.')) return;
-    forgetEverything();
-    status.textContent = 'Your progress is deleted.';
-    announce(status.textContent);
-  } }, 'Delete my progress'), status);
+  return h('div', {}, h('button', { type: 'button', class: 'button quiet', onclick: async () => {
+    if (!confirm(question)) return;
+    await act();
+    status.textContent = done;
+    announce(done);
+  } }, name), status);
 }
 
 export async function about() {
+  const hears = await isHere();
   return {
     title: 'About this app',
     page: h('article', { class: 'sheet' },
@@ -25,6 +27,7 @@ export async function about() {
       h('ul', { class: 'points' },
         h('li', {}, 'There is no account. The app itself has no tracking and no advertising.'),
         h('li', {}, 'Your answers and your progress are kept in this browser only. Another device or browser starts from the beginning.'),
+        h('li', {}, 'When you read aloud, the microphone is on only while you record. Your voice is judged on your own device. It is never saved or sent.'),
         h('li', {}, 'The page can only load its own files. Your browser blocks everything else, with one exception: YouTube’s player.'),
         h('li', {}, 'The app uses the YouTube API Services to show videos. YouTube belongs to Google. Nothing is loaded from there until you ask for a video. Google then receives your IP address, may store data in your browser and may show ads. ',
           link('https://www.youtube.com/t/terms', 'YouTube’s terms'), ' and ', link('https://policies.google.com/privacy', 'Google’s privacy policy'), ' apply.'),
@@ -33,10 +36,12 @@ export async function about() {
         h('li', {}, 'The site is hosted by GitHub, which ',
           link('https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages', 'logs visitors’ IP addresses'),
           ' for security.')),
-      deleteProgress(),
+      deleting('Delete my progress', 'Delete all your progress in this browser? This cannot be undone.', forgetEverything, 'Your progress is deleted.'),
+      hears && deleting(`Delete the listener (${await megabytes()} MB)`, 'Delete the listener from this browser? To get feedback when you read aloud, you will have to download it again.', remove, 'The listener is deleted.'),
       h('h2', {}, 'Known limits'),
       h('ul', { class: 'points' },
-        h('li', {}, 'The app cannot hear you yet, so it does not correct your pronunciation. That part is being built.'),
+        h('li', {}, 'The feedback on your pronunciation is guidance, not a verdict. In our tests the app missed about one mistake in four, and marked about one good sound in a hundred as wrong. Noise makes it worse, and it cannot judge the r.'),
+        h('li', {}, 'Those tests used recordings of French speakers and synthetic voices. No learner’s voice has been measured.'),
         h('li', {}, 'Safari ', link('https://webkit.org/tracking-prevention/', 'deletes a site’s data'),
           ' after seven days of use without a visit to that site. ', link('#/phone', 'Putting this app on your Home Screen'), ' avoids that. A backup file is being built.'),
         h('li', {}, 'No French speaker has checked the lessons. An AI wrote them, and automatic tests compare them with independent French reference data.'),
@@ -49,6 +54,10 @@ export async function about() {
           link('https://doi.org/10.7488/ds/1705', 'The SIWIS French Speech Synthesis Database'),
           ' by Junichi Yamagishi, Pierre-Edouard Honnet, Philip Garner and Alexandros Lazaridis, University of Edinburgh (2017), ',
           link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), '. The phrases here are new synthetic speech, trimmed and set to one loudness.'),
+        h('li', {}, 'The listener, which hears your pronunciation: a model by ', link('https://huggingface.co/Cnam-LMSSC/wav2vec2-french-phonemizer', 'Cnam-LMSSC'),
+          ' (Malo Olivier, Julien Hauret and Éric Bavu, 2023), developed from a ', link('https://huggingface.co/facebook/wav2vec2-base-fr-voxpopuli-v2', 'model by Facebook AI'),
+          ' that is licensed for non-commercial use only (', link('https://creativecommons.org/licenses/by-nc/4.0/', 'CC BY-NC 4.0'),
+          '). This app is therefore free, and must never be sold. ', link('listener/LICENCES.txt', 'All its makers, changes and licences')),
         h('li', {}, 'Lettering: ', link('https://software.sil.org/andika/', 'Andika'), ' by SIL International, designed for people learning to read, and ',
           link('https://github.com/TypeTogether/Playwrite', 'Playwrite France'), ' by TypeTogether, modelled on French school handwriting. Both are free under the SIL Open Font License (',
           link('fonts/ANDIKA-LICENCE.txt', 'Andika licence'), ', ', link('fonts/PLAYWRITE-LICENCE.txt', 'Playwrite licence'), ').'))),
