@@ -14,7 +14,12 @@ import { french } from './write.js';
 export async function unit(id, part) {
   const listed = (await read('units/index.json')).find((item) => item.id === id);
   if (!listed?.ready) return home();
-  const content = await read(`units/${id}.json`);
+  const [written, letters, times] = await Promise.all([
+    read(`units/${id}.json`),
+    read('units/letters.json'), // the phonics table, the same for all units
+    read(`audio/${id}.json`).catch(() => ({})), // when each sound begins in the slow recordings. Without it, only the lights are missing.
+  ]);
+  const content = { ...written, letters, times };
   const list = parts(content, progress());
   if (!list.some((item) => item.part === part)) return overview(content, list);
   if (part !== 'aloud') return lesson(content, part);

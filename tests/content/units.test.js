@@ -8,7 +8,7 @@ import nspell from 'nspell';
 import { tip } from '../../site/app/coach.js';
 import { placesOf } from '../../site/app/ear.js';
 import { phrases as pieces, plain, segments } from '../../site/app/french.js';
-import { join } from '../../site/app/letters.js';
+import { boxesOf, elsewhere, join, whyNot } from '../../site/app/letters.js';
 import { REMARKS, REWARD } from '../../site/app/remarks.js';
 import { spells } from './sounds.js';
 
@@ -19,7 +19,9 @@ const genders = require('french-words-gender-lefff/dist/words.json'); // …and 
 const PERSONS = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
 
 const folder = new URL('../../site/units/', import.meta.url);
-const units = readdirSync(folder).filter((name) => /^\d/.test(name)).map((name) => JSON.parse(readFileSync(new URL(name, folder), 'utf8')));
+const read = (name) => JSON.parse(readFileSync(new URL(name, folder), 'utf8'));
+const letters = read('letters.json'); // the phonics table, the same for all units
+const units = readdirSync(folder).filter((name) => /^\d/.test(name)).map((name) => ({ ...read(name), letters }));
 const ACCENTED = { a: 'àâ', c: 'ç', e: 'éèêë', i: 'îï', o: 'ô', u: 'ùûü' };
 /** Real words that differ only in their accents, such as "voilà" and "voila". */
 const twins = (word) => [...word.normalize('NFD').replace(/\p{M}/gu, '')]
@@ -39,6 +41,15 @@ function tips({ fr, ipa }) {
   return placesOf(groups).flatMap((place) => place.wrong.flatMap((heard) => ['off', 'unsure'].map((mark) => tip(groups, { ...place, mark, heard: heard.join('').normalize('NFC') }))));
 }
 
+/** Everything that the app may say about letters in a wrong box. */
+function mistakes(unit, { phrase, extra }) {
+  const boxes = boxesOf(unit, phrase).flat();
+  const tiles = [...boxes.map((box) => ({ letters: box.letters, key: box.key ?? elsewhere(letters, box.letters) })), ...extra.map((key) => ({ letters: letters[key].write, key }))];
+  return boxes.flatMap((box) => tiles.filter((tile) => tile.letters !== box.letters).map((tile) => whyNot(letters, tile, box)));
+}
+
+const taughtByCards = new Set(); // letters with their sound, over all units, in the order of the course
+
 for (const unit of units) {
   const all = { ...unit.phrases, ...unit.lines };
   const steps = [...unit.lessons.flatMap((lesson, number) => lesson.steps.map((step) => ({ ...step, lesson: number + 1 }))), ...(unit.watch?.steps ?? []).map((step) => ({ ...step, lesson: 'about the video' })),
@@ -46,7 +57,8 @@ for (const unit of units) {
   const explanations = [
     ...Object.values(unit.phrases).flatMap(({ note, how, when }) => [note, how, when]),
     ...Object.values(unit.variants).map(({ note }) => note),
-    ...steps.flatMap((step) => [step.ask, step.title, step.scene, step.because, ...(step.text ?? []), ...Object.values(step.why ?? {}),
+    ...steps.filter((step) => step.do === 'boxes').flatMap((step) => mistakes(unit, step)),
+    ...steps.flatMap((step) => [step.ask, step.title, step.scene, step.because, step.last !== true && step.last, ...(step.text ?? []), ...Object.values(step.why ?? {}),
       ...(step.lines ?? []).flatMap((line) => [line.then, ...Object.values(line.why ?? {})])]),
     ...new Set(Object.values(all).flatMap(tips)),
   ].filter(Boolean);
@@ -57,7 +69,7 @@ for (const unit of units) {
       const french = [
         ...Object.values(all).map((item) => item.fr),
         ...explanations.flatMap((text) => pieces(text).map((piece) => piece.french).filter(Boolean)),
-        ...steps.flatMap((step) => [...(step.do === 'gap' ? [step.hide, ...step.options] : []), ...(step.extra ?? []), ...(step.also ?? [])]),
+        ...steps.flatMap((step) => [...(step.do === 'gap' ? [step.hide, ...step.options] : []), ...(step.do === 'build' ? step.extra : []), ...(step.also ?? [])]),
       ].filter((text) => !letterGroups.has(text));
       const checked = new Set(french.flatMap(words).filter((word) => word.length > 1)); // a single letter is the s of "s'il"
       assert.ok(checked.size > 20, 'the search for French words works');
@@ -113,6 +125,16 @@ for (const unit of units) {
             assert.ok(step.ask && step.because && step.options.length > 1 && step.options.includes(step.answer), step.ask);
             assert.equal(new Set(step.options).size, step.options.length, 'no option appears twice');
             break;
+          case 'sounds': {
+            const inIt = boxesOf(unit, step.phrase).flat().map((box) => box.key);
+            assert.ok(step.new.length && step.new.every((key) => inIt.includes(key)), `${step.new} are letters of ${step.phrase}`);
+            break;
+          }
+          case 'boxes': {
+            const inIt = boxesOf(unit, step.phrase).flat().map((box) => box.letters);
+            assert.ok(step.extra.length && step.extra.every((key) => letters[key] && !inIt.includes(letters[key].write)), `${step.extra} do not belong in ${step.phrase}`);
+            break;
+          }
           case 'build': known(step.line);
             for (const other of step.also ?? []) assert.deepEqual(words(other).sort(), words(all[step.line].fr).sort(), 'another right order has the same words');
             break;
@@ -165,14 +187,25 @@ for (const unit of units) {
         const teach = (id) => words(all[id].fr).forEach((word) => taught.add(word));
         const needs = [
           ...(['hear', 'mean', 'choose'].includes(step.do) ? step.options : []), ...(step.do === 'match' ? step.phrases : []),
-          ...(step.do === 'sort' ? Object.keys(step.items) : []), ...(['write', 'silent'].includes(step.do) ? [step.phrase] : []),
+          ...(step.do === 'sort' ? Object.keys(step.items) : []), ...(['write', 'silent', 'sounds', 'boxes'].includes(step.do) ? [step.phrase] : []),
           ...(step.do === 'aloud' ? [step.phrase ?? step.line] : []), ...(['gap', 'build'].includes(step.do) ? [step.line] : []), ...(step.lines ?? []).flatMap((line) => line.choices ?? []),
-        ].flatMap((id) => words(all[id].fr)).concat((step.do === 'gap' ? step.options : step.extra ?? []).flatMap(words));
+        ].flatMap((id) => words(all[id].fr)).concat(({ gap: step.options, build: step.extra }[step.do] ?? []).flatMap(words));
         assert.deepEqual(needs.filter((word) => !taught.has(word)), [], `lesson ${step.lesson}, "${step.do}" ${step.phrase ?? step.line ?? step.ask ?? ''}`);
         if (step.do === 'meet') teach(step.phrase);
       }
       const met = steps.filter((step) => step.do === 'meet').map((step) => step.phrase);
       assert.deepEqual([...met].sort(), Object.keys(unit.phrases).sort(), 'every phrase is introduced exactly once');
+    });
+
+    test('no word is written before a card has shown which letters write its sounds', () => {
+      for (const step of steps) {
+        if (step.do === 'sounds') step.new.forEach((key) => taughtByCards.add(key));
+        if (!['sounds', 'write', 'boxes'].includes(step.do)) continue;
+        const missing = boxesOf(unit, step.phrase).flat().filter(({ key, silent }) => !silent && letters[key].like && !taughtByCards.has(key));
+        assert.deepEqual(missing.map((box) => box.letters), [], `lesson ${step.lesson}, "${step.do}" ${step.phrase}`);
+      }
+      const cards = steps.filter((step) => step.do === 'sounds').flatMap((step) => step.new);
+      assert.equal(new Set(cards).size, cards.length, 'nothing is introduced twice');
     });
 
     test('explanations are short, and every source has an address', () => {

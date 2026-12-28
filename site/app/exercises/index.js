@@ -20,10 +20,11 @@ import { match } from './match.js';
 import { choose, gap, grasp, hear, mean } from './pick.js';
 import { silent } from './silent.js';
 import { sort } from './sort.js';
+import { fill, sounds } from './sounds.js';
 import { talk } from './talk.js';
 import { write } from './write.js';
 
-const KINDS = { meet, rule, watch, hear, mean, choose, gap, grasp, match, silent, build, sort, write, talk, aloud };
+const KINDS = { meet, rule, sounds, watch, hear, mean, choose, gap, grasp, match, silent, boxes: fill, build, sort, write, talk, aloud };
 
 /** Steps that become another task while sound is off: listening becomes reading, and dictation becomes translation. */
 export const changesWithSound = (step) => step.do === 'hear' || step.do === 'write';

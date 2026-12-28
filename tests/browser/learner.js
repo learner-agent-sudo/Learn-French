@@ -1,9 +1,11 @@
 // A pretend learner. It answers every kind of exercise through the buttons and labels on the screen, as a person would.
 import { readFileSync } from 'node:fs';
 import { entry, plain, segments, typeset } from '../../site/app/french.js';
+import { boxesOf } from '../../site/app/letters.js';
 import { expect } from './watch.js';
 
-export const unit = JSON.parse(readFileSync(new URL('../../site/units/01-bonjour.json', import.meta.url), 'utf8'));
+const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
+export const unit = { ...read('01-bonjour'), letters: read('letters') };
 
 /** The steps of a lesson (1, 2, …), of reading aloud ('aloud') or of the listening part ('watch'). */
 export const stepsOf = (part) => (unit[part] ?? unit.lessons[part - 1]).steps;
@@ -39,6 +41,26 @@ export function sessionAt(part, index) {
   const steps = stepsOf(part);
   return { id: `${unit.id}/${part}`, steps, began: 0, queue: steps.map((_, i) => i).slice(index), tries: steps.map((_, i) => Number(i < index)), first: 0 };
 }
+
+/** Where a lesson has a certain step. */
+export const stepAt = (part, kind, phrase) => stepsOf(part).findIndex((step) => step.do === kind && (!phrase || step.phrase === phrase));
+
+/** Opens a lesson at one of its steps. */
+export async function startAt(page, part, index, state = {}) {
+  await prepare(page, { session: sessionAt(part, index), ...state });
+  await openLesson(page, part);
+}
+
+/** Notes every recording that the browser really plays. */
+export const listenIn = (page) => page.addInitScript(() => {
+  window.heard = [];
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    const file = this.src.split('/').at(-1);
+    return play.call(this).then(() => { window.heard.push(file); });
+  };
+});
+export const heard = (page) => page.evaluate(() => window.heard);
 
 const button = (page, name) => page.getByRole('button', exactly(name));
 export const check = (page) => button(page, 'Check').click();
@@ -80,6 +102,11 @@ export async function answer(page, step, right = true) {
       }
       return check(page);
     }
+    case 'boxes': {
+      const letters = boxesOf(unit, step.phrase).flat().map((box) => box.letters);
+      for (const one of right ? letters : letters.toReversed()) await page.getByRole('group', { name: 'Letters' }).getByRole('button', { ...exactly(one), disabled: false }).first().click();
+      return check(page);
+    }
     case 'build': {
       const order = words(entry(unit, step.line).fr);
       order[0] = order[0].toLowerCase();
@@ -109,5 +136,5 @@ export async function answer(page, step, right = true) {
   }
 }
 
-export const isCard = (step) => ['meet', 'rule', 'watch'].includes(step.do);
+export const isCard = (step) => ['meet', 'rule', 'sounds', 'watch'].includes(step.do);
 export const exercisesIn = (steps) => steps.filter((step) => !isCard(step)).length;

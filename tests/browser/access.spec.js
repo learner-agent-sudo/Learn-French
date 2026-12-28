@@ -1,13 +1,14 @@
 // Can everyone use it? Every kind of screen is checked for accessibility before and after an answer,
 // and whole lessons are done with the keyboard alone.
-import { answer, currentStep, isCard, openLesson, prepare, saved, sessionAt, stepsOf, unit, verdict } from './learner.js';
+import { boxesOf } from '../../site/app/letters.js';
+import { answer, currentStep, isCard, openLesson, prepare, saved, sessionAt, stepAt as at, stepsOf, unit, verdict } from './learner.js';
 import { expect, expectAccessible, test } from './watch.js';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-const at = (part, kind, phrase) => stepsOf(part).findIndex((step) => step.do === kind && (!phrase || step.phrase === phrase));
 const SCREENS = [
-  [1, 'meet'], [1, 'hear'], [1, 'choose'], [1, 'match'], [1, 'rule'], [1, 'silent'], [1, 'build'], [1, 'write'], [1, 'talk'],
+  [1, 'meet'], [1, 'hear'], [1, 'choose'], [1, 'match'], [1, 'sounds'], [1, 'boxes'], [1, 'rule'], [1, 'silent'], [1, 'build'], [1, 'write'], [1, 'talk'],
+  [1, 'boxes', 'salut'], [2, 'sounds', 'sil-vous-plait'], [2, 'write', 'sil-vous-plait'],
   [2, 'gap'], [2, 'sort'], [3, 'mean'], [3, 'meet', 'comment-allez-vous'], [3, 'silent', 'comment-allez-vous'], [3, 'talk'],
   ['watch', 'watch'], ['watch', 'choose'], ['watch', 'sort'], ['watch', 'grasp'],
 ];
@@ -101,6 +102,11 @@ test.describe('with the keyboard alone', () => {
       for (const letter of await page.locator('.letter').all()) {
         const next = await letter.evaluate((element) => (element.nextElementSibling ? '' : element.textContent)); // the last letter of a word
         if (['s', 't', 'z', 'e', 'r'].includes(next) && !(await letter.locator('xpath=..').getAttribute('aria-label')).match(/^(Comment|revoir)$/)) { await tabTo(page, letter); await page.keyboard.press('Space'); }
+      }
+    } else if (step.do === 'boxes') {
+      for (const { letters } of boxesOf(unit, step.phrase).flat()) {
+        await tabTo(page, page.getByRole('group', { name: 'Letters' }).getByRole('button', { ...exactly(letters), disabled: false }).first());
+        await page.keyboard.press('Enter');
       }
     } else if (step.do === 'build') {
       const { fr } = unit.phrases[step.line] ?? unit.lines[step.line];

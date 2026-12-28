@@ -1,25 +1,8 @@
 // What happens around the exercises: sound, going back later, small slips, and browsers that do not cooperate.
-import { answer, check, currentStep, goOn, isCard, openLesson, prepare, saved, sessionAt, unit, verdict } from './learner.js';
+import { answer, check, currentStep, goOn, heard, isCard, listenIn, openLesson, prepare, saved, sessionAt, startAt as start, stepAt as at, unit, verdict } from './learner.js';
 import { expect, test } from './watch.js';
 
-const at = (part, kind, phrase) => unit.lessons[part - 1].steps.findIndex((step) => step.do === kind && (!phrase || step.phrase === phrase));
-const start = async (page, part, index, state = {}) => {
-  await prepare(page, { session: sessionAt(part, index), ...state });
-  await openLesson(page, part);
-};
-
 test.describe('sound', () => {
-  /** Notes every recording that starts, and whether the browser really plays it. */
-  const listenIn = (page) => page.addInitScript(() => {
-    window.heard = [];
-    const play = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function () {
-      const file = this.src.split('/').at(-1);
-      return play.call(this).then(() => { window.heard.push(file); });
-    };
-  });
-  const heard = (page) => page.evaluate(() => window.heard);
-
   test('a new phrase is said by itself, and again at normal or slow speed', async ({ page }) => {
     await listenIn(page);
     await page.goto('./');
@@ -209,7 +192,7 @@ test.describe('progress', () => {
     await goOn(page);
     await expect(page.getByRole('link', { name: 'Lesson 2: Please and thank you' })).toBeVisible();
     await page.goto('./');
-    await expect(page.getByRole('region', { name: 'Bonjour !' })).toContainText('Lesson 2, 6 minutes');
+    await expect(page.getByRole('region', { name: 'Bonjour !' })).toContainText('Lesson 2, 7 minutes');
     await page.getByRole('link', { name: 'All lessons and phrases' }).click();
     await expect(page.getByRole('link', { name: /Lesson 1.*Done/ })).toBeVisible();
   });

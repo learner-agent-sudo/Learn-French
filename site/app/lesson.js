@@ -5,6 +5,7 @@ import { announce, h, toTop } from './dom.js';
 import { changesWithSound, open } from './exercises/index.js';
 import { entry, phrases as pieces, plain, typeset } from './french.js';
 import { icon } from './icons.js';
+import { boxesOf, recordingOf } from './letters.js';
 import { REMARKS, REWARD } from './remarks.js';
 import { advance, begin, current, isReturning, passed, score } from './session.js';
 import { listenSmall, stop, warm } from './sound.js';
@@ -15,8 +16,10 @@ import { explain, french } from './write.js';
 /** "Say *Salu[t]*." -> "Say Salut." */
 const spokenText = (text) => pieces(text).map((piece) => piece.text ?? plain(piece.french)).join('');
 
-/** The recordings a step will need. */
+/** The recordings a step will need: phrases and lines, and the single sounds of a word that is written. */
 const recordingsOf = (step) => (step.do === 'grasp' ? [] : [step.phrase, step.line, step.answer, ...(step.examples ?? []), ...(step.lines ?? []).map((line) => line.says)].filter(Boolean));
+const soundsOf = (unit, step) => (['sounds', 'boxes', 'write'].includes(step.do)
+  ? [...(boxesOf(unit, step.phrase)?.flat() ?? []).map((box) => box.key), ...(step.extra ?? [])].filter(Boolean).map((key) => recordingOf(unit.letters, key)) : []);
 
 /** hears: can the app hear the learner? See listener.js. */
 export function lesson(unit, part, { hears = false } = {}) {
@@ -85,7 +88,8 @@ export function lesson(unit, part, { hears = false } = {}) {
       toTop(stage);
       exercise.start?.();
     }
-    return warm(unit, session.queue.slice(0, 3).flatMap((index) => recordingsOf(session.steps[index])));
+    const soon = session.queue.slice(0, 3).map((index) => session.steps[index]);
+    return warm(unit, soon.flatMap(recordingsOf), soon.flatMap((coming) => soundsOf(unit, coming)));
   }
 
   function goTo(next) {

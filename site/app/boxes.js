@@ -1,0 +1,45 @@
+// Phonics on the page: a word as a row of boxes. One box is one sound, with a speaker above it and its letters inside.
+import { h } from './dom.js';
+import { boxesOf, clue, recordingOf } from './letters.js';
+import { listenSound } from './sound.js';
+import { explain } from './write.js';
+
+const TAP = 'Tap a speaker to hear one sound.';
+
+/**
+ * A phrase as boxes. A silent letter has a dashed box, and no speaker.
+ * inside(box): what stands in the box, an element. box.name is what a screen reader calls it: "Sound 2".
+ * Under the boxes stands a line of help. Once a speaker was tapped, it says what that sound is like.
+ * Returns the element, light(seconds), which lights up the box that the slow recording has reached, and hint(text), which changes the line.
+ */
+export function boxes(unit, phrase, inside) {
+  const words = boxesOf(unit, phrase);
+  const all = words.flat();
+  const spoken = all.filter((box) => !box.silent);
+  const silent = all.filter((box) => box.silent);
+  spoken.forEach((box, index) => { box.name = `Sound ${index + 1}`; });
+  silent.forEach((box, index) => { box.name = silent.length > 1 ? `Silent letter ${index + 1}` : 'Silent letter'; });
+  const line = h('p', { class: 'aside', role: 'status' }, TAP);
+  const columns = new Map(all.map((box) => [box, h('div', { class: 'box', 'data-silent': box.silent },
+    box.silent ? h('small', {}, 'silent') : listenSound(recordingOf(unit.letters, box.key), box.name, () => { line.textContent = `Like ${clue(unit.letters, box.key)}.`; }),
+    inside(box))]));
+  const starts = unit.times[phrase];
+  return {
+    element: h('div', { class: 'boxes' },
+      h('div', { class: 'boxes-row', role: 'group', 'aria-label': 'Sound by sound' }, words.map((word) => h('div', { class: 'box-word' }, word.map((box) => columns.get(box))))),
+      line),
+    light(seconds) {
+      for (const box of starts ? spoken : []) {
+        const lit = seconds !== null && seconds >= starts[box.first] && seconds < (starts[box.first + box.count] ?? Infinity);
+        columns.get(box).toggleAttribute('data-lit', lit);
+      }
+    },
+    hint: (text = TAP) => { line.textContent = text; },
+  };
+}
+
+/** One line of the phonics table: a speaker, the letters, and what they sound like. */
+export function letterLine(table, key) {
+  const { write, more = '' } = table[key];
+  return h('li', {}, listenSound(recordingOf(table, key), `Listen to “${write}”`), h('b', { lang: 'fr' }, write), h('p', {}, explain(`Like ${clue(table, key)}. ${more}`)));
+}
