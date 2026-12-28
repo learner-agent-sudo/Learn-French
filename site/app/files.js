@@ -3,7 +3,7 @@ const loaded = new Map();
 
 export function read(path) {
   if (!loaded.has(path)) {
-    const request = fetch(path).then((response) => {
+    const request = fetch(path, { cache: 'no-cache' }).then((response) => { // ask whether it has changed: a lesson and the code must fit together
       if (!response.ok) throw new Error(`${path}: ${response.status}`);
       return response.json();
     });

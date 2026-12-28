@@ -14,10 +14,11 @@ async function show() {
   const [name, ...details] = location.hash.replace(/^#\/?/, '').split('/');
   const thisVisit = ++visit;
   let view;
+  let problem;
   try {
     view = await (pages[name] ?? home)(...details);
   } catch (error) {
-    console.error(error);
+    problem = error;
     view = { title: 'Something went wrong', page: h('div', { class: 'problem' },
       h('h1', {}, 'This page could not be loaded'),
       h('p', {}, 'Check your internet connection, then reload the page.')) };
@@ -27,6 +28,7 @@ async function show() {
   main.replaceChildren(view.page);
   if (thisVisit > 1) toTop(main); // on the first visit, the browser itself starts at the top
   view.shown?.();
+  if (problem) reportError(problem); // start.js knows a remedy for one kind of problem
 }
 
 addEventListener('hashchange', show);

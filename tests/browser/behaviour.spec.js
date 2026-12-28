@@ -294,7 +294,18 @@ test('a conversation with one wrong reply comes back, even if it ends well', asy
 });
 
 test.describe('when a part of the app cannot be loaded', () => {
-  test.use({ onPurpose: /Failed to load resource|ERR_FAILED/ });
+  test.use({ onPurpose: /Failed to load resource|ERR_FAILED|Failed to fetch|Load failed|Blocked by Web Inspector/ });
+
+  test('a page without its lesson file says so, and works again later', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('learn-french-again', String(Date.now()))); // start.js has just tried its remedy
+    await page.route('**/units/01-bonjour.json', (route) => route.abort());
+    await page.goto('./');
+    await expect(page.getByRole('heading', { level: 1, name: 'This page could not be loaded' })).toBeVisible();
+    await page.unroute('**/units/01-bonjour.json');
+    await page.goto('./#/unit/01-bonjour');
+    await expect(page.getByRole('heading', { level: 1, name: 'Bonjour !' })).toBeVisible();
+  });
+
   test('the page says so instead of staying empty', async ({ page }) => {
     await page.route('**/app/lesson.js', (route) => route.abort());
     await page.goto('./');
