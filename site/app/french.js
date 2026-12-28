@@ -19,3 +19,18 @@ export function phrases(explanation) {
     piece.startsWith('*') ? { french: piece.slice(1, -1) } : { text: piece }
   ));
 }
+
+/** French typography: curly apostrophes, and a space that never breaks before ! ? : and ; */
+export const typeset = (text) => text.replace(/'/g, '’').replace(/ ([!?:;])/g, '\u00a0$1');
+
+const wordsOf = (marked) => plain(marked).toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+
+/** A phrase or a line of a unit, by its name. */
+export const entry = (unit, id) => unit.phrases[id] ?? unit.lines[id];
+
+/** The phrases of a unit that a line contains: "Au revoir, madame !" uses "Au revoir !" and "Madame !" */
+export function phrasesIn(unit, id) {
+  if (unit.phrases[id]) return [id];
+  const line = ` ${wordsOf(unit.lines[id].fr).join(' ')} `;
+  return Object.keys(unit.phrases).filter((phrase) => line.includes(` ${wordsOf(unit.phrases[phrase].fr).join(' ')} `));
+}

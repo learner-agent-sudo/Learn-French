@@ -1,0 +1,149 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { beforeEach, test } from 'node:test';
+import { phrasesIn, typeset } from '../../site/app/french.js';
+import { strength, unitCheck } from '../../site/app/practice.js';
+import { advance, begin, current, isReturning, passed, score } from '../../site/app/session.js';
+
+const unit = JSON.parse(readFileSync(new URL('../../site/units/01-bonjour.json', import.meta.url), 'utf8'));
+
+/** A repeatable stand-in for Math.random. */
+function dice(seed) {
+  return () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+}
+
+test('typeset uses French punctuation', () => {
+  assert.equal(typeset("S'il te plaît !"), 'S’il te plaît\u00a0!');
+});
+
+test('a line knows which phrases it practises', () => {
+  assert.deepEqual(phrasesIn(unit, 'salut'), ['salut']);
+  assert.deepEqual(phrasesIn(unit, 'au-revoir-madame'), ['au-revoir', 'madame']);
+  assert.deepEqual(phrasesIn(unit, 'bien-et-vous'), ['merci', 'ca-va', 'ca-va-bien', 'et-vous']);
+  assert.deepEqual(phrasesIn(unit, 'un-cafe'), []);
+  assert.deepEqual(phrasesIn({ phrases: { non: { fr: 'Non.' } }, lines: { ninety: { fr: 'Nonante.' } } }, 'ninety'), [], 'only whole words count');
+});
+
+test('a wrong answer comes back at the end, and the lesson ends when nothing is left', () => {
+  let session = begin('x/1', [{ do: 'meet' }, { do: 'write', phrase: 'a' }, { do: 'hear', phrase: 'b' }]);
+  session = advance(session, true);
+  assert.equal(current(session).phrase, 'a');
+  assert.equal(isReturning(session), false);
+  session = advance(session, false);
+  assert.equal(passed(session), 1);
+  assert.equal(current(session).phrase, 'b');
+  session = advance(session, true);
+  assert.equal(current(session).phrase, 'a');
+  assert.equal(isReturning(session), true);
+  session = advance(session, true);
+  assert.equal(current(session), undefined);
+  assert.equal(passed(session), 3);
+  assert.deepEqual(score(session), { first: 1, exercises: 2 }, 'only exercises right at the first try count');
+});
+
+test('an answer that needed a hint is done, but not right first time', () => {
+  const session = advance(begin('x/1', [{ do: 'write', phrase: 'a' }]), true, true);
+  assert.equal(current(session), undefined);
+  assert.deepEqual(score(session), { first: 0, exercises: 1 });
+});
+
+test('an exercise comes back at most twice', () => {
+  let session = begin('x/1', [{ do: 'write', phrase: 'a' }]);
+  for (const left of [1, 1, 0]) {
+    session = advance(session, false);
+    assert.equal(session.queue.length, left);
+  }
+});
+
+test('a session survives being saved as text', () => {
+  const session = advance(begin('x/1', [{ do: 'write', phrase: 'a' }, { do: 'hear', phrase: 'b' }]), false);
+  assert.deepEqual(JSON.parse(JSON.stringify(session)), session);
+});
+
+test('strength looks at the latest answers only', () => {
+  const log = [0, 0, 0, 1, 1, 1, 1, 1].map((right, when) => [when, 'u/a', 'write', right]);
+  assert.equal(strength(log, 'u/a'), 1);
+  assert.equal(strength(log.slice(0, 4), 'u/a'), 0.25);
+  assert.equal(strength(log, 'u/b'), 0.4);
+});
+
+test('the unit check is mixed, valid and different each time', () => {
+  const seen = new Set();
+  for (let seed = 1; seed <= 200; seed++) {
+    const steps = unitCheck(unit, [], dice(seed));
+    assert.equal(steps.length, 12);
+    const phrases = steps.map((step) => step.phrase ?? step.answer);
+    assert.equal(new Set(phrases).size, 12, 'no phrase twice');
+    const kinds = Object.groupBy(steps, (step) => step.do);
+    assert.equal(Object.keys(kinds).length, 5, 'every kind of exercise');
+    for (const kind of Object.values(kinds)) assert.ok(kind.length <= 4, 'spread evenly');
+    for (const step of steps) {
+      if (!step.options) continue;
+      const answer = step.answer ?? step.phrase;
+      assert.equal(new Set(step.options).size, 3);
+      assert.ok(step.options.includes(answer));
+      for (const wrong of step.options.filter((option) => option !== answer)) {
+        if (step.do === 'mean') assert.ok(!unit.phrases[answer].like.includes(wrong), `${wrong} is too close in meaning to ${answer}`);
+        if (step.do === 'choose') assert.ok(step.why[wrong] && unit.phrases[answer].mix.includes(wrong));
+      }
+    }
+    seen.add(JSON.stringify(steps));
+  }
+  assert.equal(seen.size, 200);
+});
+
+test('the unit check puts the weakest phrases first', () => {
+  const log = Object.keys(unit.phrases).filter((id) => !['et-vous', 'pardon'].includes(id)).map((id) => [0, `${unit.id}/${id}`, 'write', 1]);
+  log.push([1, `${unit.id}/salut`, 'write', 0]);
+  for (let seed = 1; seed <= 50; seed++) {
+    const phrases = unitCheck(unit, log, dice(seed)).map((step) => step.phrase ?? step.answer);
+    for (const weak of ['et-vous', 'pardon', 'salut']) assert.ok(phrases.includes(weak), weak);
+  }
+});
+
+// The store is loaded afresh for each test, with a stand-in for the browser's storage.
+let kept;
+let copies = 0;
+const store = () => import(`../../site/app/store.js?copy=${++copies}`);
+beforeEach(() => {
+  kept = {};
+  globalThis.localStorage = {
+    getItem: (key) => kept[key] ?? null, setItem: (key, value) => { kept[key] = value; }, removeItem: (key) => { delete kept[key]; },
+  };
+});
+
+test('progress is still there after a restart', async () => {
+  const first = await store();
+  first.save({ lessons: { 'x/1': 123 } });
+  first.record('x', 'write', { a: 1, b: 0 }, 5);
+  const second = await store();
+  assert.deepEqual(second.progress().lessons, { 'x/1': 123 });
+  assert.deepEqual(second.progress().log, [[5, 'x/a', 'write', 1], [5, 'x/b', 'write', 0]]);
+});
+
+test('progress that cannot be read is set aside, not lost', async () => {
+  for (const unreadable of ['{broken', '{"version":2,"lessons":{}}']) {
+    kept = { 'learn-french': unreadable };
+    const { progress } = await store();
+    assert.deepEqual(progress().lessons, {});
+    assert.equal(kept['learn-french-unreadable'], unreadable);
+  }
+});
+
+test('the app works when the browser refuses to keep anything', async () => {
+  globalThis.localStorage = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } };
+  const { canSave, progress, record } = await store();
+  record('x', 'write', { a: 1 }, 5);
+  assert.equal(progress().log.length, 1);
+  assert.equal(canSave(), false);
+});
+
+test('the log does not grow for ever, and everything can be deleted', async () => {
+  const { forgetEverything, progress, record } = await store();
+  for (let i = 0; i < 3100; i++) record('x', 'write', { a: 1 }, i);
+  assert.equal(progress().log.length, 3000);
+  assert.equal(progress().log.at(-1)[0], 3099);
+  forgetEverything();
+  assert.deepEqual(progress().log, []);
+  assert.deepEqual(kept, {});
+});
