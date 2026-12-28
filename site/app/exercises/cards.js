@@ -1,7 +1,8 @@
-// Cards that teach: a new phrase, or a rule. There is nothing to answer.
+// Cards that teach: a new phrase, a rule, or what to listen for in a video. There is nothing to answer.
 import { h } from '../dom.js';
 import { entry } from '../french.js';
 import { listen, listenSmall } from '../sound.js';
+import { away, onYouTube } from '../video.js';
 import { explain, french } from '../write.js';
 import { question } from './parts.js';
 
@@ -19,6 +20,21 @@ export function meet({ phrase }, { unit, quiet }) {
         h('div', {}, h('dt', {}, 'Sound'), h('dd', {}, explain(how)))),
     ],
     start: () => { if (!quiet) sound.play(); },
+  };
+}
+
+/** What to listen for. The video itself stays above all the steps about it: see video.js. last: the card after the questions. */
+export function watch({ title, text, last }, { unit }) {
+  const film = unit.watch.video;
+  const read = away(film.transcript, 'Read the conversation');
+  return {
+    label: 'Watch and listen',
+    title: question(title),
+    body: [
+      ...text.map((paragraph) => h('p', {}, explain(paragraph))),
+      last ? h('p', {}, read, ` on the website of ${film.by}.`)
+        : h('p', { class: 'aside' }, 'Too fast? The player’s settings have a slower speed. Can you not listen now? ', read, ' instead. Does it not play? ', away(onYouTube(film), 'Open it on YouTube'), '.'),
+    ],
   };
 }
 

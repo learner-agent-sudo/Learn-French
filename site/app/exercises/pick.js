@@ -1,4 +1,4 @@
-// Exercises with one right option: hear it, know what it means, choose what fits, fill the gap.
+// Exercises with one right option: hear it, know what it means, choose what fits, understand a video, fill the gap.
 import { h } from '../dom.js';
 import { entry, phrasesIn, typeset } from '../french.js';
 import { shuffle } from '../practice.js';
@@ -25,7 +25,7 @@ export function hear({ phrase, options }, lesson) {
 export function mean({ phrase, options }, lesson) {
   const { unit, quiet } = lesson;
   const sound = listen(unit, phrase);
-  const list = choices(lesson, options, { inEnglish: true });
+  const list = choices(lesson, options, { show: 'meaning' });
   return {
     title: question('What does this mean?'),
     body: [french(unit.phrases[phrase].fr, 'p', { class: 'written' }), sound.element, list.element],
@@ -52,6 +52,20 @@ export function choose({ ask, options, answer, why }, lesson) {
       const picked = list.picked();
       list.reveal(answer);
       return { verdict: picked === answer ? 'right' : 'wrong', answer, notes: picked === answer ? [] : [why[picked]], results: scores(unit, answer, Number(picked === answer)) };
+    },
+  };
+}
+
+/** A question about what happens in a video, with answers in English. The explanation helps after a right answer too: it may have been a guess. */
+export function grasp({ ask, options, answer, because }, lesson) {
+  const list = choices(lesson, options, { show: 'text' });
+  return {
+    title: question(explain(ask)),
+    body: [list.element],
+    check() {
+      const right = list.picked() === answer;
+      list.reveal(answer);
+      return { verdict: right ? 'right' : 'wrong', notes: right ? [because] : [`The answer is “${answer}”.`, because], results: {} };
     },
   };
 }

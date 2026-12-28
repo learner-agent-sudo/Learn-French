@@ -1,4 +1,4 @@
-// The published folder must be complete and must not depend on any other website.
+// The published folder must be complete, and must not load anything from another website without being asked.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, extname, join, relative } from 'node:path';
@@ -32,13 +32,16 @@ test('a phone can put the app on its Home Screen', () => {
   assert.equal(sizeOf(text(join(site, 'index.html')).match(/rel="apple-touch-icon" href="([^"]+)"/)[1]), '180x180');
 });
 
-test('nothing is loaded from another website', () => {
+test('nothing is loaded from another website, except a video that the learner asks for', () => {
+  // This is what makes the browser refuse everything else. Every exception must be a deliberate one.
+  const [, rules] = text(join(site, 'index.html')).match(/Content-Security-Policy" content="([^"]+)"/);
+  assert.equal(rules, "default-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'");
   for (const file of ofType('.html', '.css', '.js', '.webmanifest')) {
-    const outside = [...text(file).matchAll(/https?:\/\/[^\s"')]+/g)].map((match) => match[0]).filter((url) => !url.startsWith('http://www.w3.org/'));
-    // Only two pages may name other websites, and only as links the reader chooses to open.
-    if (!['about.js', 'phone.js'].includes(basename(file))) assert.deepEqual(outside, [], relative(site, file));
+    const outside = [...text(file).replace(rules, '').matchAll(/https?:\/\/[^\s"')]+/g)].map((match) => match[0]).filter((url) => !url.startsWith('http://www.w3.org/'));
+    // Two pages may name other websites, as links the reader chooses to open. The file about videos may only name YouTube's.
+    if (basename(file) === 'video.js') assert.deepEqual([...new Set(outside.map((url) => new URL(url).host))].sort(), ['developers.google.com', 'www.youtube-nocookie.com', 'www.youtube.com']);
+    else if (!['about.js', 'phone.js'].includes(basename(file))) assert.deepEqual(outside, [], relative(site, file));
   }
-  assert.match(text(join(site, 'index.html')), /Content-Security-Policy" content="default-src 'self'/);
 });
 
 test('the list of units is complete', () => {

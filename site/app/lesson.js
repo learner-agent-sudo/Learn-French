@@ -8,16 +8,18 @@ import { REMARKS, REWARD } from './remarks.js';
 import { advance, begin, current, isReturning, passed, score } from './session.js';
 import { listenSmall, stop, warm } from './sound.js';
 import { canSave, progress, record, save } from './store.js';
+import { video } from './video.js';
 import { explain, french } from './write.js';
 
 /** "Say *Salu[t]*." -> "Say Salut." */
 const spokenText = (text) => pieces(text).map((piece) => piece.text ?? plain(piece.french)).join('');
 
 /** The recordings a step will need. */
-const recordingsOf = (step) => [step.phrase, step.line, step.answer, ...(step.examples ?? []), ...(step.lines ?? []).map((line) => line.says)].filter(Boolean);
+const recordingsOf = (step) => (step.do === 'grasp' ? [] : [step.phrase, step.line, step.answer, ...(step.examples ?? []), ...(step.lines ?? []).map((line) => line.says)].filter(Boolean));
 
 export function lesson(unit, part) {
   const about = parts(unit, progress()).find((item) => item.part === part);
+  const listening = part === 'watch'; // the video is the sound here, so the app itself only speaks when asked to
   let session = canResume(progress().session, unit, part) ? progress().session : begin(about.id, stepsOf(unit, part, progress().log));
   let exercise; // the step on the screen
   let state; // 'card', 'answering' or 'checked'
@@ -35,8 +37,9 @@ export function lesson(unit, part) {
   const form = h('form', { class: 'lesson-form', novalidate: true, onsubmit: submit, onkeydown: (event) => {
     if (event.key === 'Enter' && event.repeat) event.preventDefault(); // holding the key down must not skip the correction
   } }, stage, h('div', { class: 'lesson-foot' }, feedback, h('div', { class: 'actions' }, giveUp, go)));
-  const top = h('header', { class: 'lesson-top' }, h('a', { class: 'plain-button', href: `#/unit/${unit.id}`, 'aria-label': 'Close this lesson' }, icon('close')), bar, sound);
-  const page = h('div', { class: 'lesson' }, top, form);
+  const top = h('header', { class: 'lesson-top' }, h('a', { class: 'plain-button', href: `#/unit/${unit.id}`, 'aria-label': 'Close this lesson' }, icon('close')), bar, !listening && sound);
+  const all = [top, listening && video(unit.watch.video), form].filter(Boolean);
+  const page = h('div', { class: 'lesson' }, all);
 
   function drawTop() {
     const count = passed(session);
@@ -61,7 +64,7 @@ export function lesson(unit, part) {
     if (!step) return finish();
     exercise = open(step, {
       unit,
-      get quiet() { return progress().quiet; },
+      get quiet() { return listening || progress().quiet; },
       ready: (yes) => { if (state === 'answering') go.disabled = !yes; },
       finish: () => answer(exercise.check()),
       mute: () => setQuiet(true),
@@ -171,7 +174,7 @@ export function lesson(unit, part) {
   function restart() {
     session = begin(about.id, stepsOf(unit, part, progress().log));
     save({ session });
-    page.replaceChildren(top, form);
+    page.replaceChildren(...all);
     show();
   }
 

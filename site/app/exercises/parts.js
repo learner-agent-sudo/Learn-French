@@ -23,19 +23,20 @@ export function mark(element, right, words) {
 
 /**
  * Options with one right answer, as native radio buttons.
- * inEnglish: the options are meanings. speak: an option is said aloud when it is picked.
+ * show: what an option looks like: 'french' or 'meaning' for a phrase, or 'text' if the option is an English answer itself.
+ * speak: an option is said aloud when it is picked.
  */
-export function choices(lesson, ids, { inEnglish = false, speak = false, labelledby = 'question' } = {}) {
+export function choices(lesson, ids, { show = 'french', speak = false, labelledby = 'question' } = {}) {
   const { unit } = lesson;
+  const looks = { french: (id) => french(entry(unit, id).fr), meaning: (id) => h('span', {}, entry(unit, id).en), text: (text) => h('span', {}, text) };
   let picked = null;
   const rows = shuffle(ids).map((id) => {
-    const { fr, en } = entry(unit, id);
     const input = h('input', { type: 'radio', name: 'answer', value: id, onchange: () => {
       picked = id;
       if (speak && !lesson.quiet) say(unit, id);
       lesson.ready(true);
     } });
-    return { id, input, row: h('div', { class: 'choice' }, h('label', {}, input, inEnglish ? h('span', {}, en) : french(fr))) };
+    return { id, input, row: h('div', { class: 'choice' }, h('label', {}, input, looks[show](id))) };
   });
   return {
     element: h('div', { class: 'choices', role: 'radiogroup', 'aria-labelledby': labelledby }, rows.map(({ row }) => row)),
@@ -46,7 +47,7 @@ export function choices(lesson, ids, { inEnglish = false, speak = false, labelle
         input.disabled = true;
         if (id === answer) mark(row, true, 'Right answer');
         else if (id === picked) mark(row, false, 'Your answer');
-        if (!inEnglish) row.append(listenSmall(unit, id));
+        if (show === 'french') row.append(listenSmall(unit, id));
       }
     },
   };
