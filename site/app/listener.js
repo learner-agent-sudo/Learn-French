@@ -1,6 +1,6 @@
 // The listener hears which French sounds were said. It is one download of about 110 MB, kept in this browser, and it works in a
 // thread of its own (listener-worker.js), so that the page stays quick. What it hears never leaves the phone.
-import { read } from './files.js';
+import { read, release } from './files.js';
 
 const STORE = 'listener'; // its place in the browser's storage
 const TRIES = 3; // for each file, before the learner is asked to try again
@@ -33,11 +33,13 @@ async function fetchFile(file, store, signal, report) {
   for (let piece = await reader.read(); !piece.done; piece = await reader.read()) {
     bytes.set(piece.value, filled); // fails if the file is longer than it should be
     filled += piece.value.length;
+    release(piece.value);
     report(filled);
   }
   const sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
   if (filled !== file.size || sum !== file.sha256) throw new Error(`${file.name} is damaged`);
   await store.put(keptAt(file), new Response(bytes));
+  release(bytes);
 }
 
 async function fetchAll(signal, report) {

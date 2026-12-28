@@ -1,4 +1,5 @@
 [
+  {"name": "model.onnx", "size": 369003, "sha256": "b40c03de681f1098c8bc2ca94211fcf7582f970aa4f04346b030e6185817f4b2"},
   {"name": "model-1.bin", "size": 11953359, "sha256": "93baeb64ff94a7fa5acea3ba3b815cf9b1bb4c16a4a20c64b368487ac2df339c"},
   {"name": "model-2.bin", "size": 11953359, "sha256": "911c78bc7555178eb700e39b405bf54bda17bbc6c847e8404e68499910046219"},
   {"name": "model-3.bin", "size": 11953359, "sha256": "3940976097d04b6bf1302187ec33dc8c47426e613faac927cb6bf83dec9625a1"},

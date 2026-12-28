@@ -21,6 +21,8 @@ Everything runs on the phone. A sound-recognition model, the **listener**, says 
 
 The listener is one download of about **110 MB**, kept in the browser. The app asks first, shows the progress, and goes on where it stopped if the connection breaks. Without it, you can still record yourself and compare by ear.
 
+While you read, the page uses about 220 MB of memory, and up to 340 MB for the longest recording. This was measured in Chromium on a computer. On many Android phones, Chrome is a 32-bit program with less room for memory. The listener was also tried in a 32-bit version of Chrome's engine: it works, and gives the same answers.
+
 ## Privacy
 
 The recording stays in the phone's memory and is dropped when you leave the screen. It is never saved or sent. The microphone is only on while you record.
@@ -43,6 +45,7 @@ The recording stays in the phone's memory and is dropped when you leave the scre
 - **It often misses *on* said as *an*,** and *v* said as *w*.
 - **No real learner was recorded for these tests,** and no phone was at hand. On a phone, an answer should take one to four seconds, depending on the phone and the length of the phrase; this is an estimate.
 - **Noise makes it worse.** The app says so when it hears noise.
+- **A phone with very little free memory may not be able to start the listener.** The app says so, and lets you compare by ear.
 
 ## Licences
 
@@ -52,7 +55,7 @@ The listener comes from a model by [Cnam-LMSSC](https://huggingface.co/Cnam-LMSS
 
 - **Speech recognition of the browser** reports words, not sounds, and may send the voice to a server.
 - **The version planned in spec 0001,** with 4-bit numbers, is 6 MB smaller but took nearly twice as long for each answer.
-- **A version of 56 MB,** unpacked on the phone, took over four seconds to start and used almost 700 MB of memory instead of about 260.
+- **A version of 56 MB,** unpacked on the phone, took over four seconds to start and needed more than twice the memory.
 - **More threads** would answer faster, but GitHub Pages cannot send the headers that browsers require for them.
 
 ## Work items

@@ -1,4 +1,4 @@
-// Reads the lesson files. Each one is fetched once per visit.
+// Reads the lesson files, each one once per visit, and gives back the memory of large files.
 const loaded = new Map();
 
 export function read(path) {
@@ -12,3 +12,6 @@ export function read(path) {
   }
   return loaded.get(path);
 }
+
+/** Give the memory of a large file back at once. The browser would do it as well, but later, and phones have little of it. */
+export const release = (bytes) => { bytes.buffer.transfer?.(0); }; // older browsers do not know this, and wait

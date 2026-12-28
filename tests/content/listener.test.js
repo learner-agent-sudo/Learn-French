@@ -15,6 +15,7 @@ test('every file of the listener is exactly what the list says', () => {
     assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256, name);
     assert.ok(size < 50e6, `${name}: GitHub warns about files over 50 MB`);
   }
+  assert.equal(list[0].name, 'model.onnx', 'the worker expects the plan of the model first');
   assert.match(list.at(-1).name, /\.wasm$/, 'the worker expects the program last');
   const unlisted = readdirSync(new URL('../../site/listener', import.meta.url)).filter((name) => !list.some((item) => item.name === name));
   assert.deepEqual(unlisted.sort(), ['LICENCES.txt', 'files.json', 'ort.wasm.bundle.min.mjs']);

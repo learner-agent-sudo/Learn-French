@@ -7,7 +7,8 @@
 2. It adds a second opinion. The model has twelve layers, and the last ones know common words: they still hear a clean "bonjour"
    when somebody says "bojour". The sixth layer follows the sound itself. A small classifier, trained here on two hours of
    French speech, turns what this layer knows into sounds. The app compares both opinions.
-3. It writes the model in eight parts, so that a phone can go on where a broken download stopped. Next to it come the program
+3. It writes the model in eight parts, so that a phone can go on where a broken download stopped, and a small plan of the model,
+   which says where in these parts the numbers are. With it, the listener needs 100 MB less memory. Next to them come the program
    that runs the model in a browser (ONNX Runtime Web) and a list of the files to download, with their sizes and checksums.
 """
 import hashlib
@@ -25,6 +26,7 @@ import onnxruntime
 import pyarrow.parquet
 import soundfile
 from onnx import TensorProto, helper, numpy_helper
+from onnx.external_data_helper import set_external_data
 from safetensors.numpy import load_file
 
 HERE = Path(__file__).resolve().parent
@@ -253,6 +255,20 @@ def train(inputs: np.ndarray, labels: np.ndarray, rounds: int = 6, batch: int = 
 
 # ---------- 3. The files of the app ----------
 
+def plan_of(model: bytes) -> bytes:
+    """The model without its large tables of numbers. For each table, the plan says where in `model` it is ("external data" in
+    ONNX). The runtime then fetches one table after another, instead of keeping the whole model next to its own copy."""
+    plan = onnx.load_from_string(model)
+    place = 0
+    for table in plan.graph.initializer:
+        if len(table.raw_data) < 1024:
+            continue
+        place = model.index(table.raw_data, place)
+        set_external_data(table, location="model", offset=place, length=len(table.raw_data))
+        table.ClearField("raw_data")
+    return plan.SerializeToString()
+
+
 def write(model: bytes):
     """Everything that the app needs, and the list of what it downloads first."""
     OUT.mkdir(exist_ok=True)
@@ -260,7 +276,8 @@ def write(model: bytes):
         program, runtime = (package.extractfile(f"package/dist/{name}").read() for name in ("ort.wasm.bundle.min.mjs", "ort-wasm-simd-threaded.wasm"))
     (OUT / "ort.wasm.bundle.min.mjs").write_bytes(program)  # small: loaded with the page's own code
     size = -(-len(model) // PARTS)
-    files = {f"model-{part + 1}.bin": model[part * size : (part + 1) * size] for part in range(PARTS)}
+    files = {"model.onnx": plan_of(model)}  # the worker expects the plan first and the program last
+    files |= {f"model-{part + 1}.bin": model[part * size : (part + 1) * size] for part in range(PARTS)}
     files["ort-wasm-simd-threaded.wasm"] = runtime
     for name, data in files.items():
         (OUT / name).write_bytes(data)

@@ -8,7 +8,7 @@ A free web app that teaches French to complete beginners: grammar, spelling, lis
 
 - **Unit 1, *Bonjour !*:** 17 phrases in three lessons, then a mixed check that asks the weakest phrases first
 - **Eleven kinds of exercises:** listen, choose, pair, sort, build sentences, mark silent letters, and write with letter-by-letter corrections
-- **Reading aloud, with feedback:** you read 16 phrases into your phone. The app marks each sound, and says what was off and how to fix it. Your voice is judged on the phone itself and is never saved or sent. It needs one download of 110 MB. It is guidance, not a verdict: see [how accurate it is](specs/0002-read-aloud.md#measured-accuracy).
+- **Reading aloud, with feedback:** you read 16 phrases into your phone. The app marks each sound, and says what was off and how to fix it. Your voice is judged on the phone itself and is never saved or sent. It needs one download of about 110 MB. It is guidance, not a verdict: see [how accurate it is](specs/0002-read-aloud.md#measured-accuracy).
 - **A normal and a slow recording** of every phrase
 - **A listening part with a YouTube video:** two neighbours meet in a lift, and you answer six questions about what they say. The video is only loaded when you ask for it.
 - **Progress** that stays in your browser, so a lesson can be left and continued

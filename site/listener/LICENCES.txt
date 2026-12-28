@@ -4,7 +4,7 @@ These files let the app hear which French sounds were said.
 The model may only be used in a way that is free of charge and not commercial. See "Where the model comes from".
 
 
-THE MODEL: model-1.bin to model-8.bin, which form one file in the ONNX format
+THE MODEL: model-1.bin to model-8.bin, which form one file in the ONNX format, and model.onnx, a plan of it
 
 "wav2vec2-french-phonemizer", by Malo Olivier, Julien Hauret and Éric Bavu, Cnam-LMSSC, 2023.
 MIT licence, see below.
@@ -22,6 +22,7 @@ https://huggingface.co/facebook/wav2vec2-base-fr-voxpopuli-v2
 
 What was changed here
 The numbers of the model are stored in 8 bits instead of 32, and a small classifier was added to its sixth layer.
+The plan is the same model without its large tables of numbers. It says where they are in the parts.
 tools/listener/build.py in the repository of this app does both: https://github.com/learner-agent-sudo/Learn-French
 
 Recordings that were used to train the classifier. They are not included here.

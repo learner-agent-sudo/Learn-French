@@ -34,9 +34,9 @@ test.describe('with the listener', () => {
     await page.goto('./');
     await page.getByRole('link', { name: 'Read aloud' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Read aloud' })).toBeFocused();
-    await expect(page.getByText('It is one download of 110 MB')).toBeVisible();
+    await expect(page.getByText('It is one download of 111 MB')).toBeVisible();
     await expectAccessible(page);
-    await button(page, 'Download (110 MB)').click();
+    await button(page, 'Download (111 MB)').click();
     await expect(page.getByRole('progressbar', { name: 'Download of the listener' })).toBeVisible();
     await expect(page.getByText('The listener is ready.')).toBeVisible({ timeout: 60_000 });
     await expectAccessible(page);
@@ -134,6 +134,16 @@ test.describe('with the listener', () => {
     await expect(page.getByRole('region', { name: 'Your sounds to practise' }).getByRole('listitem')).toHaveText([/^u, as in Salut.*Say “ee”/, /^Letters in grey pencil are silent/]);
     await expectAccessible(page);
     expect((await saved(page)).log.map((entry) => entry.slice(1))).toEqual([[`${unit.id}/salut`, 'aloud', 1], [`${unit.id}/comment-allez-vous`, 'aloud', 0.5], [`${unit.id}/comment-allez-vous`, 'aloud', 1]]);
+  });
+
+  test('the longest recording fits into the memory that the listener may use', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'once is enough: the listener does not depend on the screen');
+    await start(page, 'oui');
+    const { marks } = await page.evaluate(async () => {
+      const { hear } = await import('./app/listener.js');
+      return hear(new Float32Array(13 * 16_000).map((_, i) => Math.sin(i / 10) / 10), { groups: [{ letters: 'oui', sounds: ['w', 'i'] }], sounds: ['w', 'i'] }, []);
+    });
+    expect(marks).toHaveLength(2);
   });
 
   test.describe('the app’s own voice', () => {
