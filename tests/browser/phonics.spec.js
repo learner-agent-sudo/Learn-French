@@ -138,7 +138,7 @@ test.describe('help while writing', () => {
 
   test('it is there while sound is off, too', async ({ page }) => {
     await open(page, { quiet: true });
-    await expect(page.getByRole('heading', { name: 'Write this in French.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Type this in French.' })).toBeVisible();
     await expect(box(page, 5)).toBeVisible();
     await expect(button(page, 'Listen')).toHaveCount(0);
     await expectAccessible(page);

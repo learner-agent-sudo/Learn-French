@@ -1,4 +1,4 @@
-// Write what you hear, or, while sound is off, write the French for an English meaning.
+// Type what you hear, or, while sound is off, type the French for an English meaning.
 import { covered } from '../boxes.js';
 import { h } from '../dom.js';
 import { listen } from '../sound.js';
@@ -7,6 +7,7 @@ import { cannotListen, question } from './parts.js';
 
 const LETTERS = [...'àâçéèêîôùûœ', '’', '-'];
 const NAMES = { '’': 'apostrophe', '-': 'hyphen' };
+let keysWanted = false; // the extra keys stay open or closed, as the last exercise left them
 
 /** The answer with a teacher's corrections: wrong letters struck out, right ones written above. The notes say the same in words. */
 function corrected(marks) {
@@ -24,24 +25,36 @@ export function write({ phrase }, lesson) {
   const sound = listen(unit, phrase, { follow: boxes?.light, more: help });
   let helped = false; // an accent or a sign was wrong at the first try
   const input = h('input', {
-    type: 'text', class: 'written', lang: 'fr', 'aria-labelledby': 'question', 'aria-describedby': 'meaning', maxlength: 60, enterkeyhint: 'done',
+    type: 'text', class: 'written', placeholder: 'Type with your keyboard', 'aria-labelledby': 'question', 'aria-describedby': 'meaning', maxlength: 60, enterkeyhint: 'done',
     autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', // the phone must not correct what this app wants to check
-    oninput: () => lesson.ready(Boolean(input.value.trim())),
+    oninput: changed,
   });
   const insert = (letter) => {
     input.setRangeText(letter, input.selectionStart, input.selectionEnd, 'end');
     input.focus();
-    lesson.ready(true);
+    changed();
   };
-  const keys = h('div', { class: 'accents', role: 'group', 'aria-label': 'Accents and signs' }, LETTERS.map((letter) => h('button', {
-    type: 'button', 'aria-label': NAMES[letter],
-    onmousedown: (event) => event.preventDefault(), // keeps the cursor, and the phone's keyboard, where they are
-    onclick: () => insert(letter),
-  }, letter)));
-  const answer = h('div', { class: 'typed' }, input, keys);
+  const keys = h('div', { class: 'accents', id: 'accents', role: 'group', 'aria-label': 'Accents and signs' },
+    LETTERS.map((letter) => h('button', { type: 'button', 'aria-label': NAMES[letter], onclick: () => insert(letter) }, letter)));
+  const more = h('button', { type: 'button', class: 'link', 'aria-controls': 'accents', onclick: () => showKeys(keys.hidden) }, 'Need an accent, like é or ç?');
+  const answer = h('div', { class: 'typed' }, input, more, keys);
   const top = quiet ? help && h('div', { class: 'listen' }, help) : sound.element; // while sound is off, the recording would give the answer away
   if (boxes) boxes.element.hidden = true;
-  for (const part of [top, boxes?.element]) part?.addEventListener('mousedown', (event) => event.preventDefault()); // here too, the keyboard stays open
+  for (const part of [top, boxes?.element, more, keys]) part?.addEventListener('mousedown', (event) => event.preventDefault()); // the cursor and the phone's keyboard stay
+  changed();
+  showKeys(keysWanted);
+
+  function changed() {
+    input.lang = input.value ? 'fr' : 'en'; // the hint in an empty field is English
+    lesson.ready(Boolean(input.value.trim()));
+  }
+
+  /** A row of letters looks like answers to choose from. So these keys only appear when they are asked for, or when one of them is needed. */
+  function showKeys(yes) {
+    keysWanted = yes;
+    keys.hidden = !yes;
+    more.setAttribute('aria-expanded', String(yes));
+  }
 
   function open(yes) {
     boxes.element.hidden = !yes;
@@ -51,7 +64,7 @@ export function write({ phrase }, lesson) {
 
   return {
     as: quiet ? 'recall' : 'write',
-    title: question(quiet ? 'Write this in French.' : 'Write what you hear.'),
+    title: question(quiet ? 'Type this in French.' : 'Type what you hear.'),
     body: [top, h('p', { class: 'meaning', id: 'meaning' }, en), boxes?.element, answer, !quiet && cannotListen(lesson)],
     skip: true,
     start() {
@@ -63,6 +76,7 @@ export function write({ phrase }, lesson) {
       const { verdict, marks, notes, far } = checkSpelling(typed, fr, unit);
       if (verdict === 'nearly' && !helped && !gaveUp) {
         helped = true;
+        if (marks.some(({ kind, right }) => kind !== 'right' && LETTERS.includes(right.replace("'", '’')))) showKeys(true);
         return { verdict, notes, retry: true };
       }
       const right = verdict === 'right' && !gaveUp;
@@ -70,8 +84,10 @@ export function write({ phrase }, lesson) {
       if (right) input.readOnly = true;
       else if (gaveUp || far) answer.replaceChildren(typed && h('p', {}, `You wrote: ${typed}`));
       else answer.replaceChildren(h('p', { class: 'unseen' }, `You wrote: ${typed}`), corrected(marks));
-      if (right) keys.remove();
-      else if (boxes) { // which letters write which sound? It stands under the correction, where all of it can be seen
+      if (right) {
+        more.remove();
+        keys.remove();
+      } else if (boxes) { // which letters write which sound? It stands under the correction, where all of it can be seen
         boxes.element.hidden = false;
         answer.after(boxes.element);
       }

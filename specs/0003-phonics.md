@@ -12,7 +12,7 @@ One picture is used everywhere: **a row of boxes, one box for each sound**, with
 
 1. **Learn.** Before a word is dictated, a card shows how it is written: *b – on – j – ou – r*. You can hear each box. New letters get a clue: *ou* is “oo”, as in “soup”.
 2. **Practise.** You hear the word and put its letters in the boxes. A mistake is explained: “*oi* is “wa”. Here you hear “oo”: *ou*.”
-3. **Use.** The dictation gets a **Help** button. It shows the empty boxes. Tap a speaker to hear one sound, or tap “?” to see its letters. Hearing is free; seeing letters counts as help.
+3. **Use.** The dictation gets a **Help** button. It shows the empty boxes. Tap a speaker to hear one sound, or tap “?” to see its letters. Hearing is free; seeing letters counts as help. This is the only exercise that is typed and not tapped, so the screen says so. The extra keys for é or ç only appear when they are wanted or needed: the learner took them for a list of answers.
 4. **Look up and review.** A **Phonics** page lists the letters of the units so far, each with its sound, a clue and a word. Its quiz has ten questions of two kinds: which letters are missing in the word you hear, and how do these letters sound? It only asks what the finished lessons have taught, the weakest letters first.
 
 No dictation may ask for letters that no earlier card has taught. An automatic test makes sure of it.

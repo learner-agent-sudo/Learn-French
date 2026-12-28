@@ -38,13 +38,13 @@ test.describe('sound', () => {
       if (!isCard(step)) await answer(page, step.do === 'hear' ? { ...step, do: 'mean', options: [] } : step);
       await goOn(page);
     }
-    await expect(page.getByRole('heading', { name: 'Write this in French.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Type this in French.' })).toBeVisible();
     expect(await heard(page), 'nothing is said while sound is off').toEqual(before);
     expect((await saved(page)).log.filter((entry) => entry[2] === 'hear'), 'reading is not logged as listening').toEqual([]);
     await expect(page.getByRole('switch', { name: 'Sound' })).not.toBeChecked();
     await page.getByRole('switch', { name: 'Sound' }).click();
     await expect(page.getByRole('switch', { name: 'Sound' })).toBeChecked();
-    await expect(page.getByRole('heading', { name: 'Write what you hear.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Type what you hear.' })).toBeVisible();
     await expect.poll(async () => (await heard(page)).at(-1)).toBe('bonjour.mp3');
   });
 
@@ -76,10 +76,39 @@ test.describe('sound', () => {
 });
 
 test.describe('writing', () => {
+  const accents = (page) => page.getByRole('group', { name: 'Accents and signs' });
+
+  test('the screen says that the answer is typed, and extra keys only appear when they are wanted', async ({ page }) => {
+    await start(page, 1, at(1, 'write', 'bonjour'));
+    const box = page.getByRole('textbox', { name: 'Type what you hear.' });
+    const wanted = page.getByRole('button', { name: 'Need an accent, like é or ç?' });
+    await expect(box).toHaveAttribute('placeholder', 'Type with your keyboard');
+    await expect(box, 'the hint is English').toHaveAttribute('lang', 'en');
+    await expect(accents(page), 'a learner took them for the list of answers').toBeHidden();
+    await wanted.click();
+    await expect(wanted).toHaveAttribute('aria-expanded', 'true');
+    await expect(box, 'or the keyboard of a phone would close').toBeFocused();
+    await accents(page).getByRole('button', { name: 'ç' }).click();
+    await expect(box).toHaveValue('ç');
+    await expect(box, 'the answer is French').toHaveAttribute('lang', 'fr');
+    await box.fill('bonjour');
+    await check(page);
+    await expect(accents(page)).toHaveCount(0);
+    await goOn(page);
+    await expect(accents(page), 'they stay as the learner left them').toBeVisible();
+    await wanted.click();
+    await expect(accents(page)).toBeHidden();
+    await box.fill('sal ut');
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'nearly');
+    await expect(accents(page), 'none of them would help').toBeHidden();
+  });
+
   test('a missing accent is almost right: it can be corrected at once, with the accent keys', async ({ page }) => {
     await start(page, 3, at(3, 'write', 'ca-va'));
-    const box = page.getByRole('textbox', { name: 'Write what you hear.' });
+    const box = page.getByRole('textbox', { name: 'Type what you hear.' });
     await expect(box).toBeFocused();
+    await expect(accents(page)).toBeHidden();
     await expect(page.getByRole('button', { name: 'Check' })).toBeDisabled();
     await box.fill('ca va');
     await check(page);
@@ -234,7 +263,7 @@ test.describe('progress', () => {
     await page.goto('./');
     await expect(page.getByText('Lesson 1, 7 minutes')).toBeVisible();
     await page.getByRole('link', { name: 'Continue' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Write what you hear.' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Type what you hear.' })).toBeVisible();
     expect(await currentStep(page)).toEqual({ do: 'write', phrase: 'bonjour' });
     await page.goto('./#/phonics');
     await page.getByRole('link', { name: 'Continue the quiz' }).click();
@@ -245,7 +274,7 @@ test.describe('progress', () => {
       await goOn(page);
     }
     await page.getByRole('link', { name: 'Lesson 1: Hello and goodbye' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Write what you hear.' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Type what you hear.' })).toBeVisible();
   });
 
   test('progress can be deleted, but only after a confirmation', async ({ page }) => {

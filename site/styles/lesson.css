@@ -238,10 +238,11 @@ summary { padding: 0.5rem 0; min-height: 2.75rem; color: var(--french); cursor: 
 
 /* ---------- Writing ---------- */
 
-.typed { display: grid; gap: 0.75rem; }
+.typed { display: grid; gap: 0.35rem; }
 .typed input { scroll-margin-block: 1rem 6rem; } /* clear of the buttons at the bottom */
 input.written { --line: var(--french); width: calc(100% + 0.6em); height: 2.032em; border: 0; border-radius: 0.1em; background-color: transparent; color: var(--french); caret-color: var(--french); }
 input.written:focus { outline: 2px solid var(--french); outline-offset: 0; background-color: color-mix(in srgb, var(--french) 5%, transparent); }
+input.written::placeholder { color: var(--ink-soft); font-size: 1.125rem; opacity: 1; }
 [data-verdict="right"] input.written { --line: var(--green-pen); }
 .accents { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
 .accents button { min-height: 2.75rem; padding: 0; border: 1px solid var(--edge); border-radius: 0.35rem; background: var(--paper); font-size: 1.25rem; line-height: 1; }
