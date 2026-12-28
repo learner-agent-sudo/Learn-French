@@ -240,18 +240,19 @@ test.describe('without the listener', () => {
 });
 
 test.describe('the download', () => {
-  test.use({ onPurpose: /Failed to load resource|ERR_FAILED|TypeError|QuotaExceededError|Load failed|access control/ });
+  test.use({ onPurpose: /Failed to load resource|ERR_FAILED|TypeError|QuotaExceededError|Load failed|access control|is damaged/ });
 
-  /** A small listener in the place of the real one: three files that can be held back or broken. asked: the files that were asked for. */
+  /** A small listener in the place of the real one: three files that can be held back, broken or damaged. asked: the files that were asked for. */
   async function smallListener(page) {
     const bodies = { 'one.bin': 'a'.repeat(3e6), 'two.bin': 'b'.repeat(3e6), 'three.bin': 'c'.repeat(3e6) };
-    const small = { asked: [], broken: null, gate: Promise.resolve() };
+    const small = { asked: [], broken: null, damaged: null, gate: Promise.resolve() };
     await page.route('**/listener/files.json', (route) => route.fulfill({ json: Object.entries(bodies).map(([name, body]) => ({ name, size: body.length, sha256: createHash('sha256').update(body).digest('hex') })) }));
     await page.route('**/listener/*.bin', async (route) => {
       const name = route.request().url().split('/').at(-1);
       small.asked.push(name);
       await small.gate;
-      return (small.broken === name ? route.abort() : route.fulfill({ body: bodies[name] })).catch(() => {}); // it may have been stopped meanwhile
+      const body = small.damaged === name ? bodies[name].replace('c', 'd') : bodies[name];
+      return (small.broken === name ? route.abort() : route.fulfill({ body })).catch(() => {}); // it may have been stopped meanwhile
     });
     return small;
   }
@@ -264,11 +265,15 @@ test.describe('the download', () => {
     await expect(page.getByText('The download stopped. Check your connection')).toBeVisible({ timeout: 15_000 });
     await expectAccessible(page);
     expect(small.asked, 'each file is tried three times').toEqual(['one.bin', 'two.bin', 'two.bin', 'two.bin']);
+    Object.assign(small, { broken: null, damaged: 'three.bin' });
+    await button(page, 'Go on').click();
+    await expect(page.getByText('You can use the rest of the app while you wait.')).toBeVisible();
+    await expect(page.getByText('The download stopped. Check your connection'), 'a damaged file is not kept').toBeVisible({ timeout: 15_000 });
+    small.damaged = null;
     small.asked.length = 0;
-    small.broken = null;
     await button(page, 'Go on').click();
     await expect(page.getByText('The listener is ready.')).toBeVisible();
-    expect(small.asked).toEqual(['two.bin', 'three.bin']);
+    expect(small.asked).toEqual(['three.bin']);
   });
 
   test('it can be paused, and it goes on while the learner visits other pages', async ({ page }) => {
