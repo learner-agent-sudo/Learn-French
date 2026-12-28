@@ -1,7 +1,7 @@
 // The published folder must be complete and must not depend on any other website.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, extname, join, relative } from 'node:path';
+import { basename, dirname, extname, join, relative } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -22,11 +22,21 @@ test('every file that the page, the styles and the code refer to exists', () => 
   }
 });
 
+test('a phone can put the app on its Home Screen', () => {
+  const manifest = JSON.parse(text(join(site, 'app.webmanifest')));
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(join(site, manifest.start_url), join(site, manifest.scope));
+  const sizeOf = (file) => { const png = readFileSync(join(site, file)); return `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`; }; // where a PNG file keeps its size
+  for (const { src, sizes } of manifest.icons) assert.equal(sizeOf(src), sizes, src);
+  assert.ok(['192x192', '512x512'].every((size) => manifest.icons.some((icon) => icon.sizes === size && !icon.purpose)), 'the sizes that Android asks for');
+  assert.equal(sizeOf(text(join(site, 'index.html')).match(/rel="apple-touch-icon" href="([^"]+)"/)[1]), '180x180');
+});
+
 test('nothing is loaded from another website', () => {
-  for (const file of ofType('.html', '.css', '.js')) {
+  for (const file of ofType('.html', '.css', '.js', '.webmanifest')) {
     const outside = [...text(file).matchAll(/https?:\/\/[^\s"')]+/g)].map((match) => match[0]).filter((url) => !url.startsWith('http://www.w3.org/'));
-    // Only the About page may name other websites, and only as links the reader chooses to open.
-    if (!file.endsWith('about.js')) assert.deepEqual(outside, [], relative(site, file));
+    // Only two pages may name other websites, and only as links the reader chooses to open.
+    if (!['about.js', 'phone.js'].includes(basename(file))) assert.deepEqual(outside, [], relative(site, file));
   }
   assert.match(text(join(site, 'index.html')), /Content-Security-Policy" content="default-src 'self'/);
 });

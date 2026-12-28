@@ -24,9 +24,38 @@ for (const colorScheme of ['light', 'dark']) {
   });
 }
 
+for (const colorScheme of ['light', 'dark']) {
+  test(`the page about phones is accessible in ${colorScheme} colours`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('./');
+    await page.getByRole('link', { name: 'Put this app on your phone' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Put this app on your phone' })).toBeFocused();
+    await expectAccessible(page);
+  });
+}
+
+test('an app that is already on the Home Screen does not offer to go there', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+  await page.goto('./');
+  await expect(page.getByRole('link', { name: 'About this app' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Put this app on your phone' })).toBeHidden();
+});
+
+test('the browser accepts the description of the app', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium reports on it');
+  await page.goto('./');
+  const devtools = await page.context().newCDPSession(page);
+  const { url, errors } = await devtools.send('Page.getAppManifest');
+  expect(url).toContain('app.webmanifest');
+  expect(errors).toEqual([]);
+  const { installabilityErrors } = await devtools.send('Page.getInstallabilityErrors');
+  // tests run in a private window, where no app can be installed; nothing else may be wrong
+  expect(installabilityErrors.map((error) => error.errorId).filter((error) => error !== 'in-incognito')).toEqual([]);
+});
+
 test('the pages fit a very small screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  for (const address of ['./', './#/about']) {
+  for (const address of ['./', './#/about', './#/phone']) {
     await page.goto(address);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expectAccessible(page);

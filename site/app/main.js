@@ -2,10 +2,11 @@
 import { h } from './dom.js';
 import { about } from './about.js';
 import { home } from './home.js';
+import { phone } from './phone.js';
 import { unit } from './unit.js';
 
 const main = document.getElementById('main');
-const pages = { '': home, about, unit };
+const pages = { '': home, about, phone, unit };
 let visit = 0;
 
 async function show() {

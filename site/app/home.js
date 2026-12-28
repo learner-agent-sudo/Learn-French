@@ -3,6 +3,7 @@ import { nextPart, parts } from './course.js';
 import { h } from './dom.js';
 import { read } from './files.js';
 import { typeset } from './french.js';
+import { installed } from './phone.js';
 import { progress } from './store.js';
 
 export async function home() {
@@ -30,6 +31,8 @@ export async function home() {
         h('ol', {}, pile.map((unit) => h('li', { class: 'spine', 'data-cover': unit.number },
           h('b', {}, String(unit.number)), h('span', { lang: 'fr' }, typeset(unit.title)), h('small', {}, unit.goal)))),
         h('p', { class: 'pile-note' }, 'These units are not written yet.')),
-      h('footer', { class: 'home-foot' }, h('a', { href: '#/about' }, 'About this app and your privacy'))),
+      h('footer', { class: 'home-foot' },
+        !installed() && h('a', { href: '#/phone' }, 'Put this app on your phone'),
+        h('a', { href: '#/about' }, 'About this app and your privacy'))),
   };
 }

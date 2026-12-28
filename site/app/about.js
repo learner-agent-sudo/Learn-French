@@ -34,7 +34,7 @@ export async function about() {
       h('ul', { class: 'points' },
         h('li', {}, 'The app cannot hear you yet, so it does not correct your pronunciation. That part is being built.'),
         h('li', {}, 'Safari ', link('https://webkit.org/tracking-prevention/', 'deletes a site’s data'),
-          ' after seven days of use without a visit to that site. On an iPhone, adding this app to your Home Screen avoids that. A backup file is being built.'),
+          ' after seven days of use without a visit to that site. ', link('#/phone', 'Putting this app on your Home Screen'), ' avoids that. A backup file is being built.'),
         h('li', {}, 'No French speaker has checked the lessons. An AI wrote them, and automatic tests compare them with independent French reference data.'),
         h('li', {}, 'The voice is synthetic. A French sound-recognition model has checked that every recording says the right sounds.')),
       h('h2', {}, 'Credits'),
