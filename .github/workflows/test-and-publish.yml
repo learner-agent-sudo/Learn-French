@@ -27,12 +27,11 @@ jobs:
       - name: Play through the app at phone and computer sizes
         run: npm run test:browser -- --project phone --project computer
 
-  # Safari's engine, as built for Linux. It stays on Ubuntu 24.04: on 26.04 it now and then takes over five seconds to draw
-  # a page, which fails a test at random. A Mac would be closer to an iPhone, but free ones are often not available.
+  # Safari's engine, as built for Linux. A Mac would be closer to an iPhone, but free ones are often not available.
   # The container is Playwright's own, with Node and the browser in it. Its version must be the one in package.json.
   iphone:
     name: App in Safari's engine
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.63.0-noble
     timeout-minutes: 20
     steps:
