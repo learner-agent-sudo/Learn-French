@@ -29,6 +29,7 @@ export async function home() {
           h('strong', {}, next.title),
           h('div', { class: 'book-buttons' },
             h('a', { class: 'button', href: next.address }, next.open ? 'Continue' : next.done ? 'Practise' : 'Start'),
+            h('a', { class: 'button quiet', href: '#/phonics' }, icon('sound'), 'Phonics'),
             aloud && h('a', { class: 'button quiet', href: aloud.address }, icon('microphone'), aloud.name)),
           h('a', { href: `#/unit/${open.id}` }, 'All lessons and phrases'))),
       h('section', { class: 'pile', 'aria-labelledby': 'pile' },

@@ -57,8 +57,8 @@ export function covered(unit, phrase) {
   return { ...row, seen: () => seen, reveal() { covers.forEach((show) => show()); row.hint(); } };
 }
 
-/** One line of the phonics table: a speaker, the letters, and what they sound like. */
-export function letterLine(table, key) {
-  const { write, more = '' } = table[key];
-  return h('li', {}, listenSound(recordingOf(table, key), `Listen to “${write}”`), h('b', { lang: 'fr' }, write), h('p', {}, explain(`Like ${clue(table, key)}. ${more}`)));
+/** One line of the phonics table: a speaker, the letters, and what they sound like. more: what stands under it. */
+export function letterLine(table, key, ...more) {
+  const { write, more: rule = '' } = table[key];
+  return h('li', {}, listenSound(recordingOf(table, key), `Listen to “${write}”`), h('b', { lang: 'fr' }, write), h('div', {}, h('p', {}, explain(`Like ${clue(table, key)}. ${rule}`)), more));
 }

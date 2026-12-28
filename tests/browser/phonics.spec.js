@@ -1,5 +1,6 @@
 // Phonics: the boxes that show which letters write which sound, on their card, in their exercise and as help for a dictation.
-import { check, goOn, heard, listenIn, prepare, saved, startAt, stepAt, unit, verdict } from './learner.js';
+import { boxesOf, recordingOf } from '../../site/app/letters.js';
+import { check, heard, listenIn, saved, startAt, stepAt, unit, verdict } from './learner.js';
 import { expect, expectAccessible, test } from './watch.js';
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
@@ -154,5 +155,50 @@ test.describe('help while writing', () => {
     await expect(button(page, 'I don’t know')).toBeInViewport({ ratio: 1 });
     await expect(button(page, 'Check')).toBeInViewport({ ratio: 1 });
     await expect(page.locator('meta[name="viewport"]'), 'asks Android to make room for the keyboard').toHaveAttribute('content', /interactive-widget=resizes-content/);
+  });
+});
+
+test.describe('the page with all letters', () => {
+  for (const colorScheme of ['light', 'dark']) {
+    test(`it opens from the home screen, and is accessible in ${colorScheme} colours`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto('./');
+      await page.getByRole('link', { name: 'Phonics' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Phonics' })).toBeFocused();
+      await expect(page).toHaveTitle('Phonics');
+      await expectAccessible(page);
+      await page.getByRole('link', { name: 'Quiz: 10 questions' }).click();
+      await expect(verdict(page)).toBeVisible();
+      await page.getByRole('link', { name: 'Close this lesson' }).click();
+      await page.getByRole('link', { name: 'which letters write which sound', exact: true }).click();
+      await expect(page.getByRole('link', { name: 'Continue the quiz' })).toBeVisible();
+    });
+  }
+
+  test('it has all letters of the unit, and each one can be heard alone and in a word', async ({ page }) => {
+    await listenIn(page);
+    await page.goto('./#/phonics');
+    const inUnit = new Set(Object.keys(unit.phrases).flatMap((id) => boxesOf(unit, id)?.flat() ?? []).map((item) => item.key).filter(Boolean));
+    const lines = page.locator('.letter-lines > li, .plain-letters > li');
+    await expect(lines).toHaveCount(inUnit.size);
+    await expect(page.getByRole('list').filter({ has: page.locator('.in-word') }).first().getByRole('listitem').first()).toHaveText(/^onLike “oh” through your nose\. The n itself is not said\./);
+    const files = [];
+    for (const line of await lines.all()) {
+      for (const speaker of await line.getByRole('button').all()) {
+        await speaker.click();
+        files.push(await line.locator(':scope > b').textContent());
+        await expect.poll(async () => (await heard(page)).length).toBe(files.length);
+      }
+    }
+    const played = await heard(page);
+    expect(played.slice(0, 4)).toEqual(['on.mp3', 'bonjour.mp3', 'j.mp3', 'bonjour.mp3']);
+    expect([...inUnit].map((key) => `${recordingOf(unit.letters, key)}.mp3`).filter((file) => !played.includes(file)), 'every single sound').toEqual([]);
+  });
+
+  test('it fits a very small screen', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto('./#/phonics');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 });

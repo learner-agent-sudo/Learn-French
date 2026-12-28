@@ -415,7 +415,7 @@
     { "for": "The silent r of monsieur (in French)", "name": "Dictionary of the Académie française", "url": "https://www.dictionnaire-academie.fr/article/A9M2724" },
     { "for": "The t of et, never said (in French)", "name": "Dictionary of the Académie française", "url": "https://www.dictionnaire-academie.fr/article/A9E2769" },
     { "for": "The link in Comment allez-vous", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/required-liaisons/" },
-    { "for": "ç and its s sound", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/c/" },
+    { "for": "c and ç: when they sound like s, and when like k", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/c/" },
     { "for": "plaît or plait, both right since 1990 (in French)", "name": "Office québécois de la langue française", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23190/lorthographe/rectifications-de-lorthographe/recommandations-generales-liees-aux-rectifications-de-lorthographe/liste-alphabetique-de-mots-touches-par-les-rectifications-de-lorthographe" },
     { "for": "When Bonjour becomes Bonsoir", "name": "The Connexion", "url": "https://www.connexionfrance.com/practical/learning-french-when-do-we-say-bonjour-bonsoir-and-adieu/681734" },
     { "for": "What the neighbours say in the video (in French)", "name": "Français avec Pierre", "url": "https://www.francaisavecpierre.com/saluer-en-francais-langage-formel/" },
@@ -427,6 +427,13 @@
     { "for": "How to say on, en and ien: the tongue stays down", "name": "Sons et lettres, by Stephen Walton, Portland State University", "url": "https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?article=1026&context=pdxopen" },
     { "for": "How to say eu", "name": "Arizona State University", "url": "https://asu.edu/courses/fpw/section_FrontRoundedVowels/index.html" },
     { "for": "How to say é: French vowels do not slide", "name": "University of Texas", "url": "https://laits.utexas.edu/fi/html/pho/06.html" },
-    { "for": "How to say r", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/r/" }
+    { "for": "How to say r", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/r/" },
+    { "for": "How to say oi", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/oi/" },
+    { "for": "How to say ai", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/ai/" },
+    { "for": "How to say i", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/i/" },
+    { "for": "How to say j", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/j/" },
+    { "for": "The very short e", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/e-instable/" },
+    { "for": "Letters that sound almost as in English", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/consonants/" },
+    { "for": "French is more regular to read than to write (in French)", "name": "LEAD, Université Bourgogne Europe", "url": "https://lead.ube.fr/wp-content/uploads/2023/09/000154-la-consistance-orthographique-en-production-verbale-ecrite-une-breve-synthese.pdf" }
   ]
 }
