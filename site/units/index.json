@@ -1,0 +1,12 @@
+[
+  { "id": "01-bonjour", "number": 1, "title": "Bonjour !", "goal": "Greet people politely", "ready": false },
+  { "id": "02-je-mappelle", "number": 2, "title": "Je m'appelle…", "goal": "Say who you are", "ready": false },
+  { "id": "03-un-cafe", "number": 3, "title": "Un café, s'il vous plaît", "goal": "Order something", "ready": false },
+  { "id": "04-le-la-les", "number": 4, "title": "Le, la, les", "goal": "Name things around you", "ready": false },
+  { "id": "05-jai-vingt-ans", "number": 5, "title": "J'ai vingt ans", "goal": "Give your age, count to 20", "ready": false },
+  { "id": "06-je-parle", "number": 6, "title": "Je parle un peu français", "goal": "Say what you do", "ready": false },
+  { "id": "07-je-ne-comprends-pas", "number": 7, "title": "Je ne comprends pas", "goal": "Say no, ask for help", "ready": false },
+  { "id": "08-ou-est-la-gare", "number": 8, "title": "Où est la gare ?", "goal": "Ask questions, find your way", "ready": false },
+  { "id": "09-ma-famille", "number": 9, "title": "Ma famille", "goal": "Talk about your family", "ready": false },
+  { "id": "10-petit-petite", "number": 10, "title": "Petit, petite", "goal": "Describe people and things", "ready": false }
+]

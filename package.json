@@ -1,0 +1,19 @@
+{
+  "name": "learn-french",
+  "description": "A free French course for complete beginners. The packages below are only used for testing; the app itself needs none.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test \"tests/unit/*.test.js\" \"tests/content/*.test.js\"",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "dictionary-fr": "3.0.0",
+    "french-verbs-lefff": "3.4.0",
+    "french-words-gender-lefff": "3.4.0",
+    "nspell": "2.1.5"
+  }
+}

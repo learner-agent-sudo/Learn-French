@@ -1,6 +1,6 @@
 # Spec 0001: a French app for a complete beginner
 
-**Status:** proposed on 28 December 2026. No app code is written until this is approved.
+**Status:** approved on 28 December 2026.
 
 ## Problem
 
