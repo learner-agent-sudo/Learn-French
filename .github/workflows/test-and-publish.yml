@@ -27,10 +27,11 @@ jobs:
       - name: Play through the app at phone and computer sizes
         run: npm run test:browser -- --project phone --project computer
 
-  # On a Mac, Safari's engine draws and plays sound with Apple's own systems. That is as close to an iPhone as a free test gets.
+  # Safari's engine, as built for Linux. It stays on Ubuntu 24.04: on 26.04 it now and then takes over five seconds to draw
+  # a page, which fails a test at random. A Mac would be closer to an iPhone, but free ones are often not available.
   iphone:
     name: App in Safari's engine
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
@@ -40,7 +41,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Install the test browser
-        run: npx playwright install webkit
+        run: npx playwright install --with-deps webkit
       - name: Play through the app at iPhone size
         run: npm run test:browser -- --project iphone
 
