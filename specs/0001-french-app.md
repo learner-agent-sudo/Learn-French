@@ -75,4 +75,5 @@ Nothing is published until these pass, run by GitHub Actions ([free for public r
 - **Lessons:** spelling, verb forms and noun genders match independent French reference data; gaps are checked by hand.
 - **Audio:** the recognition model hears the right sounds in every recording.
 - **App:** every exercise type is played through in a real browser, at phone and computer sizes.
-- **Videos:** each one still exists, comes from the expected channel and may be shown on other websites.
+
+The videos are checked separately, every week and when a lesson changes: each one still exists, comes from the expected channel and may be shown on other websites. If one disappears, GitHub reports it, and the rest of the app can still be published.
