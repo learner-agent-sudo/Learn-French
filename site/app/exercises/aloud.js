@@ -103,7 +103,7 @@ export function aloud({ phrase, line, scene, who, says }, lesson) {
   const byEar = (...notes) => ({ ...outcome(), done: true, verdict: null, notes: [...notes, 'Now compare: tap “Listen”, then “You”.'] });
 
   async function judge({ samples, clear }) {
-    const slow = setTimeout(() => { hint.textContent = 'The first answer takes longer, because the listener is still starting.'; }, 4000);
+    const slow = setTimeout(() => { hint.textContent = 'Your phone is working on it. The first answer takes longest.'; }, 4000);
     try {
       const others = Object.entries({ ...unit.phrases, ...unit.lines }).map(([name, { ipa: sounds }]) => [name, soundsIn(sounds)]);
       const heard = await hear(samples, { groups, sounds: soundsIn(ipa) }, others);
