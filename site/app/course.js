@@ -1,9 +1,10 @@
 // The order of things: which lesson comes next, and whether a lesson in progress can be continued.
 import { unitCheck } from './practice.js';
 
-/** The parts of a unit: its lessons, a video if it has one, then the unit check. Each one knows whether it is done or in progress. */
+/** The parts of a unit: its lessons, reading aloud and a video if it has them, then the unit check. Each one knows whether it is done or in progress. */
 export function parts(unit, { lessons, session }) {
   const list = unit.lessons.map(({ title, minutes }, index) => ({ part: String(index + 1), name: `Lesson ${index + 1}`, title, minutes }));
+  if (unit.aloud) list.push({ part: 'aloud', name: 'Read aloud', title: unit.aloud.title, minutes: unit.aloud.minutes });
   if (unit.watch) list.push({ part: 'watch', name: 'Listening', title: unit.watch.title, minutes: unit.watch.minutes });
   list.push({ part: 'check', name: 'Unit check', title: 'Mixed questions, weakest phrases first', minutes: 4 });
   return list.map((item) => {
@@ -14,14 +15,14 @@ export function parts(unit, { lessons, session }) {
 
 /**
  * What to do now: finish what is in progress, or else the first part that is not done, or else practise.
- * Once the unit check is done, the video is no longer suggested: not everyone can or wants to use YouTube.
+ * Once the unit check is done, reading aloud and the video are no longer suggested: not everyone can speak now, or wants to use YouTube.
  */
 export function nextPart(list) {
   const check = list.at(-1);
-  return list.find((item) => item.open) ?? list.find((item) => !item.done && !(item.part === 'watch' && check.done)) ?? check;
+  return list.find((item) => item.open) ?? list.find((item) => !item.done && !(['aloud', 'watch'].includes(item.part) && check.done)) ?? check;
 }
 
-const written = (unit, part) => (part === 'watch' ? unit.watch : unit.lessons[part - 1]).steps;
+const written = (unit, part) => (unit[part] ?? unit.lessons[part - 1]).steps; // part: 'aloud', 'watch' or the number of a lesson
 
 /** The steps of a part. The unit check is made afresh each time. */
 export const stepsOf = (unit, part, log) => (part === 'check' ? unitCheck(unit, log) : written(unit, part));

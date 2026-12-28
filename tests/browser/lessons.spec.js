@@ -54,7 +54,7 @@ for (const [part, name] of [[1, 'Lesson 1'], [2, 'Lesson 2'], [3, 'Lesson 3'], [
 }
 
 test('the unit check asks 12 mixed questions, and new ones the next time', async ({ page }) => {
-  await prepare(page, { lessons: { [`${unit.id}/1`]: 1, [`${unit.id}/2`]: 1, [`${unit.id}/3`]: 1, [`${unit.id}/watch`]: 1 } });
+  await prepare(page, { lessons: Object.fromEntries([1, 2, 3, 'aloud', 'watch'].map((part) => [`${unit.id}/${part}`, 1])) });
   await page.goto('./');
   await expect(page.getByText('Unit check, 4 minutes')).toBeVisible();
   await page.getByRole('link', { name: 'Start', exact: true }).click();
@@ -78,14 +78,20 @@ test('the unit check asks 12 mixed questions, and new ones the next time', async
 });
 
 test('the whole unit can be done by following what the app suggests, from the first tap to the last', async ({ page }) => {
-  test.slow(); // three lessons, the video and the check in one go
+  test.slow(); // three lessons, reading aloud, the video and the check in one go
   await page.goto('./');
   await page.getByRole('link', { name: 'Start', exact: true }).click();
   const done = [];
   for (let next; ;) {
-    await verdict(page).waitFor(); // the next lesson is open, and no longer the last screen of the one before
+    const without = page.getByRole('button', { name: 'Practise without it' }); // a learner on a train cannot read aloud
+    await verdict(page).or(without).waitFor(); // the next lesson is open, and no longer the last screen of the one before
+    if (await without.isVisible()) await without.click();
     let mistake = true; // one mistake in each part, as a learner would make
     for (let step = await currentStep(page); step; step = await currentStep(page)) {
+      if (step.do === 'aloud') {
+        await page.getByRole('button', { name: 'Skip' }).click();
+        continue;
+      }
       if (!isCard(step)) {
         await answer(page, step, !mistake);
         await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', mistake ? 'wrong' : 'right');
@@ -98,7 +104,7 @@ test('the whole unit can be done by following what the app suggests, from the fi
     if (await next.count() === 0) break;
     await next.click();
   }
-  expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Listening is done', 'Unit check is done']);
+  expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Read aloud is done', 'Listening is done', 'Unit check is done']);
   await expect(page.getByRole('button', { name: 'Practise again' })).toBeVisible();
   await page.goto('./');
   await expect(page.getByRole('region', { name: 'Bonjour !' })).toContainText('Unit check, 4 minutes');

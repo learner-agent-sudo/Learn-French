@@ -14,16 +14,17 @@ test('the next part is what is in progress, then what is not done, then practice
   assert.equal(next(), '1');
   assert.equal(next(done('1')), '2');
   assert.equal(next(done('1'), { id: `${unit.id}/3` }), '3', 'a lesson in progress comes first');
-  assert.equal(next(done('1', '2', '3')), 'watch');
-  assert.equal(next(done('1', '2', '3', 'watch')), 'check');
-  assert.equal(next(done('1', '2', '3', 'watch', 'check')), 'check', 'when all is done, practise');
-  assert.equal(next(done('1', '2', '3', 'check')), 'check', 'who goes past the video is not sent back to it');
+  assert.equal(next(done('1', '2', '3')), 'aloud');
+  assert.equal(next(done('1', '2', '3', 'aloud')), 'watch');
+  assert.equal(next(done('1', '2', '3', 'aloud', 'watch')), 'check');
+  assert.equal(next(done('1', '2', '3', 'aloud', 'watch', 'check')), 'check', 'when all is done, practise');
+  assert.equal(next(done('1', '2', '3', 'check')), 'check', 'who goes past reading aloud and the video is not sent back to them');
   assert.equal(next(done('1', '3', 'check')), '2', 'but a lesson that was passed over is still suggested');
   assert.equal(next(done('1'), { id: '02-other/1' }), '2', 'a session of another unit does not count');
 });
 
-test('a unit without a video goes from its lessons to the check', () => {
-  const { watch, ...without } = unit;
+test('a unit without a video and reading aloud goes from its lessons to the check', () => {
+  const { watch, aloud, ...without } = unit;
   assert.deepEqual(parts(without, state()).map((item) => item.part), ['1', '2', '3', 'check']);
   assert.equal(nextPart(parts(without, state(done('1', '2', '3')))).part, 'check');
 });
@@ -37,6 +38,8 @@ test('a session is only continued if its lesson is still the same', () => {
   const listening = begin(`${unit.id}/watch`, stepsOf(unit, 'watch', []));
   assert.ok(canResume(JSON.parse(JSON.stringify(listening)), unit, 'watch'));
   assert.ok(!canResume({ ...listening, steps: listening.steps.slice(1) }, unit, 'watch'));
+  const reading = begin(`${unit.id}/aloud`, stepsOf(unit, 'aloud', []));
+  assert.ok(canResume({ ...JSON.parse(JSON.stringify(reading)), faults: ['y'] }, unit, 'aloud'));
   const check = begin(`${unit.id}/check`, stepsOf(unit, 'check', []));
   assert.ok(canResume(check, unit, 'check'));
   assert.ok(!canResume({ ...check, steps: [{ do: 'write', phrase: 'removed' }] }, unit, 'check'));

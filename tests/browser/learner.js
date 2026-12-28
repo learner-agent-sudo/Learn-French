@@ -5,8 +5,8 @@ import { expect } from './watch.js';
 
 export const unit = JSON.parse(readFileSync(new URL('../../site/units/01-bonjour.json', import.meta.url), 'utf8'));
 
-/** The steps of a lesson (1, 2, …) or of the listening part ('watch'). */
-export const stepsOf = (part) => (part === 'watch' ? unit.watch : unit.lessons[part - 1]).steps;
+/** The steps of a lesson (1, 2, …), of reading aloud ('aloud') or of the listening part ('watch'). */
+export const stepsOf = (part) => (unit[part] ?? unit.lessons[part - 1]).steps;
 
 /** Opens a lesson by its address and waits until it is on the screen. */
 export async function openLesson(page, part) {

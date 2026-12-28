@@ -290,6 +290,28 @@
     }
   ],
 
+  "aloud": {
+    "title": "Say it, and hear how you did",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "oui" },
+      { "do": "aloud", "phrase": "merci" },
+      { "do": "aloud", "phrase": "salut" },
+      { "do": "aloud", "phrase": "bonjour" },
+      { "do": "aloud", "phrase": "non" },
+      { "do": "aloud", "phrase": "pardon" },
+      { "do": "aloud", "line": "bonjour-madame" },
+      { "do": "aloud", "line": "au-revoir-monsieur" },
+      { "do": "aloud", "phrase": "sil-vous-plait" },
+      { "do": "aloud", "phrase": "ca-va-bien" },
+      { "do": "aloud", "phrase": "comment-allez-vous" },
+      { "do": "aloud", "line": "bonjour-monsieur", "scene": "You walk into a café. Answer the waiter.", "who": "Waiter", "says": "bonjour" },
+      { "do": "aloud", "line": "oui-sil-vous-plait", "scene": "You would like one. Answer the waiter.", "who": "Waiter", "says": "un-cafe" },
+      { "do": "aloud", "line": "merci-monsieur", "scene": "Your coffee is here. Thank the waiter.", "who": "Waiter", "says": "voila" },
+      { "do": "aloud", "line": "bien-et-toi", "scene": "You meet your friend Emma. Answer her.", "who": "Emma", "says": "salut-ca-va" },
+      { "do": "aloud", "phrase": "salut", "scene": "Emma has to go. Say goodbye to her.", "who": "Emma", "says": "ca-va-merci" }
+    ]
+  },
   "watch": {
     "title": "A video: two neighbours in a lift",
     "minutes": 5,
@@ -375,6 +397,13 @@
     { "for": "When Bonjour becomes Bonsoir", "name": "The Connexion", "url": "https://www.connexionfrance.com/practical/learning-french-when-do-we-say-bonjour-bonsoir-and-adieu/681734" },
     { "for": "What the neighbours say in the video (in French)", "name": "Français avec Pierre", "url": "https://www.francaisavecpierre.com/saluer-en-francais-langage-formel/" },
     { "for": "Bonne soirée, a wish said when leaving", "name": "Lawless French", "url": "https://www.lawlessfrench.com/vocabulary/greetings/" },
-    { "for": "Greeting people in shops", "name": "The Connexion", "url": "https://www.connexionfrance.com/magazine/five-things-they-do-not-tell-you-about-shopping-in-france/669745" }
+    { "for": "Greeting people in shops", "name": "The Connexion", "url": "https://www.connexionfrance.com/magazine/five-things-they-do-not-tell-you-about-shopping-in-france/669745" },
+    { "for": "How to say u", "name": "Palomar College, on LibreTexts", "url": "https://human.libretexts.org/Courses/Palomar_College/FREN_140%3A_Basic_French_Pronunciation/08%3A_Simple_Vowels/8.04%3A_The_Challenging_Vowel_U" },
+    { "for": "How to say ou", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/ou-vs-u/" },
+    { "for": "How to say on, en and ien: the n is silent", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/nasal-vowels/" },
+    { "for": "How to say on, en and ien: the tongue stays down", "name": "Sons et lettres, by Stephen Walton, Portland State University", "url": "https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?article=1026&context=pdxopen" },
+    { "for": "How to say eu", "name": "Arizona State University", "url": "https://asu.edu/courses/fpw/section_FrontRoundedVowels/index.html" },
+    { "for": "How to say é: French vowels do not slide", "name": "University of Texas", "url": "https://laits.utexas.edu/fi/html/pho/06.html" },
+    { "for": "How to say r", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/r/" }
   ]
 }

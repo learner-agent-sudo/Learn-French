@@ -13,9 +13,12 @@ export function shuffle(list, random = Math.random) {
   return result;
 }
 
-/** 0 (never right lately) to 1 (always right lately). A phrase that was never tested counts as weak. */
+/**
+ * 0 (never right lately) to 1 (always right lately). A phrase that was never tested counts as weak.
+ * Reading aloud does not count: whoever says a phrase well may not know what it means or how to write it.
+ */
 export function strength(log, phrase) {
-  const recent = log.filter((entry) => entry[1] === phrase).slice(-RECENT);
+  const recent = log.filter((entry) => entry[1] === phrase && entry[2] !== 'aloud').slice(-RECENT);
   return recent.length ? recent.reduce((sum, entry) => sum + entry[3], 0) / recent.length : 0.4;
 }
 

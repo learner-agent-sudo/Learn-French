@@ -3,6 +3,7 @@ import { nextPart, parts } from './course.js';
 import { h } from './dom.js';
 import { read } from './files.js';
 import { typeset } from './french.js';
+import { icon } from './icons.js';
 import { installed } from './phone.js';
 import { progress } from './store.js';
 
@@ -10,7 +11,9 @@ export async function home() {
   const units = await read('units/index.json');
   const [open, ...pile] = units;
   const content = await read(`units/${open.id}.json`);
-  const next = nextPart(parts(content, progress()));
+  const list = parts(content, progress());
+  const next = nextPart(list);
+  const aloud = list.find((item) => item.part === 'aloud' && item !== next); // always at hand, whatever comes next
   return {
     title: 'Learn French',
     page: h('div', { class: 'home' },
@@ -24,7 +27,9 @@ export async function home() {
         h('div', { class: 'book-next' },
           h('p', {}, `${next.name}, ${next.minutes} minutes`),
           h('strong', {}, next.title),
-          h('a', { class: 'button', href: next.address }, next.open ? 'Continue' : next.done ? 'Practise' : 'Start'),
+          h('div', { class: 'book-buttons' },
+            h('a', { class: 'button', href: next.address }, next.open ? 'Continue' : next.done ? 'Practise' : 'Start'),
+            aloud && h('a', { class: 'button quiet', href: aloud.address }, icon('microphone'), aloud.name)),
           h('a', { href: `#/unit/${open.id}` }, 'All lessons and phrases'))),
       h('section', { class: 'pile', 'aria-labelledby': 'pile' },
         h('h2', { id: 'pile' }, 'Next in the pile'),

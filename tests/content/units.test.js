@@ -5,6 +5,8 @@ import { createRequire } from 'node:module';
 import { describe, test } from 'node:test';
 import dictionary from 'dictionary-fr';
 import nspell from 'nspell';
+import { tip } from '../../site/app/coach.js';
+import { placesOf } from '../../site/app/ear.js';
 import { phrases as pieces, plain, segments } from '../../site/app/french.js';
 import { join } from '../../site/app/letters.js';
 import { REMARKS, REWARD } from '../../site/app/remarks.js';
@@ -31,19 +33,27 @@ test("the teacher's remarks are spelled correctly", () => {
   assert.deepEqual(remarks.flatMap(words).filter((word) => !spelling.correct(word)), []);
 });
 
+/** Everything that the app may say about a phrase that was read aloud. */
+function tips({ fr, ipa }) {
+  const groups = join(fr, ipa);
+  return placesOf(groups).flatMap((place) => place.wrong.flatMap((heard) => ['off', 'unsure'].map((mark) => tip(groups, { ...place, mark, heard: heard.join('').normalize('NFC') }))));
+}
+
 for (const unit of units) {
   const all = { ...unit.phrases, ...unit.lines };
-  const steps = [...unit.lessons.flatMap((lesson, number) => lesson.steps.map((step) => ({ ...step, lesson: number + 1 }))), ...(unit.watch?.steps ?? []).map((step) => ({ ...step, lesson: 'about the video' }))];
+  const steps = [...unit.lessons.flatMap((lesson, number) => lesson.steps.map((step) => ({ ...step, lesson: number + 1 }))), ...(unit.watch?.steps ?? []).map((step) => ({ ...step, lesson: 'about the video' })),
+    ...(unit.aloud?.steps ?? []).map((step) => ({ ...step, lesson: 'reading aloud' }))];
   const explanations = [
     ...Object.values(unit.phrases).flatMap(({ note, how, when }) => [note, how, when]),
     ...Object.values(unit.variants).map(({ note }) => note),
     ...steps.flatMap((step) => [step.ask, step.title, step.scene, step.because, ...(step.text ?? []), ...Object.values(step.why ?? {}),
       ...(step.lines ?? []).flatMap((line) => [line.then, ...Object.values(line.why ?? {})])]),
+    ...new Set(Object.values(all).flatMap(tips)),
   ].filter(Boolean);
 
   describe(`unit ${unit.number}`, () => {
     test('every French word is spelled correctly', () => {
-      const letterGroups = new Set([...Object.keys(unit.groups), ...'abcdefghijklmnopqrstuvwxyzç']);
+      const letterGroups = new Set([...Object.keys(unit.groups), ...'abcdefghijklmnopqrstuvwxyzç', ...Object.values(all).flatMap(({ fr, ipa }) => join(fr, ipa).map(({ letters }) => letters.toLowerCase()))]);
       const french = [
         ...Object.values(all).map((item) => item.fr),
         ...explanations.flatMap((text) => pieces(text).map((piece) => piece.french).filter(Boolean)),
@@ -91,6 +101,7 @@ for (const unit of units) {
       };
       for (const step of steps) {
         if (step.phrase) assert.ok(unit.phrases[step.phrase], step.phrase);
+        assert.equal(step.do === 'aloud', step.lesson === 'reading aloud', 'reading aloud has a part of its own, because it needs the listener');
         switch (step.do) {
           case 'meet': case 'write': case 'silent': break;
           case 'hear': case 'mean': step.options.forEach(known); assert.ok(step.options.includes(step.phrase)); break;
@@ -119,6 +130,11 @@ for (const unit of units) {
             }
             // two recordings without a reply between them would cut each other off
             assert.doesNotMatch(step.lines.filter((line) => !line.then).map((line) => (line.says ? 'S' : 'r')).join(''), /SS/);
+            break;
+          case 'aloud': // on its own, or as the answer to somebody
+            known(step.phrase ?? step.line);
+            assert.equal(new Set([step.scene, step.who, step.says].map(Boolean)).size, 1, 'an answer has a scene, a person and what this person says');
+            if (step.says) known(step.says);
             break;
           default: assert.fail(`unknown exercise "${step.do}"`);
         }
@@ -150,7 +166,7 @@ for (const unit of units) {
         const needs = [
           ...(['hear', 'mean', 'choose'].includes(step.do) ? step.options : []), ...(step.do === 'match' ? step.phrases : []),
           ...(step.do === 'sort' ? Object.keys(step.items) : []), ...(['write', 'silent'].includes(step.do) ? [step.phrase] : []),
-          ...(['gap', 'build'].includes(step.do) ? [step.line] : []), ...(step.lines ?? []).flatMap((line) => line.choices ?? []),
+          ...(step.do === 'aloud' ? [step.phrase ?? step.line] : []), ...(['gap', 'build'].includes(step.do) ? [step.line] : []), ...(step.lines ?? []).flatMap((line) => line.choices ?? []),
         ].flatMap((id) => words(all[id].fr)).concat((step.do === 'gap' ? step.options : step.extra ?? []).flatMap(words));
         assert.deepEqual(needs.filter((word) => !taught.has(word)), [], `lesson ${step.lesson}, "${step.do}" ${step.phrase ?? step.line ?? step.ask ?? ''}`);
         if (step.do === 'meet') teach(step.phrase);
