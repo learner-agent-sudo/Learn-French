@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { join, soundsIn } from '../../site/app/letters.js';
+import { boxesOf, clue, elsewhere, join, recordingOf, soundsIn } from '../../site/app/letters.js';
+
+const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
+const unit = { ...read('01-bonjour'), letters: read('letters') };
 
 /** "b=b on=ɔ̃ (t)": letters with their sounds, and silent letters in brackets. */
 const show = (groups) => groups?.map(({ letters, sounds, silent }) => (silent ? `(${letters})` : sounds ? `${letters}=${sounds.join('+')}` : letters)).join('|').normalize('NFC');
@@ -29,4 +33,43 @@ test('a letter sounds as the text says, not as it usually does', () => {
 test('letters that do not fit the sounds are noticed', () => {
   assert.equal(join('Salut', 'saly'), null, 'the t is not marked as silent');
   assert.equal(join('Salu[t]', 'salyt'), null, 'the t is heard');
+});
+
+/** "b on j ou r": the boxes of a phrase, words apart, silent letters in brackets. */
+const boxes = (id) => boxesOf(unit, id)?.map((word) => word.map(({ letters, silent }) => (silent ? `(${letters})` : letters)).join(' ')).join(' | ');
+
+test('a phrase is laid out in boxes: one for each sound, and one for each silent letter', () => {
+  assert.equal(boxes('bonjour'), 'b on j ou r');
+  assert.equal(boxes('salut'), 's a l u (t)');
+  assert.equal(boxes('bonsoir'), 'b on s oi r');
+  assert.equal(boxes('sil-vous-plait'), 's’ i l | v ou (s) | p l aî (t)');
+  assert.equal(boxes('et-toi'), 'e (t) | t oi');
+  assert.equal(boxes('comment-allez-vous'), 'c o mm en t | a ll e (z) | v ou (s)');
+});
+
+test('letters that are taught as one share a box', () => {
+  assert.equal(boxes('ca-va-bien'), 'ç a | v a | b ien');
+  assert.equal(boxes('oui'), 'oui');
+});
+
+test('a word that breaks the rules has no boxes', () => {
+  assert.equal(boxes('monsieur'), undefined);
+});
+
+test('a box knows its sound in the table, and where it is in the recording', () => {
+  assert.deepEqual(boxesOf(unit, 'bonsoir').flat().map(({ key, first, count }) => [key, first, count]), [['b', 0, 1], ['on', 1, 1], ['s', 2, 1], ['oi', 3, 2], ['r', 5, 1]]);
+  assert.deepEqual(boxesOf(unit, 'merci').flat().map(({ key }) => key), ['m', 'e-bed', 'r', 'c-soft', 'i']);
+  assert.deepEqual(boxesOf(unit, 'salut').flat().at(-1), { letters: 't', silent: true });
+});
+
+test('every sound has a clue and a recording, and two spellings of one sound share them', () => {
+  const { letters: table } = unit;
+  assert.equal(clue(table, 'ou'), '“oo”, as in “soup”');
+  assert.equal(clue(table, 'b'), '“b”, almost as in English');
+  assert.equal(recordingOf(table, 'c-soft'), 's');
+  assert.equal(recordingOf(table, 'on'), 'on');
+  assert.equal(elsewhere(table, 't'), 't');
+  assert.equal(elsewhere(table, 'e'), 'e-short');
+  assert.equal(elsewhere(table, 'z'), undefined, 'not every letter is in the table');
+  assert.equal(clue(table, 'c-soft'), clue(table, 'c-tail'));
 });

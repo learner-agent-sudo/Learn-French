@@ -10,7 +10,7 @@
   "oi": { "write": "oi", "ipa": "wa", "like": "“wa”", "more": "Say it in one go, not “o” and then “i”." },
 
   "e-bed": { "write": "e", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”" },
-  "c-soft": { "write": "c", "ipa": "s", "say": "s", "like": "“s”, before e, i or y" },
+  "c-soft": { "write": "c", "ipa": "s", "say": "s", "like": "“s”", "more": "That is how a c sounds before e, i and y." },
   "i": { "write": "i", "ipa": "i", "like": "“ee”, as in “see”" },
 
   "ai": { "write": "aî", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "more": "The same sound as the e of *merci*, written another way." },
@@ -21,7 +21,7 @@
 
   "au": { "write": "au", "ipa": "o", "say": "oh", "like": "“oh”" },
   "oui": { "write": "oui", "ipa": "wi", "like": "the English word “we”" },
-  "c-hard": { "write": "c", "ipa": "k", "say": "k", "like": "“k”, before a, o or u" },
+  "c-hard": { "write": "c", "ipa": "k", "say": "k", "like": "“k”", "more": "That is how a c sounds before a, o and u." },
   "o": { "write": "o", "ipa": "ɔ", "like": "a short “o”, with round lips" },
   "en": { "write": "en", "ipa": "ɑ̃", "like": "“ah” through your nose", "more": "The n itself is not said." },
 

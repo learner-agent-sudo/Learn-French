@@ -207,7 +207,7 @@ def single_sounds() -> dict[str, str]:
     table = json.loads((SITE / "units" / "letters.json").read_text(encoding="utf-8"))
     found = {}
     for key, item in table.items():
-        # a consonant cannot be heard on its own, so the voice adds a very short "uh"
+        # the voice cannot say a consonant alone, so it adds a very short "uh"
         ipa = item["ipa"] if set(unicodedata.normalize("NFD", item["ipa"])) & VOWELS else item["ipa"] + "ə"
         if found.setdefault(item.get("say", key), ipa) != ipa:
             raise SystemExit(f"{key}: one recording cannot say both [{ipa}] and [{found[item['say']]}]")

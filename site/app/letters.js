@@ -1,5 +1,5 @@
 // Which letters write which sound. "Bonjour" and [bɔ̃ʒuʁ] -> b [b], on [ɔ̃], j [ʒ], ou [u], r [ʁ]
-import { segments } from './french.js';
+import { segments, typeset } from './french.js';
 
 /** "bɔ̃ʒuʁ" -> ['b', 'ɔ̃', 'ʒ', 'u', 'ʁ'] */
 export const soundsIn = (ipa) => ipa.normalize('NFD').match(/\p{L}\u0303?/gu) ?? [];
@@ -56,4 +56,67 @@ export function join(marked, ipa) {
     else list.push({ ...group });
     return list;
   }, []) ?? null;
+}
+
+/**
+ * A phrase as the boxes of a phonics exercise: its words, each a list of letters with the sound that they write there.
+ * "Ça va bien." -> [[{ letters: 'ç', key: 'c-tail', first: 0, count: 1 }, { letters: 'a', … }], [v, a], [b, ien]]
+ * key: the letters and their sound in the phonics table, units/letters.json. first and count: which sounds of the phrase these are.
+ * Returns null if the table does not have them all, as for "monsieur", which breaks the rules.
+ */
+export function boxesOf({ phrases, letters: table }, id) {
+  const keys = new Map(Object.entries(table).map(([key, { write, ipa }]) => [`${write} ${soundsIn(ipa).join('')}`, key]));
+  const groups = join(typeset(phrases[id].fr).toLowerCase(), phrases[id].ipa);
+  const words = [[]];
+  let first = 0;
+  for (let i = 0; i < groups.length;) {
+    const { letters, sounds, silent } = groups[i];
+    if (!sounds) {
+      if (silent) words.at(-1).push({ letters, silent });
+      else if (letters === '’') words.at(-1).at(-1).letters += letters; // "s’" stays together
+      else words.push([]);
+      i += 1;
+      continue;
+    }
+    let box;
+    for (let size = 3; size > 0 && !box; size--) { // what is taught as one comes first: "ien", not "i" and "en"
+      const some = groups.slice(i, i + size);
+      if (some.length < size || some.some((group) => !group.sounds)) continue;
+      const written = some.map((group) => group.letters).join('');
+      const heard = some.flatMap((group) => group.sounds);
+      const key = keys.get(`${written.replace(/(.)\1/, '$1')} ${heard.join('')}`); // a double letter sounds like a single one
+      if (key) box = { letters: written, key, first, count: heard.length, size };
+    }
+    if (!box) return null;
+    const { size, ...rest } = box;
+    words.at(-1).push(rest);
+    first += rest.count;
+    i += size;
+  }
+  return words.filter((word) => word.length);
+}
+
+/** What a sound is like: "“oo”, as in “soup”". */
+export const clue = (table, key) => table[key].like ?? `“${table[key].write}”, almost as in English`;
+
+/** The recording of a sound. Some letters share one: the c of "merci" sounds like s. */
+export const recordingOf = (table, key) => table[key].say ?? key;
+
+/** How a letter sounds that is silent in its word: the t of "salut" is [t] elsewhere. */
+export const elsewhere = (table, letters) => (letters === 'e' ? 'e-short' : table[letters] && letters);
+
+const firstLetter = (letters) => letters.normalize('NFD')[0]; // c for ç
+
+/** Why the letters of a tile do not belong in a box. Both are { letters, key }, as boxesOf() gives them. */
+export function whyNot(table, tile, box) {
+  if (box.silent) return `The dashed box is for a letter that nobody says. Here it is *${box.letters}*.`;
+  const heard = `Here you hear ${clue(table, box.key)}: *${box.letters}*.`;
+  if (!tile.key) return heard;
+  const [mine, right] = [table[tile.key], table[box.key]];
+  const same = mine.ipa === right.ipa;
+  const mixedUp = same || firstLetter(mine.write) === firstLetter(right.write); // then the rule for the right letters helps
+  return [
+    same ? `*${tile.letters}* has the right sound, but here it is written *${box.letters}*.` : `*${tile.letters}* sounds like ${clue(table, tile.key)}. ${heard}`,
+    mixedUp && right.more,
+  ].filter(Boolean).join(' ');
 }

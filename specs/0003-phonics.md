@@ -32,7 +32,7 @@ Two things are improved on the way:
 
 - **From sound to letters, French is not regular.** One sound often has several spellings: “oh” can be *o*, *au* or *eau*. Phonics makes a taught word easy to write. It cannot tell you how to spell a word you have never seen.
 - **The clues are approximate.** They compare French sounds with English words. The recordings are closer.
-- **A consonant cannot be said alone.** The voice adds a very short “uh”.
+- **The voice cannot say a consonant alone.** It adds a very short “uh”.
 - **No French speaker has checked** the clues, the synthetic voice or its single sounds.
 
 ## Alternatives considered
