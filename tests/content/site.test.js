@@ -14,7 +14,7 @@ test('every file that the page, the styles and the code refer to exists', () => 
   const references = [
     ...ofType('.html').flatMap((file) => [...text(file).matchAll(/(?:src|href)="([^"#]+)"/g)].map((match) => [file, match[1]])),
     ...ofType('.css').flatMap((file) => [...text(file).matchAll(/url\("([^"]+)"\)/g)].map((match) => [file, match[1]])),
-    ...ofType('.js').flatMap((file) => [...text(file).matchAll(/from '(\.[^']+)'/g)].map((match) => [file, match[1]])),
+    ...ofType('.js').flatMap((file) => [...text(file).matchAll(/(?:from |new URL\()'(\.[^']+)'/g)].map((match) => [file, match[1]])),
   ].filter(([, reference]) => !reference.startsWith('data:')); // a drawing inside the stylesheet itself
   assert.ok(references.length > 10, 'the search for references works');
   for (const [file, reference] of references) {
