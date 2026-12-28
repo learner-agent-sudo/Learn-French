@@ -96,6 +96,12 @@ export function boxesOf({ phrases, letters: table }, id) {
   return words.filter((word) => word.length);
 }
 
+/** Can this phrase be dictated? Only if the unit's phonics cards have taught all its letters, except those that sound as in English. */
+export function isTaught(unit, id) {
+  const taught = new Set(unit.lessons.flatMap(({ steps }) => steps).filter((step) => step.do === 'sounds').flatMap((step) => step.new));
+  return boxesOf(unit, id)?.flat().every(({ key, silent }) => silent || !unit.letters[key].like || taught.has(key)) ?? false;
+}
+
 /** What a sound is like: "“oo”, as in “soup”". */
 export const clue = (table, key) => table[key].like ?? `“${table[key].write}”, almost as in English`;
 

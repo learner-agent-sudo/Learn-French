@@ -14,8 +14,9 @@ addEventListener('hashchange', stop);
 audio.addEventListener('ended', () => tell('ready'));
 audio.addEventListener('error', () => tell('failed'));
 
-const path = (unit, id, slow = false) => `audio/${unit.id}/${id}${slow ? '-slow' : ''}.mp3`;
-const single = (name) => `audio/sounds/${name}.mp3`;
+/** Where the recordings are: of a phrase or a line, and of a single sound. */
+export const recording = (unit, id, slow = false) => `audio/${unit.id}/${id}${slow ? '-slow' : ''}.mp3`;
+export const singleSound = (name) => `audio/sounds/${name}.mp3`;
 
 export function stop() {
   audio.pause();
@@ -51,10 +52,10 @@ async function play(file, { report = () => {}, follow } = {}) {
 }
 
 /** Say a phrase or a line of a unit. */
-export const say = (unit, id, { slow = false, ...options } = {}) => play(path(unit, id, slow), options);
+export const say = (unit, id, { slow = false, ...options } = {}) => play(recording(unit, id, slow), options);
 
 /** Say one single sound, by the name of its recording. */
-export const saySound = (name, options) => play(single(name), options);
+export const saySound = (name, options) => play(singleSound(name), options);
 
 /** Play the learner's own voice: samples that microphone.js recorded. It is not a file, so the shared player cannot do it. */
 export function replay({ sound, rate }, report) {
@@ -72,10 +73,10 @@ export function replay({ sound, rate }, report) {
   report('playing');
 }
 
-/** Load recordings that will be needed soon, so that they start without a pause: phrases or lines of a unit, and single sounds. */
+/** Load recordings that will be needed soon, so that they start without a pause. */
 const loaded = new Set();
-export function warm(unit, ids, sounds = []) {
-  for (const file of [...ids.map((id) => path(unit, id)), ...sounds.map(single)].filter((name) => !loaded.has(name))) {
+export function warm(files) {
+  for (const file of files.filter((name) => !loaded.has(name))) {
     loaded.add(file);
     fetch(file, { priority: 'low' }).catch(() => loaded.delete(file));
   }
@@ -119,7 +120,7 @@ function speaker(label, file, tapped = () => {}) {
 }
 
 /** A small "Listen" button for a phrase or a line, for lists. */
-export const listenSmall = (unit, id) => speaker(`Listen to “${typeset(plain(entry(unit, id).fr))}”`, path(unit, id));
+export const listenSmall = (unit, id) => speaker(`Listen to “${typeset(plain(entry(unit, id).fr))}”`, recording(unit, id));
 
 /** A small "Listen" button for one single sound. */
-export const listenSound = (name, label, tapped) => speaker(label, single(name), tapped);
+export const listenSound = (name, label, tapped) => speaker(label, singleSound(name), tapped);

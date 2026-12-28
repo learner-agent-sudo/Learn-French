@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import { nextPart, parts, resume, stepsOf } from '../../site/app/course.js';
 import { advance, begin, current, isReturning } from '../../site/app/session.js';
 
-const unit = JSON.parse(readFileSync(new URL('../../site/units/01-bonjour.json', import.meta.url), 'utf8'));
+const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
+const unit = { ...read('01-bonjour'), letters: read('letters') };
 const state = (lessons = {}, session = null) => ({ lessons, session, log: [] });
 const next = (...args) => nextPart(parts(unit, state(...args))).part;
 const done = (...names) => Object.fromEntries(names.map((name) => [`${unit.id}/${name}`, 1]));

@@ -1,5 +1,6 @@
 // Makes mixed exercises from the phrases of a unit, weakest phrases first.
 import { segments } from './french.js';
+import { isTaught } from './letters.js';
 
 const LENGTH = 12;
 const RECENT = 5; // answers that count when judging how well a phrase is known
@@ -40,7 +41,7 @@ const makers = {
     const others = shuffle(Object.keys(unit.phrases).filter((other) => other !== id && !near.includes(other)), random);
     return { do: 'hear', phrase: id, options: shuffle([id, near[0], others[0]], random) };
   },
-  write: (unit, id) => ({ do: 'write', phrase: id }),
+  write: (unit, id) => (isTaught(unit, id) ? { do: 'write', phrase: id } : null),
   silent: (unit, id) => (segments(unit.phrases[id].fr).some((piece) => piece.silent) ? { do: 'silent', phrase: id } : null),
 };
 

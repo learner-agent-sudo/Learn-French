@@ -5,7 +5,8 @@ import { phrasesIn, typeset } from '../../site/app/french.js';
 import { strength, unitCheck } from '../../site/app/practice.js';
 import { advance, begin, carry, current, isReturning, passed, score } from '../../site/app/session.js';
 
-const unit = JSON.parse(readFileSync(new URL('../../site/units/01-bonjour.json', import.meta.url), 'utf8'));
+const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
+const unit = { ...read('01-bonjour'), letters: read('letters') };
 
 /** A repeatable stand-in for Math.random. */
 function dice(seed) {
@@ -87,6 +88,7 @@ test('strength looks at the latest answers only', () => {
 
 test('the unit check is mixed, valid and different each time', () => {
   const seen = new Set();
+  const dictated = new Set();
   for (let seed = 1; seed <= 200; seed++) {
     const steps = unitCheck(unit, [], dice(seed));
     assert.equal(steps.length, 12);
@@ -96,6 +98,7 @@ test('the unit check is mixed, valid and different each time', () => {
     assert.equal(Object.keys(kinds).length, 5, 'every kind of exercise');
     for (const kind of Object.values(kinds)) assert.ok(kind.length <= 4, 'spread evenly');
     for (const step of steps) {
+      if (step.do === 'write') dictated.add(step.phrase);
       if (!step.options) continue;
       const answer = step.answer ?? step.phrase;
       assert.equal(new Set(step.options).size, 3);
@@ -108,6 +111,7 @@ test('the unit check is mixed, valid and different each time', () => {
     seen.add(JSON.stringify(steps));
   }
   assert.equal(seen.size, 200);
+  assert.deepEqual(Object.keys(unit.phrases).filter((id) => !dictated.has(id)), ['au-revoir', 'monsieur', 'oui', 'comment-allez-vous'], 'only what the phonics cards have taught is dictated');
 });
 
 test('the unit check puts the weakest phrases first', () => {
