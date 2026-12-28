@@ -24,15 +24,16 @@ export function boxes(unit, phrase, inside) {
     box.silent ? h('small', {}, 'silent') : listenSound(recordingOf(unit.letters, box.key), box.name, () => { line.textContent = `Like ${clue(unit.letters, box.key)}.`; }),
     inside(box))]));
   const starts = unit.times[phrase];
+  let lit = -1; // which of the spoken boxes is lit, or -1
   return {
     element: h('div', { class: 'boxes' },
       h('div', { class: 'boxes-row', role: 'group', 'aria-label': 'Sound by sound' }, words.map((word) => h('div', { class: 'box-word' }, word.map((box) => columns.get(box))))),
       line),
     light(seconds) {
-      for (const box of starts ? spoken : []) {
-        const lit = seconds !== null && seconds >= starts[box.first] && seconds < (starts[box.first + box.count] ?? Infinity);
-        columns.get(box).toggleAttribute('data-lit', lit);
-      }
+      if (!starts) return;
+      const reached = seconds === null ? -1 : Math.max(0, spoken.findLastIndex((box) => seconds >= starts[box.first]));
+      lit = Math.min(lit + 1, reached); // on a busy phone, time jumps: still, each box gets its turn
+      spoken.forEach((box, index) => columns.get(box).toggleAttribute('data-lit', index === lit));
     },
     hint: (text = TAP) => { line.textContent = text; },
   };

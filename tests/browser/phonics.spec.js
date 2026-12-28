@@ -8,19 +8,33 @@ const letter = (page, name) => page.getByRole('group', { name: 'Letters' }).getB
 const box = (page, number) => page.locator('.in-box').nth(number - 1);
 
 test.describe('the card', () => {
+  /** Notes every box that lights up. */
+  const watchLights = (page) => page.addInitScript(() => {
+    window.lit = [];
+    new MutationObserver((changes) => {
+      for (const { target } of changes) if (target.hasAttribute('data-lit')) window.lit.push(target.querySelector('.in-box').textContent);
+    }).observe(document, { subtree: true, attributeFilter: ['data-lit'] });
+  });
+
   test('says the word slowly, and each box lights up in its turn', async ({ page }) => {
     await listenIn(page);
-    await page.addInitScript(() => {
-      window.lit = [];
-      new MutationObserver((changes) => {
-        for (const { target } of changes) if (target.hasAttribute('data-lit')) window.lit.push(target.querySelector('.in-box').textContent);
-      }).observe(document, { subtree: true, attributeFilter: ['data-lit'] });
-    });
+    await watchLights(page);
     await startAt(page, 1, stepAt(1, 'match') + 1);
     await button(page, 'Slowly').click();
     await expect.poll(() => heard(page)).toContain('bonjour-slow.mp3');
     await expect.poll(() => page.evaluate(() => [...new Set(window.lit)])).toEqual(['b', 'on', 'j', 'ou', 'r']);
     await expect(page.locator('[data-lit]'), 'the lights go out at the end').toHaveCount(0);
+  });
+
+  test('on a busy phone, time jumps, and still no box is skipped', async ({ page }) => {
+    await watchLights(page);
+    await page.addInitScript(() => {
+      const moments = [0.4, 0.41, 0.8, 0.81, 0.95]; // "b" ends at 0.31, and "j" at 0.69
+      Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { get: () => (moments.length > 1 ? moments.shift() : moments[0]) });
+    });
+    await startAt(page, 1, stepAt(1, 'sounds', 'bonjour'));
+    await button(page, 'Slowly').click();
+    await expect.poll(() => page.evaluate(() => window.lit)).toEqual(['b', 'on', 'j', 'ou', 'r']);
   });
 
   test('lets the learner hear one sound, and says what it is like', async ({ page }) => {
