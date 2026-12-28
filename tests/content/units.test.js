@@ -6,6 +6,7 @@ import { describe, test } from 'node:test';
 import dictionary from 'dictionary-fr';
 import nspell from 'nspell';
 import { phrases as pieces, plain, segments } from '../../site/app/french.js';
+import { REMARKS, REWARD } from '../../site/app/remarks.js';
 import { spells } from './sounds.js';
 
 const require = createRequire(import.meta.url);
@@ -22,6 +23,12 @@ const twins = (word) => [...word.normalize('NFD').replace(/\p{M}/gu, '')]
   .reduce((starts, letter) => starts.flatMap((start) => [letter, ...(ACCENTED[letter] ?? '')].map((next) => start + next)), [''])
   .filter((twin) => twin !== word && spelling.correct(twin));
 const words = (french) => plain(french).toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+
+test("the teacher's remarks are spelled correctly", () => {
+  const remarks = [...Object.values(REMARKS).flat().map(([french]) => french), ...Object.values(REWARD)];
+  assert.ok(remarks.length > 5);
+  assert.deepEqual(remarks.flatMap(words).filter((word) => !spelling.correct(word)), []);
+});
 
 for (const unit of units) {
   const all = { ...unit.phrases, ...unit.lines };
@@ -95,6 +102,8 @@ for (const unit of units) {
               else if (line.choices) chosen(line.choices, line.answer, line.why);
               else assert.ok(line.then);
             }
+            // two recordings without a reply between them would cut each other off
+            assert.doesNotMatch(step.lines.filter((line) => !line.then).map((line) => (line.says ? 'S' : 'r')).join(''), /SS/);
             break;
           default: assert.fail(`unknown exercise "${step.do}"`);
         }

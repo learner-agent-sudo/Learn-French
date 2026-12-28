@@ -12,10 +12,17 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/lesson.css">
   <script type="module" src="app/main.js"></script>
 </head>
 <body>
-  <main id="main"></main>
+  <main id="main">
+    <!-- The app replaces this text when it starts. It only becomes visible if that takes more than three seconds. -->
+    <div class="problem late">
+      <h1>The app is still loading</h1>
+      <p>If this message stays, check your internet connection, then reload the page.</p>
+    </div>
+  </main>
   <p id="announce" class="unseen" role="status"></p>
   <noscript><p class="problem">This app needs JavaScript. Please switch it on in your browser and reload the page.</p></noscript>
 </body>

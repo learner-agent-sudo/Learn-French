@@ -1,0 +1,265 @@
+/* Lessons: a page of the exercise book with one task at a time. The teacher corrects in green, amber or red pen,
+   always with a sign or words as well, never by colour alone. */
+
+:root {
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13c2 1.3 3.6 3.2 5 5.8C11.4 13 15 8 20.5 4.2'/%3E%3C/svg%3E");
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 5.5c3.5 3.8 7.5 8.6 12 13M18.2 5C14 9.5 9.5 14 5.8 19'/%3E%3C/svg%3E");
+}
+
+.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.plain-button {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-width: 2.75rem; min-height: 2.75rem; justify-content: center; padding: 0 0.6rem;
+  border: 0; border-radius: 0.5rem; background: none; color: var(--ink-soft); font-size: 0.9375rem; text-decoration: none; white-space: nowrap;
+}
+.plain-button:hover { color: var(--ink); }
+.link { justify-self: start; padding: 0.5rem 0; min-height: 2.75rem; border: 0; background: none; color: var(--french); text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* ---------- The page ---------- */
+
+.lesson {
+  display: grid; grid-template-rows: auto 1fr; max-width: 46rem; min-height: 100vh; min-height: 100dvh; margin: 0 auto;
+  background: linear-gradient(90deg, transparent 0.75rem, var(--margin-line) 0.75rem calc(0.75rem + 2px), transparent calc(0.75rem + 2px)) var(--paper);
+}
+.lesson-top { display: flex; align-items: center; gap: 0.25rem; padding: 0.4rem 0.5rem 0.4rem 1rem; }
+/* progress is a strip of squared paper: one square is filled in for each finished step */
+.progress { position: relative; flex: 1; height: 0.8rem; border: 1px solid var(--edge); border-radius: 2px; overflow: hidden; }
+.progress span { position: absolute; inset: 0 auto 0 0; background: var(--french); transition: width 0.35s ease-out; }
+.progress::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--steps) - 1px), var(--paper) calc(100% / var(--steps) - 1px) calc(100% / var(--steps))); }
+
+.lesson-form { display: grid; grid-template-rows: 1fr auto; min-width: 0; }
+.stage { display: grid; align-content: start; gap: 1.1rem; padding: 0.75rem 1.25rem 1.75rem 1.85rem; min-width: 0; }
+.stage h1 { font-size: 1.375rem; }
+.step-label { color: var(--ink-soft); margin-bottom: -0.75rem; }
+
+.lesson-foot { padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom)) 1.85rem; border-top: 1px solid var(--rule-strong); background: var(--paper); }
+@media (min-height: 30rem) { .lesson-foot { position: sticky; bottom: 0; } }
+.actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
+.actions .button { flex: 1; }
+.actions .quiet { flex: 0 1 auto; }
+.actions [hidden] { display: none; }
+.lesson-foot:not(:has(.button:not([hidden]))) { display: none; } /* pairs end by themselves, without a button */
+
+/* ---------- French on the ruled lines of an exercise book ---------- */
+
+/* Seyès ruling, spaced for this font: small letters stand on the strong line and fill one space.
+   Lines are 2.032em apart, and the letters stand 1.431em below the top. */
+.written {
+  --line: var(--rule-strong);
+  font-size: clamp(1.75rem, 7.5vw, 2.4rem); line-height: 2.032; padding: 0 0.3em; margin-inline: -0.3em; overflow-wrap: anywhere;
+  background-image:
+    linear-gradient(transparent calc(1.431em - 1px), var(--line) calc(1.431em - 1px) calc(1.431em + 0.5px), transparent calc(1.431em + 0.5px)),
+    linear-gradient(transparent 0.415em, var(--rule) 0.415em calc(0.415em + 1px), transparent calc(0.415em + 1px)),
+    linear-gradient(transparent 0.923em, var(--rule) 0.923em calc(0.923em + 1px), transparent calc(0.923em + 1px)),
+    linear-gradient(transparent 1.939em, var(--rule) 1.939em calc(1.939em + 1px), transparent calc(1.939em + 1px));
+  background-size: 100% 2.032em; background-origin: content-box;
+}
+.stage h1.written { font-size: clamp(2.1rem, 10vw, 3.2rem); line-height: 2.032; text-wrap: wrap; }
+/* on a new phrase, the silent letters start in ink and fade to pencil while the voice skips them */
+.written.meet .silent { animation: to-pencil 1s 0.7s ease both; }
+@keyframes to-pencil { from { color: var(--french); font-weight: 700; } }
+.meaning { color: var(--ink); }
+.stage > .meaning { font-size: 1.1875rem; }
+
+/* ---------- Sound ---------- */
+
+.listen { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.listen .button { padding-inline: 1.1rem; }
+.listen [data-state="playing"] { background: var(--green-wash); }
+.listen-hint { flex-basis: 100%; color: var(--amber-pen); }
+.listen-hint:empty { display: none; }
+.listen-small { display: inline-grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--french); }
+.listen-small:hover { background: var(--rule); }
+.listen-small[data-state="playing"] { background: var(--green-wash); color: var(--green-pen); }
+
+/* ---------- Cards that teach ---------- */
+
+.facts { display: grid; border-top: 1px solid var(--rule-strong); }
+.facts div { display: grid; grid-template-columns: 4.5rem 1fr; padding: 0.7rem 0; border-bottom: 1px solid var(--rule-strong); }
+.facts dt { color: var(--ink-soft); }
+.examples { display: grid; gap: 0.75rem; }
+.examples li { display: flex; align-items: center; gap: 0.5rem; }
+.examples li > div { flex: 1; min-width: 0; }
+.examples .written { display: block; font-size: 1.75rem; }
+
+/* ---------- Options ---------- */
+
+.choices { display: grid; gap: 0.6rem; }
+.choices.side-by-side { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.choice { display: flex; align-items: center; min-height: 3.4rem; border: 2px solid var(--edge); border-radius: 0.6rem; background: var(--paper); }
+.choice label { flex: 1; display: flex; align-items: center; gap: 0.8rem; min-height: 3.2rem; padding: 0.5rem 0.9rem; font-size: 1.1875rem; line-height: 1.35; cursor: pointer; }
+.choice:has(:checked):not([data-mark]), .sort-boxes label:has(:checked):not([data-mark]) { border-color: var(--french); box-shadow: inset 0 0 0 1px var(--french); }
+.choice:has(:focus-visible), .sort-boxes label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice input:focus-visible, .sort-boxes input:focus-visible { outline: none; }
+/* a radio button drawn as the box you tick on a school test */
+.lesson input[type="radio"] { appearance: none; flex: none; width: 1.35rem; height: 1.35rem; margin: 0; border: 2px solid var(--edge); border-radius: 3px; background: none; cursor: inherit; }
+.lesson input[type="radio"]::before { content: ""; display: block; width: 1.7rem; height: 1.7rem; margin: -0.5rem 0 0 -0.15rem; background: var(--french); -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path 0.2s ease-out; }
+.lesson input[type="radio"]:checked::before { clip-path: inset(-20%); }
+.choice .icon { margin-inline: 0.25rem 0.75rem; stroke-width: 3; }
+.choice .icon + .unseen + .listen-small, .choice > label + .listen-small { margin-right: 0.35rem; }
+.choice label:has(:disabled), .sort-boxes label:has(:disabled) { cursor: default; }
+
+[data-mark="right"] { --pen: var(--green-pen); --wash: var(--green-wash); }
+[data-mark="wrong"] { --pen: var(--red-pen); --wash: var(--red-wash); }
+.choice[data-mark], .tile[data-mark], .sort-boxes [data-mark] { border-color: var(--pen); background: var(--wash); box-shadow: none; }
+[data-mark] > .icon { color: var(--pen); }
+[data-mark] > .icon path { stroke-dasharray: 1; animation: draw 0.35s ease-out; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.gap { display: inline-block; min-width: 2.2em; text-align: center; line-height: 1.3; border: 2px dashed var(--edge); border-radius: 0.2em; }
+.gap:has([lang]:not(.unseen)):not([data-mark]) { min-width: 0; padding-inline: 0.15em; border: 2px solid var(--french); }
+.gap[data-mark] { min-width: 0; padding-inline: 0.15em; border: 2px solid var(--pen); background: var(--wash); }
+
+/* ---------- Paper labels: pairs and sentences ---------- */
+
+.tile {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 3rem; padding: 0.4rem 0.9rem;
+  border: 2px solid var(--edge); border-radius: 0.3rem; background: var(--paper); box-shadow: 0 2px 0 var(--edge); font-size: 1.125rem; line-height: 1.3; text-align: left;
+}
+.tile:active { transform: translateY(2px); box-shadow: none; }
+.tile[aria-pressed="true"] { border-color: var(--french); background: var(--french); color: var(--paper); box-shadow: none; }
+.tile[aria-pressed="true"] * { color: inherit; }
+.match { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.match ul { display: grid; gap: 0.6rem; grid-auto-rows: 1fr; }
+.match .tile { width: 100%; height: 100%; min-height: 3.6rem; padding-inline: clamp(0.5rem, 2.5vw, 0.9rem); overflow-wrap: anywhere; }
+.match .tile:disabled { cursor: default; color: var(--ink); }
+.pair { display: inline-grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--green-pen); color: var(--paper); font-weight: 700; font-size: 0.9375rem; }
+
+.tiles { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.tiles .tile:nth-child(3n + 1) { rotate: -1deg; } .tiles .tile:nth-child(3n) { rotate: 0.8deg; }
+.tiles .tile:disabled { border-style: dashed; box-shadow: none; opacity: 0.45; cursor: default; }
+.sentence { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.1em; min-height: 2.032em; }
+.sentence .tile { min-height: 0; padding: 0 0.12em; border: 0; background: none; box-shadow: none; font-size: inherit; line-height: inherit; }
+.sentence .sign { padding-inline: 0.12em; }
+.sentence .tile:hover:enabled { text-decoration: line-through; text-decoration-thickness: 2px; }
+.sentence[data-mark] { box-shadow: 0 0 0 2px var(--pen); border-radius: 0.1em; }
+
+/* ---------- Silent letters ---------- */
+
+.letters { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5em 0.35em; padding-top: 0.4em; font-size: clamp(1.9rem, 9.5vw, 3rem); font-weight: 700; line-height: 1.35; }
+.word { display: inline-flex; align-items: baseline; gap: 0.1em; }
+.letter { position: relative; min-width: 0.92em; padding: 0 0.06em; border: 0; border-bottom: 3px solid var(--rule-strong); border-radius: 0; background: none; font-weight: 700; color: inherit; text-align: center; }
+.letter[aria-pressed="true"] { color: var(--pencil); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 2px; border-bottom-style: dashed; border-color: var(--pencil); }
+.letter:disabled { cursor: default; }
+.letter[data-mark="missed"] { --pen: var(--amber-pen); --wash: var(--amber-wash); color: var(--pencil); font-weight: 400; }
+.letter[data-mark] { background: var(--wash); border-bottom: 3px solid var(--pen); }
+.letter[data-mark]::after { content: ""; position: absolute; left: 50%; bottom: 100%; width: 0.6em; height: 0.6em; margin-left: -0.3em; background: var(--pen); -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat; }
+.letter[data-mark="wrong"]::after { -webkit-mask-image: var(--cross); mask-image: var(--cross); }
+.letter[data-mark="missed"]::after { width: 0.45em; height: 0.45em; margin-left: -0.225em; bottom: calc(100% + 0.1em); border: 3px solid var(--pen); border-radius: 50%; background: none; -webkit-mask: none; mask: none; }
+
+/* ---------- Two boxes ---------- */
+
+.sort { display: grid; }
+.sort-row { padding: 0.6rem 0 0.8rem; border-bottom: 1px solid var(--rule-strong); }
+.sort-row legend { display: flex; align-items: center; gap: 0.3rem; padding: 0; font-size: 1.1875rem; font-weight: 700; margin-left: -0.6rem; }
+.sort-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.3rem; }
+.sort-boxes label { display: flex; align-items: center; gap: 0.45rem; min-height: 3rem; padding: 0.4rem 0.55rem; border: 2px solid var(--edge); border-radius: 0.6rem; background: var(--paper); cursor: pointer; }
+.sort-boxes .icon { width: 1.3rem; height: 1.3rem; margin-left: auto; stroke-width: 3; }
+
+/* ---------- Writing ---------- */
+
+.typed { display: grid; gap: 0.75rem; }
+input.written { --line: var(--french); width: calc(100% + 0.6em); height: 2.032em; border: 0; border-radius: 0.1em; background-color: transparent; color: var(--french); caret-color: var(--french); }
+input.written:focus { outline: 2px solid var(--french); outline-offset: 0; background-color: color-mix(in srgb, var(--french) 5%, transparent); }
+[data-verdict="right"] input.written { --line: var(--green-pen); }
+.accents { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
+.accents button { min-height: 2.75rem; padding: 0; border: 1px solid var(--edge); border-radius: 0.35rem; background: var(--paper); font-size: 1.25rem; line-height: 1; }
+.accents button:hover { border-color: var(--french); }
+.correction { color: var(--french); padding-top: 0.75em; background-origin: border-box; background-position-y: 0.75em; }
+.fix { position: relative; display: inline-block; }
+.fix s { color: var(--red-pen); text-decoration-thickness: 3px; }
+.fix b { position: absolute; left: 50%; bottom: 1.62em; translate: -50% 0; line-height: 1; font-size: 0.85em; color: var(--green-pen); }
+/* a missing letter is written above, with an arrow to its place */
+.fix:not(:has(s)) { width: 0.5em; }
+.fix:not(:has(s))::after { content: ""; position: absolute; left: 50%; bottom: 0.42em; width: 0.32em; height: 0.32em; border: solid var(--green-pen); border-width: 2.5px 0 0 2.5px; transform: translateX(-50%) rotate(45deg); }
+.fix .space { width: 0.5em; border-bottom: 3px solid var(--green-pen); } /* a missing space */
+
+/* ---------- Conversations ---------- */
+
+.script { display: grid; gap: 0.25rem; }
+.script li { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 0.4rem; padding: 0.35rem 0.6rem 0.35rem 0; border-bottom: 1px solid var(--rule); }
+.script .who { min-width: 5.2rem; font-weight: 700; }
+.script .says { font-size: 1.125rem; line-height: 1.35; }
+.script .says .meaning { display: block; font-size: 0.9375rem; color: var(--ink-soft); }
+.script .mine .who { color: var(--french); }
+.script .then { display: block; padding: 0.6rem 0; color: var(--ink-soft); }
+.reply { display: grid; gap: 0.75rem; }
+.reply h2 { font-size: 1.125rem; }
+
+/* ---------- The teacher's correction ---------- */
+
+.feedback { display: grid; gap: 0.6rem; margin-bottom: 0; }
+.feedback:not(:empty) { margin-bottom: 0.9rem; animation: rise 0.22s ease-out; }
+@keyframes rise { from { transform: translateY(0.75rem); opacity: 0; } }
+[data-verdict="right"] { --pen: var(--green-pen); --wash: var(--green-wash); }
+[data-verdict="nearly"] { --pen: var(--amber-pen); --wash: var(--amber-wash); }
+[data-verdict="wrong"] { --pen: var(--red-pen); --wash: var(--red-wash); }
+[data-verdict="right"] .link, [data-verdict="wrong"] .link { display: none; }
+[data-verdict] .lesson-foot { background: var(--wash); border-top: 3px solid var(--pen); }
+.remark { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; margin-top: -0.4rem; color: var(--ink); }
+.remark b { font: 400 1.55rem/1.95 var(--cursive); color: var(--pen); }
+.right-answer { display: flex; align-items: center; gap: 0.5rem; margin-left: -0.6rem; }
+.right-answer b { font-size: 1.1875rem; }
+.right-answer .meaning { display: block; }
+.notes { display: grid; gap: 0.3rem; }
+.comes-back { color: var(--ink-soft); }
+
+/* ---------- The end of a lesson ---------- */
+
+.finish { grid-row: 1 / -1; display: grid; align-content: start; justify-items: start; gap: 1rem; padding: 2rem 1.25rem 3rem 1.85rem; }
+.finish h1 { font-size: 1.6rem; }
+.finish h2 { font-size: 1.1875rem; margin-bottom: 0.4rem; }
+/* a "bon point", the small card that rewards good work in French schools */
+.bon-point {
+  display: grid; place-content: center; justify-items: center; gap: 0.2rem; width: 15.5rem; aspect-ratio: 8 / 5; margin: 0.5rem 0 1rem 0.5rem; rotate: -3deg;
+  color: #1b2350; background: radial-gradient(circle at 0 0, #e9b949 1.1rem, transparent 1.15rem), radial-gradient(circle at 100% 0, #e9b949 1.1rem, transparent 1.15rem), radial-gradient(circle at 0 100%, #e9b949 1.1rem, transparent 1.15rem), radial-gradient(circle at 100% 100%, #e9b949 1.1rem, transparent 1.15rem), #fdf3d7;
+  border: 3px solid #1a3cc0; outline: 1.5px solid #1a3cc0; outline-offset: -0.6rem; box-shadow: var(--lift); animation: land 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.bon-point b { font: 400 1.7rem/1.7 var(--cursive); color: #1a3cc0; }
+@keyframes land { from { transform: translateY(-1.5rem) rotate(8deg) scale(1.15); opacity: 0; } }
+.finish section { width: 100%; }
+.finish-next { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 0.5rem; }
+.aside { color: var(--ink-soft); }
+.aside b { white-space: nowrap; }
+.warning { padding: 0.6rem 0.9rem; border-left: 4px solid var(--amber-pen); background: var(--amber-wash); }
+
+/* ---------- The contents of a unit ---------- */
+
+.contents { border-top: 1px solid var(--rule-strong); }
+.sheet .contents li + li { margin-top: 0; }
+.contents a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.4rem; padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--rule-strong); color: var(--ink); text-decoration: none; }
+.contents a:hover { background: color-mix(in srgb, var(--french) 6%, transparent); }
+.contents b { display: block; color: var(--french); }
+.contents small { display: inline-flex; align-items: center; gap: 0.3rem; flex: none; font-size: 0.9375rem; color: var(--ink-soft); }
+.contents small .icon { width: 1.2rem; height: 1.2rem; color: var(--green-pen); stroke-width: 3; }
+.contents a[data-next] { box-shadow: inset 4px 0 0 var(--french); padding-left: 1rem; }
+.phrases { display: grid; }
+.phrases li { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.5rem; padding: 0.3rem 0; border-bottom: 1px solid var(--rule-strong); }
+.sheet .phrases { margin-top: 0.6rem; }
+.sheet .phrases li + li { margin-top: 0; }
+.phrases .listen-small { grid-row: span 2; }
+.phrases [lang="fr"] { font-weight: 700; font-size: 1.125rem; }
+
+@media (min-width: 40rem) {
+  .phrases li { grid-template-columns: auto 1fr 1fr; }
+  .phrases .listen-small { grid-row: auto; }
+  .sort-row { display: grid; grid-template-columns: 1fr; }
+  .accents { grid-template-columns: repeat(13, 1fr); }
+  .actions .button { flex: 0 1 auto; min-width: 10rem; }
+}
+@media (min-width: 52rem) {
+  .lesson { min-height: calc(100vh - 4rem); min-height: calc(100dvh - 4rem); margin-block: 2rem; border-radius: 0.3rem; box-shadow: var(--lift); background-image: linear-gradient(90deg, transparent 4rem, var(--margin-line) 4rem calc(4rem + 2px), transparent calc(4rem + 2px)); }
+  .lesson-top { padding: 0.75rem 1.5rem 0.5rem 1rem; gap: 0.75rem; }
+  .stage { padding: 1rem 3.5rem 2.5rem 5.5rem; gap: 1.3rem; }
+  .stage h1 { font-size: 1.5rem; }
+  .lesson-foot { padding: 1rem 3.5rem 1rem 5.5rem; border-radius: 0 0 0.3rem 0.3rem; }
+  .finish { padding: 3rem 3.5rem 3rem 5.5rem; }
+}
+@media (max-width: 26rem) { .lesson-top .plain-button { padding-inline: 0.35rem; } }
+
+/* Windows high contrast mode replaces every colour, which would hide the drawn ticks and what is selected */
+@media (forced-colors: active) {
+  .lesson input[type="radio"] { appearance: auto; }
+  .lesson input[type="radio"]::before { content: none; }
+  .tile[aria-pressed="true"], .letter[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: 2px; }
+  .progress span, .letter[data-mark]::after { forced-color-adjust: none; background: Highlight; }
+}

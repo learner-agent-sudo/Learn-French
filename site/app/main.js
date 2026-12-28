@@ -2,9 +2,10 @@
 import { h } from './dom.js';
 import { about } from './about.js';
 import { home } from './home.js';
+import { unit } from './unit.js';
 
 const main = document.getElementById('main');
-const pages = { '': home, about };
+const pages = { '': home, about, unit };
 let visit = 0;
 
 async function show() {
@@ -28,6 +29,7 @@ async function show() {
     heading?.setAttribute('tabindex', '-1');
     heading?.focus({ preventScroll: true });
   }
+  view.shown?.();
 }
 
 addEventListener('hashchange', show);

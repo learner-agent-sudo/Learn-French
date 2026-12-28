@@ -1,0 +1,39 @@
+// A unit: its lessons, all its phrases with their sound, and where its facts come from. Its lessons open from here.
+import { nextPart, parts } from './course.js';
+import { h } from './dom.js';
+import { read } from './files.js';
+import { home } from './home.js';
+import { icon } from './icons.js';
+import { lesson } from './lesson.js';
+import { listenSmall } from './sound.js';
+import { progress } from './store.js';
+import { french } from './write.js';
+
+export async function unit(id, part) {
+  const listed = (await read('units/index.json')).find((item) => item.id === id);
+  if (!listed?.ready) return home();
+  const content = await read(`units/${id}.json`);
+  const list = parts(content, progress());
+  return list.some((item) => item.part === part) ? lesson(content, part) : overview(content, list);
+}
+
+function overview(content, list) {
+  const next = nextPart(list);
+  return {
+    title: `Unit ${content.number}: ${content.title}`,
+    page: h('article', { class: 'sheet' },
+      h('a', { href: '#/' }, 'Back to your units'),
+      french(content.title, 'h1'),
+      h('p', {}, `Unit ${content.number}. ${content.goal}`),
+      h('h2', {}, 'Lessons'),
+      h('ol', { class: 'contents' }, list.map((item) => h('li', {},
+        h('a', { href: item.address, 'data-next': item === next },
+          h('span', {}, h('b', {}, item.name), ' ', item.title),
+          h('small', {}, item.open ? 'Continue' : item.done ? [icon('tick'), 'Done'] : `${item.minutes} minutes`))))),
+      h('h2', {}, 'All phrases'),
+      h('p', {}, 'Tap a phrase’s speaker to hear it. Letters in grey pencil are silent.'),
+      h('ul', { class: 'phrases' }, Object.entries(content.phrases).map(([phrase, { fr, en }]) => h('li', {}, listenSmall(content, phrase), french(fr), h('span', { class: 'meaning' }, en)))),
+      h('h2', {}, 'Where the facts come from'),
+      h('ul', { class: 'points' }, content.sources.map((source) => h('li', {}, `${source.for}: `, h('a', { href: source.url }, source.name))))),
+  };
+}

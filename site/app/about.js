@@ -1,7 +1,19 @@
 // What the app does with your data, what it cannot do, and who made the parts it uses.
-import { h } from './dom.js';
+import { announce, h } from './dom.js';
+import { forgetEverything } from './store.js';
 
 const link = (href, text) => h('a', { href }, text);
+
+/** A button that empties the learner's notebook, after asking. */
+function deleteProgress() {
+  const status = h('p', {});
+  return h('div', {}, h('button', { type: 'button', class: 'button quiet', onclick: () => {
+    if (!confirm('Delete all your progress in this browser? This cannot be undone.')) return;
+    forgetEverything();
+    status.textContent = 'Your progress is deleted.';
+    announce(status.textContent);
+  } }, 'Delete my progress'), status);
+}
 
 export async function about() {
   return {
@@ -13,11 +25,16 @@ export async function about() {
       h('ul', { class: 'points' },
         h('li', {}, 'There is no account, no tracking and no advertising.'),
         h('li', {}, 'The page can only load its own files. Your browser blocks anything else, so your answers cannot be sent anywhere.'),
+        h('li', {}, 'Your progress is kept in this browser only. Another device or browser starts from the beginning.'),
         h('li', {}, 'The site is hosted by GitHub, which ',
           link('https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages', 'logs visitors’ IP addresses'),
           ' for security.')),
+      deleteProgress(),
       h('h2', {}, 'Known limits'),
       h('ul', { class: 'points' },
+        h('li', {}, 'The app cannot hear you yet, so it does not correct your pronunciation. That part is being built.'),
+        h('li', {}, 'Safari ', link('https://webkit.org/tracking-prevention/', 'deletes a site’s data'),
+          ' after seven days of use without a visit to that site. On an iPhone, adding this app to your Home Screen avoids that. A backup file is being built.'),
         h('li', {}, 'No French speaker has checked the lessons. An AI wrote them, and automatic tests compare them with independent French reference data.'),
         h('li', {}, 'The voice is synthetic. A French sound-recognition model has checked that every recording says the right sounds.')),
       h('h2', {}, 'Credits'),
