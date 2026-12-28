@@ -1,6 +1,6 @@
 # Spec 0001: a French app for a complete beginner
 
-**Status:** approved on 28 December 2026.
+**Status:** approved on 28 December 2026. Listening with YouTube videos was added the same day, at the learner's request.
 
 ## Problem
 
@@ -15,6 +15,7 @@ A web app on GitHub Pages for phone and computer browsers. A session takes 10 to
 | Grammar | Fill the gap, build the sentence, sort *le* and *la* | Shows the rule behind each mistake |
 | Spelling | Type what you hear, mark the silent letters | Tells a missing accent from a wrong letter |
 | Pronunciation | Say a short phrase | Names the sound that was off and how to fix it |
+| Listening | Watch a short YouTube video of French speakers, then answer questions about it | Tells you what was said, and who said it |
 | Memory | Mixed review of older material | Brings each item back when you are likely to forget it |
 
 The first ten units follow A1, the first level of the [Common European Framework](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale):
@@ -38,10 +39,13 @@ The first ten units follow A1, the first level of the [Common European Framework
 
 - **The browser's own speech recognition** reports words, not sounds, and [may send your voice to a server](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API).
 - **A cloud pronunciation service** needs a secret key, which a public page cannot hide.
+- **Hosting the videos ourselves** would keep Google out, but it is only allowed for the few videos with an open licence.
 
 ## Privacy
 
-No account, tracking or advertising. Your voice is analysed on your device, then discarded. Your progress stays in your browser, with a backup file. The code and lessons are public, and GitHub [logs visitors' IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+The app itself has no account, tracking or advertising. Your voice is analysed on your device, then discarded. Your progress stays in your browser, with a backup file. The code and lessons are public, and GitHub [logs visitors' IP addresses](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+
+The videos are the exception. They come from YouTube, which belongs to Google. Nothing is loaded from there until you ask for a video; Google then receives your IP address and may show ads. The app uses YouTube's [privacy-enhanced mode](https://support.google.com/youtube/answer/171780), in which Google says it does not use the view to personalise YouTube or ads.
 
 ## Known limits
 
@@ -49,6 +53,7 @@ No account, tracking or advertising. Your voice is analysed on your device, then
 - **It cannot hear an English-style *r*,** so that sound is taught but not corrected.
 - **It has not been tested on a phone.** The model is a one-time 90 MB download.
 - **No French speaker has checked the lessons or the audio.** An AI writes the lessons; the voice is synthetic. Both are checked automatically, as described below.
+- **The videos belong to others,** who can remove them. The questions rest on the transcript that the video's maker publishes, not on the sound itself.
 
 ## Work items
 
@@ -56,11 +61,12 @@ Each piece is small, tested and committed separately. Approved work goes to a `m
 
 1. App skeleton and automatic tests
 2. Lesson engine and Unit 1, with audio: **first usable version**
-3. Memory review and backup file
-4. Pronunciation correction
-5. Units 2 to 5
-6. Units 6 to 10
-7. Phone layout, offline use and accessibility checks
+3. Listening with YouTube videos, starting with Unit 1
+4. Memory review and backup file
+5. Pronunciation correction
+6. Units 2 to 5
+7. Units 6 to 10
+8. Phone layout, offline use and accessibility checks
 
 ## Testing
 
@@ -69,3 +75,4 @@ Nothing is published until these pass, run by GitHub Actions ([free for public r
 - **Lessons:** spelling, verb forms and noun genders match independent French reference data; gaps are checked by hand.
 - **Audio:** the recognition model hears the right sounds in every recording.
 - **App:** every exercise type is played through in a real browser, at phone and computer sizes.
+- **Videos:** each one still exists, comes from the expected channel and may be shown on other websites.
