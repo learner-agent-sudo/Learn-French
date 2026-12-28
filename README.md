@@ -66,4 +66,9 @@ python tools/audio/check.py
 
 Every change is tested by GitHub Actions. A change on the `main` branch is published only if all tests pass.
 
-This needs one setting, once: open **Settings > Pages** in this repository and set **Source** to **GitHub Actions**.
+This needs two settings of this repository, once, in this order:
+
+1. **Settings > General > Default branch:** switch to `main` ([steps](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch)). GitHub Pages is meant to publish from the default branch.
+2. **Settings > Pages > Build and deployment > Source:** choose **GitHub Actions** ([steps](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)).
+
+To publish without a new change, open **Actions > Test and publish > Run workflow** and choose `main`.
