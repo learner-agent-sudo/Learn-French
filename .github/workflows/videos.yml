@@ -1,0 +1,25 @@
+# Are the videos of the course still there? Asked once a week, and when a lesson changes.
+# This is separate from publishing, so that a video that disappears never holds back the app.
+name: Check the videos
+
+on:
+  schedule:
+    - cron: '17 5 * * 1' # Mondays at 05:17 UTC, from the default branch. GitHub stops this after 60 days without changes here.
+  push:
+    paths: ['site/units/**', 'tools/videos.mjs', '.github/workflows/videos.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  videos:
+    name: Videos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node tools/videos.mjs

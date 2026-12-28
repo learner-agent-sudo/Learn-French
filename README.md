@@ -25,7 +25,7 @@ It needs a browser from 2023 or later.
 | `site/app/` | The code. A lesson runs in `lesson.js`; each kind of exercise is one file in `exercises/`. |
 | `site/audio/` | A normal and a slow recording of every phrase |
 | `tests/` | Automatic checks of the lessons, the code and the app |
-| `tools/` | A preview server, and the programs that make the icons and make and check the recordings |
+| `tools/` | A preview server, a check that the videos still exist, and the programs that make the icons and make and check the recordings |
 | `specs/` | Approved plans |
 
 The app is plain HTML, CSS and JavaScript. It uses no framework and has no build step. The packages in `package.json` are only used for testing.
@@ -44,6 +44,12 @@ npm start
 
 ```bash
 npm test && npm run test:browser
+```
+
+To ask YouTube whether the videos still exist (GitHub does this every Monday):
+
+```bash
+node tools/videos.mjs
 ```
 
 To listen to every recording with the sound-recognition model, you also need [Python](https://www.python.org) 3.12 or later. The first run downloads the model (90 MB).
