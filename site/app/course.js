@@ -3,7 +3,7 @@ import { phonicsQuiz, unitCheck } from './practice.js';
 import { carry } from './session.js';
 
 /** The parts of a unit: its lessons, phonics, reading aloud and a video if it has them, then the unit check. Each one knows whether it is done or in progress. */
-export function parts(unit, { lessons, session }) {
+export function parts(unit, { lessons, session, aside = {} }) {
   const list = unit.lessons.map(({ title, minutes }, index) => ({ part: String(index + 1), name: `Lesson ${index + 1}`, title, minutes }));
   list.push({ part: 'phonics', name: 'Phonics quiz', title: 'Which letters write which sound?', minutes: 3 });
   if (unit.aloud) list.push({ part: 'aloud', name: 'Read aloud', title: unit.aloud.title, minutes: unit.aloud.minutes });
@@ -11,17 +11,20 @@ export function parts(unit, { lessons, session }) {
   list.push({ part: 'check', name: 'Unit check', title: 'Mixed questions, weakest phrases first', minutes: 4 });
   return list.map((item) => {
     const id = `${unit.id}/${item.part}`;
-    return { ...item, id, address: `#/unit/${id}`, done: Boolean(lessons[id]), open: session?.id === id };
+    const latest = session?.id === id;
+    return { ...item, id, address: `#/unit/${id}`, done: Boolean(lessons[id]), latest, open: latest || id in aside };
   });
 }
 
 /**
- * What to do now: finish what is in progress, or else the first part that is not done, or else practise.
+ * What to do now: finish a new lesson that is in progress, or else what was in progress last, or else the first part that is not done, or else practise.
+ * So practice in the middle of a lesson leads back to that lesson.
  * Once the unit check is done, reading aloud and the video are no longer suggested: not everyone can speak now, or wants to use YouTube.
  */
 export function nextPart(list) {
   const check = list.at(-1);
-  return list.find((item) => item.open) ?? list.find((item) => !item.done && !(['aloud', 'watch'].includes(item.part) && check.done)) ?? check;
+  return list.find((item) => item.open && !item.done && Number(item.part)) ?? list.find((item) => item.latest)
+    ?? list.find((item) => !item.done && !(['aloud', 'watch'].includes(item.part) && check.done)) ?? check;
 }
 
 const written = (unit, part) => (unit[part] ?? unit.lessons[part - 1]).steps; // part: 'aloud', 'watch' or the number of a lesson

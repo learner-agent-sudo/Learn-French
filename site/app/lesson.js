@@ -10,7 +10,7 @@ import { boxesOf, recordingOf } from './letters.js';
 import { REMARKS, REWARD } from './remarks.js';
 import { advance, begin, current, isReturning, passed, score } from './session.js';
 import { listenSmall, recording, singleSound, stop, warm } from './sound.js';
-import { canSave, progress, record, save } from './store.js';
+import { canSave, progress, record, save, turnTo, unfinished } from './store.js';
 import { video } from './video.js';
 import { explain, french } from './write.js';
 
@@ -30,7 +30,7 @@ function recordingsOf(unit, step) {
 export function lesson(unit, part, { hears = false } = {}) {
   const about = parts(unit, progress()).find((item) => item.part === part);
   const listening = part === 'watch'; // the video is the sound here, so the app itself only speaks when asked to
-  let session = resume(progress().session, unit, part) ?? begin(about.id, stepsOf(unit, part, progress()));
+  let session = resume(unfinished(about.id), unit, part) ?? begin(about.id, stepsOf(unit, part, progress()));
   let exercise; // the step on the screen
   let state; // 'card', 'answering' or 'checked'
   let goesOn = false; // a conversation has more replies to come
@@ -212,7 +212,7 @@ export function lesson(unit, part, { hears = false } = {}) {
     show();
   }
 
-  save({ session });
+  turnTo(session);
   show();
   return { title: `${about.name}: ${about.title}`, page, shown: () => exercise?.start?.() };
 }

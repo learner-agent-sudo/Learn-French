@@ -185,6 +185,26 @@ test('progress is still there after a restart', async () => {
   assert.deepEqual(second.progress().log, [[5, 'x/a', 'boxes', 1], [5, 'letters/ou', 'boxes', 0]], 'letters are the same for all units');
 });
 
+test('opening another part does not lose the place in a lesson', async () => {
+  const session = (id, passed) => ({ id, steps: [{}, {}], queue: [0, 1].slice(passed), tries: [passed, 0], first: 0 });
+  // as an earlier version of the app saved it, which knew one lesson in progress only
+  kept = { 'learn-french': JSON.stringify({ version: 1, lessons: {}, log: [], session: session('x/1', 1), quiet: false }) };
+  const { progress, save, turnTo, unfinished } = await store();
+  assert.deepEqual(unfinished('x/1'), session('x/1', 1));
+  assert.equal(unfinished('x/phonics'), undefined);
+  turnTo(session('x/phonics', 1));
+  turnTo(session('x/aloud', 0)); // opened and closed again
+  const later = await store();
+  assert.deepEqual(later.unfinished('x/1'), session('x/1', 1));
+  assert.deepEqual(later.unfinished('x/phonics'), session('x/phonics', 1));
+  turnTo(unfinished('x/1'));
+  assert.deepEqual(progress().session, session('x/1', 1));
+  assert.deepEqual(Object.keys(progress().aside), ['x/phonics'], 'nothing twice, and nothing in which nothing was done');
+  save({ session: null }); // lesson 1 is finished
+  turnTo(unfinished('x/phonics'));
+  assert.deepEqual(progress().aside, {});
+});
+
 test('progress that cannot be read is set aside, not lost', async () => {
   for (const unreadable of ['{broken', '{"version":2,"lessons":{}}']) {
     kept = { 'learn-french': unreadable };

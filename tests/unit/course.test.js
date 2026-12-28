@@ -26,6 +26,19 @@ test('the next part is what is in progress, then what is not done, then practice
   assert.equal(next(done('1'), { id: '02-other/1' }), '2', 'a session of another unit does not count');
 });
 
+test('practice in the middle of a lesson leads back to the lesson', () => {
+  const session = (part) => ({ id: `${unit.id}/${part}` });
+  const after = (lessons, latest, ...aside) => nextPart(parts(unit, { ...state(lessons, latest && session(latest)), aside: Object.fromEntries(aside.map((part) => [`${unit.id}/${part}`, session(part)])) })).part;
+  assert.equal(after({}, 'phonics', '1'), '1');
+  assert.equal(after(done('1'), 'aloud', '2', 'phonics'), '2');
+  assert.equal(after(done('1', '2', '3'), 'phonics', 'aloud'), 'phonics', 'without such a lesson, what was in progress last goes on');
+  assert.equal(after(done('1'), '1'), '1', 'also a lesson that is repeated');
+  assert.equal(after(done('1'), '2', '1'), '2', 'but not if the learner has turned to a new one');
+  assert.equal(after(done('1', '2'), null, '1', 'phonics'), '3', 'and what was set aside does not hold up the course');
+  const [first, , , quiz, aloud] = parts(unit, { ...state({}, session('phonics')), aside: { [`${unit.id}/1`]: session('1') } });
+  assert.deepEqual([first.open, quiz.open, aloud.open], [true, true, false], 'both can be continued');
+});
+
 test('a unit without a video and reading aloud goes from its lessons to the check', () => {
   const { watch, aloud, ...without } = unit;
   assert.deepEqual(parts(without, state()).map((item) => item.part), ['1', '2', '3', 'phonics', 'check']);

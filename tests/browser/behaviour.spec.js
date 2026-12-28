@@ -221,6 +221,33 @@ test.describe('progress', () => {
     await expect(page.locator('.step-label')).toHaveText('Once more');
   });
 
+  test('the phonics quiz in the middle of a lesson: the learner keeps their place in both', async ({ page }) => {
+    await prepare(page, { session: sessionAt(1, at(1, 'write', 'bonjour')) });
+    await page.goto('./');
+    await page.getByRole('link', { name: 'Phonics' }).click();
+    await page.getByRole('link', { name: 'Quiz: 10 questions' }).click();
+    await expect(page.getByRole('button', { name: 'Check' })).toBeVisible();
+    await answer(page, await currentStep(page));
+    await goOn(page);
+    const quiz = (await saved(page)).session;
+    expect(quiz.queue).toHaveLength(9);
+    await page.goto('./');
+    await expect(page.getByText('Lesson 1, 7 minutes')).toBeVisible();
+    await page.getByRole('link', { name: 'Continue' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Write what you hear.' })).toBeVisible();
+    expect(await currentStep(page)).toEqual({ do: 'write', phrase: 'bonjour' });
+    await page.goto('./#/phonics');
+    await page.getByRole('link', { name: 'Continue the quiz' }).click();
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
+    expect((await saved(page)).session).toEqual(quiz);
+    for (let step = await currentStep(page); step; step = await currentStep(page)) {
+      await answer(page, step);
+      await goOn(page);
+    }
+    await page.getByRole('link', { name: 'Lesson 1: Hello and goodbye' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Write what you hear.' })).toBeVisible();
+  });
+
   test('progress can be deleted, but only after a confirmation', async ({ page }) => {
     await prepare(page, { session: sessionAt(2, 3), lessons: { [`${unit.id}/1`]: 1 } });
     await page.goto('./#/about');

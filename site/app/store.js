@@ -7,6 +7,7 @@ const empty = () => ({
   lessons: {}, // "01-bonjour/1": when it was last finished
   log: [], // every answer: [when, "01-bonjour/salut" or "letters/ou", exercise, right (1), helped (0.5) or wrong (0)]
   session: null, // the lesson in progress, so that it can be continued later
+  aside: {}, // other lessons that were begun and not finished, by their id
   quiet: false, // true while the learner cannot listen
 });
 
@@ -40,6 +41,17 @@ export function save(changes) {
 export function record(unit, exercise, results, now = Date.now()) {
   const entries = Object.entries(results).map(([name, score]) => [now, name.includes('/') ? name : `${unit}/${name}`, exercise, score]);
   save({ log: [...state.log, ...entries].slice(-LONGEST_LOG) });
+}
+
+/** The session of a part that was begun and not finished. */
+export const unfinished = (id) => (state.session?.id === id ? state.session : state.aside[id]);
+
+/** Go on with this session from now on. Another one that was begun is set aside, so that the learner does not lose their place in it. */
+export function turnTo(session) {
+  const { session: last } = state;
+  const aside = { ...state.aside, ...(last?.tries.some(Boolean) && { [last.id]: last }) };
+  delete aside[session.id];
+  save({ session, aside });
 }
 
 /** False when the browser refuses to keep anything, as some private windows do. */
