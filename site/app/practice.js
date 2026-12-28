@@ -41,6 +41,9 @@ const makers = {
   silent: (unit, id) => (segments(unit.phrases[id].fr).some((piece) => piece.silent) ? { do: 'silent', phrase: id } : null),
 };
 
+/** The reading task that replaces a listening task while the learner cannot listen. */
+export const meaningOf = (unit, id, random = Math.random) => makers.mean(unit, id, random);
+
 /** A mixed check of a unit: each phrase at most once, with the kinds of exercise spread evenly. */
 export function unitCheck(unit, log, random = Math.random) {
   const phrases = shuffle(Object.keys(unit.phrases), random)
