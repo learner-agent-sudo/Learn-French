@@ -28,6 +28,7 @@ async function start(page, id, { listener = true, ...state } = {}) {
 
 test.describe('with the listener', () => {
   test.slow(); // each test downloads the listener, and the recordings take their time
+  test.describe.configure({ mode: 'default' }); // one after another: on a busy computer the pretend microphone would stutter
 
   test('the first visit: the app explains, downloads the listener once, and hears the first phrases', async ({ page, browserName }) => {
     await pretendMicrophone(page);
