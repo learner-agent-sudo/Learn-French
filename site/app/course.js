@@ -1,10 +1,11 @@
 // The order of things: which lesson comes next, and whether a lesson in progress can be continued.
-import { unitCheck } from './practice.js';
+import { phonicsQuiz, unitCheck } from './practice.js';
 import { carry } from './session.js';
 
-/** The parts of a unit: its lessons, reading aloud and a video if it has them, then the unit check. Each one knows whether it is done or in progress. */
+/** The parts of a unit: its lessons, phonics, reading aloud and a video if it has them, then the unit check. Each one knows whether it is done or in progress. */
 export function parts(unit, { lessons, session }) {
   const list = unit.lessons.map(({ title, minutes }, index) => ({ part: String(index + 1), name: `Lesson ${index + 1}`, title, minutes }));
+  list.push({ part: 'phonics', name: 'Phonics quiz', title: 'Which letters write which sound?', minutes: 3 });
   if (unit.aloud) list.push({ part: 'aloud', name: 'Read aloud', title: unit.aloud.title, minutes: unit.aloud.minutes });
   if (unit.watch) list.push({ part: 'watch', name: 'Listening', title: unit.watch.title, minutes: unit.watch.minutes });
   list.push({ part: 'check', name: 'Unit check', title: 'Mixed questions, weakest phrases first', minutes: 4 });
@@ -25,13 +26,20 @@ export function nextPart(list) {
 
 const written = (unit, part) => (unit[part] ?? unit.lessons[part - 1]).steps; // part: 'aloud', 'watch' or the number of a lesson
 
-/** The steps of a part. The unit check is made afresh each time. */
-export const stepsOf = (unit, part, log) => (part === 'check' ? unitCheck(unit, log) : written(unit, part));
+/** Parts that are made afresh each time, from what the learner knows least. */
+const MADE = { phonics: phonicsQuiz, check: (unit, { log }) => unitCheck(unit, log) };
+
+/** The steps of a part. progress: what store.js keeps. */
+export const stepsOf = (unit, part, progress) => MADE[part]?.(unit, progress) ?? written(unit, part);
+
+/** Is everything that a question is about still in the unit? */
+const fits = ({ phrases, letters }, { phrase, answer, options = [], key, extra = [] }) => (
+  [phrase ?? answer, ...(key ? [] : options)].every((id) => phrases[id]) && [key, ...extra, ...(key ? options : [])].every((name) => !name || name === 'english' || letters[name]));
 
 /** The saved session of a part, to be continued, or null if the part has to start from the beginning. */
 export function resume(session, unit, part) {
   if (session?.id !== `${unit.id}/${part}`) return null;
-  if (part === 'check') return session.steps.every((step) => [step.phrase ?? step.answer, ...(step.options ?? [])].every((id) => unit.phrases[id])) ? session : null;
+  if (MADE[part]) return session.steps.every((step) => fits(unit, step)) ? session : null;
   const steps = written(unit, part);
   if (JSON.stringify(session.steps) === JSON.stringify(steps)) return session;
   const carried = carry(session, steps); // the lesson has changed since then

@@ -52,7 +52,7 @@ test.describe('letters in boxes', () => {
     await expect(letter(page, 'u'), 'all boxes are full').toBeDisabled();
     await check(page);
     await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
-    expect((await saved(page)).log.map((entry) => entry.slice(1))).toEqual([[`${unit.id}/bonjour`, 'boxes', 1]]);
+    expect((await saved(page)).log.map((entry) => entry.slice(1))).toEqual([`${unit.id}/bonjour`, 'letters/on', 'letters/j', 'letters/ou', 'letters/r'].map((name) => [name, 'boxes', 1]));
   });
 
   test('a wrong letter is explained by its sound', async ({ page }) => {
@@ -62,6 +62,8 @@ test.describe('letters in boxes', () => {
     await expect(verdict(page)).toHaveAttribute('data-verdict', 'wrong');
     await expect(page.locator('.notes li')).toHaveText(['u sounds like “ee” with round lips. Here you hear “oo”, as in “soup”: ou.']);
     await expect(page.locator('.should-be')).toHaveText(['ou']);
+    const { log } = await saved(page);
+    expect(log.filter(([, , , result]) => result === 0).map(([, name]) => name), 'the quiz will ask for this one first').toEqual([`${unit.id}/bonjour`, 'letters/ou']);
   });
 
   test('a letter with the right sound, but not the right one here, is explained as well', async ({ page }) => {

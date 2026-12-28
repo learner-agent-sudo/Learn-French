@@ -1,5 +1,6 @@
 // Plays a lesson: shows one step at a time, checks each answer, and brings back what was wrong.
 import { inShort } from './coach.js';
+import { letterLine } from './boxes.js';
 import { nextPart, parts, resume, stepsOf } from './course.js';
 import { announce, h, toTop } from './dom.js';
 import { changesWithSound, open } from './exercises/index.js';
@@ -29,7 +30,7 @@ function recordingsOf(unit, step) {
 export function lesson(unit, part, { hears = false } = {}) {
   const about = parts(unit, progress()).find((item) => item.part === part);
   const listening = part === 'watch'; // the video is the sound here, so the app itself only speaks when asked to
-  let session = resume(progress().session, unit, part) ?? begin(about.id, stepsOf(unit, part, progress().log));
+  let session = resume(progress().session, unit, part) ?? begin(about.id, stepsOf(unit, part, progress()));
   let exercise; // the step on the screen
   let state; // 'card', 'answering' or 'checked'
   let goesOn = false; // a conversation has more replies to come
@@ -180,8 +181,9 @@ export function lesson(unit, part, { hears = false } = {}) {
     const { first, exercises } = score(session);
     const marked = part !== 'aloud' || progress().log.some(([when, , kind]) => when >= session.began && kind === 'aloud'); // without the listener, nothing is
     const sounds = inShort(unit, session.faults ?? []);
-    const missed = new Set(progress().log.filter(([when, phrase, , result]) => when >= session.began && result < 1 && phrase.startsWith(`${unit.id}/`))
-      .map(([, phrase]) => phrase.split('/')[1]).filter((phrase) => unit.phrases[phrase]));
+    const weak = progress().log.filter(([when, , , result]) => when >= session.began && result < 1).map(([, name]) => name.split('/'));
+    const missed = [...new Set(weak.filter(([where, name]) => where === unit.id && unit.phrases[name]).map(([, name]) => name))];
+    const letters = [...new Set(weak.filter(([where, name]) => where === 'letters' && unit.letters[name]).map(([, name]) => name))];
     save({ session: null, lessons: { ...progress().lessons, [session.id]: Date.now() } });
     const next = nextPart(parts(unit, progress()));
     page.replaceChildren(h('div', { class: 'finish' },
@@ -191,9 +193,10 @@ export function lesson(unit, part, { hears = false } = {}) {
       sounds.length > 0 && h('section', { 'aria-labelledby': 'sounds' },
         h('h2', { id: 'sounds' }, 'Your sounds to practise'),
         h('ul', { class: 'sounds-left' }, sounds.map(({ advice, example }) => h('li', {}, listenSmall(unit, example), h('p', {}, explain(advice)))))),
-      missed.size > 0 && h('section', { 'aria-labelledby': 'missed' },
+      missed.length + letters.length > 0 && h('section', { 'aria-labelledby': 'missed' },
         h('h2', { id: 'missed' }, 'Worth another look'),
-        h('ul', { class: 'phrases' }, [...missed].map((phrase) => h('li', {}, listenSmall(unit, phrase), french(unit.phrases[phrase].fr), h('span', { class: 'meaning' }, unit.phrases[phrase].en))))),
+        missed.length > 0 && h('ul', { class: 'phrases' }, missed.map((phrase) => h('li', {}, listenSmall(unit, phrase), french(unit.phrases[phrase].fr), h('span', { class: 'meaning' }, unit.phrases[phrase].en)))),
+        letters.length > 0 && h('ul', { class: 'letter-lines' }, letters.map((key) => letterLine(unit.letters, key)))),
       !canSave() && h('p', { class: 'warning' }, 'Your browser is not keeping your progress. This is normal in a private window.'),
       h('div', { class: 'finish-next' },
         next.part === part ? h('button', { type: 'button', class: 'button', onclick: restart }, 'Practise again') : h('a', { class: 'button', href: next.address }, `${next.name}: ${next.part === 'check' ? '12 mixed questions' : next.title}`),
@@ -203,7 +206,7 @@ export function lesson(unit, part, { hears = false } = {}) {
   }
 
   function restart() {
-    session = begin(about.id, stepsOf(unit, part, progress().log));
+    session = begin(about.id, stepsOf(unit, part, progress()));
     save({ session });
     page.replaceChildren(...all);
     show();

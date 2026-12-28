@@ -15,35 +15,38 @@ test('the next part is what is in progress, then what is not done, then practice
   assert.equal(next(), '1');
   assert.equal(next(done('1')), '2');
   assert.equal(next(done('1'), { id: `${unit.id}/3` }), '3', 'a lesson in progress comes first');
-  assert.equal(next(done('1', '2', '3')), 'aloud');
-  assert.equal(next(done('1', '2', '3', 'aloud')), 'watch');
-  assert.equal(next(done('1', '2', '3', 'aloud', 'watch')), 'check');
-  assert.equal(next(done('1', '2', '3', 'aloud', 'watch', 'check')), 'check', 'when all is done, practise');
-  assert.equal(next(done('1', '2', '3', 'check')), 'check', 'who goes past reading aloud and the video is not sent back to them');
+  assert.equal(next(done('1', '2', '3')), 'phonics');
+  assert.equal(next(done('1', '2', '3', 'phonics')), 'aloud');
+  assert.equal(next(done('1', '2', '3', 'phonics', 'aloud')), 'watch');
+  assert.equal(next(done('1', '2', '3', 'phonics', 'aloud', 'watch')), 'check');
+  assert.equal(next(done('1', '2', '3', 'phonics', 'aloud', 'watch', 'check')), 'check', 'when all is done, practise');
+  assert.equal(next(done('1', '2', '3', 'phonics', 'check')), 'check', 'who goes past reading aloud and the video is not sent back to them');
+  assert.equal(next(done('1', '2', '3', 'aloud', 'watch', 'check')), 'phonics', 'who finished the unit before it had phonics is told about it');
   assert.equal(next(done('1', '3', 'check')), '2', 'but a lesson that was passed over is still suggested');
   assert.equal(next(done('1'), { id: '02-other/1' }), '2', 'a session of another unit does not count');
 });
 
 test('a unit without a video and reading aloud goes from its lessons to the check', () => {
   const { watch, aloud, ...without } = unit;
-  assert.deepEqual(parts(without, state()).map((item) => item.part), ['1', '2', '3', 'check']);
-  assert.equal(nextPart(parts(without, state(done('1', '2', '3')))).part, 'check');
+  assert.deepEqual(parts(without, state()).map((item) => item.part), ['1', '2', '3', 'phonics', 'check']);
+  assert.equal(nextPart(parts(without, state(done('1', '2', '3', 'phonics')))).part, 'check');
 });
 
 test('a saved session is continued, if it belongs to this part', () => {
-  for (const part of ['1', 'watch', 'aloud', 'check']) {
-    const session = JSON.parse(JSON.stringify(begin(`${unit.id}/${part}`, stepsOf(unit, part, []))));
+  for (const part of ['1', 'phonics', 'watch', 'aloud', 'check']) {
+    const session = JSON.parse(JSON.stringify(begin(`${unit.id}/${part}`, stepsOf(unit, part, state()))));
     if (part === 'aloud') session.faults = ['y'];
     assert.equal(resume(session, unit, part), session, part);
     assert.equal(resume(session, unit, '2'), null);
     assert.equal(resume(null, unit, part), null);
   }
-  const check = begin(`${unit.id}/check`, [{ do: 'write', phrase: 'removed' }]);
-  assert.equal(resume(check, unit, 'check'), null, 'a question about a phrase that is gone');
+  const gone = [['check', { do: 'write', phrase: 'removed' }], ['check', { do: 'mean', phrase: 'salut', options: ['salut', 'removed'] }], ['check', { do: 'boxes', phrase: 'salut', extra: ['removed'] }],
+    ['phonics', { do: 'says', phrase: 'salut', key: 'removed', options: ['a'] }], ['phonics', { do: 'missing', phrase: 'salut', key: 'a', options: ['a', 'removed'] }]];
+  for (const [part, step] of gone) assert.equal(resume(begin(`${unit.id}/${part}`, [step]), unit, part), null, `a question about something that is gone: ${JSON.stringify(step)}`);
 });
 
 test('a lesson that has changed since then goes on at the same place, with its new steps first', () => {
-  const steps = stepsOf(unit, '1', []);
+  const steps = stepsOf(unit, '1', state());
   const isNew = (step) => ['sounds', 'boxes'].includes(step.do); // as when phonics came
   let session = begin(`${unit.id}/1`, steps.filter((step) => !isNew(step)));
   const wrong = ['hear', 'match'];

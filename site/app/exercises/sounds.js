@@ -91,8 +91,10 @@ export function fill({ phrase, extra }, lesson) {
       });
       pool.remove();
       const right = !gaveUp && !wrong.length;
+      const missed = gaveUp ? all : wrong.map(([, box]) => box);
+      const letters = all.filter((box) => table[box.key]?.mix).map(({ key }) => [`letters/${key}`, Number(!missed.some((box) => box.key === key))]); // for the quiz
       return {
-        verdict: right ? 'right' : 'wrong', answer: phrase, results: { [phrase]: Number(right) },
+        verdict: right ? 'right' : 'wrong', answer: phrase, results: { [phrase]: Number(right), ...Object.fromEntries(letters) },
         notes: gaveUp ? [] : [...new Set(wrong.map(([tile, box]) => whyNot(table, tile, box)))].slice(0, 3),
       };
     },

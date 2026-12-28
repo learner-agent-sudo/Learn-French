@@ -25,7 +25,8 @@ for (const [part, name] of [[1, 'Lesson 1'], [2, 'Lesson 2'], [3, 'Lesson 3'], [
     expect(Object.keys(lessons)).toEqual([`${unit.id}/${part}`]);
     expect(session).toBeNull();
     expect(log.length).toBeGreaterThan(part === 'watch' ? 3 : 10);
-    expect(log.every((entry) => entry[3] === 1 && unit.phrases[entry[1].split('/')[1]])).toBe(true);
+    const known = ([where, name]) => (where === 'letters' ? unit.letters : unit.phrases)[name];
+    expect(log.every(([, name, , result]) => result === 1 && known(name.split('/')))).toBe(true);
   });
 
   test(`${name}: every wrong answer is explained and comes back`, async ({ page }) => {
@@ -53,8 +54,46 @@ for (const [part, name] of [[1, 'Lesson 1'], [2, 'Lesson 2'], [3, 'Lesson 3'], [
   });
 }
 
+test('the phonics quiz: every right answer is accepted', async ({ page }) => {
+  await prepare(page, { lessons: Object.fromEntries([1, 2, 3].map((part) => [`${unit.id}/${part}`, 1])) });
+  await page.goto('./');
+  await expect(page.getByText('Phonics quiz, 3 minutes')).toBeVisible();
+  await page.getByRole('link', { name: 'Start', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Check' })).toBeVisible();
+  const { session } = await saved(page);
+  expect(session.steps).toHaveLength(10);
+  for (const step of session.steps) {
+    await answer(page, step);
+    await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', 'right');
+    await goOn(page);
+  }
+  await expect(page.getByRole('heading', { level: 1, name: 'Phonics quiz is done' })).toBeFocused();
+  await expect(page.getByText('10 of 10 exercises right first time.')).toBeVisible();
+  const { log } = await saved(page);
+  expect(log.map(([, name, , result]) => [name, result])).toEqual(session.steps.map((step) => [`letters/${step.key}`, 1]));
+  await expect(page.getByRole('link', { name: 'Read aloud: Say it, and hear how you did' })).toBeVisible();
+});
+
+test('the phonics quiz: every wrong answer is explained and comes back, and the last screen lists the letters', async ({ page }) => {
+  await prepare(page, { lessons: { [`${unit.id}/1`]: 1 } });
+  await openLesson(page, 'phonics');
+  const { session } = await saved(page);
+  for (const [index, step] of [...session.steps, ...session.steps].entries()) {
+    const again = index >= session.steps.length;
+    expect(await currentStep(page)).toEqual(step);
+    await answer(page, step, again);
+    await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', again ? 'right' : 'wrong');
+    if (!again) await expect(page.locator('.notes li'), JSON.stringify(step)).toHaveCount(1);
+    await goOn(page);
+  }
+  await expect(page.getByText('0 of 10 exercises right first time.')).toBeVisible();
+  const lines = page.getByRole('region', { name: 'Worth another look' }).getByRole('listitem');
+  await expect(lines).toHaveCount(new Set(session.steps.map((step) => step.key)).size);
+  await expect(lines.first().getByRole('button', { name: /^Listen to “/ })).toBeVisible();
+});
+
 test('the unit check asks 12 mixed questions, and new ones the next time', async ({ page }) => {
-  await prepare(page, { lessons: Object.fromEntries([1, 2, 3, 'aloud', 'watch'].map((part) => [`${unit.id}/${part}`, 1])) });
+  await prepare(page, { lessons: Object.fromEntries([1, 2, 3, 'phonics', 'aloud', 'watch'].map((part) => [`${unit.id}/${part}`, 1])) });
   await page.goto('./');
   await expect(page.getByText('Unit check, 4 minutes')).toBeVisible();
   await page.getByRole('link', { name: 'Start', exact: true }).click();
@@ -78,7 +117,7 @@ test('the unit check asks 12 mixed questions, and new ones the next time', async
 });
 
 test('the whole unit can be done by following what the app suggests, from the first tap to the last', async ({ page }) => {
-  test.slow(); // three lessons, reading aloud, the video and the check in one go
+  test.slow(); // three lessons, phonics, reading aloud, the video and the check in one go
   await page.goto('./');
   await page.getByRole('link', { name: 'Start', exact: true }).click();
   const done = [];
@@ -104,7 +143,7 @@ test('the whole unit can be done by following what the app suggests, from the fi
     if (await next.count() === 0) break;
     await next.click();
   }
-  expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Read aloud is done', 'Listening is done', 'Unit check is done']);
+  expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Phonics quiz is done', 'Read aloud is done', 'Listening is done', 'Unit check is done']);
   await expect(page.getByRole('button', { name: 'Practise again' })).toBeVisible();
   await page.goto('./');
   await expect(page.getByRole('region', { name: 'Bonjour !' })).toContainText('Unit check, 4 minutes');

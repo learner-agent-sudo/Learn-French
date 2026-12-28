@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { beforeEach, test } from 'node:test';
 import { phrasesIn, typeset } from '../../site/app/french.js';
-import { strength, unitCheck } from '../../site/app/practice.js';
+import { boxesOf } from '../../site/app/letters.js';
+import { phonicsQuiz, strength, unitCheck } from '../../site/app/practice.js';
 import { advance, begin, carry, current, isReturning, passed, score } from '../../site/app/session.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
@@ -95,10 +96,15 @@ test('the unit check is mixed, valid and different each time', () => {
     const phrases = steps.map((step) => step.phrase ?? step.answer);
     assert.equal(new Set(phrases).size, 12, 'no phrase twice');
     const kinds = Object.groupBy(steps, (step) => step.do);
-    assert.equal(Object.keys(kinds).length, 5, 'every kind of exercise');
+    assert.equal(Object.keys(kinds).length, 6, 'every kind of exercise');
     for (const kind of Object.values(kinds)) assert.ok(kind.length <= 4, 'spread evenly');
     for (const step of steps) {
       if (step.do === 'write') dictated.add(step.phrase);
+      if (step.do === 'boxes') {
+        const inside = boxesOf(unit, step.phrase).flat().map((box) => box.letters);
+        assert.equal(new Set(step.extra.map((key) => unit.letters[key].write)).size, 2, `two more letters for ${step.phrase}`);
+        assert.ok(!step.extra.some((key) => inside.includes(unit.letters[key].write)), `${step.extra} do not belong in ${step.phrase}`);
+      }
       if (!step.options) continue;
       const answer = step.answer ?? step.phrase;
       assert.equal(new Set(step.options).size, 3);
@@ -120,6 +126,42 @@ test('the unit check puts the weakest phrases first', () => {
   for (let seed = 1; seed <= 50; seed++) {
     const phrases = unitCheck(unit, log, dice(seed)).map((step) => step.phrase ?? step.answer);
     for (const weak of ['et-vous', 'pardon', 'salut']) assert.ok(phrases.includes(weak), weak);
+  }
+});
+
+const finished = (...parts) => Object.fromEntries(parts.map((part) => [`${unit.id}/${part}`, 1]));
+const taught = (lesson) => unit.lessons[lesson - 1].steps.filter((step) => step.do === 'sounds').flatMap((step) => step.new);
+
+test('the phonics quiz asks what the finished lessons have taught, in both directions', () => {
+  for (const [lessons, keys] of [[{}, taught(1)], [finished(1), taught(1)], [finished(1, 2), [...taught(1), ...taught(2)]], [finished(1, 2, 3, 'check'), [1, 2, 3].flatMap(taught)]]) {
+    const asked = new Set();
+    for (let seed = 1; seed <= 200; seed++) {
+      const quiz = phonicsQuiz(unit, { log: [], lessons }, dice(seed));
+      assert.equal(quiz.length, 10);
+      assert.equal(new Set(quiz.map((step) => `${step.do} ${step.key}`)).size, 10, 'nothing is asked twice');
+      assert.equal(quiz.filter((step) => step.do === 'missing').length, 5);
+      for (const { do: kind, phrase, key, options } of quiz) {
+        asked.add(key);
+        const { letters } = unit;
+        assert.ok(boxesOf(unit, phrase).flat().some((box) => box.key === key), `${phrase} has ${key}`);
+        assert.equal(options.length, 3, `${kind} ${key}`);
+        assert.ok(options.includes(key));
+        const looks = options.map((option) => (kind === 'missing' ? letters[option].write : option === 'english' ? 'english' : letters[option].ipa));
+        assert.equal(new Set(looks).size, 3, `${kind} ${key}: ${options} are three different answers`);
+      }
+    }
+    assert.deepEqual([...asked].sort(), [...keys].sort());
+  }
+});
+
+test('the phonics quiz puts the weakest letters first, and only shows words that the learner has met', () => {
+  const lessons = finished(1, 2, 3);
+  const all = [1, 2, 3].flatMap(taught);
+  const log = all.filter((key) => !['u', 'c-tail'].includes(key)).map((key) => [0, `letters/${key}`, 'says', 1]).concat([[1, 'letters/on', 'boxes', 0]]);
+  for (let seed = 1; seed <= 50; seed++) {
+    const keys = phonicsQuiz(unit, { log, lessons }, dice(seed)).map((step) => step.key);
+    for (const weak of ['u', 'c-tail', 'on']) assert.ok(keys.includes(weak), weak);
+    for (const { phrase } of phonicsQuiz(unit, { log: [], lessons: finished(1) }, dice(seed))) assert.ok(['bonjour', 'salut', 'au-revoir', 'bonsoir', 'madame'].includes(phrase), phrase);
   }
 });
 

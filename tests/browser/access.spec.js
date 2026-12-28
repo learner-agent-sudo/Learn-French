@@ -10,6 +10,7 @@ const SCREENS = [
   [1, 'meet'], [1, 'hear'], [1, 'choose'], [1, 'match'], [1, 'sounds'], [1, 'boxes'], [1, 'rule'], [1, 'silent'], [1, 'build'], [1, 'write'], [1, 'talk'],
   [1, 'boxes', 'salut'], [2, 'sounds', 'sil-vous-plait'], [2, 'write', 'sil-vous-plait'],
   [2, 'gap'], [2, 'sort'], [3, 'mean'], [3, 'meet', 'comment-allez-vous'], [3, 'silent', 'comment-allez-vous'], [3, 'talk'],
+  ['phonics', 'missing'], ['phonics', 'says'], ['phonics', 'missing', 'sil-vous-plait'], ['phonics', 'says', 'comment-allez-vous'],
   ['watch', 'watch'], ['watch', 'choose'], ['watch', 'sort'], ['watch', 'grasp'],
 ];
 
@@ -89,7 +90,7 @@ test.describe('with the keyboard alone', () => {
 
   async function answerByKeyboard(page, step) {
     const group = page.getByRole('radiogroup');
-    if (['hear', 'mean', 'choose', 'gap', 'grasp'].includes(step.do)) await choose(page, group, step.answer ?? step.hide ?? step.phrase);
+    if (['hear', 'mean', 'choose', 'gap', 'grasp', 'missing', 'says'].includes(step.do)) await choose(page, group, step.key ?? step.answer ?? step.hide ?? step.phrase);
     else if (step.do === 'write') return page.keyboard.type(unit.phrases[step.phrase].fr.replace(/[[\]]/g, '')).then(() => page.keyboard.press('Enter'));
     else if (step.do === 'sort') for (const [index, id] of (await page.locator('.sort-row input').evaluateAll((all) => [...new Set(all.map((input) => input.name.slice(5)))])).entries()) await choose(page, page.locator('.sort-boxes').nth(index), step.items[id]);
     else if (step.do === 'match') {
@@ -126,7 +127,7 @@ test.describe('with the keyboard alone', () => {
     return press(page, 'Check');
   }
 
-  for (const [part, name] of [[1, 'Lesson 1'], [2, 'Lesson 2'], [3, 'Lesson 3'], ['watch', 'Listening']]) {
+  for (const [part, name] of [[1, 'Lesson 1'], [2, 'Lesson 2'], [3, 'Lesson 3'], ['phonics', 'Phonics quiz'], ['watch', 'Listening']]) {
     test(`${name} can be done, and the focus is never lost`, async ({ page }) => {
       await prepare(page, { quiet: false });
       await page.goto('./#/unit/01-bonjour');

@@ -1,8 +1,9 @@
 // Makes mixed exercises from the phrases of a unit, weakest phrases first.
 import { segments } from './french.js';
-import { isTaught } from './letters.js';
+import { boxesOf, isTaught, phrasesWith } from './letters.js';
 
 const LENGTH = 12;
+const SOUNDS = 10; // questions in the phonics quiz
 const RECENT = 5; // answers that count when judging how well a phrase is known
 
 export function shuffle(list, random = Math.random) {
@@ -42,6 +43,13 @@ const makers = {
     return { do: 'hear', phrase: id, options: shuffle([id, near[0], others[0]], random) };
   },
   write: (unit, id) => (isTaught(unit, id) ? { do: 'write', phrase: id } : null),
+  boxes: (unit, id, random) => {
+    if (!isTaught(unit, id)) return null;
+    const inside = boxesOf(unit, id).flat();
+    const others = new Set(inside.flatMap(({ key }) => unit.letters[key]?.mix ?? []));
+    const extra = shuffle([...others], random).filter((key) => !inside.some((box) => box.letters === unit.letters[key].write)).slice(0, 2);
+    return { do: 'boxes', phrase: id, extra };
+  },
   silent: (unit, id) => (segments(unit.phrases[id].fr).some((piece) => piece.silent) ? { do: 'silent', phrase: id } : null),
 };
 
@@ -64,5 +72,29 @@ export function unitCheck(unit, log, random = Math.random) {
       return step;
     }
     throw new Error(`No exercise can be made for ${id}`);
+  });
+}
+
+/**
+ * The phonics quiz: which letters are missing, and how do letters sound? It asks what the finished lessons have taught, weakest first.
+ * Before the first lesson is finished, it asks what that one teaches.
+ */
+export function phonicsQuiz(unit, { log, lessons }, random = Math.random) {
+  const { letters: table } = unit;
+  const done = unit.lessons.filter((_, index) => lessons[`${unit.id}/${index + 1}`]);
+  const steps = (done.length ? done : unit.lessons.slice(0, 1)).flatMap((lesson) => lesson.steps);
+  const met = new Set(steps.filter((step) => ['meet', 'sounds'].includes(step.do)).map((step) => step.phrase));
+  const makes = {
+    missing: (key) => shuffle(table[key].mix, random).filter((other) => table[other].write !== table[key].write).slice(0, 2),
+    says: (key) => [table[key].english && 'english', ...shuffle(table[key].mix, random).filter((other) => table[other].ipa !== table[key].ipa)].filter(Boolean).slice(0, 2),
+  };
+  const kinds = shuffle(Object.keys(makes), random);
+  const weakest = shuffle(steps.filter((step) => step.do === 'sounds').flatMap((step) => step.new), random)
+    .sort((a, b) => strength(log, `letters/${a}`) - strength(log, `letters/${b}`));
+  const first = weakest.slice(0, SOUNDS).map((key, index) => [key, kinds[index % 2]]);
+  const second = first.slice(0, SOUNDS - first.length).map(([key, kind]) => [key, kinds.find((other) => other !== kind)]); // few letters: ask the weakest both ways
+  return [...shuffle(first, random), ...shuffle(second, random)].map(([key, kind]) => {
+    const [phrase] = shuffle(phrasesWith(unit, key).filter((id) => met.has(id)), random);
+    return { do: kind, phrase, key, options: shuffle([key, ...makes[kind](key)], random) };
   });
 }

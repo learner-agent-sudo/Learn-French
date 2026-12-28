@@ -177,7 +177,7 @@ test.describe('with the listener', () => {
 
 test.describe('without the listener', () => {
   test('learners compare their voice with the app’s by ear, and nothing is marked', async ({ page }) => {
-    await start(page, 'oui', { listener: false, lessons: Object.fromEntries([1, 2, 3].map((part) => [`${unit.id}/${part}`, 1])) });
+    await start(page, 'oui', { listener: false, lessons: Object.fromEntries([1, 2, 3, 'phonics'].map((part) => [`${unit.id}/${part}`, 1])) });
     await expect(page.getByRole('heading', { level: 1, name: 'Read this aloud.' })).toBeFocused();
     await read(page, 'oui');
     await expect(page.locator('.notes')).toHaveText('Now compare: tap “Listen”, then “You”.', { timeout: 15_000 });
