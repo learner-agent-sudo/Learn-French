@@ -23,12 +23,15 @@ export function mark(element, right, words) {
 
 /**
  * Options with one right answer, as native radio buttons.
- * show: what an option looks like: 'french' or 'meaning' for a phrase, or 'text' if the option is an English answer itself.
+ * show: what an option looks like: 'french' or 'meaning' for a phrase, 'text' if the option is an English answer itself, or a function that says it in English.
  * speak: an option is said aloud when it is picked.
+ * voice(option): a speaker for it, which is only shown after the answer. French has one anyway.
  */
-export function choices(lesson, ids, { show = 'french', speak = false, labelledby = 'question' } = {}) {
+export function choices(lesson, ids, { show = 'french', speak = false, labelledby = 'question', voice } = {}) {
   const { unit } = lesson;
+  const speaker = voice ?? (show === 'french' ? (id) => listenSmall(unit, id) : () => '');
   const looks = { french: (id) => french(entry(unit, id).fr), meaning: (id) => h('span', {}, entry(unit, id).en), text: (text) => h('span', {}, text) };
+  const look = looks[show] ?? ((id) => h('span', {}, show(id)));
   let picked = null;
   const rows = shuffle(ids).map((id) => {
     const input = h('input', { type: 'radio', name: 'answer', value: id, onchange: () => {
@@ -36,7 +39,7 @@ export function choices(lesson, ids, { show = 'french', speak = false, labelledb
       if (speak && !lesson.quiet) say(unit, id);
       lesson.ready(true);
     } });
-    return { id, input, row: h('div', { class: 'choice' }, h('label', {}, input, looks[show](id))) };
+    return { id, input, row: h('div', { class: 'choice' }, h('label', {}, input, look(id))) };
   });
   return {
     element: h('div', { class: 'choices', role: 'radiogroup', 'aria-labelledby': labelledby }, rows.map(({ row }) => row)),
@@ -47,7 +50,7 @@ export function choices(lesson, ids, { show = 'french', speak = false, labelledb
         input.disabled = true;
         if (id === answer) mark(row, true, 'Right answer');
         else if (id === picked) mark(row, false, 'Your answer');
-        if (show === 'french') row.append(listenSmall(unit, id));
+        row.append(speaker(id));
       }
     },
   };

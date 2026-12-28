@@ -1,23 +1,23 @@
 {
-  "on": { "write": "on", "ipa": "ɔ̃", "like": "“oh” through your nose", "more": "The n itself is not said." },
-  "j": { "write": "j", "ipa": "ʒ", "like": "the “s” of “measure”" },
-  "ou": { "write": "ou", "ipa": "u", "like": "“oo”, as in “soup”" },
-  "r": { "write": "r", "ipa": "ʁ", "like": "an r from the back of your mouth", "more": "The tip of your tongue stays down." },
+  "on": { "write": "on", "ipa": "ɔ̃", "like": "“oh” through your nose", "more": "The n itself is not said.", "english": "the “on” of “bond”", "mix": ["o", "en", "ou"] },
+  "j": { "write": "j", "ipa": "ʒ", "like": "the “s” of “measure”", "english": "the “j” of “jam”", "mix": ["s", "d"] },
+  "ou": { "write": "ou", "ipa": "u", "like": "“oo”, as in “soup”", "english": "the “ou” of “house”", "mix": ["u", "o", "oi"] },
+  "r": { "write": "r", "ipa": "ʁ", "like": "an r from the back of your mouth", "more": "The tip of your tongue stays down.", "english": "the “r” of “red”", "mix": ["l", "d"] },
 
-  "a": { "write": "a", "ipa": "a", "like": "“ah”" },
-  "u": { "write": "u", "ipa": "y", "like": "“ee” with round lips", "more": "English does not have this sound. It is not “oo”: that is *ou*." },
+  "a": { "write": "a", "ipa": "a", "like": "“ah”", "english": "the “a” of “cake”", "mix": ["o", "i", "e-bed"] },
+  "u": { "write": "u", "ipa": "y", "like": "“ee” with round lips", "more": "English does not have this sound. It is not “oo”: that is *ou*.", "english": "the “u” of “cup”", "mix": ["ou", "i", "o"] },
 
-  "oi": { "write": "oi", "ipa": "wa", "like": "“wa”", "more": "Say it in one go, not “o” and then “i”." },
+  "oi": { "write": "oi", "ipa": "wa", "like": "“wa”", "more": "Say it in one go, not “o” and then “i”.", "english": "the “oi” of “coin”", "mix": ["ou", "on", "i"] },
 
-  "e-bed": { "write": "e", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”" },
-  "c-soft": { "write": "c", "ipa": "s", "say": "s", "like": "“s”", "more": "That is how a c sounds before e, i and y." },
-  "i": { "write": "i", "ipa": "i", "like": "“ee”, as in “see”" },
+  "e-bed": { "write": "e", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "mix": ["i", "ai", "e-short", "e-ay"] },
+  "c-soft": { "write": "c", "ipa": "s", "say": "s", "like": "“s”", "more": "That is how a c sounds before e, i and y.", "mix": ["s", "c-tail", "c-hard", "j"] },
+  "i": { "write": "i", "ipa": "i", "like": "“ee”, as in “see”", "english": "the “i” of “time”", "mix": ["u", "oi", "e-bed"] },
 
-  "ai": { "write": "aî", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "more": "The same sound as the e of *merci*, written another way." },
-  "e-short": { "write": "e", "ipa": "ə", "say": "uh", "like": "a very short “uh”" },
-  "c-tail": { "write": "ç", "ipa": "s", "say": "s", "like": "“s”", "more": "Before a, o or u, a plain c is “k”. The tail makes it “s”." },
-  "e-ay": { "write": "e", "ipa": "e", "say": "ay", "like": "a short “ay”", "more": "In *e[t]* and *alle[z]*, the letter after it is silent." },
-  "ien": { "write": "ien", "ipa": "jɛ̃", "like": "“yeh” through your nose", "more": "The n itself is not said." },
+  "ai": { "write": "aî", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "more": "The same sound as the e of *merci*, written another way.", "english": "the “ai” of “rain”", "mix": ["e-bed", "a", "i"] },
+  "e-short": { "write": "e", "ipa": "ə", "say": "uh", "like": "a very short “uh”", "mix": ["u", "a", "e-bed", "e-ay"] },
+  "c-tail": { "write": "ç", "ipa": "s", "say": "s", "like": "“s”", "more": "Before a, o or u, a plain c is “k”. The tail makes it “s”.", "mix": ["c-hard", "s", "j"] },
+  "e-ay": { "write": "e", "ipa": "e", "say": "ay", "like": "a short “ay”", "more": "In *e[t]* and *alle[z]*, the letter after it is silent.", "mix": ["a", "i", "e-bed", "e-short"] },
+  "ien": { "write": "ien", "ipa": "jɛ̃", "like": "“yeh” through your nose", "more": "The n itself is not said.", "english": "the “ien” of “alien”", "mix": ["en", "on", "i"] },
 
   "au": { "write": "au", "ipa": "o", "say": "oh", "like": "“oh”" },
   "oui": { "write": "oui", "ipa": "wi", "like": "the English word “we”" },

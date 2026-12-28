@@ -1,9 +1,10 @@
-// Exercises with one right option: hear it, know what it means, choose what fits, understand a video, fill the gap.
+// Exercises with one right option: hear it, know what it means, choose what fits, understand a video, fill the gap, know letters and their sound.
 import { h } from '../dom.js';
 import { entry, phrasesIn, typeset } from '../french.js';
+import { aroundLetters, recordingOf, soundLike, whyNot, whyNotLike } from '../letters.js';
 import { shuffle } from '../practice.js';
-import { listen } from '../sound.js';
-import { explain, french } from '../write.js';
+import { listen, listenSound, saySound } from '../sound.js';
+import { explain, french, spelled } from '../write.js';
 import { cannotListen, choices, mark, question, scores } from './parts.js';
 
 export function hear({ phrase, options }, lesson) {
@@ -70,39 +71,92 @@ export function grasp({ ask, options, answer, because }, lesson) {
   };
 }
 
+/** French with a gap, and what could stand in it, as native radio buttons. look(option): an option in marked French. */
+function filling(lesson, before, after, options, look = (option) => option) {
+  let picked = null;
+  const hole = h('span', { class: 'gap' }, h('span', { class: 'unseen', lang: 'en' }, 'gap'), '\u00a0');
+  const rows = shuffle(options).map((option) => {
+    const input = h('input', { type: 'radio', name: 'answer', value: option, onchange: () => {
+      picked = option;
+      hole.replaceChildren(french(look(option)));
+      lesson.ready(true);
+    } });
+    return { option, input, row: h('div', { class: 'choice' }, h('label', {}, input, french(look(option)))) };
+  });
+  return {
+    text: h('p', { class: 'written', lang: 'fr' }, before && french(before), hole, after && french(after)),
+    options: (label) => h('div', { class: 'choices side-by-side', role: 'radiogroup', 'aria-label': label }, rows.map(({ row }) => row)),
+    picked: () => picked,
+    reveal(answer) {
+      for (const { option, input, row } of rows) {
+        input.disabled = true;
+        if (option === answer) mark(row, true, 'Right answer');
+        else if (option === picked) mark(row, false, 'Your answer');
+      }
+      hole.dataset.mark = picked === answer ? 'right' : 'wrong';
+    },
+  };
+}
+
 export function gap({ ask, line, hide, options, why }, lesson) {
   const { unit } = lesson;
   const { fr, en } = entry(unit, line);
   const [before, after] = typeset(fr).split(typeset(hide));
-  let picked = null;
-  const hole = h('span', { class: 'gap' }, h('span', { class: 'unseen', lang: 'en' }, 'gap'), '\u00a0');
-  const words = shuffle(options).map((word) => {
-    const input = h('input', { type: 'radio', name: 'answer', value: word, onchange: () => {
-      picked = word;
-      hole.replaceChildren(french(word));
-      lesson.ready(true);
-    } });
-    return { word, input, row: h('div', { class: 'choice' }, h('label', {}, input, french(word))) };
-  });
+  const words = filling(lesson, before, after, options);
   return {
     title: question(explain(ask)),
     body: [
       h('p', {}, 'Fill the gap.'),
-      h('p', { class: 'written', lang: 'fr' }, before && french(before), hole, after && french(after)),
+      words.text,
       h('p', { class: 'meaning' }, en.replace(/ \([^)]*\)$/, '')), // without "(to a friend)", which would give the answer away
-      h('div', { class: 'choices side-by-side', role: 'radiogroup', 'aria-label': 'Words for the gap' }, words.map(({ row }) => row)),
+      words.options('Words for the gap'),
     ],
     check() {
-      const right = picked === hide;
-      for (const { word, input, row } of words) {
-        input.disabled = true;
-        if (word === hide) mark(row, true, 'Right answer');
-        else if (word === picked) mark(row, false, 'Your answer');
-      }
-      hole.dataset.mark = right ? 'right' : 'wrong';
+      const right = words.picked() === hide;
+      words.reveal(hide);
       // only the phrases that contain the missing word were tested
       const tested = phrasesIn(unit, line).filter((id) => unit.phrases[id].fr.includes(hide));
-      return { verdict: right ? 'right' : 'wrong', answer: line, notes: right ? [] : [why[picked]], results: Object.fromEntries(tested.map((id) => [id, Number(right)])) };
+      return { verdict: right ? 'right' : 'wrong', answer: line, notes: right ? [] : [why[words.picked()]], results: Object.fromEntries(tested.map((id) => [id, Number(right)])) };
+    },
+  };
+}
+
+/** Which letters are missing in the word you hear? key and options: letters, by their names in the phonics table. */
+export function missing({ phrase, key, options }, lesson) {
+  const { unit, quiet } = lesson;
+  const table = unit.letters;
+  const sound = listen(unit, phrase);
+  const [before, , after] = aroundLetters(unit, phrase, key);
+  const letters = filling(lesson, before, after, options, (option) => table[option].write);
+  return {
+    title: question('What is missing?'), // one letter or more: the learner has to hear it
+    body: [sound.element, letters.text, h('p', { class: 'meaning' }, unit.phrases[phrase].en), letters.options('Letters for the gap')],
+    start: () => { if (!quiet) sound.play(); },
+    check() {
+      const picked = letters.picked();
+      const right = picked === key;
+      letters.reveal(key);
+      return { verdict: right ? 'right' : 'wrong', answer: phrase, results: { [`letters/${key}`]: Number(right) },
+        notes: right ? [] : [whyNot(table, { letters: table[picked].write, key: picked }, { letters: table[key].write, key })] };
+    },
+  };
+}
+
+/** How do these letters sound? options: letters that sound differently, or 'english', the way English reads them. */
+export function says({ phrase, key, options }, lesson) {
+  const { unit } = lesson;
+  const table = unit.letters;
+  const like = (option) => soundLike(table, key, option);
+  const list = choices(lesson, options, { show: like, voice: (option) => (option === 'english' ? '' : listenSound(recordingOf(table, option), `Listen to ${like(option)}`)) });
+  return {
+    title: question('How does ', french(table[key].write, 'b'), ' sound here?'),
+    body: [spelled(unit, phrase, key, 'p', { class: 'written' }), list.element],
+    check() {
+      const picked = list.picked();
+      const right = picked === key;
+      list.reveal(key);
+      if (!lesson.quiet) saySound(recordingOf(table, key));
+      return { verdict: right ? 'right' : 'wrong', answer: phrase, notes: right ? [] : [whyNotLike(table, key, picked)], results: { [`letters/${key}`]: Number(right) } };
     },
   };
 }

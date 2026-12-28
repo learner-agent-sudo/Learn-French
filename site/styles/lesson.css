@@ -181,6 +181,7 @@ button.in-box:disabled { cursor: default; }
 .letter-lines { display: grid; border-top: 1px solid var(--rule-strong); }
 .letter-lines li { display: grid; grid-template-columns: 2.75rem 2.2rem 1fr; align-items: center; gap: 0.25rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rule-strong); }
 .letter-lines li > b { font-size: 1.375rem; line-height: 1.2; }
+.these { text-decoration: underline 0.11em; text-underline-offset: 0.14em; } /* the letters in a word that the question is about */
 
 /* ---------- Reading aloud ---------- */
 

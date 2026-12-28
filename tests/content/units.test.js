@@ -128,6 +128,7 @@ for (const unit of units) {
           case 'sounds': {
             const inIt = boxesOf(unit, step.phrase).flat().map((box) => box.key);
             assert.ok(step.new.length && step.new.every((key) => inIt.includes(key)), `${step.new} are letters of ${step.phrase}`);
+            assert.ok(step.new.every((key) => letters[key].mix), `${step.new} have wrong answers for the quiz`);
             break;
           }
           case 'boxes': {

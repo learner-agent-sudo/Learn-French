@@ -102,6 +102,20 @@ export function isTaught(unit, id) {
   return boxesOf(unit, id)?.flat().every(({ key, silent }) => silent || !unit.letters[key].like || taught.has(key)) ?? false;
 }
 
+/** The phrases of a unit in which these letters have this sound. */
+export const phrasesWith = (unit, key) => Object.keys(unit.phrases).filter((id) => boxesOf(unit, id)?.flat().some((box) => box.key === key));
+
+/** A phrase in three pieces of marked French: before the letters, the letters themselves, and after them. "Salu[t] !" at u -> ["Sal", "u", "[t] !"] */
+export function aroundLetters(unit, id, key) {
+  const marked = typeset(unit.phrases[id].fr);
+  const all = boxesOf(unit, id).flat();
+  const at = all.findIndex((box) => box.key === key);
+  const before = all.slice(0, at).map((box) => box.letters).join('').length; // letters that come before
+  const places = [...marked].flatMap((sign, place) => (/[\p{L}’]/u.test(sign) ? [place] : [])); // where each letter stands in the marked text
+  const [start, end] = [places[before], places[before + all[at].letters.length - 1] + 1];
+  return [marked.slice(0, start), marked.slice(start, end), marked.slice(end)];
+}
+
 /** What a sound is like: "“oo”, as in “soup”". */
 export const clue = (table, key) => table[key].like ?? `“${table[key].write}”, almost as in English`;
 
@@ -125,4 +139,15 @@ export function whyNot(table, tile, box) {
     same ? `*${tile.letters}* has the right sound, but here it is written *${box.letters}*.` : `*${tile.letters}* sounds like ${clue(table, tile.key)}. ${heard}`,
     mixedUp && right.more,
   ].filter(Boolean).join(' ');
+}
+
+/** An answer to "How do these letters sound?": like other letters of the table, or, for 'english', as English reads them. */
+export const soundLike = (table, key, option) => (option === 'english' ? table[key].english : clue(table, option));
+
+/** Why letters do not have the sound that the learner chose. */
+export function whyNotLike(table, key, option) {
+  const { write, more = '' } = table[key];
+  const other = table[option]?.write;
+  const start = option === 'english' ? 'That is the English sound.' : other === write ? `The letter *${write}* can sound like that, but not here.` : `That is how *${other}* sounds.`;
+  return `${start} Here, *${write}* sounds like ${clue(table, key)}. ${more}`.trim();
 }

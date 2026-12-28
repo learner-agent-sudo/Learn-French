@@ -21,7 +21,7 @@ function recordingsOf(unit, step) {
   if (step.do === 'grasp') return [];
   const spoken = [step.phrase, step.line, step.answer, ...(step.examples ?? []), ...(step.lines ?? []).map((line) => line.says)].filter(Boolean);
   const boxes = ['sounds', 'boxes', 'write'].includes(step.do) ? boxesOf(unit, step.phrase)?.flat() ?? [] : [];
-  const keys = [...boxes.map((box) => box.key), ...(step.do === 'boxes' ? step.extra : [])].filter(Boolean);
+  const keys = [...boxes.map((box) => box.key), ...(step.do === 'boxes' ? step.extra : []), step.do === 'says' && step.key].filter(Boolean);
   return [...spoken.map((id) => recording(unit, id, step.do === 'sounds')), ...keys.map((key) => singleSound(recordingOf(unit.letters, key)))];
 }
 

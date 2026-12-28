@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import dictionary from 'dictionary-fr';
 import nspell from 'nspell';
 import { phrases as pieces, plain } from '../../site/app/french.js';
-import { join } from '../../site/app/letters.js';
+import { join, whyNot, whyNotLike } from '../../site/app/letters.js';
 
 const table = JSON.parse(readFileSync(new URL('../../site/units/letters.json', import.meta.url), 'utf8'));
 const entries = Object.entries(table);
@@ -26,5 +26,21 @@ test('clues are short, and their French is spelled correctly', () => {
     assert.ok(like.length <= 40, `${key}: ${like}`);
     assert.ok(plain(more).length <= 100, `${key}: ${more}`);
     for (const { french } of pieces(more)) assert.ok(!french || groups.has(french) || spelling.correct(plain(french)), `${key}: ${french}`);
+  }
+});
+
+test('letters that are asked in the quiz have enough wrong answers, and each one is explained briefly', () => {
+  const clear = (text, about) => assert.ok(!/undefined|\s{2}/.test(text) && plain(text).length <= 170, `${about}: ${text}`);
+  const asked = entries.filter(([, { mix }]) => mix);
+  assert.ok(asked.length >= 15);
+  for (const [key, { write, ipa, mix, english }] of asked) {
+    assert.ok(mix.every((other) => table[other] && other !== key), `${key}: ${mix}`);
+    assert.ok(new Set(mix.map((other) => table[other].write).filter((other) => other !== write)).size >= 2, `${key}: other letters`);
+    assert.ok(new Set([english, ...mix.map((other) => table[other].ipa)].filter((other) => other && other !== ipa)).size >= 2, `${key}: other sounds`);
+    if (english) assert.match(english, new RegExp(`^the “${write.normalize('NFD').replace(/\p{M}/gu, '')}” of “[a-z]*${write.normalize('NFD').replace(/\p{M}/gu, '')}[a-z]*”$`, 'u'), key);
+    for (const other of [...mix, english && 'english'].filter(Boolean)) clear(whyNotLike(table, key, other), `${key} heard as ${other}`);
+  }
+  for (const [key, { write }] of entries) {
+    for (const [other, tile] of entries) if (tile.write !== write) clear(whyNot(table, { letters: tile.write, key: other }, { letters: write, key }), `${other} in the box of ${key}`);
   }
 });

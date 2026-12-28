@@ -137,10 +137,10 @@ beforeEach(() => {
 test('progress is still there after a restart', async () => {
   const first = await store();
   first.save({ lessons: { 'x/1': 123 } });
-  first.record('x', 'write', { a: 1, b: 0 }, 5);
+  first.record('x', 'boxes', { a: 1, 'letters/ou': 0 }, 5);
   const second = await store();
   assert.deepEqual(second.progress().lessons, { 'x/1': 123 });
-  assert.deepEqual(second.progress().log, [[5, 'x/a', 'write', 1], [5, 'x/b', 'write', 0]]);
+  assert.deepEqual(second.progress().log, [[5, 'x/a', 'boxes', 1], [5, 'letters/ou', 'boxes', 0]], 'letters are the same for all units');
 });
 
 test('progress that cannot be read is set aside, not lost', async () => {

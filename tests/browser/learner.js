@@ -1,14 +1,22 @@
 // A pretend learner. It answers every kind of exercise through the buttons and labels on the screen, as a person would.
 import { readFileSync } from 'node:fs';
 import { entry, plain, segments, typeset } from '../../site/app/french.js';
-import { boxesOf } from '../../site/app/letters.js';
+import { boxesOf, soundLike } from '../../site/app/letters.js';
 import { expect } from './watch.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
 export const unit = { ...read('01-bonjour'), letters: read('letters') };
 
-/** The steps of a lesson (1, 2, …), of reading aloud ('aloud') or of the listening part ('watch'). */
-export const stepsOf = (part) => (unit[part] ?? unit.lessons[part - 1]).steps;
+/** Questions such as those of the phonics quiz, which the app makes afresh each time. */
+const QUIZ = [
+  { do: 'missing', phrase: 'bonjour', key: 'on', options: ['o', 'on', 'en'] },
+  { do: 'says', phrase: 'bonjour', key: 'ou', options: ['english', 'u', 'ou'] },
+  { do: 'missing', phrase: 'sil-vous-plait', key: 'ai', options: ['e-bed', 'a', 'ai'] },
+  { do: 'says', phrase: 'comment-allez-vous', key: 'e-ay', options: ['e-ay', 'e-bed', 'e-short'] },
+];
+
+/** The steps of a lesson (1, 2, …), of the phonics quiz ('phonics'), of reading aloud ('aloud') or of the listening part ('watch'). */
+export const stepsOf = (part) => (part === 'phonics' ? QUIZ : (unit[part] ?? unit.lessons[part - 1]).steps);
 
 /** Opens a lesson by its address and waits until it is on the screen. */
 export async function openLesson(page, part) {
@@ -86,6 +94,12 @@ export async function answer(page, step, right = true) {
       return check(page);
     case 'gap':
       await pick(page, shown(right ? step.hide : other(step.options, step.hide)));
+      return check(page);
+    case 'missing':
+      await pick(page, unit.letters[right ? step.key : other(step.options, step.key)].write);
+      return check(page);
+    case 'says':
+      await pick(page, soundLike(unit.letters, step.key, right ? step.key : other(step.options, step.key)));
       return check(page);
     case 'match': {
       const tile = (list, name) => page.getByRole('list', { name: list }).getByRole('button', exactly(name));

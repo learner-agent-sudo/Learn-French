@@ -11,20 +11,20 @@
 //   next()     goes on with a conversation after a reply
 //   retry()    returns to the answer after a small slip
 //   as         the name under which the answers are logged, when it is not the step's own
-// check() returns { verdict: 'right' | 'nearly' | 'wrong' | 'again' | null, notes, results: { phrase: 0 | 0.5 | 1 }, answer, helped, retry, again, more, done }.
+// check() returns { verdict: 'right' | 'nearly' | 'wrong' | 'again' | null, notes, results: { phrase or 'letters/ou': 0 | 0.5 | 1 }, answer, helped, retry, again, more, done }.
 import { meaningOf } from '../practice.js';
 import { aloud } from './aloud.js';
 import { build } from './build.js';
 import { meet, rule, watch } from './cards.js';
 import { match } from './match.js';
-import { choose, gap, grasp, hear, mean } from './pick.js';
+import { choose, gap, grasp, hear, mean, missing, says } from './pick.js';
 import { silent } from './silent.js';
 import { sort } from './sort.js';
 import { fill, sounds } from './sounds.js';
 import { talk } from './talk.js';
 import { write } from './write.js';
 
-const KINDS = { meet, rule, sounds, watch, hear, mean, choose, gap, grasp, match, silent, boxes: fill, build, sort, write, talk, aloud };
+const KINDS = { meet, rule, sounds, watch, hear, mean, choose, gap, grasp, match, silent, boxes: fill, missing, says, build, sort, write, talk, aloud };
 
 /** Steps that become another task while sound is off: listening becomes reading, and dictation becomes translation. */
 export const changesWithSound = (step) => step.do === 'hear' || step.do === 'write';

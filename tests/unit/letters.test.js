@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { boxesOf, clue, elsewhere, join, recordingOf, soundsIn } from '../../site/app/letters.js';
+import { typeset } from '../../site/app/french.js';
+import { aroundLetters, boxesOf, clue, elsewhere, isTaught, join, phrasesWith, recordingOf, soundLike, soundsIn, whyNot, whyNotLike } from '../../site/app/letters.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
 const unit = { ...read('01-bonjour'), letters: read('letters') };
@@ -72,4 +73,45 @@ test('every sound has a clue and a recording, and two spellings of one sound sha
   assert.equal(elsewhere(table, 'e'), 'e-short');
   assert.equal(elsewhere(table, 'z'), undefined, 'not every letter is in the table');
   assert.equal(clue(table, 'c-soft'), clue(table, 'c-tail'));
+});
+
+test('a phrase can be taken apart at some letters, with its marks and signs', () => {
+  assert.deepEqual(aroundLetters(unit, 'salut', 'u'), ['Sal', 'u', '[t]\u00a0!']);
+  assert.deepEqual(aroundLetters(unit, 'sil-vous-plait', 'ai'), ['S’il vou[s] pl', 'aî', '[t].']);
+  assert.deepEqual(aroundLetters(unit, 'et-toi', 'e-ay'), ['', 'E', '[t] toi\u00a0?']);
+  assert.deepEqual(aroundLetters(unit, 'comment-allez-vous', 'e-ay'), ['Comment all', 'e', '[z]-vou[s]\u00a0?'], 'the e of allez, not that of comment');
+  for (const key of Object.keys(unit.letters)) {
+    for (const id of phrasesWith(unit, key)) {
+      const pieces = aroundLetters(unit, id, key);
+      assert.equal(pieces.join(''), typeset(unit.phrases[id].fr));
+      assert.equal(pieces[1].toLowerCase().replace(/(.)\1/, '$1').replace('’', ''), unit.letters[key].write, `${key} in ${id}`);
+    }
+  }
+});
+
+test('only a word whose letters were taught can be dictated', () => {
+  assert.ok(isTaught(unit, 'bonjour'));
+  assert.ok(isTaught(unit, 'pardon'), 'all its letters are taught by other words');
+  assert.ok(!isTaught(unit, 'au-revoir'), 'no card has taught au');
+  assert.ok(!isTaught(unit, 'monsieur'), 'it breaks the rules');
+  assert.ok(!isTaught({ ...unit, lessons: [] }, 'bonjour'));
+});
+
+test('a wrong letter is explained by its sound, and by the rule for the right one if they are easily mixed up', () => {
+  const { letters: table } = unit;
+  const box = (key) => ({ letters: table[key].write, key });
+  assert.equal(whyNot(table, box('u'), box('ou')), '*u* sounds like “ee” with round lips. Here you hear “oo”, as in “soup”: *ou*.');
+  assert.equal(whyNot(table, box('c-hard'), box('c-tail')), '*c* sounds like “k”. Here you hear “s”: *ç*. Before a, o or u, a plain c is “k”. The tail makes it “s”.');
+  assert.equal(whyNot(table, box('s'), box('c-soft')), '*s* has the right sound, but here it is written *c*. That is how a c sounds before e, i and y.');
+  assert.equal(whyNot(table, box('a'), { letters: 't', silent: true }), 'The dashed box is for a letter that nobody says. Here it is *t*.');
+  assert.equal(whyNot(table, { letters: 'z', key: undefined }, box('a')), 'Here you hear “ah”: *a*.');
+});
+
+test('a wrong sound is explained', () => {
+  const { letters: table } = unit;
+  assert.equal(soundLike(table, 'ou', 'u'), '“ee” with round lips');
+  assert.equal(soundLike(table, 'ou', 'english'), 'the “ou” of “house”');
+  assert.equal(whyNotLike(table, 'ou', 'english'), 'That is the English sound. Here, *ou* sounds like “oo”, as in “soup”.');
+  assert.equal(whyNotLike(table, 'ou', 'u'), 'That is how *u* sounds. Here, *ou* sounds like “oo”, as in “soup”.');
+  assert.equal(whyNotLike(table, 'c-soft', 'c-hard'), 'The letter *c* can sound like that, but not here. Here, *c* sounds like “s”. That is how a c sounds before e, i and y.');
 });

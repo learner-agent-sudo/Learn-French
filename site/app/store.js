@@ -5,7 +5,7 @@ const LONGEST_LOG = 3000;
 const empty = () => ({
   version: 1,
   lessons: {}, // "01-bonjour/1": when it was last finished
-  log: [], // every answer: [when, phrase, exercise, right (1), helped (0.5) or wrong (0)]
+  log: [], // every answer: [when, "01-bonjour/salut" or "letters/ou", exercise, right (1), helped (0.5) or wrong (0)]
   session: null, // the lesson in progress, so that it can be continued later
   quiet: false, // true while the learner cannot listen
 });
@@ -36,9 +36,9 @@ export function save(changes) {
   } catch { works = false; }
 }
 
-/** Remember how each phrase of an exercise went. */
+/** Remember how each phrase of an exercise went, and each "letters/ou": letters are the same for all units. */
 export function record(unit, exercise, results, now = Date.now()) {
-  const entries = Object.entries(results).map(([phrase, score]) => [now, `${unit}/${phrase}`, exercise, score]);
+  const entries = Object.entries(results).map(([name, score]) => [now, name.includes('/') ? name : `${unit}/${name}`, exercise, score]);
   save({ log: [...state.log, ...entries].slice(-LONGEST_LOG) });
 }
 

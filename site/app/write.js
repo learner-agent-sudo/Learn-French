@@ -1,6 +1,7 @@
 // Puts French on the page, with the silent letters in pencil.
 import { h } from './dom.js';
 import { phrases, plain, segments, typeset } from './french.js';
+import { aroundLetters } from './letters.js';
 
 /** French text. A screen reader hears the whole word; the pencil marking is only for the eye. */
 export function french(marked, tag = 'span', props = {}) {
@@ -14,3 +15,12 @@ export function french(marked, tag = 'span', props = {}) {
 
 /** An English explanation with its French examples. */
 export const explain = (text) => phrases(text).map((piece) => piece.text ?? french(piece.french, 'b'));
+
+/** A phrase in which some letters stand out, by their name in the phonics table: "B(on)jour !" */
+export function spelled(unit, phrase, key, tag = 'span', props = {}) {
+  const [before, letters, after] = aroundLetters(unit, phrase, key);
+  const pencil = (marked) => segments(marked).map((piece) => (piece.silent ? h('span', { class: 'silent' }, piece.text) : piece.text));
+  return h(tag, { lang: 'fr', ...props },
+    h('span', { class: 'unseen' }, plain(before + letters + after)),
+    h('span', { 'aria-hidden': 'true' }, pencil(before), h('b', { class: 'these' }, letters), pencil(after)));
+}
