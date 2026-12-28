@@ -67,7 +67,7 @@ export async function offer(unit, open) {
         h('ul', { class: 'points' },
           h('li', {}, h('b', {}, 'The listener.'), ` It hears which sounds you said. It is one download of ${size}\u00a0MB, kept on your phone, so use ${WIFI} if you can.`,
             navigator.connection?.type === 'cellular' && h('b', {}, ` You are not on ${WIFI} now.`)),
-          h('li', {}, h('b', {}, 'The microphone.'), ' When your browser asks, choose “Allow while visiting the site”. It is on only while you read.')),
+          h('li', {}, h('b', {}, 'The microphone.'), ' When your browser asks, choose “Allow while visiting the site”. If your phone asks too, allow it there as well. It is on only while you read.')),
         h('p', {}, 'Your voice stays on your phone. It is never saved or sent.'),
         h('p', { class: 'aside' }, 'It is guidance, not a verdict. In our tests it missed about one mistake in four, and marked about one good sound in a hundred as wrong.')),
       h('div', { class: 'lesson-foot' }, progress, status, h('div', { class: 'actions' }, without, main))));

@@ -16,7 +16,7 @@ const NOISY = 20; // with fewer decibels between voice and room, the marks are l
 const BUTTON = { ready: 'Read aloud', wait: 'One moment…', on: 'Speak now', speaking: 'I am listening…', judging: 'Checking…' };
 const PROBLEMS = {
   closed: 'The microphone is still off. Tap “Read aloud” again, and choose “Allow while visiting the site”.',
-  blocked: 'Your browser blocks the microphone for this app. In Chrome, tap the three dots at the top right, then Settings, Site settings, Microphone. Under “Blocked”, tap this site, then “Allow”.',
+  blocked: 'Your browser blocks the microphone for this app. In Chrome, tap the three dots at the top right, then Settings, Site settings, Microphone. Under “Blocked”, tap this site, then “Allow”. Is it not there? Then open your phone’s Settings, Apps, Chrome, Permissions, Microphone, and allow it.',
   missing: 'I cannot reach a microphone. If you opened this page inside another app, open it in Chrome instead.',
   busy: 'Another app is using the microphone. Close it, then try again.',
   dead: 'Your phone sends only silence. Swipe down twice from the top of the screen, and switch the microphone on.',
