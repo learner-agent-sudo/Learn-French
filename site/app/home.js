@@ -19,7 +19,7 @@ export async function home() {
     page: h('div', { class: 'home' },
       h('header', { class: 'home-top' },
         h('h1', {}, 'Learn French'),
-        h('p', {}, 'A free course for complete beginners, in lessons of about five minutes.')),
+        h('p', {}, 'A free course for complete beginners, in short lessons.')),
       h('section', { class: 'book', 'data-cover': open.number, 'aria-labelledby': 'open-book' },
         h('div', { class: 'book-label' },
           h('h2', { id: 'open-book', lang: 'fr' }, typeset(open.title)),
