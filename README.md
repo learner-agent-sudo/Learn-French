@@ -1,14 +1,15 @@
 # Learn French
 
-A free web app that teaches French to complete beginners: grammar, spelling and pronunciation, in lessons of about five minutes.
+A free web app that teaches French to complete beginners: grammar, spelling, listening and pronunciation, in lessons of about five minutes.
 
 **Open the app:** https://learner-agent-sudo.github.io/Learn-French/ (works once GitHub Pages is switched on, see below)
 
 ## What works today
 
 - **Unit 1, *Bonjour !*:** 17 phrases in three lessons, then a mixed check that asks the weakest phrases first
-- **Ten kinds of exercises:** listen, choose, pair, sort, build sentences, mark silent letters, and write with letter-by-letter corrections
+- **Eleven kinds of exercises:** listen, choose, pair, sort, build sentences, mark silent letters, and write with letter-by-letter corrections
 - **A normal and a slow recording** of every phrase
+- **A listening part with a YouTube video:** two neighbours meet in a lift, and you answer six questions about what they say. The video is only loaded when you ask for it.
 - **Progress** that stays in your browser, so a lesson can be left and continued
 
 Still to come: reviews timed so that you remember, a backup file, pronunciation correction, and units 2 to 10. The plan and the known limits are in [the approved specification](specs/0001-french-app.md).

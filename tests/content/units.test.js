@@ -32,11 +32,11 @@ test("the teacher's remarks are spelled correctly", () => {
 
 for (const unit of units) {
   const all = { ...unit.phrases, ...unit.lines };
-  const steps = unit.lessons.flatMap((lesson, number) => lesson.steps.map((step) => ({ ...step, lesson: number + 1 })));
+  const steps = [...unit.lessons.flatMap((lesson, number) => lesson.steps.map((step) => ({ ...step, lesson: number + 1 }))), ...(unit.watch?.steps ?? []).map((step) => ({ ...step, lesson: 'about the video' }))];
   const explanations = [
     ...Object.values(unit.phrases).flatMap(({ note, how, when }) => [note, how, when]),
     ...Object.values(unit.variants).map(({ note }) => note),
-    ...steps.flatMap((step) => [step.ask, step.title, step.scene, ...(step.text ?? []), ...Object.values(step.why ?? {}),
+    ...steps.flatMap((step) => [step.ask, step.title, step.scene, step.because, ...(step.text ?? []), ...Object.values(step.why ?? {}),
       ...(step.lines ?? []).flatMap((line) => [line.then, ...Object.values(line.why ?? {})])]),
   ].filter(Boolean);
 
@@ -87,6 +87,11 @@ for (const unit of units) {
           case 'match': step.phrases.forEach(known); assert.equal(new Set(step.phrases.map((id) => all[id].en)).size, step.phrases.length); break;
           case 'rule': step.examples.forEach(known); assert.ok(step.title && step.text.length); break;
           case 'choose': assert.ok(step.ask); chosen(step.options, step.answer, step.why); break;
+          case 'watch': assert.ok(unit.watch.steps.length && step.title && step.text.length); break;
+          case 'grasp':
+            assert.ok(step.ask && step.because && step.options.length > 1 && step.options.includes(step.answer), step.ask);
+            assert.equal(new Set(step.options).size, step.options.length, 'no option appears twice');
+            break;
           case 'build': known(step.line);
             for (const other of step.also ?? []) assert.deepEqual(words(other).sort(), words(all[step.line].fr).sort(), 'another right order has the same words');
             break;
@@ -115,6 +120,17 @@ for (const unit of units) {
         assert.ok(phrase.mix.length >= 2 && phrase.near.length >= 1, id);
       }
       assert.equal(new Set(Object.values(unit.phrases).map((phrase) => phrase.en)).size, Object.keys(unit.phrases).length, 'no two phrases share a translation');
+    });
+
+    test('a video is described completely, and the app does not talk through it', { skip: !unit.watch && 'this unit has no video' }, () => {
+      const { title, minutes, video, steps: about } = unit.watch;
+      assert.ok(title && minutes && video.title && video.by && video.seconds);
+      assert.match(video.id, /^[\w-]{11}$/);
+      for (const address of [video.channel, video.transcript]) assert.equal(new URL(address).protocol, 'https:');
+      assert.equal(new URL(video.channel).host, 'www.youtube.com');
+      assert.ok(about[0].do === 'watch' && !about[0].last && about.at(-1).do === 'watch' && about.at(-1).last, 'it begins and ends with watching');
+      const kinds = new Set(about.map((step) => step.do));
+      for (const loud of ['meet', 'hear', 'write', 'talk']) assert.ok(!kinds.has(loud), `"${loud}" plays a recording by itself`);
     });
 
     test('nothing is asked before it has been taught', () => {

@@ -5,6 +5,9 @@ import { expect } from './watch.js';
 
 export const unit = JSON.parse(readFileSync(new URL('../../site/units/01-bonjour.json', import.meta.url), 'utf8'));
 
+/** The steps of a lesson (1, 2, …) or of the listening part ('watch'). */
+export const stepsOf = (part) => (part === 'watch' ? unit.watch : unit.lessons[part - 1]).steps;
+
 /** Opens a lesson by its address and waits until it is on the screen. */
 export async function openLesson(page, part) {
   await page.goto(`./#/unit/${unit.id}/${part}`);
@@ -33,7 +36,7 @@ export const prepare = (page, state) => page.addInitScript((text) => {
 
 /** A session that stands at one step of a lesson. */
 export function sessionAt(part, index) {
-  const { steps } = unit.lessons[part - 1];
+  const steps = stepsOf(part);
   return { id: `${unit.id}/${part}`, steps, began: 0, queue: steps.map((_, i) => i).slice(index), tries: steps.map((_, i) => Number(i < index)), first: 0 };
 }
 
@@ -55,6 +58,9 @@ export async function answer(page, step, right = true) {
     }
     case 'mean':
       await pick(page, unit.phrases[right ? step.phrase : other(step.options, step.phrase)].en);
+      return check(page);
+    case 'grasp':
+      await pick(page, right ? step.answer : other(step.options, step.answer));
       return check(page);
     case 'gap':
       await pick(page, shown(right ? step.hide : other(step.options, step.hide)));
@@ -103,5 +109,5 @@ export async function answer(page, step, right = true) {
   }
 }
 
-export const isCard = (step) => ['meet', 'rule'].includes(step.do);
+export const isCard = (step) => ['meet', 'rule', 'watch'].includes(step.do);
 export const exercisesIn = (steps) => steps.filter((step) => !isCard(step)).length;

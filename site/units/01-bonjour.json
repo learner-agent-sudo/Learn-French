@@ -290,6 +290,76 @@
     }
   ],
 
+  "watch": {
+    "title": "A video: two neighbours in a lift",
+    "minutes": 5,
+    "video": {
+      "id": "25tfMlr4HG8",
+      "title": "Français facile. Saluer de manière formelle. (Niveau A1)",
+      "by": "Français avec Pierre",
+      "channel": "https://www.youtube.com/@FrancaisavecPierre",
+      "seconds": 32,
+      "transcript": "https://www.francaisavecpierre.com/saluer-en-francais-langage-formel/"
+    },
+    "steps": [
+      {
+        "do": "watch", "title": "A woman and a man meet in a lift",
+        "text": [
+          "They are neighbours. Load the video above, and listen to how they greet each other and say goodbye.",
+          "You will also hear words you have not learned. That is normal: listen for the ones you know. Play it as often as you like."
+        ]
+      },
+      {
+        "do": "choose", "ask": "What does the woman say first?",
+        "options": ["bonjour-monsieur", "bonjour-madame", "salut"], "answer": "bonjour-monsieur",
+        "why": {
+          "bonjour-madame": "*Madam[e]* is for a woman. She is greeting a man.",
+          "salut": "*Salu[t]* is for friends and family. These neighbours are more formal."
+        }
+      },
+      {
+        "do": "choose", "ask": "How does she ask how he is?",
+        "options": ["ca-va", "comment-allez-vous", "et-vous"], "answer": "comment-allez-vous",
+        "why": {
+          "ca-va": "She says *Ça va* a little later, when she answers him. Listen to her first words again.",
+          "et-vous": "The man says *E[t] vou[s] ?* when he asks her back. She asked him first."
+        }
+      },
+      {
+        "do": "choose", "ask": "The man is fine. How does he ask her back?",
+        "options": ["et-toi", "et-vous"], "answer": "et-vous",
+        "why": { "et-toi": "She said *vou[s]* to him, so he says *vou[s]* to her. They are not close friends." }
+      },
+      {
+        "do": "sort", "ask": "Who says it?", "boxes": ["The woman", "The man"],
+        "items": { "ca-va-merci": "The woman", "et-vous": "The man", "au-revoir-monsieur": "The woman", "au-revoir-madame": "The man" },
+        "why": {
+          "ca-va-merci": "The woman says *Ça va, merci* when he asks how she is.",
+          "et-vous": "The man says *E[t] vou[s] ?* to ask her back.",
+          "au-revoir-monsieur": "*Monsieu[r]* is for a man, so it is the woman who says it.",
+          "au-revoir-madame": "*Madam[e]* is for a woman, so it is the man who says it."
+        }
+      },
+      {
+        "do": "grasp", "ask": "Who would like to go on talking?",
+        "options": ["The woman", "The man"], "answer": "The man",
+        "because": "He starts a story about his cousin, *mon cousin*. She cuts it short: the lift has arrived."
+      },
+      {
+        "do": "grasp", "ask": "As they part, the man adds *bonn[e] soiré[e]*. What does he wish her?",
+        "options": ["A good evening", "A good weekend", "A good journey"], "answer": "A good evening",
+        "because": "*Soiré[e]* belongs with *soir*, “evening”, the end of *Bonsoir*. Say *Bonn[e] soiré[e]* only when you leave."
+      },
+      {
+        "do": "watch", "title": "Play it once more", "last": true,
+        "text": [
+          "Now you know who says what. Listen again from beginning to end.",
+          "How much did you catch? The teacher who made the video has written down every word, in French."
+        ]
+      }
+    ]
+  },
+
   "verbs": { "va": ["aller", "il"], "allez": ["aller", "vous"], "plaît": ["plaire", "il"] },
   "nouns": { "café": "M" },
   "confirmed": ["oui", "te", "ça", "voilà"],
@@ -303,6 +373,8 @@
     { "for": "ç and its s sound", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/c/" },
     { "for": "plaît or plait, both right since 1990 (in French)", "name": "Office québécois de la langue française", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23190/lorthographe/rectifications-de-lorthographe/recommandations-generales-liees-aux-rectifications-de-lorthographe/liste-alphabetique-de-mots-touches-par-les-rectifications-de-lorthographe" },
     { "for": "When Bonjour becomes Bonsoir", "name": "The Connexion", "url": "https://www.connexionfrance.com/practical/learning-french-when-do-we-say-bonjour-bonsoir-and-adieu/681734" },
+    { "for": "What the neighbours say in the video (in French)", "name": "Français avec Pierre", "url": "https://www.francaisavecpierre.com/saluer-en-francais-langage-formel/" },
+    { "for": "Bonne soirée, a wish said when leaving", "name": "Lawless French", "url": "https://www.lawlessfrench.com/vocabulary/greetings/" },
     { "for": "Greeting people in shops", "name": "The Connexion", "url": "https://www.connexionfrance.com/magazine/five-things-they-do-not-tell-you-about-shopping-in-france/669745" }
   ]
 }
