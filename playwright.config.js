@@ -15,7 +15,7 @@ export default defineConfig({
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'] } },
     { name: 'computer', use: { viewport: { width: 1280, height: 800 } } },
-    // Safari's engine, which every iPhone browser uses. GitHub runs it; it is optional elsewhere.
+    // Safari's engine, which every iPhone browser uses. GitHub runs it on a Mac; it is optional elsewhere.
     ...(process.env.CI ? [{ name: 'iphone', use: { ...devices['iPhone 14'] } }] : []),
   ],
 });

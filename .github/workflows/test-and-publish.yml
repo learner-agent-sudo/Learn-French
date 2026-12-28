@@ -22,10 +22,27 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Check the lessons and the code
         run: npm test
-      - name: Install the test browsers
-        run: npx playwright install --with-deps chromium webkit
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
       - name: Play through the app at phone and computer sizes
-        run: npm run test:browser
+        run: npm run test:browser -- --project phone --project computer
+
+  # On a Mac, Safari's engine draws and plays sound with Apple's own systems. That is as close to an iPhone as a free test gets.
+  iphone:
+    name: App in Safari's engine
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Install the test browser
+        run: npx playwright install webkit
+      - name: Play through the app at iPhone size
+        run: npm run test:browser -- --project iphone
 
   audio:
     name: Recordings
@@ -50,7 +67,7 @@ jobs:
   publish:
     name: Publish
     if: github.ref == 'refs/heads/main'
-    needs: [app, audio]
+    needs: [app, iphone, audio]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
