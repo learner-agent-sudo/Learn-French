@@ -84,7 +84,7 @@ jobs:
             echo "on=true" >> "$GITHUB_OUTPUT"
           else
             echo "on=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Not published yet::Open Settings > Pages and set Source to GitHub Actions. Then run this workflow again."
+            echo "::notice title=Not published yet::1. Settings > General: make main the default branch. 2. Settings > Pages: set Source to GitHub Actions. 3. Run this workflow again."
           fi
       - uses: actions/checkout@v6
         if: steps.pages.outputs.on == 'true'
