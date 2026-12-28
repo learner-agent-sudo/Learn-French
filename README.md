@@ -24,7 +24,7 @@ It needs a browser from 2023 or later.
 | `site/` | The app itself. This is the only folder that is published. |
 | `site/units/` | The lessons, as plain text files |
 | `site/app/` | The code. A lesson runs in `lesson.js`; each kind of exercise is one file in `exercises/`. |
-| `site/audio/` | A normal and a slow recording of every phrase |
+| `site/audio/` | A normal and a slow recording of every phrase, and one of each single sound |
 | `site/listener/` | The listener, which hears French sounds: a model in eight parts, and the program that runs it |
 | `tests/` | Automatic checks of the lessons, the code and the app |
 | `tools/` | A preview server, a check that the videos still exist, and the programs that make the icons, the recordings and the listener |

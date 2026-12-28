@@ -27,6 +27,7 @@ SYMBOL = {number: symbol for symbol, number in VOCAB.items()}
 BLANK = VOCAB["[PAD]"]
 # Differences between French speakers, not mistakes: open and closed vowels, and the two nasal vowels of "un" and "vin".
 SAME = {"ɑ": "a", "ɛ": "e", "ɔ": "o", "œ": "ø", "ə": "ø", "ɥ": "y", "œ̃": "ɛ̃"}
+VOWELS = set("aeiouyøœəɛɔɑ")
 QUESTION_WORDS = {"comment", "où", "qui", "que", "quoi", "quand", "combien", "pourquoi", "quel", "quelle"}
 
 
@@ -108,6 +109,56 @@ class Listener:
         return float(np.logaddexp(total[-1], total[-2]) / len(wanted))
 
 
+def moments(scores: np.ndarray, ipa: str) -> list[float]:
+    """When the model hears each of the expected sounds, in seconds: the most likely way through the recording (CTC, best path)."""
+    symbols = unicodedata.normalize("NFD", ipa).replace("ɥ", "y")
+    silence = np.logaddexp(scores[:, BLANK], scores[:, VOCAB["|"]])
+    states = [None] + [state for symbol in symbols for state in (VOCAB[symbol], None)]
+    columns = np.stack([silence if state is None else scores[:, state] for state in states], axis=1)
+    total = np.full(columns.shape, -np.inf)
+    came_from = np.zeros(columns.shape, int)
+    total[0, :2] = columns[0, :2]
+    for row in range(1, len(columns)):
+        for i, state in enumerate(states):
+            before = [i, i - 1] if i else [i]
+            if i > 1 and state is not None and state != states[i - 2]:
+                before.append(i - 2)  # from one sound straight to the next, without a pause
+            came_from[row, i] = max(before, key=lambda j: total[row - 1, j])
+            total[row, i] = total[row - 1, came_from[row, i]] + columns[row, i]
+    path = [len(states) - 1 if total[-1, -1] > total[-1, -2] else len(states) - 2]
+    for row in range(len(columns) - 1, 0, -1):
+        path.insert(0, came_from[row, path[0]])
+    rows = [[row for row, i in enumerate(path) if i == 2 * at + 1] for at in range(len(symbols))]
+    middle = [(first[0] + first[-1]) / 2 * 0.02 - 5600 / RATE + 0.0125 for first in rows]  # 20 ms a row, after the silence that scores() adds
+    return [moment for moment, symbol in zip(middle, symbols) if symbol != "\u0303"]  # the sign of a nasal vowel is not a sound of its own
+
+
+def starts(listener: "Listener", audio: np.ndarray, rate: int, ipa: str) -> list[float]:
+    """When each sound begins, in seconds. The border between two sounds is where the spectrum changes most."""
+    heard = moments(listener.scores(audio, rate), ipa)
+    hop, width = rate // 200, rate // 40
+    frames = np.stack([audio[at : at + width] * np.hanning(width) for at in range(0, len(audio) - width, hop)])
+    power = np.abs(np.fft.rfft(frames, axis=1)) ** 2
+    frequency = np.fft.rfftfreq(width, 1 / rate)
+    edges = 700 * (10 ** (np.linspace(0, np.log10(1 + 8000 / 700), 27)) - 1)  # 25 bands, narrow for low sounds, as in the ear
+    bands = np.stack([power[:, (frequency >= low) & (frequency < high)].sum(axis=1) for low, high in zip(edges[:-2], edges[2:])], axis=1)
+    bands = np.log(bands + 1e-6 * bands.max())
+    time = np.arange(len(frames)) * hop / rate + width / rate / 2
+    change = np.zeros(len(frames))
+    for i in range(1, len(frames)):
+        change[i] = np.linalg.norm(bands[max(0, i - 6) : i].mean(axis=0) - bands[i : i + 6].mean(axis=0))  # 30 ms before and after
+    loud = np.flatnonzero(np.abs(audio) > 0.02 * np.abs(audio).max())
+    found = [loud[0] / rate]
+    for one, other in zip(heard, heard[1:]):
+        between = np.flatnonzero((time > one) & (time < other))
+        # a slow change, as from [a] to [ʁ], has no clear border: then it is near the middle
+        weight = 0.25 + 0.75 * np.sin(np.pi * (time[between] - one) / (other - one))
+        found.append(float(time[between[(change[between] * weight).argmax()]]) if len(between) else (one + other) / 2)
+    if len(found) > 1:
+        found[0] = max(0, min(found[0], found[1] - 0.1))  # [p], [t] and [k] begin with a short silence, before they can be measured
+    return [round(float(at), 2) for at in found]
+
+
 def rise(audio: np.ndarray, rate: int) -> float:
     """How far the pitch climbs within the last syllable, in semitones."""
     window, hop = int(0.04 * rate), int(0.005 * rate)
@@ -129,11 +180,17 @@ def rise(audio: np.ndarray, rate: int) -> float:
     return float(12 * np.log2(np.median(tail[-4:]) / np.percentile(tail, 10)))
 
 
-def recordings(unit: str):
-    """Every phrase and line of a unit: (id, French text, expected sounds)."""
+def phrases(unit: str, *kinds: str):
+    """The phrases of a unit: (id, French text, expected sounds)."""
     content = json.loads((SITE / "units" / f"{unit}.json").read_text(encoding="utf-8"))
-    for name, item in {**content["phrases"], **content["lines"]}.items():
-        yield name, plain(item["fr"]), item["ipa"]
+    for kind in kinds or ("phrases",):
+        for name, item in content[kind].items():
+            yield name, plain(item["fr"]), item["ipa"]
+
+
+def recordings(unit: str):
+    """Everything in a unit that is recorded: its phrases, and the lines of its conversations."""
+    return phrases(unit, "phrases", "lines")
 
 
 def judge(listener: Listener, audio: np.ndarray, rate: int, text: str, ipa: str) -> dict:
@@ -143,6 +200,41 @@ def judge(listener: Listener, audio: np.ndarray, rate: int, text: str, ipa: str)
     climb = rise(audio, rate) if must_rise(text) else None
     return {"right": sounds(heard) == sounds(ipa) and (climb is None or climb >= 3), "heard": heard, "rise": climb,
             "likelihood": listener.likelihood(scores, ipa)}
+
+
+def single_sounds() -> dict[str, str]:
+    """The sounds of the phonics table, each with the name of its recording: {"on": "ɔ̃", "b": "bə", ...}"""
+    table = json.loads((SITE / "units" / "letters.json").read_text(encoding="utf-8"))
+    found = {}
+    for key, item in table.items():
+        # a consonant cannot be heard on its own, so the voice adds a very short "uh"
+        ipa = item["ipa"] if set(unicodedata.normalize("NFD", item["ipa"])) & VOWELS else item["ipa"] + "ə"
+        if found.setdefault(item.get("say", key), ipa) != ipa:
+            raise SystemExit(f"{key}: one recording cannot say both [{ipa}] and [{found[item['say']]}]")
+    return found
+
+
+def judge_sound(listener: Listener, audio: np.ndarray, rate: int, ipa: str, all_sounds: list[str]) -> dict:
+    """Is this single sound right?
+
+    The model was trained on sentences, and misjudges a sound that stands alone. After a known recording of the same voice,
+    "Un café ?", it is reliable: it accepts good takes, and rejects the voice's typical mistakes, such as [o] for [u].
+    The sound must also fit better than every other one of its kind. In a sentence é and è count as the same; here they do not.
+    """
+    lead, lead_ipa = load(SITE / "audio" / "01-bonjour" / "un-cafe.mp3")[0], "œ̃kafe"
+    scores = listener.scores(np.concatenate([lead, np.zeros(rate // 20), audio]), rate)
+    heard = listener.heard(scores)
+
+    def fit(sound: str) -> float:
+        text = unicodedata.normalize("NFD", lead_ipa + sound.replace("ə", "ø"))  # the model writes a short "uh" as [ø] or [œ]
+        return listener.likelihood(scores, text) * len(text)  # the sum, so that long and short sounds can be compared
+
+    def is_consonant(sound: str) -> bool:
+        return sound.endswith("ə") and sound != "ə"
+
+    rivals = [other for other in all_sounds if other != ipa and (other == "ə" or is_consonant(other) == is_consonant(ipa))]
+    margin = fit(ipa) - max(map(fit, rivals))
+    return {"right": sounds(heard) == sounds(lead_ipa + ipa) and margin > 0, "heard": heard, "margin": margin}
 
 
 def load(path: Path) -> tuple[np.ndarray, int]:
