@@ -4,13 +4,16 @@ import { expect, test as base } from '@playwright/test';
 
 export { expect };
 
+/** The one message that is always fine: index.html asks Android to make room for the keyboard, in a word that Safari does not know yet. */
+const HARMLESS = 'Viewport argument key "interactive-widget" not recognized and ignored.';
+
 export const test = base.extend({
   /** Problems that a test causes on purpose, such as a recording that cannot be loaded. */
   onPurpose: [undefined, { option: true }],
   page: async ({ page, baseURL, onPurpose }, use) => {
     const problems = [];
     const home = new URL(baseURL).origin;
-    page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) problems.push(message.text()); });
+    page.on('console', (message) => { if (['error', 'warning'].includes(message.type()) && message.text() !== HARMLESS) problems.push(message.text()); });
     page.on('pageerror', (error) => problems.push(String(error)));
     page.on('request', (request) => {
       const { origin, protocol } = new URL(request.url());

@@ -1,4 +1,5 @@
 // Write what you hear, or, while sound is off, write the French for an English meaning.
+import { covered } from '../boxes.js';
 import { h } from '../dom.js';
 import { listen } from '../sound.js';
 import { checkSpelling } from '../spelling.js';
@@ -18,7 +19,9 @@ function corrected(marks) {
 export function write({ phrase }, lesson) {
   const { unit, quiet } = lesson;
   const { fr, en } = unit.phrases[phrase];
-  const sound = listen(unit, phrase);
+  const boxes = covered(unit, phrase); // null for a word that breaks the rules
+  const help = boxes && h('button', { type: 'button', class: 'button quiet', 'aria-expanded': 'false', onclick: () => open(boxes.element.hidden) }, 'Help');
+  const sound = listen(unit, phrase, { follow: boxes?.light, more: help });
   let helped = false; // an accent or a sign was wrong at the first try
   const input = h('input', {
     type: 'text', class: 'written', lang: 'fr', 'aria-labelledby': 'question', 'aria-describedby': 'meaning', maxlength: 60, enterkeyhint: 'done',
@@ -36,10 +39,20 @@ export function write({ phrase }, lesson) {
     onclick: () => insert(letter),
   }, letter)));
   const answer = h('div', { class: 'typed' }, input, keys);
+  const top = quiet ? help && h('div', { class: 'listen' }, help) : sound.element; // while sound is off, the recording would give the answer away
+  if (boxes) boxes.element.hidden = true;
+  for (const part of [top, boxes?.element]) part?.addEventListener('mousedown', (event) => event.preventDefault()); // here too, the keyboard stays open
+
+  function open(yes) {
+    boxes.element.hidden = !yes;
+    help.setAttribute('aria-expanded', String(yes));
+    input.scrollIntoView({ block: 'nearest' });
+  }
+
   return {
     as: quiet ? 'recall' : 'write',
     title: question(quiet ? 'Write this in French.' : 'Write what you hear.'),
-    body: [!quiet && sound.element, h('p', { class: 'meaning', id: 'meaning' }, en), answer, !quiet && cannotListen(lesson)],
+    body: [top, h('p', { class: 'meaning', id: 'meaning' }, en), boxes?.element, answer, !quiet && cannotListen(lesson)],
     skip: true,
     start() {
       input.focus({ preventScroll: true });
@@ -53,10 +66,17 @@ export function write({ phrase }, lesson) {
         return { verdict, notes, retry: true };
       }
       const right = verdict === 'right' && !gaveUp;
+      helped ||= Boolean(boxes?.seen());
       if (right) input.readOnly = true;
       else if (gaveUp || far) answer.replaceChildren(typed && h('p', {}, `You wrote: ${typed}`));
       else answer.replaceChildren(h('p', { class: 'unseen' }, `You wrote: ${typed}`), corrected(marks));
       if (right) keys.remove();
+      else if (boxes) { // which letters write which sound? It stands under the correction, and all of it can be seen now
+        boxes.reveal();
+        boxes.element.hidden = false;
+        answer.after(boxes.element);
+      }
+      help?.remove();
       return {
         verdict: right ? 'right' : 'wrong', helped, answer: phrase, notes: gaveUp ? [] : notes.slice(0, 3),
         results: { [phrase]: gaveUp || verdict === 'wrong' ? 0 : helped ? 0.5 : 1 },

@@ -38,6 +38,25 @@ export function boxes(unit, phrase, inside) {
   };
 }
 
+/**
+ * Help for writing a phrase: its boxes, with the letters covered. Hearing a sound is free; looking at letters counts as help.
+ * seen(): was a letter looked at? reveal(): show them all. Returns null for a phrase that has no boxes.
+ */
+export function covered(unit, phrase) {
+  if (!boxesOf(unit, phrase)) return null;
+  let seen = false;
+  const covers = [];
+  const row = boxes(unit, phrase, (box) => {
+    const show = () => cover.replaceChildren(h('span', { class: 'unseen' }, `${box.name}: `), h('b', { lang: 'fr' }, box.letters));
+    const cover = h('button', { type: 'button', class: 'in-box', onclick: () => { seen = true; show(); } },
+      h('span', { class: 'unseen' }, `${box.name}: show its letters`), h('span', { 'aria-hidden': 'true' }, '?'));
+    covers.push(show);
+    return cover;
+  });
+  row.hint(`${TAP} Tap “?” to see its letters.`);
+  return { ...row, seen: () => seen, reveal() { covers.forEach((show) => show()); row.hint(); } };
+}
+
 /** One line of the phonics table: a speaker, the letters, and what they sound like. */
 export function letterLine(table, key) {
   const { write, more = '' } = table[key];

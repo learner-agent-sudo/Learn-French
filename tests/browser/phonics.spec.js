@@ -1,6 +1,6 @@
-// Phonics: the boxes that show which letters write which sound, on their card and in their exercise.
-import { check, heard, listenIn, saved, startAt, stepAt, unit, verdict } from './learner.js';
-import { expect, test } from './watch.js';
+// Phonics: the boxes that show which letters write which sound, on their card, in their exercise and as help for a dictation.
+import { check, goOn, heard, listenIn, prepare, saved, startAt, stepAt, unit, verdict } from './learner.js';
+import { expect, expectAccessible, test } from './watch.js';
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const letter = (page, name) => page.getByRole('group', { name: 'Letters' }).getByRole('button', { name, exact: true });
@@ -85,5 +85,72 @@ test.describe('letters in boxes', () => {
     await expect(box(page, 1)).toHaveText('Sound 1: b');
     await button(page, 'Sound 2').click();
     await expect.poll(() => heard(page)).toEqual(['on.mp3']);
+  });
+});
+
+test.describe('help while writing', () => {
+  const open = async (page, state) => {
+    await startAt(page, 1, stepAt(1, 'write', 'bonjour'), state);
+    await button(page, 'Help').click();
+  };
+  const result = async (page) => (await saved(page)).log.at(-1).slice(1);
+
+  test('hearing the sounds one by one is free, and leaves the cursor in the word', async ({ page }) => {
+    await listenIn(page);
+    await open(page);
+    await expect(page.getByRole('textbox'), 'or the keyboard of a phone would close').toBeFocused();
+    await button(page, 'Sound 4').click();
+    await expect.poll(async () => (await heard(page)).at(-1)).toBe('ou.mp3');
+    await expect(page.locator('.boxes').getByRole('status')).toHaveText('Like “oo”, as in “soup”.');
+    await expect(page.locator('.in-box b'), 'the letters are not given away').toHaveCount(0);
+    await expect(page.getByRole('textbox')).toBeFocused();
+    await page.keyboard.type('bonjour');
+    await page.keyboard.press('Enter');
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
+    expect(await result(page)).toEqual([`${unit.id}/bonjour`, 'write', 1]);
+  });
+
+  test('looking at letters counts as help', async ({ page }) => {
+    await open(page);
+    await button(page, 'Sound 2: show its letters').click();
+    await expect(box(page, 2)).toHaveText('Sound 2: on');
+    await expect(box(page, 3)).toHaveText('Sound 3: show its letters?');
+    await expect(page.getByRole('textbox')).toBeFocused();
+    await page.getByRole('textbox').fill('bonjour');
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
+    expect(await result(page)).toEqual([`${unit.id}/bonjour`, 'write', 0.5]);
+    expect((await saved(page)).session.first).toBe(0);
+  });
+
+  test('after a mistake, all letters are shown in their boxes', async ({ page }) => {
+    await startAt(page, 1, stepAt(1, 'write', 'bonjour'));
+    await expect(page.locator('.boxes')).toBeHidden();
+    await page.getByRole('textbox').fill('bonzur');
+    await check(page);
+    await expect(page.locator('.in-box b')).toHaveText(['b', 'on', 'j', 'ou', 'r']);
+    await expect(button(page, 'Help')).toHaveCount(0);
+  });
+
+  test('it is there while sound is off, too', async ({ page }) => {
+    await open(page, { quiet: true });
+    await expect(page.getByRole('heading', { name: 'Write this in French.' })).toBeVisible();
+    await expect(box(page, 5)).toBeVisible();
+    await expect(button(page, 'Listen')).toHaveCount(0);
+    await expectAccessible(page);
+  });
+
+  test('above the keyboard of a phone, everything that is needed is in view', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phones only');
+    await page.setViewportSize({ width: 360, height: 471 }); // what an Android phone has left, measured on a learner's screenshot
+    await open(page);
+    const parts = [page.locator('.boxes'), page.getByRole('textbox'), page.locator('.lesson-foot')];
+    const places = await Promise.all(parts.map((part) => part.boundingBox()));
+    expect(places[0].y).toBeGreaterThanOrEqual(0);
+    for (const i of [1, 2]) expect(places[i].y, 'one below the other').toBeGreaterThanOrEqual(places[i - 1].y + places[i - 1].height);
+    expect(places[2].y + places[2].height).toBeLessThanOrEqual(471.5);
+    await expect(button(page, 'I don’t know')).toBeInViewport({ ratio: 1 });
+    await expect(button(page, 'Check')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('meta[name="viewport"]'), 'asks Android to make room for the keyboard').toHaveAttribute('content', /interactive-widget=resizes-content/);
   });
 });

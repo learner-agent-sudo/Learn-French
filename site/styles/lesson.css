@@ -32,7 +32,7 @@
 .step-label { color: var(--ink-soft); margin-bottom: -0.75rem; }
 
 .lesson-foot { padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom)) 1.85rem; border-top: 1px solid var(--rule-strong); background: var(--paper); }
-@media (min-height: 30rem) { .lesson-foot { position: sticky; bottom: 0; } }
+@media (min-height: 26rem) { .lesson-foot { position: sticky; bottom: 0; } } /* also above the keyboard of a phone that is held upright */
 .actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
 .actions .button { flex: 1; }
 .actions .quiet { flex: 0 1 auto; }
@@ -232,6 +232,7 @@ summary { padding: 0.5rem 0; min-height: 2.75rem; color: var(--french); cursor: 
 /* ---------- Writing ---------- */
 
 .typed { display: grid; gap: 0.75rem; }
+.typed input { scroll-margin-block: 1rem 6rem; } /* clear of the buttons at the bottom */
 input.written { --line: var(--french); width: calc(100% + 0.6em); height: 2.032em; border: 0; border-radius: 0.1em; background-color: transparent; color: var(--french); caret-color: var(--french); }
 input.written:focus { outline: 2px solid var(--french); outline-offset: 0; background-color: color-mix(in srgb, var(--french) 5%, transparent); }
 [data-verdict="right"] input.written { --line: var(--green-pen); }
