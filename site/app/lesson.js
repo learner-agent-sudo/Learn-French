@@ -1,6 +1,6 @@
 // Plays a lesson: shows one step at a time, checks each answer, and brings back what was wrong.
 import { inShort } from './coach.js';
-import { canResume, nextPart, parts, stepsOf } from './course.js';
+import { nextPart, parts, resume, stepsOf } from './course.js';
 import { announce, h, toTop } from './dom.js';
 import { changesWithSound, open } from './exercises/index.js';
 import { entry, phrases as pieces, plain, typeset } from './french.js';
@@ -25,7 +25,7 @@ const soundsOf = (unit, step) => (['sounds', 'boxes', 'write'].includes(step.do)
 export function lesson(unit, part, { hears = false } = {}) {
   const about = parts(unit, progress()).find((item) => item.part === part);
   const listening = part === 'watch'; // the video is the sound here, so the app itself only speaks when asked to
-  let session = canResume(progress().session, unit, part) ? progress().session : begin(about.id, stepsOf(unit, part, progress().log));
+  let session = resume(progress().session, unit, part) ?? begin(about.id, stepsOf(unit, part, progress().log));
   let exercise; // the step on the screen
   let state; // 'card', 'answering' or 'checked'
   let goesOn = false; // a conversation has more replies to come

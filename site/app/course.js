@@ -1,5 +1,6 @@
 // The order of things: which lesson comes next, and whether a lesson in progress can be continued.
 import { unitCheck } from './practice.js';
+import { carry } from './session.js';
 
 /** The parts of a unit: its lessons, reading aloud and a video if it has them, then the unit check. Each one knows whether it is done or in progress. */
 export function parts(unit, { lessons, session }) {
@@ -27,9 +28,12 @@ const written = (unit, part) => (unit[part] ?? unit.lessons[part - 1]).steps; //
 /** The steps of a part. The unit check is made afresh each time. */
 export const stepsOf = (unit, part, log) => (part === 'check' ? unitCheck(unit, log) : written(unit, part));
 
-/** Can this saved session be continued? Not if its lesson has changed since it was saved. */
-export function canResume(session, unit, part) {
-  if (session?.id !== `${unit.id}/${part}`) return false;
-  if (part !== 'check') return JSON.stringify(session.steps) === JSON.stringify(written(unit, part));
-  return session.steps.every((step) => [step.phrase ?? step.answer, ...(step.options ?? [])].every((id) => unit.phrases[id]));
+/** The saved session of a part, to be continued, or null if the part has to start from the beginning. */
+export function resume(session, unit, part) {
+  if (session?.id !== `${unit.id}/${part}`) return null;
+  if (part === 'check') return session.steps.every((step) => [step.phrase ?? step.answer, ...(step.options ?? [])].every((id) => unit.phrases[id])) ? session : null;
+  const steps = written(unit, part);
+  if (JSON.stringify(session.steps) === JSON.stringify(steps)) return session;
+  const carried = carry(session, steps); // the lesson has changed since then
+  return carried.tries.some(Boolean) ? carried : null;
 }

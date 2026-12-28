@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, test } from 'node:test';
 import { phrasesIn, typeset } from '../../site/app/french.js';
 import { strength, unitCheck } from '../../site/app/practice.js';
-import { advance, begin, current, isReturning, passed, score } from '../../site/app/session.js';
+import { advance, begin, carry, current, isReturning, passed, score } from '../../site/app/session.js';
 
 const unit = JSON.parse(readFileSync(new URL('../../site/units/01-bonjour.json', import.meta.url), 'utf8'));
 
@@ -53,6 +53,24 @@ test('an exercise comes back at most twice', () => {
     session = advance(session, false);
     assert.equal(session.queue.length, left);
   }
+});
+
+test('a session is carried over to a changed lesson: done stays done, new steps come next, wrong ones after them', () => {
+  const [a, b, c, d, e] = ['a', 'b', 'c', 'd', 'e'].map((phrase) => ({ do: 'write', phrase }));
+  let session = begin('x/1', [a, b, c, a, d]); // the same step can come twice
+  for (const right of [true, false, true]) session = advance(session, right);
+  assert.deepEqual(session.queue, [3, 4, 1]);
+
+  const more = carry(session, [e, a, b, c, a, d]);
+  assert.deepEqual(more.queue.map((index) => more.steps[index].phrase), ['e', 'a', 'd', 'b']);
+  assert.deepEqual(more.tries, [0, 1, 1, 1, 0, 0]);
+  assert.equal(passed(more), 2);
+  assert.equal(more.first, 2);
+
+  const fewer = carry(session, [b, d]);
+  assert.deepEqual(fewer.queue.map((index) => fewer.steps[index].phrase), ['d', 'b']);
+  assert.deepEqual(score(fewer), { first: 0, exercises: 2 }, 'answers to steps that are gone do not count');
+  assert.deepEqual(carry(session, session.steps), session, 'the same lesson changes nothing');
 });
 
 test('a session survives being saved as text', () => {

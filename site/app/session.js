@@ -23,6 +23,24 @@ export function advance(session, right, helped = false) {
   return { ...session, tries, first, queue: returns ? [...rest, index] : rest };
 }
 
+/**
+ * A saved session, carried over to a lesson that has changed since then. What was done stays done, new steps take their place
+ * among those that are still ahead, and what was wrong comes back after them.
+ */
+export function carry(session, steps) {
+  const before = session.steps.map((step) => JSON.stringify(step));
+  const from = steps.map((step) => { // where each step was. -1: it is new
+    const at = before.indexOf(JSON.stringify(step));
+    if (at >= 0) before[at] = null; // a lesson may have the same step twice
+    return at;
+  });
+  const tries = from.map((at) => session.tries[at] ?? 0);
+  const ahead = [...steps.keys()].filter((index) => !tries[index]);
+  const returning = session.queue.filter((at) => session.tries[at]).map((at) => from.indexOf(at)).filter((index) => index >= 0);
+  const kept = steps.filter((step, index) => tries[index] === 1 && !returning.includes(index) && !isCard(step)).length;
+  return { ...session, steps, tries, queue: [...ahead, ...returning], first: Math.min(session.first, kept) }; // what is gone does not count
+}
+
 export const passed = ({ steps, queue }) => steps.length - queue.length;
 
 /** "14 of 16 right first time" */

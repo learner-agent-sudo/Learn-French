@@ -1,5 +1,5 @@
 // What happens around the exercises: sound, going back later, small slips, and browsers that do not cooperate.
-import { answer, check, currentStep, goOn, heard, isCard, listenIn, openLesson, prepare, saved, sessionAt, startAt as start, stepAt as at, unit, verdict } from './learner.js';
+import { answer, check, currentStep, goOn, heard, isCard, listenIn, openLesson, prepare, saved, sessionAt, startAt as start, stepAt as at, stepsOf, unit, verdict } from './learner.js';
 import { expect, test } from './watch.js';
 
 test.describe('sound', () => {
@@ -197,13 +197,28 @@ test.describe('progress', () => {
     await expect(page.getByRole('link', { name: /Lesson 1.*Done/ })).toBeVisible();
   });
 
-  test('a lesson that has changed since it was saved starts from the beginning', async ({ page }) => {
-    const session = sessionAt(1, 5);
-    session.steps = session.steps.slice(0, -1);
-    session.queue = session.queue.slice(0, -1);
-    await prepare(page, { session });
+  test('a lesson that got new steps since it was saved goes on at the same place, with the new steps first', async ({ page }) => {
+    const steps = stepsOf(1).filter((step) => !['sounds', 'boxes'].includes(step.do)); // the lesson before phonics came
+    const here = steps.findIndex((step) => step.do === 'write');
+    const missed = steps.findIndex((step) => step.do === 'match');
+    const queue = [...steps.keys()].slice(here).concat(missed);
+    await prepare(page, { session: { ...sessionAt(1, 0), steps, queue, tries: steps.map((_, index) => Number(index < here)), first: 3 } });
     await openLesson(page, 1);
-    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+    await expect(page.getByRole('heading', { name: 'How to write Bonjour' })).toBeVisible();
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(here - 1));
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuemax', String(stepsOf(1).length));
+    const seen = [];
+    for (let step = await currentStep(page); step; step = await currentStep(page)) {
+      seen.push(`${step.do} ${step.phrase ?? ''}`.trim());
+      if (step.do === 'match') break;
+      if (isCard(step)) await goOn(page);
+      else {
+        await answer(page, step, true);
+        await goOn(page);
+      }
+    }
+    expect(seen).toEqual(['sounds bonjour', 'boxes bonjour', 'sounds salut', 'boxes salut', 'write bonjour', 'write salut', 'talk', 'match']);
+    await expect(page.locator('.step-label')).toHaveText('Once more');
   });
 
   test('progress can be deleted, but only after a confirmation', async ({ page }) => {

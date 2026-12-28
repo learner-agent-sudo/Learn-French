@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { canResume, nextPart, parts, stepsOf } from '../../site/app/course.js';
-import { begin } from '../../site/app/session.js';
+import { nextPart, parts, resume, stepsOf } from '../../site/app/course.js';
+import { advance, begin, current, isReturning } from '../../site/app/session.js';
 
 const unit = JSON.parse(readFileSync(new URL('../../site/units/01-bonjour.json', import.meta.url), 'utf8'));
 const state = (lessons = {}, session = null) => ({ lessons, session, log: [] });
@@ -29,18 +29,36 @@ test('a unit without a video and reading aloud goes from its lessons to the chec
   assert.equal(nextPart(parts(without, state(done('1', '2', '3')))).part, 'check');
 });
 
-test('a session is only continued if its lesson is still the same', () => {
-  const session = begin(`${unit.id}/1`, stepsOf(unit, '1', []));
-  assert.ok(canResume(JSON.parse(JSON.stringify(session)), unit, '1'));
-  assert.ok(!canResume(session, unit, '2'));
-  assert.ok(!canResume(null, unit, '1'));
-  assert.ok(!canResume({ ...session, steps: session.steps.slice(1) }, unit, '1'));
-  const listening = begin(`${unit.id}/watch`, stepsOf(unit, 'watch', []));
-  assert.ok(canResume(JSON.parse(JSON.stringify(listening)), unit, 'watch'));
-  assert.ok(!canResume({ ...listening, steps: listening.steps.slice(1) }, unit, 'watch'));
-  const reading = begin(`${unit.id}/aloud`, stepsOf(unit, 'aloud', []));
-  assert.ok(canResume({ ...JSON.parse(JSON.stringify(reading)), faults: ['y'] }, unit, 'aloud'));
-  const check = begin(`${unit.id}/check`, stepsOf(unit, 'check', []));
-  assert.ok(canResume(check, unit, 'check'));
-  assert.ok(!canResume({ ...check, steps: [{ do: 'write', phrase: 'removed' }] }, unit, 'check'));
+test('a saved session is continued, if it belongs to this part', () => {
+  for (const part of ['1', 'watch', 'aloud', 'check']) {
+    const session = JSON.parse(JSON.stringify(begin(`${unit.id}/${part}`, stepsOf(unit, part, []))));
+    if (part === 'aloud') session.faults = ['y'];
+    assert.equal(resume(session, unit, part), session, part);
+    assert.equal(resume(session, unit, '2'), null);
+    assert.equal(resume(null, unit, part), null);
+  }
+  const check = begin(`${unit.id}/check`, [{ do: 'write', phrase: 'removed' }]);
+  assert.equal(resume(check, unit, 'check'), null, 'a question about a phrase that is gone');
+});
+
+test('a lesson that has changed since then goes on at the same place, with its new steps first', () => {
+  const steps = stepsOf(unit, '1', []);
+  const isNew = (step) => ['sounds', 'boxes'].includes(step.do); // as when phonics came
+  let session = begin(`${unit.id}/1`, steps.filter((step) => !isNew(step)));
+  const wrong = ['hear', 'match'];
+  while (current(session).do !== 'write') session = advance(session, !wrong.includes(current(session).do));
+  const went = resume(session, unit, '1');
+  assert.deepEqual(went.steps, steps);
+  const names = went.queue.map((index) => `${steps[index].do} ${steps[index].phrase ?? ''}`.trim());
+  assert.deepEqual(names, [
+    'sounds bonjour', 'boxes bonjour', 'sounds salut', 'boxes salut', 'write bonjour', 'write salut', 'talk', // still ahead, in the order of the lesson
+    'hear salut', 'hear bonsoir', 'match', // these came back
+  ]);
+  assert.equal(went.first, session.first);
+  assert.ok(isReturning({ ...went, queue: went.queue.slice(-1) }));
+});
+
+test('a lesson of which nothing is left starts from the beginning', () => {
+  const session = advance(begin(`${unit.id}/1`, [{ do: 'write', phrase: 'removed' }, { do: 'write', phrase: 'bonjour' }]), true);
+  assert.equal(resume(session, unit, '1'), null);
 });
