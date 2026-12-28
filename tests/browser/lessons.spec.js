@@ -76,3 +76,30 @@ test('the unit check asks 12 mixed questions, and new ones the next time', async
   await page.getByRole('link', { name: 'Back to the unit' }).click();
   await expect(page.getByRole('link', { name: /Unit check.*Done/ })).toBeVisible();
 });
+
+test('the whole unit can be done by following what the app suggests, from the first tap to the last', async ({ page }) => {
+  test.slow(); // three lessons, the video and the check in one go
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Start', exact: true }).click();
+  const done = [];
+  for (let next; ;) {
+    await verdict(page).waitFor(); // the next lesson is open, and no longer the last screen of the one before
+    let mistake = true; // one mistake in each part, as a learner would make
+    for (let step = await currentStep(page); step; step = await currentStep(page)) {
+      if (!isCard(step)) {
+        await answer(page, step, !mistake);
+        await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', mistake ? 'wrong' : 'right');
+        mistake = false;
+      }
+      await goOn(page);
+    }
+    done.push(await page.getByRole('heading', { level: 1, name: / is done$/ }).innerText());
+    next = page.locator('.finish-next a.button');
+    if (await next.count() === 0) break;
+    await next.click();
+  }
+  expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Listening is done', 'Unit check is done']);
+  await expect(page.getByRole('button', { name: 'Practise again' })).toBeVisible();
+  await page.goto('./');
+  await expect(page.getByRole('region', { name: 'Bonjour !' })).toContainText('Unit check, 4 minutes');
+});
