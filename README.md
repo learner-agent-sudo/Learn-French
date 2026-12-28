@@ -2,7 +2,7 @@
 
 A free web app that teaches French to complete beginners: grammar, spelling, listening and pronunciation, in lessons of about five minutes.
 
-**Open the app:** https://learner-agent-sudo.github.io/Learn-French/ (works once GitHub Pages is switched on, see below)
+**Open the app:** https://learner-agent-sudo.github.io/Learn-French/ (the capital L and F matter)
 
 ## What works today
 
@@ -64,11 +64,11 @@ python tools/audio/check.py
 
 ## Publishing
 
-Every change is tested by GitHub Actions. A change on the `main` branch is published only if all tests pass.
+Every change is tested by GitHub Actions. The app is published only if all tests pass:
 
-This needs two settings of this repository, once, in this order:
+- **By hand:** open **Actions > Test and publish > Run workflow** and choose the branch.
+- **By itself,** when a change reaches the `main` branch. For this, GitHub must first allow `main` to publish.
 
-1. **Settings > General > Default branch:** switch to `main` ([steps](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch)). GitHub Pages is meant to publish from the default branch.
-2. **Settings > Pages > Build and deployment > Source:** choose **GitHub Actions** ([steps](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)).
+GitHub lets only the branches on a list publish. It made that list when Pages was switched on, and put the branch on it that was the default at that moment. To add `main`, open **Settings > Environments > github-pages**, choose **Add deployment branch or tag rule**, type `main` and choose **Add rule** ([steps](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)).
 
-To publish without a new change, open **Actions > Test and publish > Run workflow** and choose `main`.
+It is also best to make `main` the default branch, under **Settings > General > Default branch** ([steps](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch)).
