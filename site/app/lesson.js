@@ -1,6 +1,7 @@
 // Plays a lesson: shows one step at a time, checks each answer, and brings back what was wrong.
+import { inShort } from './coach.js';
 import { canResume, nextPart, parts, stepsOf } from './course.js';
-import { announce, h } from './dom.js';
+import { announce, h, toTop } from './dom.js';
 import { changesWithSound, open } from './exercises/index.js';
 import { entry, phrases as pieces, plain, typeset } from './french.js';
 import { icon } from './icons.js';
@@ -17,13 +18,15 @@ const spokenText = (text) => pieces(text).map((piece) => piece.text ?? plain(pie
 /** The recordings a step will need. */
 const recordingsOf = (step) => (step.do === 'grasp' ? [] : [step.phrase, step.line, step.answer, ...(step.examples ?? []), ...(step.lines ?? []).map((line) => line.says)].filter(Boolean));
 
-export function lesson(unit, part) {
+/** hears: can the app hear the learner? See listener.js. */
+export function lesson(unit, part, { hears = false } = {}) {
   const about = parts(unit, progress()).find((item) => item.part === part);
   const listening = part === 'watch'; // the video is the sound here, so the app itself only speaks when asked to
   let session = canResume(progress().session, unit, part) ? progress().session : begin(about.id, stepsOf(unit, part, progress().log));
   let exercise; // the step on the screen
   let state; // 'card', 'answering' or 'checked'
   let goesOn = false; // a conversation has more replies to come
+  let settle = () => {}; // remembers a result that the learner may still improve by trying again
   let answered = 0; // varies the teacher's remarks
 
   const done = h('span', {});
@@ -33,10 +36,13 @@ export function lesson(unit, part) {
   const stage = h('div', { class: 'stage' });
   const feedback = h('div', { class: 'feedback' });
   const giveUp = h('button', { type: 'button', class: 'button quiet', onclick: () => answer(exercise.check(true)) }, 'I don’t know');
+  const again = h('button', { type: 'button', class: 'button', onclick: repeat }, 'Say it again');
   const go = h('button', { type: 'submit', class: 'button' });
+  const actions = h('div', { class: 'actions' }, giveUp, again, go);
+  const foot = h('div', {}, actions);
   const form = h('form', { class: 'lesson-form', novalidate: true, onsubmit: submit, onkeydown: (event) => {
     if (event.key === 'Enter' && event.repeat) event.preventDefault(); // holding the key down must not skip the correction
-  } }, stage, h('div', { class: 'lesson-foot' }, feedback, h('div', { class: 'actions' }, giveUp, go)));
+  } }, stage, h('div', { class: 'lesson-foot' }, feedback, foot));
   const top = h('header', { class: 'lesson-top' }, h('a', { class: 'plain-button', href: `#/unit/${unit.id}`, 'aria-label': 'Close this lesson' }, icon('close')), bar, !listening && sound);
   const all = [top, listening && video(unit.watch.video), form].filter(Boolean);
   const page = h('div', { class: 'lesson' }, all);
@@ -64,27 +70,27 @@ export function lesson(unit, part) {
     if (!step) return finish();
     exercise = open(step, {
       unit,
+      hears,
+      returning: isReturning(session),
       get quiet() { return listening || progress().quiet; },
       ready: (yes) => { if (state === 'answering') go.disabled = !yes; },
       finish: () => answer(exercise.check()),
+      skip: () => { goTo(advance(session, true, true)); show(); },
       mute: () => setQuiet(true),
     });
     const label = isReturning(session) ? 'Once more' : exercise.label;
     stage.replaceChildren(...[label && h('p', { class: 'step-label' }, label), exercise.title, ...exercise.body].filter(Boolean));
     ask(exercise.check ? 'answering' : 'card');
-    if (page.isConnected) begun(true);
+    if (page.isConnected) {
+      toTop(stage);
+      exercise.start?.();
+    }
     return warm(unit, session.queue.slice(0, 3).flatMap((index) => recordingsOf(session.steps[index])));
   }
 
-  /** The step is on the screen: move the keyboard to it and start its sound. */
-  function begun(focus) {
-    scrollTo(0, 0);
-    if (focus) {
-      const heading = stage.querySelector('h1');
-      heading.setAttribute('tabindex', '-1');
-      heading.focus({ preventScroll: true });
-    }
-    exercise.start?.();
+  function goTo(next) {
+    session = next;
+    save({ session });
   }
 
   /** Wait for an answer, or, for a card, for the learner to go on. */
@@ -92,6 +98,9 @@ export function lesson(unit, part) {
     state = next;
     feedback.replaceChildren();
     delete form.dataset.verdict;
+    foot.replaceChildren(exercise.foot ?? actions);
+    again.hidden = true;
+    go.classList.remove('quiet');
     go.hidden = Boolean(exercise.byItself);
     go.disabled = state === 'answering';
     go.textContent = state === 'card' ? 'Continue' : 'Check';
@@ -100,53 +109,70 @@ export function lesson(unit, part) {
 
   function submit(event) {
     event.preventDefault();
-    if (state === 'answering') return answer(exercise.check());
-    if (state === 'card') {
-      session = advance(session, true);
-      save({ session });
-    } else if (goesOn) {
+    if (state === 'answering') return exercise.byItself ? undefined : answer(exercise.check());
+    if (state === 'card') goTo(advance(session, true));
+    else if (goesOn) {
       ask('answering');
       return exercise.next();
-    }
+    } else settle();
     return show();
   }
 
+  /** Try the same step once more. The advice stays in view, because now it is needed. */
+  function repeat() {
+    const advice = feedback.querySelector('.notes');
+    settle = () => {};
+    ask('answering');
+    if (advice) feedback.append(advice);
+    exercise.again();
+  }
+
   /** Show how the answer was, remember it, and prepare what comes next. */
-  function answer({ verdict, notes, results, answer: id, helped, retry, more = false, done: allRight = verdict === 'right' }) {
-    const [remark, meaning] = REMARKS[verdict][answered % REMARKS[verdict].length];
+  function answer({ verdict, notes, results, answer: id, helped, retry, again: mayRepeat = false, faults = [], more = false, done: allRight = verdict === 'right' }) {
+    if (faults.length) goTo({ ...session, faults: [...(session.faults ?? []), ...faults] }); // for the last screen
+    const [remark, meaning] = REMARKS[verdict]?.[answered % REMARKS[verdict].length] ?? [];
     const [index] = session.queue;
+    const next = retry || more ? session : advance(session, allRight, helped);
+    const comesBack = next !== session && next.queue.includes(index);
+    settle = () => {
+      settle = () => {};
+      record(unit.id, exercise.as, results);
+      goTo(next);
+    };
     if (!retry) {
       answered += 1;
       goesOn = more;
-      record(unit.id, exercise.as, results);
-      if (!more) {
-        session = advance(session, allRight, helped);
-        save({ session });
-      }
+      if (!mayRepeat) settle();
     }
-    const comesBack = !retry && !more && session.queue.includes(index);
-    form.dataset.verdict = verdict;
+    if (verdict) form.dataset.verdict = verdict;
     feedback.replaceChildren(...[
-      h('p', { class: 'remark' }, h('b', { lang: 'fr' }, typeset(remark)), ' ', h('span', {}, meaning)),
+      remark && h('p', { class: 'remark' }, h('b', { lang: 'fr' }, typeset(remark)), ' ', h('span', {}, retry ? `${meaning} Correct it and check again.` : meaning)),
       id && h('div', { class: 'right-answer' }, listenSmall(unit, id), h('p', {}, french(entry(unit, id).fr, 'b'), ' ', h('span', { class: 'meaning' }, entry(unit, id).en))),
       notes.length > 0 && h('ul', { class: 'notes' }, notes.map((note) => h('li', {}, explain(note)))),
       comesBack && h('p', { class: 'comes-back' }, verdict === 'right' ? 'This conversation comes back before the end, because of an earlier reply.' : 'This one comes back before the end.'),
     ].filter(Boolean));
-    announce([verdict === 'right' ? 'Right.' : verdict === 'nearly' ? 'Almost.' : 'Not right.', id && verdict !== 'right' ? `The answer is ${plain(entry(unit, id).fr)}` : '', ...notes.map(spokenText)].filter(Boolean).join(' '));
+    announce([{ right: 'Right.', nearly: 'Almost.', wrong: 'Not right.' }[verdict], id && verdict !== 'right' ? `The answer is ${plain(entry(unit, id).fr)}` : '', ...notes.map(spokenText)].filter(Boolean).join(' '));
     drawTop();
     if (retry) return exercise.retry();
     state = 'checked';
+    foot.replaceChildren(actions);
+    giveUp.hidden = true;
+    const better = Boolean(mayRepeat && verdict && verdict !== 'right'); // then trying again is the first choice
+    again.hidden = !mayRepeat;
+    again.classList.toggle('quiet', !better);
+    go.classList.toggle('quiet', better);
     go.hidden = false;
     go.disabled = false;
     go.textContent = 'Continue';
-    giveUp.hidden = true;
-    return go.focus({ preventScroll: true });
+    return (better ? again : go).focus({ preventScroll: true });
   }
 
   /** The last screen: a "bon point", the score, and what deserves another look. */
   function finish() {
     stop();
     const { first, exercises } = score(session);
+    const marked = part !== 'aloud' || progress().log.some(([when, , kind]) => when >= session.began && kind === 'aloud'); // without the listener, nothing is
+    const sounds = inShort(unit, session.faults ?? []);
     const missed = new Set(progress().log.filter(([when, phrase, , result]) => when >= session.began && result < 1 && phrase.startsWith(`${unit.id}/`))
       .map(([, phrase]) => phrase.split('/')[1]).filter((phrase) => unit.phrases[phrase]));
     save({ session: null, lessons: { ...progress().lessons, [session.id]: Date.now() } });
@@ -154,7 +180,10 @@ export function lesson(unit, part) {
     page.replaceChildren(h('div', { class: 'finish' },
       h('div', { class: 'bon-point', 'aria-hidden': 'true' }, h('b', {}, REWARD.one), h('span', {}, about.name)),
       h('h1', {}, `${about.name} is done`),
-      h('p', {}, `${first} of ${exercises} exercises right first time.`),
+      h('p', {}, marked ? `${first} of ${exercises} exercises right first time.` : 'Nothing was marked this time, so there is no score.'),
+      sounds.length > 0 && h('section', { 'aria-labelledby': 'sounds' },
+        h('h2', { id: 'sounds' }, 'Your sounds to practise'),
+        h('ul', { class: 'sounds-left' }, sounds.map(({ advice, example }) => h('li', {}, listenSmall(unit, example), h('p', {}, explain(advice)))))),
       missed.size > 0 && h('section', { 'aria-labelledby': 'missed' },
         h('h2', { id: 'missed' }, 'Worth another look'),
         h('ul', { class: 'phrases' }, [...missed].map((phrase) => h('li', {}, listenSmall(unit, phrase), french(unit.phrases[phrase].fr), h('span', { class: 'meaning' }, unit.phrases[phrase].en))))),
@@ -163,12 +192,7 @@ export function lesson(unit, part) {
         next.part === part ? h('button', { type: 'button', class: 'button', onclick: restart }, 'Practise again') : h('a', { class: 'button', href: next.address }, `${next.name}: ${next.part === 'check' ? '12 mixed questions' : next.title}`),
         h('a', { href: `#/unit/${unit.id}` }, 'Back to the unit')),
       h('p', { class: 'aside' }, 'French schools have long rewarded good work with small cards called ', h('b', { lang: 'fr' }, REWARD.many), '.')));
-    if (page.isConnected) {
-      scrollTo(0, 0);
-      const heading = page.querySelector('h1');
-      heading.setAttribute('tabindex', '-1');
-      heading.focus({ preventScroll: true });
-    }
+    if (page.isConnected) toTop(page);
   }
 
   function restart() {
@@ -180,5 +204,5 @@ export function lesson(unit, part) {
 
   save({ session });
   show();
-  return { title: `${about.name}: ${about.title}`, page, shown: () => { if (exercise) begun(false); } };
+  return { title: `${about.name}: ${about.title}`, page, shown: () => exercise?.start?.() };
 }

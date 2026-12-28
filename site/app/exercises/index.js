@@ -6,11 +6,14 @@
 //   check()    judges the answer. Cards that only teach have none
 //   skip       true: offer an "I don't know" button, which calls check(true)
 //   byItself   true: the exercise ends by itself, so there is no "Check" button
+//   foot       its own buttons, to stand where "Check" is (optional)
+//   again()    starts the same task once more, after a result that allows it
 //   next()     goes on with a conversation after a reply
 //   retry()    returns to the answer after a small slip
 //   as         the name under which the answers are logged, when it is not the step's own
-// check() returns { verdict: 'right' | 'nearly' | 'wrong', notes, results: { phrase: 0 | 0.5 | 1 }, answer, helped, retry, more, done }.
+// check() returns { verdict: 'right' | 'nearly' | 'wrong' | 'again' | null, notes, results: { phrase: 0 | 0.5 | 1 }, answer, helped, retry, again, more, done }.
 import { meaningOf } from '../practice.js';
+import { aloud } from './aloud.js';
 import { build } from './build.js';
 import { meet, rule, watch } from './cards.js';
 import { match } from './match.js';
@@ -20,12 +23,12 @@ import { sort } from './sort.js';
 import { talk } from './talk.js';
 import { write } from './write.js';
 
-const KINDS = { meet, rule, watch, hear, mean, choose, gap, grasp, match, silent, build, sort, write, talk };
+const KINDS = { meet, rule, watch, hear, mean, choose, gap, grasp, match, silent, build, sort, write, talk, aloud };
 
 /** Steps that become another task while sound is off: listening becomes reading, and dictation becomes translation. */
 export const changesWithSound = (step) => step.do === 'hear' || step.do === 'write';
 
-/** lesson: { unit, quiet, ready(yes), finish(), mute() }. quiet can change while the step is on the screen. */
+/** lesson: { unit, hears, returning, quiet, ready(yes), finish(), skip(), mute() }. quiet can change while the step is on the screen. */
 export function open(step, lesson) {
   const task = step.do === 'hear' && lesson.quiet ? meaningOf(lesson.unit, step.phrase) : step;
   return { as: task.do, ...KINDS[task.do](task, lesson) };

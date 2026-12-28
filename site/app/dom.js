@@ -12,6 +12,14 @@ export function h(tag, props = {}, ...children) {
   return element;
 }
 
+/** A new screen: start at its top, and take the keyboard and the screen reader to its heading. */
+export function toTop(screen) {
+  scrollTo(0, 0);
+  const heading = screen.querySelector('h1');
+  heading?.setAttribute('tabindex', '-1');
+  heading?.focus({ preventScroll: true });
+}
+
 const waiting = document.getElementById('announce');
 
 /** Read a short message aloud to people using a screen reader. */

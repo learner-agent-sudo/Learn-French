@@ -59,6 +59,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -99,7 +100,7 @@ button { cursor: pointer; }
 .button:hover { filter: brightness(1.08); }
 .button:active { transform: translateY(1px); }
 .button.quiet { background: transparent; color: var(--french); border-color: var(--edge); }
-.button:disabled { background: transparent; border-color: var(--rule-strong); color: var(--ink-soft); cursor: default; filter: none; transform: none; }
+.button:disabled, .button[aria-disabled="true"] { background: transparent; border-color: var(--rule-strong); color: var(--ink-soft); cursor: default; filter: none; transform: none; }
 
 /* ---------- Home: the open notebook and the pile of notebooks to come ---------- */
 
@@ -133,7 +134,9 @@ button { cursor: pointer; }
 .book-label .book-goal { padding-top: 0.5rem; }
 .book-next { margin-top: 1.4rem; display: grid; gap: 0.15rem; justify-items: start; }
 .book-next strong { font-size: 1.25rem; line-height: 1.35; }
-.book-next .button { margin-top: 0.8rem; min-width: 9rem; background: #ffffff; border-color: #ffffff; color: #1b2350; }
+.book-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.8rem; }
+.book-next .button { min-width: 7rem; background: #ffffff; border-color: #ffffff; color: #1b2350; }
+.book-next .button.quiet { background: transparent; border-color: currentColor; color: inherit; }
 .book-next a:not(.button) { margin-top: 0.7rem; color: inherit; }
 .book :focus-visible { outline-color: #ffffff; }
 

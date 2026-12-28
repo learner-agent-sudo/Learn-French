@@ -4,6 +4,7 @@ const SHAPES = {
   muted: 'M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM16 9.5l5 5M21 9.5l-5 5',
   close: 'M6 6l12 12M18 6 6 18',
   play: 'M8 5.5v13L18.5 12z',
+  microphone: 'M12 3.5a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7',
   tick: 'M4 13c2 1.3 3.6 3.2 5 5.8C11.4 13 15 8 20.5 4.2', // a teacher's tick, drawn in one stroke
   cross: 'M6 5.5c3.5 3.8 7.5 8.6 12 13M18.2 5C14 9.5 9.5 14 5.8 19',
 };

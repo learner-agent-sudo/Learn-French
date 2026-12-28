@@ -1,5 +1,5 @@
 // Starts the app and shows the page named in the address, for example "#/about".
-import { h } from './dom.js';
+import { h, toTop } from './dom.js';
 import { about } from './about.js';
 import { home } from './home.js';
 import { phone } from './phone.js';
@@ -24,12 +24,7 @@ async function show() {
   if (thisVisit !== visit) return; // another page was opened while this one was loading
   document.title = view.title;
   main.replaceChildren(view.page);
-  scrollTo(0, 0);
-  if (thisVisit > 1) { // take keyboard and screen-reader users to the top of the new page
-    const heading = main.querySelector('h1');
-    heading?.setAttribute('tabindex', '-1');
-    heading?.focus({ preventScroll: true });
-  }
+  if (thisVisit > 1) toTop(main); // on the first visit, the browser itself starts at the top
   view.shown?.();
 }
 

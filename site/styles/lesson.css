@@ -36,7 +36,6 @@
 .actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
 .actions .button { flex: 1; }
 .actions .quiet { flex: 0 1 auto; }
-.actions [hidden] { display: none; }
 .lesson-foot:not(:has(.button:not([hidden]))) { display: none; } /* pairs end by themselves, without a button */
 
 /* ---------- French on the ruled lines of an exercise book ---------- */
@@ -62,8 +61,8 @@
 
 /* ---------- Sound ---------- */
 
-.listen { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.listen .button { padding-inline: 1.1rem; }
+.listen { display: flex; flex-wrap: wrap; gap: clamp(0.4rem, 2vw, 0.6rem); }
+.listen .button { padding-inline: clamp(0.65rem, 3vw, 1.1rem); }
 .listen [data-state="playing"] { background: var(--green-wash); }
 .listen-hint { flex-basis: 100%; color: var(--amber-pen); }
 .listen-hint:empty { display: none; }
@@ -156,6 +155,44 @@
 .letter[data-mark="wrong"]::after { -webkit-mask-image: var(--cross); mask-image: var(--cross); }
 .letter[data-mark="missed"]::after { width: 0.45em; height: 0.45em; margin-left: -0.225em; bottom: calc(100% + 0.1em); border: 3px solid var(--pen); border-radius: 50%; background: none; -webkit-mask: none; mask: none; }
 
+/* ---------- Reading aloud ---------- */
+
+.sounds { font-size: clamp(1.9rem, 9.5vw, 3rem); font-weight: 700; line-height: 1.75; }
+p.sounds { padding-top: 0.35em; }
+.sounds .word { white-space: nowrap; }
+.sound { position: relative; display: inline-block; margin-inline: 0.02em; padding-bottom: 0.02em; line-height: 1.3; border-bottom: 0.1em solid transparent; }
+.sound[data-mark="right"] { border-color: var(--green-pen); border-bottom-width: 0.055em; margin-bottom: 0.045em; }
+.sound[data-mark="unsure"] { --pen: var(--amber-pen); border-color: var(--amber-pen); border-bottom-style: dashed; }
+.sound[data-mark="off"] { --pen: var(--red-pen); border-color: var(--red-pen); border-bottom-width: 0.13em; margin-bottom: -0.03em; }
+.sound[data-mark="off"]::after, .sound[data-mark="unsure"]::after { position: absolute; left: 50%; bottom: 84%; width: 0.5em; height: 0.5em; margin-left: -0.25em; }
+.sound[data-mark="off"]::after { content: ""; background: var(--pen); -webkit-mask: var(--cross) center / contain no-repeat; mask: var(--cross) center / contain no-repeat; }
+.sound[data-mark="unsure"]::after { content: "?"; font-size: 0.6em; line-height: 0.85; text-align: center; color: var(--pen); }
+
+.legend { display: grid; gap: 0.35rem; }
+.legend li { display: grid; grid-template-columns: 3.2rem 1fr; align-items: baseline; }
+.legend .sounds { font-size: 1.6rem; line-height: 1.6; }
+summary { padding: 0.5rem 0; min-height: 2.75rem; color: var(--french); cursor: pointer; }
+.stage h2 { font-size: 1.1875rem; margin-top: 0.4rem; }
+.stage .points { display: grid; gap: 0.6rem; list-style: disc; padding-left: 1.2rem; }
+
+.mic-hint:empty { display: none; }
+.mic-hint { margin-bottom: 0.75rem; }
+.offer .actions { flex-direction: column-reverse; } /* the first choice on top, over the whole width */
+/* a ring around the button grows with the voice */
+.mic { --level: 0; }
+.mic[data-state="on"], .mic[data-state="speaking"] { background: var(--green-pen); border-color: var(--green-pen); color: var(--paper); box-shadow: 0 0 0 calc(0.6rem * var(--level)) color-mix(in srgb, var(--green-pen) 35%, transparent); transition: box-shadow 0.08s linear; }
+
+.download { display: grid; gap: 0.3rem; margin-bottom: 0.5rem; }
+.download progress { appearance: none; width: 100%; height: 0.9rem; border: 1px solid var(--edge); border-radius: 2px; background: none; overflow: hidden; }
+.download progress::-webkit-progress-bar { background: none; }
+.download progress::-webkit-progress-value { background: var(--french); }
+.download progress::-moz-progress-bar { background: var(--french); }
+.download + p:not(:empty) { margin-bottom: 0.75rem; }
+
+.sounds-left { display: grid; gap: 0.5rem; }
+.sounds-left li { display: flex; align-items: start; gap: 0.5rem; }
+.sounds-left p { padding-top: 0.55rem; }
+
 /* ---------- Two boxes ---------- */
 
 .sort { display: grid; }
@@ -201,7 +238,7 @@ input.written:focus { outline: 2px solid var(--french); outline-offset: 0; backg
 .feedback:not(:empty) { margin-bottom: 0.9rem; animation: rise 0.22s ease-out; }
 @keyframes rise { from { transform: translateY(0.75rem); opacity: 0; } }
 [data-verdict="right"] { --pen: var(--green-pen); --wash: var(--green-wash); }
-[data-verdict="nearly"] { --pen: var(--amber-pen); --wash: var(--amber-wash); }
+[data-verdict="nearly"], [data-verdict="again"] { --pen: var(--amber-pen); --wash: var(--amber-wash); }
 [data-verdict="wrong"] { --pen: var(--red-pen); --wash: var(--red-wash); }
 [data-verdict="right"] .link, [data-verdict="wrong"] .link { display: none; }
 [data-verdict] .lesson-foot { background: var(--wash); border-top: 3px solid var(--pen); }
