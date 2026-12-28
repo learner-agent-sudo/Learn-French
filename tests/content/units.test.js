@@ -6,6 +6,7 @@ import { describe, test } from 'node:test';
 import dictionary from 'dictionary-fr';
 import nspell from 'nspell';
 import { phrases as pieces, plain, segments } from '../../site/app/french.js';
+import { join } from '../../site/app/letters.js';
 import { REMARKS, REWARD } from '../../site/app/remarks.js';
 import { spells } from './sounds.js';
 
@@ -61,6 +62,15 @@ for (const unit of units) {
       for (const [id, { fr, ipa }] of Object.entries(all)) {
         const ink = segments(fr).filter((piece) => !piece.silent).map((piece) => piece.text).join('').toLowerCase().replace(/[^\p{L}]+/gu, ' ').trim();
         assert.ok(spells(ink, ipa.normalize('NFD')), `${id}: "${ink}" does not sound like [${ipa}]`);
+      }
+    });
+
+    test('every sound of every phrase has its letters, so that a mistake in saying it can be shown', () => {
+      for (const [id, { fr, ipa }] of Object.entries(all)) {
+        const groups = join(fr, ipa);
+        assert.ok(groups, `${id}: the letters of "${fr}" cannot be joined to [${ipa}]`);
+        assert.equal(groups.map(({ letters }) => letters).join(''), plain(fr), id);
+        assert.equal(groups.flatMap(({ sounds }) => sounds ?? []).join(''), ipa.normalize('NFD'), id);
       }
     });
 
