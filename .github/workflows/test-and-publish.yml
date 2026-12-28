@@ -1,4 +1,4 @@
-# Tests every change. When the change is on "main" and all tests pass, publishes the "site" folder to GitHub Pages.
+# Tests every change. When the change is on "main", or the run is started by hand, and all tests pass, publishes the "site" folder to GitHub Pages.
 name: Test and publish
 
 on:
@@ -62,7 +62,9 @@ jobs:
 
   publish:
     name: Publish
-    if: github.ref == 'refs/heads/main'
+    # A change on "main" is published by itself. A run started by hand publishes the branch that it is started on.
+    # GitHub also asks that the branch is on its own list: Settings > Environments > github-pages > Deployment branches.
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     needs: [app, iphone, audio]
     runs-on: ubuntu-latest
     timeout-minutes: 10
