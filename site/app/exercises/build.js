@@ -54,7 +54,7 @@ export function build({ line, extra, also = [] }, lesson) {
   draw();
 
   return {
-    title: question('Build the sentence.'),
+    title: question('Tap words to build the sentence.'),
     body: [h('p', { class: 'meaning' }, en), sentence, pool],
     skip: true,
     check(gaveUp) {

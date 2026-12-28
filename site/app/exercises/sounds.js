@@ -71,7 +71,7 @@ export function fill({ phrase, extra }, lesson) {
 
   const sound = listen(unit, phrase, { follow: row.light });
   return {
-    title: question('Put the letters in the boxes.'),
+    title: question('Tap letters to fill the boxes.'),
     body: [h('p', { class: 'meaning' }, unit.phrases[phrase].en), sound.element, row.element, pool],
     skip: true,
     start: () => { if (!lesson.quiet) sound.play(); },
