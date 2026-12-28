@@ -71,11 +71,11 @@ export function write({ phrase }, lesson) {
       else if (gaveUp || far) answer.replaceChildren(typed && h('p', {}, `You wrote: ${typed}`));
       else answer.replaceChildren(h('p', { class: 'unseen' }, `You wrote: ${typed}`), corrected(marks));
       if (right) keys.remove();
-      else if (boxes) { // which letters write which sound? It stands under the correction, and all of it can be seen now
-        boxes.reveal();
+      else if (boxes) { // which letters write which sound? It stands under the correction, where all of it can be seen
         boxes.element.hidden = false;
         answer.after(boxes.element);
       }
+      boxes?.reveal();
       help?.remove();
       return {
         verdict: right ? 'right' : 'wrong', helped, answer: phrase, notes: gaveUp ? [] : notes.slice(0, 3),

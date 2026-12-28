@@ -111,6 +111,7 @@ test.describe('help while writing', () => {
     await page.keyboard.press('Enter');
     await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
     expect(await result(page)).toEqual([`${unit.id}/bonjour`, 'write', 1]);
+    await expect(page.locator('.in-box b'), 'now they can be compared').toHaveText(['b', 'on', 'j', 'ou', 'r']);
   });
 
   test('looking at letters counts as help', async ({ page }) => {
