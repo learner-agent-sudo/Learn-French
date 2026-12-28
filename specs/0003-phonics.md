@@ -1,6 +1,6 @@
 # Spec 0003: phonics
 
-**Status:** being built, requested by the learner on 28 December 2026.
+**Status:** built on 28 December 2026 for Unit 1, at the learner's request.
 
 ## Problem
 
@@ -13,20 +13,22 @@ One picture is used everywhere: **a row of boxes, one box for each sound**, with
 1. **Learn.** Before a word is dictated, a card shows how it is written: *b – on – j – ou – r*. You can hear each box. New letters get a clue: *ou* is “oo”, as in “soup”.
 2. **Practise.** You hear the word and put its letters in the boxes. A mistake is explained: “*oi* is “wa”. Here you hear “oo”: *ou*.”
 3. **Use.** The dictation gets a **Help** button. It shows the empty boxes. Tap a speaker to hear one sound, or tap “?” to see its letters. Hearing is free; seeing letters counts as help.
-4. **Look up and review.** A **Phonics** page lists the letters of the units so far, each with its sound, a clue and a word. Its quiz asks the weakest ones first.
+4. **Look up and review.** A **Phonics** page lists the letters of the units so far, each with its sound, a clue and a word. Its quiz has ten questions of two kinds: which letters are missing in the word you hear, and how do these letters sound? It only asks what the finished lessons have taught, the weakest letters first.
 
 No dictation may ask for letters that no earlier card has taught. An automatic test makes sure of it.
 
-Two things are improved on the way:
+Three things are improved on the way:
 
 - **The Android keyboard hides “Check” and “I don’t know”.** Since version 108, Chrome no longer makes the page smaller when the keyboard opens. The page can [ask for the old behaviour](https://developer.chrome.com/blog/viewport-resize-behavior).
 - **A lesson that gets new steps starts from the beginning.** From now on, the learner keeps their place and sees the new steps first.
+- **Opening another part loses the place in a lesson.** The app remembered one unfinished lesson. From now on it remembers all of them, and the home screen leads back from the quiz to the lesson.
 
 ## How it works
 
 - **One table for all units,** `site/units/letters.json`, says how each group of letters sounds and gives its clue.
 - **One recording for each sound,** by the same synthetic voice as the phrases. Alone, this voice says some vowels wrongly: its *ou* sounds like “oh”. So it says a word, pauses, and then says the sound; the word is cut off. A French sound-recognition model checks every recording against all other sounds of the table.
 - **The boxes light up while the slow recording plays.** The same model has measured when each sound begins.
+- **The app remembers how each letter went** in the boxes and in the quiz. The result counts for all units, because the letters are the same.
 
 ## Known limits
 
@@ -49,7 +51,7 @@ Two things are improved on the way:
 3. The boxes: the card that teaches and the exercise
 4. The new steps in Lessons 1 to 3
 5. Help in the dictation, and the keyboard
-6. Keeping the learner’s place
+6. Keeping the learner’s place, in a changed lesson and when another part is opened
 7. The Phonics page and its quiz
 
 ## Testing
@@ -57,7 +59,8 @@ Two things are improved on the way:
 - Every single recording is the right sound, and not closer to any other.
 - Every dictated letter was taught before.
 - All steps are played right and wrong in Chromium and in Safari’s engine, by touch and by keyboard, in light and dark.
-- A lesson saved before this change is continued at the same place.
+- A lesson saved before this change is continued at the same place, also after a quiz in between.
+- Every quiz question has three different answers, and every wrong one is explained.
 - The dictation is played on a screen as low as the one above an Android keyboard.
 
 ## Sources

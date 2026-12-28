@@ -7,12 +7,12 @@ A free web app that teaches French to complete beginners: grammar, spelling, lis
 ## What works today
 
 - **Unit 1, *Bonjour !*:** 17 phrases in three lessons, then a mixed check that asks the weakest phrases first
-- **Phonics:** before you write a word by ear, a card shows which letters write which sound, and you can hear each one. The same help is one tap away while you write. See [how it works](specs/0003-phonics.md).
-- **Twelve kinds of exercises:** listen, choose, pair, sort, build sentences, put letters in boxes, mark silent letters, and write with letter-by-letter corrections
+- **Phonics:** before you write a word by ear, a card shows which letters write which sound, and you can hear each one. The same help is one tap away while you write. The Phonics page lists all letters with their sounds, and its quiz asks the weakest ones first. See [how it works](specs/0003-phonics.md).
+- **Fourteen kinds of exercises:** listen, choose, pair, sort, build sentences, put letters in boxes, find missing letters, say how letters sound, mark silent letters, and write with letter-by-letter corrections
 - **Reading aloud, with feedback:** you read 16 phrases into your phone. The app marks each sound, and says what was off and how to fix it. Your voice is judged on the phone itself and is never saved or sent. It needs one download of about 110 MB. It is guidance, not a verdict: see [how accurate it is](specs/0002-read-aloud.md#measured-accuracy).
 - **A normal and a slow recording** of every phrase
 - **A listening part with a YouTube video:** two neighbours meet in a lift, and you answer six questions about what they say. The video is only loaded when you ask for it.
-- **Progress** that stays in your browser, so a lesson can be left and continued
+- **Progress** that stays in your browser, so every lesson can be left and continued
 
 Still to come: reviews timed so that you remember, a backup file, and units 2 to 10. The plan and the known limits are in [the approved specification](specs/0001-french-app.md).
 
