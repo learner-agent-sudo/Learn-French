@@ -41,7 +41,6 @@ async function fetchFile(file, store, signal, report) {
 }
 
 async function fetchAll(signal, report) {
-  navigator.wakeLock?.request('screen').then((light) => { running?.over.catch(() => {}).then(() => light.release()); }).catch(() => {}); // many phones stop a download when the screen goes dark
   const list = await files();
   const store = await caches.open(STORE);
   const kept = new Set((await store.keys()).map(({ url }) => url));
@@ -68,12 +67,22 @@ async function fetchAll(signal, report) {
 
 let running = null; // the download in progress. It goes on while the learner visits other pages of the app.
 
+/** Many phones stop a download when the screen goes dark, so this keeps the light on until the work is done. */
+async function withLight(work) {
+  const light = navigator.wakeLock?.request('screen').catch(() => null);
+  try {
+    return await work;
+  } finally {
+    (await light)?.release();
+  }
+}
+
 /** Download what is missing. report is told how far it is, from 0 to 1. */
 export function download(report) {
   if (!running) {
     const stop = new AbortController();
     const reports = new Set();
-    running = { stop, reports, over: fetchAll(stop.signal, (share) => reports.forEach((tell) => tell(share))).finally(() => { running = null; }) };
+    running = { stop, reports, over: withLight(fetchAll(stop.signal, (share) => reports.forEach((tell) => tell(share)))).finally(() => { running = null; }) };
   }
   running.reports.add(report);
   return running.over;

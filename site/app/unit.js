@@ -5,6 +5,8 @@ import { read } from './files.js';
 import { home } from './home.js';
 import { icon } from './icons.js';
 import { lesson } from './lesson.js';
+import { isHere } from './listener.js';
+import { offer } from './offer.js';
 import { listenSmall } from './sound.js';
 import { progress } from './store.js';
 import { french } from './write.js';
@@ -14,7 +16,10 @@ export async function unit(id, part) {
   if (!listed?.ready) return home();
   const content = await read(`units/${id}.json`);
   const list = parts(content, progress());
-  return list.some((item) => item.part === part) ? lesson(content, part) : overview(content, list);
+  if (!list.some((item) => item.part === part)) return overview(content, list);
+  if (part !== 'aloud') return lesson(content, part);
+  const open = (hears) => lesson(content, part, { hears });
+  return await isHere() ? open(true) : offer(content, open);
 }
 
 function overview(content, list) {
