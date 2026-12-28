@@ -2,6 +2,8 @@
 
 **Status:** approved on 28 December 2026. Listening with YouTube videos was added the same day, at the learner's request.
 
+**Update:** pronunciation (work item 5) has its own [spec 0002](0002-read-aloud.md) and is built before the memory review. It corrects two points below: the download is about 110 MB, not 90, and the sound-recognition model may only be used in a free, non-commercial app.
+
 ## Problem
 
 A complete beginner wants one free web page that teaches French grammar and spelling, corrects their pronunciation, keeps them actively answering, and keeps testing what they remember.
