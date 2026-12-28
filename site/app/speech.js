@@ -19,7 +19,7 @@ export function speechIn(levels) {
   const start = smooth.findIndex((level) => level > DEAD);
   const sorted = start < 0 ? [] : smooth.slice(start).sort((a, b) => a - b);
   if (sorted.length < 10) return null;
-  const room = sorted[Math.floor(sorted.length / 10)];
+  const room = sorted[Math.min(Math.floor(sorted.length / 10), 15)]; // the quietest moments, up to 0.3 seconds of them
   const loudest = sorted.at(-1);
   const clear = loudest - room;
   if (clear < 10 || loudest < -60) return null;
@@ -32,6 +32,38 @@ export function speechIn(levels) {
   });
   const spoken = runs.filter(([first, last]) => last - first >= 5); // shorter ones are a tap on the screen, or noise
   return spoken.length ? { first: spoken[0][0], last: spoken.at(-1)[1], clear } : null;
+}
+
+/**
+ * Follows a recording while it is made, and knows when the learner has finished.
+ * pause: how many seconds of silence end it. patience: how long to wait for the first word. limit: the longest recording.
+ */
+export function follow(rate, { pause = 1.1, patience = 7, limit = 12 } = {}) {
+  const pieces = [];
+  const levels = [];
+  let on = -1; // the first piece with any sound in it: before that, the microphone is still starting
+  let speech = null;
+  return {
+    /** Add the next piece. -> 'starting', 'waiting', 'speaking' or 'over' */
+    add(piece) {
+      pieces.push(piece);
+      levels.push(loudness(piece));
+      const now = levels.length - 1;
+      if (on < 0 && levels[now] > DEAD) on = now;
+      if (on < 0) return now * PIECE > 4 ? 'over' : 'starting';
+      if (now % 5 === 0) speech = speechIn(levels);
+      const silent = speech ? (now - speech.last) * PIECE > pause : (now - on) * PIECE > patience;
+      if (silent || (now - on) * PIECE > limit) return 'over';
+      return speech ? 'speaking' : 'waiting';
+    },
+    /** What was said, with a little silence around it. clear: how far it stands out from the room, in decibels. dead: nothing but zeros came. */
+    result() {
+      const found = speechIn(levels);
+      if (!found) return { dead: on < 0 };
+      const [before, after] = [0.3 / PIECE, 0.5 / PIECE]; // the last sounds of a word are soft, so more is kept after it
+      return { sound: join(pieces.slice(Math.max(0, found.first - before), found.last + 1 + after), rate), clear: found.clear };
+    },
+  };
 }
 
 /** Put pieces of sound together, with a soft start and end, so that they do not click. */

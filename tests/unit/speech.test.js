@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { PIECE, evenOut, join, loudness, resample, speechIn } from '../../site/app/speech.js';
+import { PIECE, evenOut, follow, join, loudness, resample, speechIn } from '../../site/app/speech.js';
 
 const RATE = 48_000;
 let seed = 11;
@@ -81,4 +81,45 @@ test('pieces are joined without a click, and evened out without distortion', () 
   const clap = tone(1, 0.01);
   clap[24_000] = 0.9;
   assert.ok(evenOut(clap).every((value) => Math.abs(value) <= 0.951), 'one loud moment limits it');
+});
+
+/** Gives a recording to follow() piece by piece, as the microphone does. */
+function play(sound, options) {
+  const size = PIECE * RATE;
+  const take = follow(RATE, options);
+  const states = [];
+  let at = 0;
+  for (; at + size <= sound.length; at += size) {
+    const state = take.add(sound.subarray(at, at + size));
+    if (state !== states.at(-1)) states.push(state);
+    if (state === 'over') break;
+  }
+  return { states, seconds: at / RATE, ...take.result() };
+}
+
+test('a recording ends by itself after the last word, and keeps a little silence around it', () => {
+  const { states, seconds, sound, clear, dead } = play(mix(6, [1, voice(1, 0.2)]));
+  assert.deepEqual(states, ['waiting', 'speaking', 'over']);
+  near(seconds, 3.15, 0.15, 'about one second after the end');
+  near(sound.length / RATE, 1.8, 0.1, 'length');
+  assert.ok(clear > 30);
+  assert.equal(dead, undefined);
+});
+
+test('a pause between two sentences does not end a recording that expects one', () => {
+  const two = mix(8, [0.5, voice(0.8, 0.2)], [2.8, voice(0.7, 0.2)]);
+  near(play(two).sound.length / RATE, 1.6, 0.1);
+  near(play(two, { pause: 1.9 }).sound.length / RATE, 3.8, 0.1);
+});
+
+test('a recording without speech ends too, and says why', () => {
+  const quiet = play(mix(9));
+  assert.deepEqual(quiet.states, ['waiting', 'over']);
+  assert.deepEqual([quiet.sound, quiet.dead], [undefined, false]);
+  near(quiet.seconds, 7, 0.1);
+  const dead = play(new Float32Array(6 * RATE));
+  assert.deepEqual(dead.states, ['starting', 'over']);
+  assert.equal(dead.dead, true);
+  near(dead.seconds, 4, 0.1);
+  near(play(mix(15, [0.5, voice(14, 0.2)])).seconds, 12, 0.1, 'whoever never stops');
 });
