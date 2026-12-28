@@ -51,3 +51,10 @@ test('the list of units is complete', () => {
     assert.equal(unit.ready, existsSync(join(site, `units/${unit.id}.json`)), `${unit.id}: "ready" must match whether its lesson file exists`);
   });
 });
+
+test('the ready-made test system has the same version of Playwright as this project', () => {
+  const project = fileURLToPath(new URL('../../', import.meta.url));
+  const { devDependencies } = JSON.parse(text(join(project, 'package.json')));
+  const images = [...text(join(project, '.github/workflows/test-and-publish.yml')).matchAll(/mcr\.microsoft\.com\/playwright:v([\d.]+)-/g)].map((match) => match[1]);
+  assert.deepEqual(images, [devDependencies['@playwright/test']]);
+});
