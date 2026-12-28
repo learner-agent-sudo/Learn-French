@@ -5,7 +5,9 @@ import { expect, test as base } from '@playwright/test';
 export { expect };
 
 export const test = base.extend({
-  page: async ({ page, baseURL }, use) => {
+  /** Problems that a test causes on purpose, such as a recording that cannot be loaded. */
+  onPurpose: [undefined, { option: true }],
+  page: async ({ page, baseURL, onPurpose }, use) => {
     const problems = [];
     const home = new URL(baseURL).origin;
     page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) problems.push(message.text()); });
@@ -16,7 +18,7 @@ export const test = base.extend({
     });
     page.on('response', (response) => { if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`); });
     await use(page);
-    expect(problems, 'errors, warnings or outside requests').toEqual([]);
+    expect(problems.filter((problem) => !onPurpose?.test(problem)), 'errors, warnings or outside requests').toEqual([]);
   },
 });
 

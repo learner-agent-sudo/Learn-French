@@ -1,0 +1,286 @@
+// What happens around the exercises: sound, going back later, small slips, and browsers that do not cooperate.
+import { answer, check, currentStep, goOn, isCard, openLesson, prepare, saved, sessionAt, unit, verdict } from './learner.js';
+import { expect, test } from './watch.js';
+
+const at = (part, kind, phrase) => unit.lessons[part - 1].steps.findIndex((step) => step.do === kind && (!phrase || step.phrase === phrase));
+const start = async (page, part, index, state = {}) => {
+  await prepare(page, { session: sessionAt(part, index), ...state });
+  await openLesson(page, part);
+};
+
+test.describe('sound', () => {
+  /** Notes every recording that starts, and whether the browser really plays it. */
+  const listenIn = (page) => page.addInitScript(() => {
+    window.heard = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      const file = this.src.split('/').at(-1);
+      return play.call(this).then(() => { window.heard.push(file); });
+    };
+  });
+  const heard = (page) => page.evaluate(() => window.heard);
+
+  test('a new phrase is said by itself, and again at normal or slow speed', async ({ page }) => {
+    await listenIn(page);
+    await page.goto('./');
+    await page.getByRole('link', { name: 'Start', exact: true }).click();
+    await expect.poll(() => heard(page)).toEqual(['bonjour.mp3']);
+    await page.getByRole('button', { name: 'Slowly' }).click();
+    await expect.poll(() => heard(page)).toEqual(['bonjour.mp3', 'bonjour-slow.mp3']);
+    await page.getByRole('button', { name: 'Listen', exact: true }).click();
+    await expect.poll(() => heard(page)).toEqual(['bonjour.mp3', 'bonjour-slow.mp3', 'bonjour.mp3']);
+    await expect(page.getByRole('button', { name: 'Listen', exact: true })).toHaveAttribute('data-state', 'playing');
+    await expect(page.getByRole('button', { name: 'Listen', exact: true })).toHaveAttribute('data-state', 'ready', { timeout: 5_000 });
+  });
+
+  test('when the browser wants a tap before any sound, the learner is told', async ({ page }) => {
+    await page.addInitScript(() => { HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('Not yet', 'NotAllowedError')); });
+    await openLesson(page, 1);
+    await expect(page.getByText('Tap “Listen” to hear it.')).toBeVisible();
+    await goOn(page);
+    await expect(page.getByRole('heading', { level: 1, name: 'Salut !' })).toBeFocused();
+  });
+
+  test('“I can’t listen now” turns listening into reading, until sound is switched on again', async ({ page }) => {
+    await listenIn(page);
+    await start(page, 1, at(1, 'hear', 'salut'));
+    await page.getByRole('button', { name: 'I can’t listen now' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'What does this mean?' })).toBeFocused();
+    const before = await heard(page);
+    await page.getByRole('radio', { name: 'Hi! (also: Bye!)' }).check();
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
+    await goOn(page);
+    for (let step = await currentStep(page); step.do !== 'write'; step = await currentStep(page)) {
+      if (!isCard(step)) await answer(page, step.do === 'hear' ? { ...step, do: 'mean', options: [] } : step);
+      await goOn(page);
+    }
+    await expect(page.getByRole('heading', { name: 'Write this in French.' })).toBeVisible();
+    expect(await heard(page), 'nothing is said while sound is off').toEqual(before);
+    expect((await saved(page)).log.filter((entry) => entry[2] === 'hear'), 'reading is not logged as listening').toEqual([]);
+    await expect(page.getByRole('switch', { name: 'Sound' })).not.toBeChecked();
+    await page.getByRole('switch', { name: 'Sound' }).click();
+    await expect(page.getByRole('switch', { name: 'Sound' })).toBeChecked();
+    await expect(page.getByRole('heading', { name: 'Write what you hear.' })).toBeVisible();
+    await expect.poll(async () => (await heard(page)).at(-1)).toBe('bonjour.mp3');
+  });
+
+  test('switching the sound on or off keeps the pairs that are already found', async ({ page }) => {
+    await listenIn(page);
+    await start(page, 1, at(1, 'match'), { quiet: true });
+    const tile = (name) => page.getByRole('button', { name, exact: true });
+    await tile('Bonjour !').click();
+    await tile(unit.phrases.bonjour.en).click();
+    await expect(page.locator('.pair')).toHaveCount(2);
+    expect(await heard(page)).toEqual([]);
+    await page.getByRole('switch', { name: 'Sound' }).click();
+    await expect(page.locator('.pair')).toHaveCount(2);
+    await tile('Bonsoir !').click();
+    await expect.poll(() => heard(page)).toEqual(['bonsoir.mp3']);
+  });
+
+  test.describe('without a connection', () => {
+    test.use({ onPurpose: /Failed to load resource|ERR_FAILED/ });
+    test('a recording that cannot be loaded is explained, and the lesson goes on', async ({ page }) => {
+      await page.route('**/audio/**', (route) => route.abort());
+      await openLesson(page, 1);
+      await page.getByRole('button', { name: 'Listen', exact: true }).click();
+      await expect(page.getByText('The recording could not be loaded.')).toBeVisible();
+      await goOn(page);
+      await expect(page.getByRole('heading', { level: 1, name: 'Salut !' })).toBeVisible();
+    });
+  });
+});
+
+test.describe('writing', () => {
+  test('a missing accent is almost right: it can be corrected at once, with the accent keys', async ({ page }) => {
+    await start(page, 3, at(3, 'write', 'ca-va'));
+    const box = page.getByRole('textbox', { name: 'Write what you hear.' });
+    await expect(box).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Check' })).toBeDisabled();
+    await box.fill('ca va');
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'nearly');
+    const advice = 'Write ça with ç: the small tail makes the c sound like s.';
+    await expect(page.locator('.notes')).toHaveText(advice);
+    await expect(page.locator('#announce'), 'a screen reader says it too').toHaveText(`Almost. ${advice}`);
+    await expect(box).toBeFocused();
+    await box.evaluate((input) => input.setSelectionRange(0, 1));
+    await page.getByRole('button', { name: 'ç', exact: true }).click();
+    await expect(box).toHaveValue('ça va');
+    await expect(box).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
+    const { log, session } = await saved(page);
+    expect(log.map((entry) => entry.slice(1))).toEqual([[`${unit.id}/ca-va`, 'write', 0.5]]);
+    expect(session.first, 'it needed a hint, so it was not right first time').toBe(0);
+    expect(session.queue, 'it does not come back').not.toContain(at(3, 'write', 'ca-va'));
+  });
+
+  test('a second slip shows the right spelling and brings the word back', async ({ page }) => {
+    await start(page, 3, at(3, 'write', 'ca-va'));
+    await page.getByRole('textbox').fill('ca va');
+    await check(page);
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'wrong');
+    await expect(page.locator('.right-answer')).toContainText('Ça va');
+    await expect(page.getByText('This one comes back before the end.')).toBeVisible();
+  });
+
+  test('wrong letters are corrected one by one, and capitals and end signs do not matter', async ({ page }) => {
+    await start(page, 1, at(1, 'write', 'bonjour'));
+    await page.getByRole('textbox').fill('BONGOUR');
+    await check(page);
+    await expect(page.locator('.correction s')).toHaveText('g');
+    await expect(page.locator('.correction b')).toHaveText('j');
+    await goOn(page);
+    await page.getByRole('textbox').fill('  SALUT!! ');
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
+  });
+
+  test('“I don’t know” shows the answer, and holding Enter does not skip it', async ({ page }) => {
+    await start(page, 1, at(1, 'write', 'bonjour'));
+    await page.getByRole('button', { name: 'I don’t know' }).click();
+    await expect(page.locator('.right-answer')).toContainText('Bonjour');
+    await goOn(page);
+    await page.getByRole('textbox').fill('salu');
+    await page.keyboard.down('Enter');
+    await page.keyboard.down('Enter'); // the keyboard repeats a key that is held
+    await page.keyboard.up('Enter');
+    await expect(page.locator('.notes')).toHaveText('You cannot hear the t in salut, but it is written.');
+  });
+});
+
+test.describe('silent letters', () => {
+  test('a letter that is said does not count as silent, even next to the right answer', async ({ page }) => {
+    await start(page, 1, at(1, 'silent', 'salut'));
+    const word = page.getByRole('group', { name: 'Salut' });
+    await word.getByRole('button', { name: 't', exact: true }).click();
+    await word.getByRole('button', { name: 'S', exact: true }).click();
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'wrong');
+    await expect(page.locator('.notes')).toHaveText('Look only at the last letter of each word.');
+  });
+
+  test('a last letter that is said is explained by name', async ({ page }) => {
+    await start(page, 3, at(3, 'silent', 'comment-allez-vous'));
+    for (const word of ['Comment', 'allez', 'vous']) {
+      await page.getByRole('group', { name: word }).getByRole('button').last().click();
+    }
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'wrong');
+    await expect(page.locator('.notes')).toHaveText('You do hear the t at the end of Comment here.');
+  });
+
+  test('a letter that was tapped by mistake can be tapped again', async ({ page }) => {
+    await start(page, 1, at(1, 'silent', 'salut'));
+    const letters = page.getByRole('group', { name: 'Salut' }).getByRole('button');
+    await letters.first().click();
+    await letters.first().click();
+    await expect(page.getByRole('button', { name: 'Check' })).toBeDisabled();
+    await letters.last().click();
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
+  });
+});
+
+test.describe('progress', () => {
+  test('a lesson can be left and continued later at the same place', async ({ page }) => {
+    await openLesson(page, 1);
+    await goOn(page);
+    await goOn(page);
+    await expect(page.getByRole('heading', { name: 'Which one do you hear?' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Which one do you hear?' })).toBeVisible();
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2');
+    await page.getByRole('link', { name: 'Close this lesson' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Bonjour !' })).toBeFocused();
+    await expect(page.getByRole('link', { name: /Lesson 1.*Continue/ })).toBeVisible();
+    await page.getByRole('link', { name: 'Back to your units' }).click();
+    await page.getByRole('link', { name: 'Continue', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Which one do you hear?' })).toBeVisible();
+  });
+
+  test('after a lesson the next one is offered, on the last screen and at home', async ({ page }) => {
+    const last = unit.lessons[0].steps.length - 1;
+    await start(page, 1, last);
+    await answer(page, unit.lessons[0].steps[last]);
+    await goOn(page);
+    await expect(page.getByRole('link', { name: 'Lesson 2: Please and thank you' })).toBeVisible();
+    await page.goto('./');
+    await expect(page.getByRole('region', { name: 'Bonjour !' })).toContainText('Lesson 2, 6 minutes');
+    await page.getByRole('link', { name: 'All lessons and phrases' }).click();
+    await expect(page.getByRole('link', { name: /Lesson 1.*Done/ })).toBeVisible();
+  });
+
+  test('a lesson that has changed since it was saved starts from the beginning', async ({ page }) => {
+    const session = sessionAt(1, 5);
+    session.steps = session.steps.slice(0, -1);
+    session.queue = session.queue.slice(0, -1);
+    await prepare(page, { session });
+    await openLesson(page, 1);
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+  });
+
+  test('progress can be deleted, but only after a confirmation', async ({ page }) => {
+    await prepare(page, { session: sessionAt(2, 3), lessons: { [`${unit.id}/1`]: 1 } });
+    await page.goto('./#/about');
+    page.once('dialog', (dialog) => dialog.dismiss());
+    await page.getByRole('button', { name: 'Delete my progress' }).click();
+    expect((await saved(page)).lessons).toEqual({ [`${unit.id}/1`]: 1 });
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.getByRole('button', { name: 'Delete my progress' }).click();
+    await expect(page.locator('main').getByText('Your progress is deleted.')).toBeVisible();
+    await page.getByRole('link', { name: 'Back to your units' }).click();
+    await expect(page.getByRole('link', { name: 'Start', exact: true })).toBeVisible();
+  });
+
+  test('unreadable progress does not stop the app', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('learn-french', '{broken'));
+    await page.goto('./');
+    await expect(page.getByRole('link', { name: 'Start', exact: true })).toBeVisible();
+  });
+
+  test('a browser that keeps nothing can still do a lesson, and says so at the end', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } }));
+    await openLesson(page, 1);
+    for (const step of unit.lessons[0].steps) {
+      if (!isCard(step)) await answer(page, step);
+      await goOn(page);
+    }
+    await expect(page.getByText('Your browser is not keeping your progress.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Lesson 2: Please and thank you' })).toBeVisible();
+  });
+});
+
+test('a conversation with one wrong reply comes back, even if it ends well', async ({ page }) => {
+  await start(page, 1, at(1, 'talk'));
+  const { lines } = unit.lessons[0].steps[at(1, 'talk')];
+  const [first, second] = lines.filter((line) => line.choices);
+  const wrong = first.choices.find((choice) => choice !== first.answer);
+  await page.locator(`input[value="${wrong}"]`).check();
+  await check(page);
+  await goOn(page);
+  await page.locator(`input[value="${second.answer}"]`).check();
+  await check(page);
+  await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
+  await expect(page.getByText('This conversation comes back before the end, because of an earlier reply.')).toBeVisible();
+});
+
+test.describe('when a part of the app cannot be loaded', () => {
+  test.use({ onPurpose: /Failed to load resource|ERR_FAILED/ });
+  test('the page says so instead of staying empty', async ({ page }) => {
+    await page.route('**/app/lesson.js', (route) => route.abort());
+    await page.goto('./');
+    await expect(page.getByRole('heading', { name: 'The app is still loading' })).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'The app is still loading' })).toBeVisible({ timeout: 5_000 });
+  });
+});
+
+test('addresses that do not exist lead to a useful page', async ({ page }) => {
+  await page.goto('./#/unit/02-je-mappelle');
+  await expect(page.getByRole('heading', { level: 1, name: 'Learn French' })).toBeVisible();
+  await page.goto('./#/unit/01-bonjour/99');
+  await expect(page.getByRole('heading', { level: 1, name: 'Bonjour !' })).toBeVisible();
+});

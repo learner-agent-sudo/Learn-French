@@ -1,0 +1,107 @@
+// A pretend learner. It answers every kind of exercise through the buttons and labels on the screen, as a person would.
+import { readFileSync } from 'node:fs';
+import { entry, plain, segments, typeset } from '../../site/app/french.js';
+import { expect } from './watch.js';
+
+export const unit = JSON.parse(readFileSync(new URL('../../site/units/01-bonjour.json', import.meta.url), 'utf8'));
+
+/** Opens a lesson by its address and waits until it is on the screen. */
+export async function openLesson(page, part) {
+  await page.goto(`./#/unit/${unit.id}/${part}`);
+  await page.locator('.lesson h1').waitFor();
+}
+
+/** French as it stands on the screen, with curly apostrophes. */
+const shown = (marked) => typeset(plain(marked)).replace(/\u00a0/g, ' ');
+const french = (id) => shown(entry(unit, id).fr);
+const words = (text) => shown(text).replace(/[.,!?]/g, '').trim().split(/\s+/);
+const exactly = (name) => ({ name, exact: true });
+
+/** What the app has saved in the browser. */
+export const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('learn-french')));
+
+/** The step on the screen, or undefined when the lesson is over. */
+export async function currentStep(page) {
+  const { session } = await saved(page);
+  return session?.steps[session.queue[0]];
+}
+
+/** Saves a state in the browser before the app starts. */
+export const prepare = (page, state) => page.addInitScript((text) => {
+  if (!localStorage.getItem('learn-french')) localStorage.setItem('learn-french', text);
+}, JSON.stringify({ version: 1, lessons: {}, log: [], session: null, quiet: false, ...state }));
+
+/** A session that stands at one step of a lesson. */
+export function sessionAt(part, index) {
+  const { steps } = unit.lessons[part - 1];
+  return { id: `${unit.id}/${part}`, steps, began: 0, queue: steps.map((_, i) => i).slice(index), tries: steps.map((_, i) => Number(i < index)), first: 0 };
+}
+
+const button = (page, name) => page.getByRole('button', exactly(name));
+export const check = (page) => button(page, 'Check').click();
+export const goOn = (page) => button(page, 'Continue').click();
+export const verdict = (page) => page.locator('form.lesson-form');
+
+const pick = (page, name) => page.getByRole('radio', exactly(name)).check();
+const other = (options, answer) => options.find((option) => option !== answer);
+
+/** Fill in an answer, right or wrong, up to the moment the app says how it was. A conversation stops at its last reply. */
+export async function answer(page, step, right = true) {
+  switch (step.do) {
+    case 'hear': case 'choose': {
+      const answerId = step.answer ?? step.phrase;
+      await pick(page, french(right ? answerId : other(step.options, answerId)));
+      return check(page);
+    }
+    case 'mean':
+      await pick(page, unit.phrases[right ? step.phrase : other(step.options, step.phrase)].en);
+      return check(page);
+    case 'gap':
+      await pick(page, shown(right ? step.hide : other(step.options, step.hide)));
+      return check(page);
+    case 'match': {
+      const tile = (list, name) => page.getByRole('list', { name: list }).getByRole('button', exactly(name));
+      const pair = async (one, two) => { await tile('French', french(one)).click(); await tile('Meanings', unit.phrases[two].en).click(); };
+      if (!right) await pair(step.phrases[0], step.phrases[1]);
+      for (const id of step.phrases) await pair(id, id);
+      return undefined;
+    }
+    case 'silent': {
+      if (!right) await page.locator('.letter').first().click();
+      for (const word of unit.phrases[step.phrase].fr.split(/[\s-]+/)) {
+        const [letter] = segments(word).filter((piece) => piece.silent);
+        if (letter && right) await page.getByRole('group', { name: shown(word).replace(/[.!?]/g, '') }).getByRole('button', exactly(letter.text)).last().click();
+      }
+      return check(page);
+    }
+    case 'build': {
+      const order = words(entry(unit, step.line).fr);
+      order[0] = order[0].toLowerCase();
+      for (const word of right ? order : order.toReversed()) await page.getByRole('group', { name: 'Words' }).getByRole('button', { ...exactly(word), disabled: false }).first().click();
+      return check(page);
+    }
+    case 'sort':
+      for (const [id, box] of Object.entries(step.items)) {
+        await page.getByRole('group', { name: french(id) }).getByRole('radio', { name: right ? box : other(step.boxes, box) }).check();
+      }
+      return check(page);
+    case 'write':
+      await page.getByRole('textbox').fill(right ? french(step.phrase) : 'xyz');
+      return page.keyboard.press('Enter');
+    case 'talk': {
+      const replies = step.lines.filter((line) => line.choices);
+      for (const [turn, reply] of replies.entries()) {
+        await pick(page, french(right ? reply.answer : other(reply.choices, reply.answer)));
+        await check(page);
+        if (turn === replies.length - 1) break;
+        await expect(verdict(page)).toHaveAttribute('data-verdict', right ? 'right' : 'wrong');
+        await goOn(page);
+      }
+      return undefined;
+    }
+    default: throw new Error(`The learner does not know the exercise "${step.do}"`);
+  }
+}
+
+export const isCard = (step) => ['meet', 'rule'].includes(step.do);
+export const exercisesIn = (steps) => steps.filter((step) => !isCard(step)).length;
