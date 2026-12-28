@@ -12,8 +12,9 @@ The plan, the ten units and the known limits are in [the approved specification]
 |---|---|
 | `site/` | The app itself. This is the only folder that is published. |
 | `site/units/` | The lessons, as plain text files |
+| `site/audio/` | A normal and a slow recording of every phrase |
 | `tests/` | Automatic checks of the lessons, the code and the app |
-| `tools/` | A preview server |
+| `tools/` | A preview server, and the programs that make and check the recordings |
 | `specs/` | Approved plans |
 
 The app is plain HTML, CSS and JavaScript. It uses no framework and has no build step. The packages in `package.json` are only used for testing.
@@ -32,6 +33,16 @@ npm start
 
 ```bash
 npm test && npm run test:browser
+```
+
+To listen to every recording with the sound-recognition model, you also need [Python](https://www.python.org) 3.12 or later. The first run downloads the model (90 MB).
+
+```bash
+pip install -r tools/audio/requirements.txt
+```
+
+```bash
+python tools/audio/check.py
 ```
 
 ## Publishing

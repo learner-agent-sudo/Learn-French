@@ -1,0 +1,105 @@
+"""Records every phrase and line of a unit, at normal and slow speed.
+
+  python tools/audio/make.py 01-bonjour            everything
+  python tools/audio/make.py 01-bonjour merci oui  only these
+
+The voice is Piper's "siwis", a synthetic French voice (CC BY 4.0). Each take is a little different, so several are made,
+the recognition model listens to all of them, and the clearest right one is kept.
+"""
+import multiprocessing
+import sys
+
+import numpy as np
+import soundfile
+
+from hearing import SITE, Listener, fetch, judge, must_rise, recordings, rise
+
+VOICE = "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx"
+VOICE_SHA256 = "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef"
+SETTINGS_SHA256 = "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43"
+SPEEDS = {"": 1.15, "-slow": 1.7}  # how much longer than the voice's own pace
+PAUSE = {"": 0.3, "-slow": 0.5}  # seconds between two sentences
+TAKES, ROUNDS = 8, 6
+NATURAL_RISE = 6  # semitones, in the last syllable of a question
+# The voice misses the link in "Comment‿allez-vous", so it is given the sounds directly.
+SAY = {"Comment allez-vous ?": "[[kɔmɑ̃ talˈevˈu?]]"}
+
+
+def sentences(text: str) -> list[str]:
+    """"Salut ! Ça va ?" -> "Salut !", "Ça va ?" """
+    parts, start = [], 0
+    for end, character in enumerate(text):
+        if character in ".!?" and text[end + 1 : end + 2] in ("", " "):
+            parts.append(text[start : end + 1].strip())
+            start = end + 1
+    return parts
+
+
+def tidy(audio: np.ndarray, rate: int) -> np.ndarray:
+    """Cut the silence at both ends, give every recording the same loudness, and avoid clicks."""
+    level = np.sqrt(np.convolve(audio**2, np.ones(rate // 50) / (rate // 50), "same"))
+    loud = np.flatnonzero(level > 0.02 * level.max())
+    audio = audio[max(0, loud[0] - rate // 50) : loud[-1] + rate // 25]
+    speech = level[level > 0.1 * level.max()]
+    audio = audio * min(0.1 / np.sqrt((speech**2).mean()), 0.89 / np.abs(audio).max())
+    fade = np.linspace(0, 1, rate // 200)
+    audio[: len(fade)] *= fade
+    audio[-len(fade) :] *= fade[::-1]
+    return np.concatenate([np.zeros(int(0.12 * rate)), audio, np.zeros(int(0.2 * rate))])
+
+
+def start():
+    global voice, listener
+    from piper_tts import PiperVoice
+
+    fetch(VOICE + ".json", SETTINGS_SHA256)
+    voice, listener = PiperVoice.load(str(fetch(VOICE, VOICE_SHA256))), Listener(threads=1)
+
+
+def record(job):
+    from piper_tts import SynthesisConfig
+
+    unit, name, text, ipa, speed = job
+    rate, best = voice.config.sample_rate, None
+
+    def take():
+        pieces = []
+        for sentence in sentences(text):
+            varied = 1.0 if must_rise(sentence) else 0.667  # more variation gives more takes that rise
+            style = SynthesisConfig(length_scale=SPEEDS[speed], noise_scale=varied)
+            pieces += [chunk.audio_float_array for chunk in voice.synthesize(SAY.get(sentence, sentence), style)]
+            pieces.append(np.zeros(int(PAUSE[speed] * rate)))
+        return tidy(np.concatenate(pieces[:-1]).astype(np.float64), rate)
+
+    for _ in range(ROUNDS):
+        takes = [take() for _ in range(TAKES * (6 if must_rise(text) else 1))]
+        if must_rise(text):  # listening is slow, so listen only to the takes that rise most naturally
+            takes = sorted(takes, key=lambda audio: abs(np.nan_to_num(rise(audio, rate), nan=-99) - NATURAL_RISE))[:TAKES]
+        for audio in takes:
+            verdict = judge(listener, audio, rate, text, ipa)
+            if best is None or (verdict["right"], verdict["likelihood"]) > (best[1]["right"], best[1]["likelihood"]):
+                best = audio, verdict
+        if best[1]["right"]:
+            break
+    audio, verdict = best
+    folder = SITE / "audio" / unit
+    folder.mkdir(parents=True, exist_ok=True)
+    soundfile.write(folder / f"{name}{speed}.mp3", audio, rate, format="MP3", subtype="MPEG_LAYER_III",
+                    bitrate_mode="CONSTANT", compression_level=QUALITY)
+    return name + speed, text, ipa, verdict, len(audio) / rate
+
+
+QUALITY = 0.6
+
+if __name__ == "__main__":
+    unit, *only = sys.argv[1:]
+    jobs = [(unit, name, text, ipa, speed) for name, text, ipa in recordings(unit) if not only or name in only for speed in SPEEDS]
+    wrong = 0
+    with multiprocessing.Pool(initializer=start) as pool:
+        for name, text, ipa, verdict, seconds in pool.imap_unordered(record, jobs):
+            wrong += not verdict["right"]
+            climb = "" if verdict["rise"] is None else f"  rises {verdict['rise']:.1f}"
+            print(f"{'ok   ' if verdict['right'] else 'WRONG'} {name:28} {seconds:4.1f} s  [{ipa}] heard [{verdict['heard']}]"
+                  f"  fit {verdict['likelihood']:.2f}{climb}", flush=True)
+    print(f"{len(jobs) - wrong} of {len(jobs)} recordings are right")
+    sys.exit(bool(wrong))
