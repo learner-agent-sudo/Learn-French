@@ -1,6 +1,6 @@
 // Cards that teach: a new phrase, a rule, or what to listen for in a video. There is nothing to answer.
 import { h } from '../dom.js';
-import { entry } from '../french.js';
+import { entry, plain } from '../french.js';
 import { listen, listenSmall } from '../sound.js';
 import { away, onYouTube } from '../video.js';
 import { explain, french, withPart } from '../write.js';
@@ -43,9 +43,10 @@ export function watch({ title, text, last }, { unit }) {
  * forms: { "nous-parlons": "on[s]" }, the lines of the table, each with the part that should stand out.
  */
 export function ruleBody({ text, forms, examples = [] }, unit) {
+  const long = Object.keys(forms ?? {}).some((id) => plain(entry(unit, id).fr).length > 14); // on a phone, there is no room for the English beside it
   return [
     ...text.map((paragraph) => h('p', {}, explain(paragraph))),
-    forms && h('ul', { class: 'forms' }, Object.entries(forms).map(([id, part]) => h('li', {},
+    forms && h('ul', { class: long ? 'forms long' : 'forms' }, Object.entries(forms).map(([id, part]) => h('li', {},
       listenSmall(unit, id), withPart(entry(unit, id).fr, part), h('span', { class: 'meaning' }, entry(unit, id).en)))),
     examples.length > 0 && h('ul', { class: 'examples' }, examples.map((id) => h('li', {},
       listenSmall(unit, id), h('div', {}, french(entry(unit, id).fr, 'span', { class: 'written' }), h('span', { class: 'meaning' }, entry(unit, id).en))))),

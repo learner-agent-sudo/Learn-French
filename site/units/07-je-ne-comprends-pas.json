@@ -1,0 +1,327 @@
+{
+  "id": "07-je-ne-comprends-pas",
+  "number": 7,
+  "title": "Je ne comprends pas",
+  "goal": "Say no, ask for help",
+
+  "phrases": {
+    "je-ne-comprends-pas": {
+      "fr": "Je ne compren[ds] pa[s].", "en": "I don’t understand.", "ipa": "ʒənəkɔ̃pʁɑ̃pa",
+      "note": "Then ask for what helps you, or people may simply change to English.",
+      "how": "Two sounds through your nose: “ohn” with round lips, then “ahn” with an open mouth.",
+      "when": "Somebody in the street says a long sentence to you, and you catch nothing. What do you say?",
+      "mix": ["pas-de-probleme", "je-nai-pas-faim", "ca-ne-marche-pas"], "like": ["plus-lentement", "vous-pouvez-repeter"], "near": ["je-ne-sais-pas"]
+    },
+    "je-ne-sais-pas": {
+      "fr": "Je ne sai[s] pa[s].", "en": "I don’t know.", "ipa": "ʒənəsɛpa",
+      "note": "It is for facts: a time, a place, an answer. *Je ne compren[ds] pa[s]* is for words.",
+      "how": "*sai[s]* has the “e” of “bed”. The s at the end is silent.",
+      "when": "A tourist asks you for the way to the station, and you have no idea. What do you say?",
+      "mix": ["je-nai-pas-faim", "pas-de-probleme", "comment-dit-on-ca"], "like": ["je-suis-desole"], "near": ["je-ne-comprends-pas"]
+    },
+    "vous-pouvez-repeter": {
+      "fr": "Vou[s] pouve[z] répéte[r] ?", "en": "Can you say that again?", "ipa": "vupuveʁepete",
+      "note": "To a friend, say *Tu peu[x] répéte[r] ?*",
+      "how": "The z and the last r are silent: “voo poo-vay ray-pay-tay”.",
+      "when": "A waiter says something, but a loud bus drives past, and you hear only half of it. What do you ask him?",
+      "mix": ["vous-pouvez-maider", "comment-dit-on-ca", "ca-ne-marche-pas"], "like": ["je-ne-comprends-pas", "plus-lentement"], "near": ["vous-pouvez-maider"]
+    },
+    "plus-lentement": {
+      "fr": "Plu[s] lent[e]men[t], s'il vou[s] plaî[t].", "en": "More slowly, please.", "ipa": "plylɑ̃tmɑ̃silvuplɛ",
+      "note": "*plu[s]* is “more”, and *lent[e]men[t]* is “slowly”.",
+      "how": "The e in the middle of *lent[e]men[t]* is silent: “lahnt-mahn”.",
+      "when": "You know the words, but the woman speaks far too fast. What do you say?",
+      "mix": ["vous-pouvez-maider", "quest-ce-que-ca-veut-dire", "pas-de-probleme"], "like": ["vous-pouvez-repeter", "je-ne-comprends-pas"], "near": ["comment-dit-on-ca"]
+    },
+    "quest-ce-que-ca-veut-dire": {
+      "fr": "Qu'e[st]-c[e] que ça veu[t] dir[e] ?", "en": "What does that mean?", "ipa": "kɛskəsavødiʁ",
+      "note": "*veu[t] dir[e]* is “wants to say”. That is how French says “means”.",
+      "how": "The beginning is one block, “kess-kuh”. Then say “sah vuh deer”.",
+      "when": "There is a word on the menu that you have never seen. You point at it. What do you ask the waiter?",
+      "mix": ["comment-dit-on-ca", "vous-pouvez-maider", "ca-ne-marche-pas"], "like": [], "near": ["comment-dit-on-ca"]
+    },
+    "comment-dit-on-ca": {
+      "fr": "Commen[t] dit-on ça ?", "en": "How do you say that?", "ipa": "kɔmɑ̃ditɔ̃sa",
+      "note": "Point at the thing. Or say the word in your own language, and add *en françai[s]*.",
+      "how": "*dit-on* is one word to the ear: “dee-tohn”.",
+      "when": "You hold up an umbrella, and you would like to know its French name. What do you ask?",
+      "mix": ["quest-ce-que-ca-veut-dire", "vous-pouvez-repeter", "ca-ne-marche-pas"], "like": [], "near": ["quest-ce-que-ca-veut-dire"]
+    },
+    "je-ne-parle-pas-bien-francais": {
+      "fr": "Je ne parl[e] pa[s] bien françai[s].", "en": "I don’t speak French well.", "ipa": "ʒənəpaʁlpabjɛ̃fʁɑ̃sɛ",
+      "note": "*Je parl[e] un peu françai[s]* is just as true, and it sounds more cheerful.",
+      "how": "The e of *parl[e]* is silent, so the l runs into *pa[s]*: “parl-pah”.",
+      "when": "A man on the train begins a long talk with you. You want to warn him that your French is still weak. What do you say?",
+      "mix": ["je-nai-pas-faim", "je-naime-pas-le-cafe", "ce-nest-pas-grave"], "like": ["je-ne-comprends-pas", "plus-lentement"], "near": ["je-ne-comprends-pas", "je-naime-pas-le-cafe"]
+    },
+    "je-nai-pas-faim": {
+      "fr": "Je n'ai pa[s] faim.", "en": "I’m not hungry.", "ipa": "ʒənepafɛ̃",
+      "note": "Add *merci*, and it becomes a friendly no: *Je n'ai pa[s] faim, merci.*",
+      "how": "*n'ai* is one block: “nay”. *faim* goes through your nose.",
+      "when": "Your friend offers you a second plate, but you have eaten enough. What do you say?",
+      "mix": ["je-ne-sais-pas", "je-nai-pas-de-cle", "ca-ne-marche-pas"], "like": [], "near": ["je-nai-pas-de-cle"]
+    },
+    "je-naime-pas-le-cafe": {
+      "fr": "Je n'aim[e] pa[s] le café.", "en": "I don’t like coffee.", "ipa": "ʒənɛmpaləkafe",
+      "note": "What you do not like keeps its “the”, too: *le café*, *la télé*.",
+      "how": "*n'aim[e]* is one block: “nem”.",
+      "when": "At breakfast, your host wants to fill your cup with an espresso, but you always drink tea. What do you explain?",
+      "mix": ["je-nai-pas-faim", "je-ne-comprends-pas", "ce-nest-pas-grave"], "like": [], "near": ["je-ne-parle-pas-bien-francais"]
+    },
+    "ce-nest-pas-grave": {
+      "fr": "Ce n'e[st] pa[s] grav[e].", "en": "It doesn’t matter.", "ipa": "sənɛpaɡʁav",
+      "note": "It answers an apology. *grav[e]* is “serious”, so you say: that is not serious.",
+      "how": "*n'e[st]* sounds like “neh”. The e of *grav[e]* is silent.",
+      "when": "Somebody steps on your foot and says sorry. It does not hurt. What do you answer?",
+      "mix": ["je-suis-desole", "je-ne-sais-pas", "je-nai-pas-de-cle"], "like": ["pas-de-probleme"], "near": ["je-ne-sais-pas"]
+    },
+    "je-suis-desole": {
+      "fr": "Je sui[s] désolé.", "en": "I’m sorry.", "ipa": "ʒəsɥidezɔle",
+      "note": "A woman writes *désolé[e]*, with one more e. It sounds the same.",
+      "how": "The s between two vowels is a z: “day-zo-lay”.",
+      "when": "You drop your friend’s favourite cup, and it breaks. What do you say?",
+      "mix": ["ce-nest-pas-grave", "pas-de-probleme", "je-nai-pas-faim"], "like": [], "near": ["je-ne-sais-pas"]
+    },
+    "ca-ne-marche-pas": {
+      "fr": "Ça ne march[e] pa[s].", "en": "It doesn’t work.", "ipa": "sanəmaʁʃpa",
+      "note": "It is for machines, phones and plans. *marche[r]* also means “to walk”.",
+      "how": "*ch* is “sh”, and the e after it is silent: “marsh-pah”.",
+      "when": "You press the button of the ticket machine, and nothing happens. What do you tell the woman behind you?",
+      "mix": ["je-ne-parle-pas-bien-francais", "pas-de-probleme", "je-nai-pas-faim"], "like": [], "near": ["je-ne-comprends-pas"]
+    },
+    "je-nai-pas-de-cle": {
+      "fr": "Je n'ai pa[s] de clé.", "en": "I don’t have a key.", "ipa": "ʒənepadəkle",
+      "note": "After *pa[s]*, the word for “a” becomes *de*.",
+      "how": "*de* is short: “zhuh nay pah duh clay”.",
+      "when": "You stand in front of your locked hotel room, and your pockets are empty. What do you say at the desk?",
+      "mix": ["pas-de-probleme", "je-naime-pas-le-cafe", "comment-dit-on-ca"], "like": [], "near": ["je-nai-pas-faim"]
+    },
+    "pas-de-probleme": {
+      "fr": "Pa[s] de problèm[e].", "en": "No problem.", "ipa": "padəpʁɔblɛm",
+      "note": "Among friends, it also answers *Merci !*",
+      "how": "The last e is silent, but you hear the m before it: “pro-blem”.",
+      "when": "A friend will be five minutes late, and asks if that is all right. It is. What do you say?",
+      "mix": ["je-suis-desole", "ca-ne-marche-pas", "je-ne-comprends-pas"], "like": ["ce-nest-pas-grave"], "near": ["je-nai-pas-de-cle"]
+    },
+    "vous-pouvez-maider": {
+      "fr": "Vou[s] pouve[z] m'aide[r] ?", "en": "Can you help me?", "ipa": "vupuvemɛde",
+      "note": "*m'* is “me”. French puts it before the verb: “you can me help”.",
+      "how": "*m'aide[r]* sounds like “mayday”, the call of ships in danger. That word was made from the French.",
+      "when": "Your suitcase is too heavy for the stairs, and a stranger walks by. What do you ask?",
+      "mix": ["vous-pouvez-repeter", "quest-ce-que-ca-veut-dire", "comment-dit-on-ca"], "like": [], "near": ["vous-pouvez-repeter"]
+    }
+  },
+
+  "lines": {
+    "tu-habites-ou": { "fr": "Tu [h]abit[es] où ?", "en": "Where do you live? (to a friend)", "ipa": "tyabitu" },
+    "tu-aimes-le-cafe": { "fr": "Tu aim[es] le café ?", "en": "Do you like coffee? (to a friend)", "ipa": "tyɛmləkafe" },
+    "on-mange-ici": { "fr": "On mang[e] ici ?", "en": "Shall we eat here?", "ipa": "ɔ̃mɑ̃ʒisi" },
+    "tu-as-faim": { "fr": "Tu a[s] faim ?", "en": "Are you hungry? (to a friend)", "ipa": "tyafɛ̃" },
+    "jai-faim": { "fr": "J'ai faim.", "en": "I’m hungry.", "ipa": "ʒefɛ̃" },
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+
+    "je-comprends": { "fr": "Je compren[ds].", "en": "I understand.", "ipa": "ʒəkɔ̃pʁɑ̃" },
+    "je-parle-francais": { "fr": "Je parl[e] françai[s].", "en": "I speak French.", "ipa": "ʒəpaʁlfʁɑ̃sɛ" },
+    "je-ne-parle-pas-francais": { "fr": "Je ne parl[e] pa[s] françai[s].", "en": "I don’t speak French.", "ipa": "ʒənəpaʁlpafʁɑ̃sɛ" },
+    "il-ne-travaille-pas": { "fr": "Il ne travaill[e] pa[s].", "en": "He doesn’t work.", "ipa": "ilnətʁavajpa" },
+    "tu-peux-repeter": { "fr": "Tu peu[x] répéte[r] ?", "en": "Can you say that again? (to a friend)", "ipa": "typøʁepete" },
+    "tu-peux-maider": { "fr": "Tu peu[x] m'aide[r] ?", "en": "Can you help me? (to a friend)", "ipa": "typømɛde" },
+    "pardon": { "fr": "Pardon", "en": "sorry, excuse me", "ipa": "paʁdɔ̃" },
+    "lentement": { "fr": "lent[e]men[t]", "en": "slowly", "ipa": "lɑ̃tmɑ̃" },
+    "un-croissant": { "fr": "un croissan[t]", "en": "a croissant", "ipa": "œ̃kʁwasɑ̃" },
+    "non": { "fr": "Non", "en": "no", "ipa": "nɔ̃" },
+    "une-fourchette": { "fr": "Un[e] fourchett[e].", "en": "A fork.", "ipa": "ynfuʁʃɛt" },
+
+    "je-nai-pas": { "fr": "Je n'ai pa[s]", "en": "I don’t have", "ipa": "ʒənepa" },
+    "tu-nas-pas": { "fr": "Tu n'a[s] pa[s]", "en": "you don’t have (to a friend)", "ipa": "tynapa" },
+    "il-na-pas": { "fr": "Il n'a pa[s]", "en": "he doesn’t have", "ipa": "ilnapa" },
+    "nous-navons-pas": { "fr": "Nou[s] n'avon[s] pa[s]", "en": "we don’t have", "ipa": "nunavɔ̃pa" },
+    "vous-navez-pas": { "fr": "Vou[s] n'ave[z] pa[s]", "en": "you don’t have (polite, or several people)", "ipa": "vunavepa" },
+    "ils-nont-pas": { "fr": "Il[s] n'on[t] pa[s]", "en": "they don’t have", "ipa": "ilnɔ̃pa" },
+
+    "je-sais-pas": { "fr": "Je sai[s] pa[s].", "en": "I don’t know. (fast, everyday speech)", "ipa": "ʒəsɛpa" },
+    "cest-pas-grave": { "fr": "C'e[st] pa[s] grav[e].", "en": "It doesn’t matter. (fast, everyday speech)", "ipa": "sɛpaɡʁav" },
+    "pas-grave-tu-as-faim": { "fr": "Ce n'e[st] pa[s] grav[e]. Tu a[s] faim ?", "en": "It doesn’t matter. Are you hungry?", "ipa": "sənɛpaɡʁavtyafɛ̃" },
+    "un-cafe-question": { "fr": "Un café ?", "en": "A coffee?", "ipa": "œ̃kafe" },
+
+    "jai-une-cle": { "fr": "J'ai un[e] clé.", "en": "I have a key.", "ipa": "ʒeynkle" },
+    "jai-un-sac": { "fr": "J'ai un sac.", "en": "I have a bag.", "ipa": "ʒeœ̃sak" },
+    "je-nai-pas-de-sac": { "fr": "Je n'ai pa[s] de sac.", "en": "I don’t have a bag.", "ipa": "ʒənepadəsak" },
+    "pas-de-croissants": { "fr": "Il n'y a pa[s] de croissan[ts].", "en": "There are no croissants.", "ipa": "ilniapadəkʁwasɑ̃" },
+    "oui-bien-sur": { "fr": "Oui, bien sûr !", "en": "Yes, of course!", "ipa": "wibjɛ̃syʁ" },
+    "je-suis-desolee": { "fr": "Je sui[s] désolé[e].", "en": "I’m sorry. (a woman)", "ipa": "ʒəsɥidezɔle" }
+  },
+
+  "variants": {
+    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaît*, the traditional way." },
+    "désolée": { "word": "désolé", "note": "*désolé[e]* is right too: that is how a woman writes it. It sounds the same." }
+  },
+
+  "lessons": [
+    {
+      "title": "When you do not understand",
+      "minutes": 9,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You would like to know where a new friend lives. What do you ask?", "options": ["on-mange-ici", "tu-habites-ou", "tu-aimes-le-cafe"], "answer": "tu-habites-ou",
+          "why": { "on-mange-ici": "That is “Shall we eat here?” Ask about their home.", "tu-aimes-le-cafe": "That is “Do you like coffee?” Ask about their home." } },
+        { "do": "meet", "phrase": "je-ne-comprends-pas" },
+        { "do": "rule", "title": "“Not” has two parts",
+          "text": ["To say “not”, French puts two words around the verb: *ne* before it, and *pa[s]* after it.", "English needs “do” for this: “I do not speak”. French only needs *ne* and *pa[s]*."],
+          "examples": ["je-parle-francais", "je-ne-parle-pas-francais"] },
+        { "do": "build", "line": "je-ne-parle-pas-francais", "extra": ["Non", "un"] },
+        { "do": "write", "phrase": "je-ne-comprends-pas" },
+        { "do": "meet", "phrase": "je-ne-sais-pas" },
+        { "do": "form", "line": "je-ne-sais-pas", "hide": "pa[s]", "hint": "It is the second part of “not”.", "because": "*ne* comes before the verb, and *pa[s]* after it. You do not hear the s." },
+        { "do": "write", "phrase": "je-ne-sais-pas" },
+        { "do": "meet", "phrase": "vous-pouvez-repeter" },
+        { "do": "rule", "title": "“Can you …?”",
+          "text": ["*Vou[s] pouve[z]* is “you can”. Let your voice go up at the end, and it becomes a request: “Can you …?”", "To a friend, say *Tu peu[x]*. The next verb keeps its basic form, with “er” at the end. It sounds like *é*."],
+          "examples": ["vous-pouvez-repeter", "tu-peux-repeter"] },
+        { "do": "silent", "phrase": "vous-pouvez-repeter" },
+        { "do": "write", "phrase": "vous-pouvez-repeter" },
+        { "do": "meet", "phrase": "plus-lentement" },
+        { "do": "write", "phrase": "plus-lentement" },
+        { "do": "meet", "phrase": "quest-ce-que-ca-veut-dire" },
+        { "do": "build", "line": "quest-ce-que-ca-veut-dire", "extra": ["peu[x]"] },
+        { "do": "meet", "phrase": "comment-dit-on-ca" },
+        { "do": "boxes", "phrase": "comment-dit-on-ca", "extra": ["un", "ou"] },
+        { "do": "sort", "ask": "Two sounds go through your nose. Which one is at the end?", "boxes": ["“ohn”, round lips", "“ahn”, open mouth"],
+          "items": { "pardon": "“ohn”, round lips", "lentement": "“ahn”, open mouth", "non": "“ohn”, round lips", "un-croissant": "“ahn”, open mouth" },
+          "why": { "pardon": "The letters are *on*: round your lips, as for “oh”.", "lentement": "The letters are *en*: open your mouth, as for “ah”.", "non": "The letters are *on*: round your lips, as for “oh”.", "un-croissant": "The letters are *an*. They sound just like *en*: open your mouth." } },
+        { "do": "match", "phrases": ["je-ne-comprends-pas", "vous-pouvez-repeter", "quest-ce-que-ca-veut-dire", "comment-dit-on-ca"] },
+        { "do": "talk", "scene": "Léa shows you her kitchen. You pick up a fork, and you would like to know its French name.", "lines": [
+          { "choices": ["quest-ce-que-ca-veut-dire", "comment-dit-on-ca"], "answer": "comment-dit-on-ca", "why": { "quest-ce-que-ca-veut-dire": "That asks what a French word means. You have the thing, and you need its name." } },
+          { "who": "Léa", "says": "une-fourchette" },
+          { "choices": ["tu-peux-repeter", "je-ne-sais-pas"], "answer": "tu-peux-repeter", "why": { "je-ne-sais-pas": "That is “I don’t know.” Ask her to say the new word once more." } },
+          { "who": "Léa", "says": "une-fourchette" },
+          { "then": "You write it down. Then you see a long French word in her cookbook, and you point at it." },
+          { "choices": ["comment-dit-on-ca", "quest-ce-que-ca-veut-dire"], "answer": "quest-ce-que-ca-veut-dire", "why": { "comment-dit-on-ca": "That asks for a French word. This word is French already. Ask what it means." } }
+        ] }
+      ]
+    },
+    {
+      "title": "I’m not, I don’t",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Your French teacher speaks far too fast for you. What do you say?", "options": ["plus-lentement", "je-ne-sais-pas", "comment-dit-on-ca"], "answer": "plus-lentement",
+          "why": { "je-ne-sais-pas": "That is “I don’t know.” Tell her what would help you.", "comment-dit-on-ca": "That is “How do you say that?” The problem is her speed." } },
+        { "do": "meet", "phrase": "je-ne-parle-pas-bien-francais" },
+        { "do": "write", "phrase": "je-ne-parle-pas-bien-francais" },
+        { "do": "meet", "phrase": "je-nai-pas-faim" },
+        { "do": "rule", "title": "*ne* or *n'*?",
+          "text": ["Before a vowel, *ne* loses its e, just like *je* and *le*. It becomes *n'*.", "The n goes straight into the verb: *n'ai* is one block to the ear."],
+          "forms": { "je-nai-pas": "n'", "tu-nas-pas": "n'", "il-na-pas": "n'", "nous-navons-pas": "n'", "vous-navez-pas": "n'", "ils-nont-pas": "n'" } },
+        { "do": "gap", "ask": "Emma offers you a sandwich, but you have just had lunch.", "line": "je-nai-pas-faim", "hide": "n'ai", "options": ["ne ai", "n'ai"],
+          "why": { "ne ai": "Two vowels would meet. So *ne* loses its e: *n'ai*." } },
+        { "do": "hear", "phrase": "je-nai-pas-faim", "options": ["jai-faim", "je-nai-pas-faim"] },
+        { "do": "write", "phrase": "je-nai-pas-faim" },
+        { "do": "meet", "phrase": "je-naime-pas-le-cafe" },
+        { "do": "build", "line": "je-naime-pas-le-cafe", "extra": ["ne", "un"] },
+        { "do": "form", "line": "il-ne-travaille-pas", "hide": "travaill[e]", "hint": "Use *travaille[r]*, “to work”.", "because": "*ne* and *pa[s]* do not change the verb: *il travaill[e]*, *il ne travaill[e] pa[s]*." },
+        { "do": "meet", "phrase": "ce-nest-pas-grave" },
+        { "do": "write", "phrase": "ce-nest-pas-grave" },
+        { "do": "rule", "title": "What people really say",
+          "text": ["In everyday speech, many people leave out *ne*. Then only *pa[s]* tells you that it is “not”.", "You will hear this a lot. When you write, keep both parts."],
+          "examples": ["je-sais-pas", "cest-pas-grave"] },
+        { "do": "sort", "ask": "Do these sentences say “not”?", "boxes": ["With “not”", "Without “not”"],
+          "items": { "je-comprends": "Without “not”", "cest-pas-grave": "With “not”", "jai-faim": "Without “not”", "je-sais-pas": "With “not”" },
+          "why": { "je-comprends": "There is no *pa[s]*, so it is “I understand.”", "cest-pas-grave": "*ne* is missing, but *pa[s]* is enough: it says “not”.", "jai-faim": "There is no *pa[s]*, so it is “I’m hungry.”", "je-sais-pas": "*ne* is missing, but *pa[s]* is enough: it says “not”." } },
+        { "do": "meet", "phrase": "je-suis-desole" },
+        { "do": "write", "phrase": "je-suis-desole" },
+        { "do": "match", "phrases": ["je-ne-parle-pas-bien-francais", "je-nai-pas-faim", "je-naime-pas-le-cafe", "ce-nest-pas-grave"] },
+        { "do": "talk", "scene": "You visit Emma. You reach for the salt, and a glass of water falls over.", "lines": [
+          { "choices": ["je-suis-desole", "je-ne-sais-pas"], "answer": "je-suis-desole", "why": { "je-ne-sais-pas": "That is “I don’t know.” Say sorry first." } },
+          { "who": "Emma", "says": "pas-grave-tu-as-faim" },
+          { "then": "You had a big lunch on the way, and your stomach is still full." },
+          { "choices": ["je-ne-parle-pas-bien-francais", "je-nai-pas-faim"], "answer": "je-nai-pas-faim", "why": { "je-ne-parle-pas-bien-francais": "That is about your French. She asks if you are hungry." } },
+          { "who": "Emma", "says": "un-cafe-question" },
+          { "then": "You never drink it. You do not even like the smell." },
+          { "choices": ["je-naime-pas-le-cafe", "ce-nest-pas-grave"], "answer": "je-naime-pas-le-cafe", "why": { "ce-nest-pas-grave": "That is “It doesn’t matter.” Tell her that you do not like it." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Small problems",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? A glass falls out of your hand in a friend’s kitchen. What do you say?", "options": ["je-naime-pas-le-cafe", "ce-nest-pas-grave", "je-suis-desole"], "answer": "je-suis-desole",
+          "why": { "je-naime-pas-le-cafe": "That is “I don’t like coffee.” You need a word of apology.", "ce-nest-pas-grave": "That is what your friend can answer. You say sorry first." } },
+        { "do": "meet", "phrase": "ca-ne-marche-pas" },
+        { "do": "write", "phrase": "ca-ne-marche-pas" },
+        { "do": "meet", "phrase": "je-nai-pas-de-cle" },
+        { "do": "rule", "title": "After *pa[s]*, “a” becomes *de*",
+          "text": ["*un*, *un[e]* and *de[s]* all become *de* after *pa[s]*. It is like “not any” in English.", "*le*, *la* and *le[s]* stay as they are: *Je n'aim[e] pa[s] le café.*"],
+          "examples": ["jai-une-cle", "je-nai-pas-de-cle", "jai-un-sac", "je-nai-pas-de-sac"] },
+        { "do": "gap", "ask": "You have done your shopping, and you have nothing to carry it in.", "line": "je-nai-pas-de-sac", "hide": "de", "options": ["un", "de"],
+          "why": { "un": "It is *J'ai un sac*. But after *pa[s]*, *un* becomes *de*." } },
+        { "do": "write", "phrase": "je-nai-pas-de-cle" },
+        { "do": "build", "line": "pas-de-croissants", "extra": ["de[s]"] },
+        { "do": "form", "line": "ca-ne-marche-pas", "hide": "march[e]", "hint": "Use *marche[r]*, “to work” (for a machine).", "because": "With *ça*, the verb has the same form as with *il*: a silent e at the end." },
+        { "do": "meet", "phrase": "pas-de-probleme" },
+        { "do": "boxes", "phrase": "pas-de-probleme", "extra": ["e-acute", "ou"] },
+        { "do": "write", "phrase": "pas-de-probleme" },
+        { "do": "meet", "phrase": "vous-pouvez-maider" },
+        { "do": "write", "phrase": "vous-pouvez-maider" },
+        { "do": "gap", "ask": "You have too many bags. Ask Léa, your friend, for help.", "line": "tu-peux-maider", "hide": "peu[x]", "options": ["pouve[z]", "peu[x]"],
+          "why": { "pouve[z]": "That goes with *vou[s]*. With *tu*, it is *peu[x]*." } },
+        { "do": "mean", "line": "pas-de-croissants", "options": ["je-nai-pas-faim", "pas-de-croissants", "je-nai-pas-de-sac"] },
+        { "do": "silent", "phrase": "je-ne-comprends-pas" },
+        { "do": "match", "phrases": ["ca-ne-marche-pas", "je-nai-pas-de-cle", "pas-de-probleme", "vous-pouvez-maider"] },
+        { "do": "talk", "scene": "It is late. You come back to your hotel, and you cannot get into your room. There is a woman at the desk.", "lines": [
+          { "choices": ["quest-ce-que-ca-veut-dire", "vous-pouvez-maider"], "answer": "vous-pouvez-maider", "why": { "quest-ce-que-ca-veut-dire": "That is “What does that mean?” But you need somebody to help you." } },
+          { "who": "Woman", "says": "oui-bien-sur" },
+          { "choices": ["je-nai-pas-de-cle", "je-nai-pas-faim"], "answer": "je-nai-pas-de-cle", "why": { "je-nai-pas-faim": "That is “I’m not hungry.” Tell her what is missing." } },
+          { "then": "She gives you a key card. Two minutes later, you are back at the desk: the door stays closed." },
+          { "choices": ["pas-de-probleme", "ca-ne-marche-pas"], "answer": "ca-ne-marche-pas", "why": { "pas-de-probleme": "That is “No problem.” But there is one: the card does nothing." } },
+          { "who": "Woman", "says": "je-suis-desolee" },
+          { "then": "She gives you another card, and smiles." },
+          { "choices": ["pas-de-probleme", "je-ne-sais-pas"], "answer": "pas-de-probleme", "why": { "je-ne-sais-pas": "That is “I don’t know.” She has said sorry, so be kind." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Say no, and ask for help",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "je-ne-sais-pas" },
+      { "do": "aloud", "phrase": "je-ne-comprends-pas" },
+      { "do": "aloud", "phrase": "pas-de-probleme" },
+      { "do": "aloud", "phrase": "ca-ne-marche-pas" },
+      { "do": "aloud", "phrase": "je-nai-pas-de-cle" },
+      { "do": "aloud", "phrase": "je-naime-pas-le-cafe" },
+      { "do": "aloud", "phrase": "vous-pouvez-repeter" },
+      { "do": "aloud", "phrase": "plus-lentement" },
+      { "do": "aloud", "phrase": "je-ne-parle-pas-bien-francais" },
+      { "do": "aloud", "phrase": "quest-ce-que-ca-veut-dire" },
+      { "do": "aloud", "phrase": "je-nai-pas-faim", "scene": "Emma offers you a big plate, but you have eaten enough. Say that you are not hungry.", "who": "Emma", "says": "tu-as-faim" },
+      { "do": "aloud", "phrase": "ce-nest-pas-grave", "scene": "A woman steps on your foot, and says sorry. Tell her that it doesn’t matter.", "who": "Woman", "says": "je-suis-desolee" },
+      { "do": "aloud", "phrase": "vous-pouvez-maider", "scene": "You are lost, and a woman greets you. Ask if she can help you.", "who": "Woman", "says": "bonjour" },
+      { "do": "aloud", "phrase": "je-suis-desole", "scene": "Léa asks you to help her, but you have no time. Say that you are sorry.", "who": "Léa", "says": "tu-peux-maider" }
+    ]
+  },
+
+  "verbs": {
+    "comprends": ["comprendre", "je tu"], "sais": ["savoir", "je tu"], "pouvez": ["pouvoir", "vous"], "peux": ["pouvoir", "tu"], "veut": ["vouloir", "il"],
+    "répéter": ["répéter", "", "W"], "aider": ["aider", "", "W"], "dire": ["dire", "", "W"],
+    "parle": ["parler", "je il"], "aime": ["aimer", "je il"], "travaille": ["travailler", "je il"], "marche": ["marcher", "je il"],
+    "ai": ["avoir", "je"], "as": ["avoir", "tu"], "a": ["avoir", "il"], "avons": ["avoir", "nous"], "avez": ["avoir", "vous"], "ont": ["avoir", "ils"],
+    "suis": ["être", "je"], "est": ["être", "il"]
+  },
+  "nouns": { "café": "M", "clé": "F", "sac": "M", "problème": "M", "fourchette": "F", "croissant": "M" },
+  "confirmed": ["ai", "aime", "aimes", "de", "dit", "désolé", "grave", "habites", "le", "mange", "marche", "ne", "oui", "où", "parle", "que", "sais", "sûr", "travaille", "ça"],
+
+  "sources": [
+    { "for": "ne … pas around the verb, and n’ before a vowel", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/neg1.html" },
+    { "for": "Everyday speech without ne", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/informal-negation/" },
+    { "for": "un, une and des become de after pas", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-grammar/french-negative/" },
+    { "for": "What to say when you do not understand", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-vocabulary/what-to-say-when-you-dont-understand-hear-something-in-french/" },
+    { "for": "vous pouvez and tu peux", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/pouvoir-lesson/" },
+    { "for": "Ce n’est pas grave", "name": "Lawless French", "url": "https://www.lawlessfrench.com/expressions/ce-nest-pas-grave/" },
+    { "for": "Pas de problème, also after Merci", "name": "Lawless French", "url": "https://www.lawlessfrench.com/expressions/pas-de-probleme/" },
+    { "for": "désolé and désolée", "name": "Lawless French", "url": "https://www.lawlessfrench.com/expressions/regret-and-sorrow/" },
+    { "for": "mayday, from the French m’aider", "name": "Merriam-Webster", "url": "https://www.merriam-webster.com/wordplay/mayday-meaning-origin" },
+    { "for": "How on, an and en sound", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/nasal-vowels/" }
+  ]
+}

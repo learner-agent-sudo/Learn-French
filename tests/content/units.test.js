@@ -197,7 +197,10 @@ for (const unit of units) {
             break;
           default: assert.fail(`unknown exercise "${step.do}"`);
         }
-        if (step.do === 'silent') assert.ok(segments(all[step.phrase].fr).some((piece) => piece.silent), `${step.phrase} has a silent letter`);
+        if (step.do === 'silent') {
+          assert.ok(segments(all[step.phrase].fr).some((piece) => piece.silent), `${step.phrase} has a silent letter`);
+          assert.doesNotMatch(all[step.phrase].fr, /\[[^\]]+\]\p{L}/u, `${step.phrase}: this exercise asks for the last letters of each word`);
+        }
       }
       for (const [id, phrase] of Object.entries(unit.phrases)) {
         assert.ok(phrase.en && phrase.note && phrase.how && phrase.when, id);

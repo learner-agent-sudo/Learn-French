@@ -7,6 +7,11 @@ test.use({ contextOptions: { reducedMotion: 'reduce' }, viewport: { width: 320, 
 
 const expectNarrow = async (page, step) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `pixels wider than the screen: ${JSON.stringify(step)}`).toBeLessThanOrEqual(0);
 
+/** Beside or below its French form, each meaning in a verb table has room for more than one word in a line. */
+const expectRoom = async (page, step) => {
+  for (const width of await page.locator('.forms .meaning').evaluateAll((all) => all.map((meaning) => meaning.getBoundingClientRect().width))) expect(width, JSON.stringify(step)).toBeGreaterThan(75);
+};
+
 const all = (id) => Object.fromEntries(['1', '2', '3', 'phonics', 'aloud', 'watch', 'check'].map((part) => [`${id}/${part}`, 1]));
 
 for (const { id, number, title } of ready.slice(1)) {
@@ -20,6 +25,7 @@ for (const { id, number, title } of ready.slice(1)) {
         const missed = new Set();
         for (let step = await currentStep(page); step; step = await currentStep(page)) {
           await expectNarrow(page, step);
+          await expectRoom(page, step);
           if (!isCard(step)) {
             const text = JSON.stringify(step);
             const again = missed.has(text);
