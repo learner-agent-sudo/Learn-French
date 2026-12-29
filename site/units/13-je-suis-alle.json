@@ -1,0 +1,347 @@
+{
+  "id": "13-je-suis-alle",
+  "number": 13,
+  "title": "Je suis allé au marché",
+  "goal": "Say where you went",
+
+  "phrases": {
+    "je-suis-alle-au-marche": {
+      "fr": "Je suis allé au marché.", "en": "I went to the market.", "ipa": "ʒəsɥizaleomaʁʃe",
+      "note": "A woman writes *allé[e]*. It sounds the same.",
+      "how": "The s of *suis* links with a z: “swee-zah-lay”. *au* is a short “oh”.",
+      "when": "It is ten in the morning, and your kitchen table is full of fresh fish and tomatoes. Somebody asks where you were. What do you say?",
+      "mix": ["je-suis-reste-chez-moi", "elle-est-allee-a-la-plage", "je-suis-tombe"], "like": [], "near": ["elle-est-allee-a-la-plage"]
+    },
+    "je-suis-reste-chez-moi": {
+      "fr": "Je sui[s] resté che[z] moi.", "en": "I stayed at home.", "ipa": "ʒəsɥiʁɛsteʃemwa",
+      "note": "A woman writes *resté[e]*. *reste[r]* is “to stay”, not “to rest”.",
+      "how": "The s in the middle of *resté* is said: “ress-tay”.",
+      "when": "It rained all Sunday. You sat on your sofa with a book and a blanket. Somebody asks about your day. What do you say?",
+      "mix": ["je-suis-alle-au-marche", "nous-sommes-partis-ce-matin", "je-suis-arrive-hier"], "like": ["je-ne-suis-pas-sorti"], "near": ["je-suis-rentre-a-dix-heures"]
+    },
+    "nous-sommes-partis-ce-matin": {
+      "fr": "Nou[s] somm[es] parti[s] ce matin.", "en": "We left this morning.", "ipa": "nusɔmpaʁtisəmatɛ̃",
+      "note": "*parti[s]* has an s, because it is about several people.",
+      "how": "The r is said, and the s at the end is not: “par-tee”.",
+      "when": "It is evening. You and Emma get off a train at the other end of the country. Somebody asks when your trip began. What do you say?",
+      "mix": ["je-suis-reste-chez-moi", "tu-es-venu-comment", "mes-parents-sont-partis"], "like": [], "near": ["mes-parents-sont-partis"]
+    },
+    "elle-est-allee-a-la-plage": {
+      "fr": "Ell[e] e[s]t allé[e] à la plag[e].", "en": "She went to the beach.", "ipa": "ɛlɛtalealaplaʒ",
+      "note": "*allé[e]* has a second e, because it is about a woman.",
+      "how": "The t of *e[s]t* links: “eh-tah-lay”. The e at the end adds no sound.",
+      "when": "Léa comes home with sand in her shoes and a wet towel. Somebody asks you where she was. What do you say?",
+      "mix": ["elle-est-venue-avec-moi", "je-suis-alle-au-marche", "le-train-est-parti"], "like": [], "near": ["je-suis-alle-au-marche"]
+    },
+    "tu-es-venu-comment": {
+      "fr": "Tu e[s] venu commen[t] ?", "en": "How did you get here?", "ipa": "tyɛvənykɔmɑ̃",
+      "note": "This is for a man. To a woman, write *venu[e]*. It sounds the same.",
+      "how": "The end of *venu* is “ee” with round lips.",
+      "when": "Your brother lives in another town, and his car is broken. Suddenly, he stands at your door. What do you ask him?",
+      "mix": ["vous-etes-ne-ou", "je-suis-arrive-hier", "nous-sommes-partis-ce-matin"], "like": [], "near": ["il-nest-pas-venu"]
+    },
+    "le-train-est-parti": {
+      "fr": "Le train e[st] parti.", "en": "The train has left.", "ipa": "lətʁɛ̃ɛpaʁti",
+      "note": "It is also “The train left”. French has one form for both.",
+      "how": "*train* ends through your nose. Then say *e[st]*, “eh”, without a t.",
+      "when": "You run up the stairs to platform four. The track is empty, and a red light gets smaller and smaller. What do you tell Emma?",
+      "mix": ["je-suis-tombe", "je-suis-arrive-hier", "elle-est-venue-avec-moi"], "like": [], "near": ["mes-parents-sont-partis"]
+    },
+    "je-suis-arrive-hier": {
+      "fr": "Je suis arrivé [h]ier.", "en": "I arrived yesterday.", "ipa": "ʒəsɥizaʁivejɛʁ",
+      "note": "A woman writes *arrivé[e]*.",
+      "how": "The s of *suis* links again: “swee-zah-ree-vay”. *[h]ier* is “yair”.",
+      "when": "It is your second day in a small hotel. At breakfast, a guest asks how long you have been here. What do you say?",
+      "mix": ["je-suis-tombe", "je-ne-suis-pas-sorti", "le-train-est-parti"], "like": [], "near": ["je-suis-alle-au-marche"]
+    },
+    "elle-est-venue-avec-moi": {
+      "fr": "Ell[e] e[st] venu[e] avec moi.", "en": "She came with me.", "ipa": "ɛlɛvənyavɛkmwa",
+      "note": "*avec moi* is “with me”, and *avec toi* is “with you”.",
+      "how": "The c of *avec* is said: “ah-vek mwah”.",
+      "when": "At a party, nobody knows Léa. People ask how she got in. You brought her in your car. What do you say?",
+      "mix": ["elle-est-allee-a-la-plage", "il-nest-pas-venu", "je-suis-rentre-a-dix-heures"], "like": [], "near": ["elle-est-allee-a-la-plage"]
+    },
+    "je-ne-suis-pas-sorti": {
+      "fr": "Je ne sui[s] pa[s] sorti.", "en": "I didn’t go out.", "ipa": "ʒənəsɥipasɔʁti",
+      "note": "*sorti* belongs to *sortir*, “to go out”. A woman writes *sorti[e]*.",
+      "how": "Here, the s of *sui[s]* is silent, because a p follows.",
+      "when": "A neighbour thinks that she saw you in a bar last night. You were in your kitchen all evening. What do you say?",
+      "mix": ["je-suis-rentre-a-dix-heures", "je-suis-alle-au-marche", "il-nest-pas-venu"], "like": ["je-suis-reste-chez-moi"], "near": ["il-nest-pas-venu"]
+    },
+    "je-suis-rentre-a-dix-heures": {
+      "fr": "Je sui[s] rentré à dix [h]eur[es].", "en": "I got home at ten.", "ipa": "ʒəsɥiʁɑ̃tʁeadizœʁ",
+      "note": "*rentre[r]* is “to go back home”. A woman writes *rentré[e]*.",
+      "how": "*rentré* begins through your nose: “rahn-tray”.",
+      "when": "Last night at nine, somebody rang your bell, and nobody opened. You came back from town an hour later. What do you say?",
+      "mix": ["je-suis-reste-chez-moi", "je-ne-suis-pas-sorti", "je-suis-ne-a-paris"], "like": [], "near": ["je-suis-reste-chez-moi"]
+    },
+    "vous-etes-ne-ou": {
+      "fr": "Vous êt[es] né où ?", "en": "Where were you born?", "ipa": "vuzɛtneu",
+      "note": "*né* belongs to *naîtr[e]*, “to be born”. To a woman, write *né[e]*.",
+      "how": "Say two vowels, one after the other: “nay-oo”.",
+      "when": "You help an old man with a form. One line asks for the town where his life began. What do you ask him?",
+      "mix": ["tu-es-venu-comment", "je-suis-ne-a-paris", "je-suis-arrive-hier"], "like": [], "near": ["je-suis-ne-a-paris"]
+    },
+    "je-suis-ne-a-paris": {
+      "fr": "Je sui[s] né à Pari[s].", "en": "I was born in Paris.", "ipa": "ʒəsɥineapaʁi",
+      "note": "Put your own town after *à*. A woman writes *né[e]*.",
+      "how": "*né* and *à* do not link: “nay-ah”.",
+      "when": "The first photo of you shows a hospital bed. Behind the window, there is the tall iron tower. What do you say about yourself?",
+      "mix": ["je-suis-arrive-hier", "vous-etes-ne-ou", "je-suis-rentre-a-dix-heures"], "like": [], "near": ["vous-etes-ne-ou"]
+    },
+    "je-suis-tombe": {
+      "fr": "Je sui[s] tombé.", "en": "I fell.", "ipa": "ʒəsɥitɔ̃be",
+      "note": "*tombe[r]* is “to fall”. A woman writes *tombé[e]*.",
+      "how": "“tohn-bay”: you do not hear an m, only a vowel through your nose.",
+      "when": "You come in from the icy street with a hole in your trousers and a red knee. Somebody asks what happened. What do you say?",
+      "mix": ["je-suis-ne-a-paris", "je-ne-suis-pas-sorti", "mes-parents-sont-partis"], "like": [], "near": ["je-suis-ne-a-paris"]
+    },
+    "il-nest-pas-venu": {
+      "fr": "Il n'e[st] pa[s] venu.", "en": "He didn’t come.", "ipa": "ilnɛpavəny",
+      "note": "*venu* belongs to *venir*, “to come”.",
+      "how": "*n'e[st]* is one short piece: “neh”.",
+      "when": "You kept a chair free for your cousin at dinner. At midnight, it was still empty. Somebody asks about him. What do you say?",
+      "mix": ["mes-parents-sont-partis", "je-ne-suis-pas-sorti", "elle-est-venue-avec-moi"], "like": [], "near": ["elle-est-venue-avec-moi"]
+    },
+    "mes-parents-sont-partis": {
+      "fr": "Me[s] paren[ts] son[t] parti[s].", "en": "My parents have left.", "ipa": "mepaʁɑ̃sɔ̃paʁti",
+      "note": "*parti[s]* has an s for several people. With a man in the group, there is no e.",
+      "how": "Two vowels go through your nose: *paren[ts]* and *son[t]*.",
+      "when": "Your mother and your father were your guests all weekend. On Monday, Emma asks if they are still there. What do you say?",
+      "mix": ["il-nest-pas-venu", "nous-sommes-partis-ce-matin", "je-suis-reste-chez-moi"], "like": [], "near": ["nous-sommes-partis-ce-matin"]
+    }
+  },
+
+  "lines": {
+    "je-nai-pas-compris": { "fr": "Je n'ai pa[s] compri[s].", "en": "I didn’t understand.", "ipa": "ʒənepakɔ̃pʁi" },
+    "jai-oublie": { "fr": "J'ai oublié.", "en": "I forgot.", "ipa": "ʒeublie" },
+    "jai-perdu-mon-sac": { "fr": "J'ai perdu mon sac.", "en": "I’ve lost my bag.", "ipa": "ʒepɛʁdymɔ̃sak" },
+    "elle-a-mange": { "fr": "Ell[e] a mangé.", "en": "She’s eaten.", "ipa": "ɛlamɑ̃ʒe" },
+
+    "au-marche": { "fr": "au marché", "en": "to the market, at the market", "ipa": "omaʁʃe" },
+    "a-la-plage": { "fr": "à la plag[e]", "en": "to the beach, at the beach", "ipa": "alaplaʒ" },
+    "a-lhotel": { "fr": "à l'[h]ôtel", "en": "to the hotel, at the hotel", "ipa": "alotɛl" },
+    "aux-toilettes": { "fr": "au[x] toilett[es]", "en": "to the toilet, in the toilet", "ipa": "otwalɛt" },
+    "il-va-au-marche": { "fr": "Il va au marché.", "en": "He’s going to the market.", "ipa": "ilvaomaʁʃe" },
+
+    "je-suis-parti": { "fr": "Je sui[s] parti.", "en": "I left.", "ipa": "ʒəsɥipaʁti" },
+    "tu-es-parti": { "fr": "Tu e[s] parti.", "en": "You left. (to a friend)", "ipa": "tyɛpaʁti" },
+    "il-est-parti": { "fr": "Il e[st] parti.", "en": "He left.", "ipa": "ilɛpaʁti" },
+    "elle-est-partie": { "fr": "Ell[e] e[st] parti[e].", "en": "She left.", "ipa": "ɛlɛpaʁti" },
+    "nous-sommes-partis": { "fr": "Nou[s] somm[es] parti[s].", "en": "We left.", "ipa": "nusɔmpaʁti" },
+    "vous-etes-partis": { "fr": "Vous êt[es] parti[s].", "en": "You left. (several people)", "ipa": "vuzɛtpaʁti" },
+    "ils-sont-partis": { "fr": "Il[s] son[t] parti[s].", "en": "They left.", "ipa": "ilsɔ̃paʁti" },
+    "elles-sont-parties": { "fr": "Ell[es] son[t] parti[es].", "en": "They left. (only women)", "ipa": "ɛlsɔ̃paʁti" },
+
+    "quest-ce-que-tu-as-fait-samedi": { "fr": "Qu'e[st]-c[e] que tu a[s] fai[t] sam[e]di ?", "en": "What did you do on Saturday?", "ipa": "kɛskətyafɛsamdi" },
+    "et-dimanche": { "fr": "E[t] dimanch[e] ?", "en": "And on Sunday?", "ipa": "edimɑ̃ʃ" },
+    "et-ta-soeur": { "fr": "E[t] ta sœur ?", "en": "And your sister?", "ipa": "etasœʁ" },
+
+    "aller": { "fr": "alle[r]", "en": "to go", "ipa": "ale" },
+    "venir": { "fr": "venir", "en": "to come", "ipa": "vəniʁ" },
+    "partir": { "fr": "partir", "en": "to leave", "ipa": "paʁtiʁ" },
+    "rester": { "fr": "reste[r]", "en": "to stay", "ipa": "ʁɛste" },
+    "rentrer": { "fr": "rentre[r]", "en": "to go back home", "ipa": "ʁɑ̃tʁe" },
+    "manger": { "fr": "mange[r]", "en": "to eat", "ipa": "mɑ̃ʒe" },
+    "regarder": { "fr": "regarde[r]", "en": "to watch, to look at", "ipa": "ʁəɡaʁde" },
+    "le-train-est-arrive": { "fr": "Le train e[s]t arrivé.", "en": "The train has arrived.", "ipa": "lətʁɛ̃ɛtaʁive" },
+    "elle-nest-pas-venue": { "fr": "Ell[e] n'e[st] pa[s] venu[e].", "en": "She didn’t come.", "ipa": "ɛlnɛpavəny" },
+    "il-est-rentre": { "fr": "Il e[st] rentré.", "en": "He’s gone home.", "ipa": "ilɛʁɑ̃tʁe" },
+    "quest-ce-que-tu-as-fait-hier-soir": { "fr": "Qu'e[st]-c[e] que tu a[s] fai[t] [h]ier soir ?", "en": "What did you do last night?", "ipa": "kɛskətyafɛjɛʁswaʁ" },
+    "ou-est-ton-frere": { "fr": "Où e[st] ton frèr[e] ?", "en": "Where’s your brother?", "ipa": "uɛtɔ̃fʁɛʁ" },
+    "lea-est-venue-en-train": { "fr": "Léa e[st] venu[e] en train ?", "en": "Did Léa come by train?", "ipa": "leaɛvənyɑ̃tʁɛ̃" },
+
+    "a-paris": { "fr": "à Pari[s]", "en": "in Paris, to Paris", "ipa": "apaʁi" },
+    "en-france": { "fr": "en Franc[e]", "en": "in France, to France", "ipa": "ɑ̃fʁɑ̃s" },
+    "au-canada": { "fr": "au Canada", "en": "in Canada, to Canada", "ipa": "okanada" },
+    "je-suis-ne-en-france": { "fr": "Je sui[s] né en Franc[e].", "en": "I was born in France.", "ipa": "ʒəsɥineɑ̃fʁɑ̃s" },
+    "quest-ce-qui-sest-passe": { "fr": "Qu'e[st]-c[e] qui s'e[st] passé ?", "en": "What happened?", "ipa": "kɛskisɛpase" },
+    "votre-amie-est-la": { "fr": "Votr[e] ami[e] e[st] là ?", "en": "Is your friend here?", "ipa": "vɔtʁamiɛla" },
+    "ou-sont-tes-parents": { "fr": "Où son[t] te[s] paren[ts] ?", "en": "Where are your parents?", "ipa": "usɔ̃tepaʁɑ̃" }
+  },
+
+  "variants": {
+    "je suis allée": { "word": "je suis allé", "note": "*allé[e]* is right too: that is how a woman writes it. It sounds the same." },
+    "je suis restée": { "word": "je suis resté", "note": "*resté[e]* is right too: that is how a woman writes it. It sounds the same." },
+    "je suis arrivée": { "word": "je suis arrivé", "note": "*arrivé[e]* is right too: that is how a woman writes it. It sounds the same." },
+    "je ne suis pas sortie": { "word": "je ne suis pas sorti", "note": "*sorti[e]* is right too: that is how a woman writes it. It sounds the same." },
+    "je suis rentrée": { "word": "je suis rentré", "note": "*rentré[e]* is right too: that is how a woman writes it. It sounds the same." },
+    "je suis née": { "word": "je suis né", "note": "*né[e]* is right too: that is how a woman writes it. It sounds the same." },
+    "je suis tombée": { "word": "je suis tombé", "note": "*tombé[e]* is right too: that is how a woman writes it. It sounds the same." },
+    "nous sommes parties": { "word": "nous sommes partis", "note": "*parti[es]* is right too, if you are only women. It sounds the same." },
+    "tu es venue": { "word": "tu es venu", "note": "*venu[e]* is right too: you write it to a woman. It sounds the same." },
+    "vous êtes née": { "word": "vous êtes né", "note": "*né[e]* is right too: you write it to a woman. It sounds the same." }
+  },
+
+  "names": ["Emma", "Léa", "Camille", "Paris", "France", "Canada"],
+
+  "lessons": [
+    {
+      "title": "Market, beach, sofa",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? A loudspeaker says something very fast, and a woman looks at you for help. What do you say?", "options": ["jai-perdu-mon-sac", "jai-oublie", "je-nai-pas-compris"], "answer": "je-nai-pas-compris",
+          "why": { "jai-perdu-mon-sac": "That is “I’ve lost my bag.” Say that you did not understand.", "jai-oublie": "That is “I forgot.” Say that you did not understand." } },
+        { "do": "meet", "phrase": "je-suis-alle-au-marche" },
+        { "do": "rule", "title": "“To the” and “at the”: *au*",
+          "text": ["*à* and *le* always melt into *au*: *au marché*. *à* and *les* become *au[x]*, which sounds the same.", "*à la* and *à l'* stay as they are."],
+          "examples": ["au-marche", "a-la-plage", "a-lhotel", "aux-toilettes"] },
+        { "do": "write", "phrase": "je-suis-alle-au-marche" },
+        { "do": "gap", "ask": "Camille’s father needs tomatoes. Where is he going?", "line": "il-va-au-marche", "hide": "au", "options": ["à le", "au"],
+          "why": { "à le": "These two words never stand side by side here. They melt into *au*." } },
+        { "do": "meet", "phrase": "je-suis-reste-chez-moi" },
+        { "do": "write", "phrase": "je-suis-reste-chez-moi" },
+        { "do": "meet", "phrase": "nous-sommes-partis-ce-matin" },
+        { "do": "rule", "title": "The past with *êtr[e]*",
+          "text": ["Most verbs make their past with *avoir*. Verbs of coming and going use *êtr[e]*, “to be”.", "So “I left” looks like “I am left” in French."],
+          "forms": { "je-suis-parti": "sui[s]", "tu-es-parti": "e[s]", "il-est-parti": "e[st]", "elle-est-partie": "e[st]", "nous-sommes-partis": "somm[es]", "vous-etes-partis": "êt[es]", "ils-sont-partis": "son[t]", "elles-sont-parties": "son[t]" } },
+        { "do": "write", "phrase": "nous-sommes-partis-ce-matin" },
+        { "do": "meet", "phrase": "elle-est-allee-a-la-plage" },
+        { "do": "rule", "title": "One sound, four endings",
+          "text": ["After *êtr[e]*, add an e for a woman, and an s for several people. For several women, add both.", "You hear no difference. After *avoir*, you add nothing."],
+          "forms": { "il-est-parti": "i", "elle-est-partie": "i[e]", "ils-sont-partis": "i[s]", "elles-sont-parties": "i[es]" } },
+        { "do": "form", "line": "elle-est-partie", "hide": "parti[e]", "hint": "Use *partir*, “to leave”. It is about one woman.", "because": "After *êtr[e]*, the form for a woman takes an e. You cannot hear it." },
+        { "do": "write", "phrase": "elle-est-allee-a-la-plage" },
+        { "do": "meet", "phrase": "tu-es-venu-comment" },
+        { "do": "build", "line": "tu-es-venu-comment", "extra": ["a[s]", "où"] },
+        { "do": "write", "phrase": "tu-es-venu-comment" },
+        { "do": "match", "phrases": ["je-suis-alle-au-marche", "je-suis-reste-chez-moi", "nous-sommes-partis-ce-matin", "elle-est-allee-a-la-plage"] },
+        { "do": "talk", "scene": "It is Monday, and Emma wants to hear about your weekend.", "lines": [
+          { "who": "Emma", "says": "quest-ce-que-tu-as-fait-samedi" },
+          { "then": "On Saturday morning, you bought fish and tomatoes from the stalls on the square." },
+          { "choices": ["je-suis-reste-chez-moi", "je-suis-alle-au-marche"], "answer": "je-suis-alle-au-marche", "why": { "je-suis-reste-chez-moi": "That is “I stayed at home.” But you were at the stalls on the square." } },
+          { "who": "Emma", "says": "et-dimanche" },
+          { "then": "On Sunday, it rained. You did not leave your sofa." },
+          { "choices": ["je-suis-reste-chez-moi", "nous-sommes-partis-ce-matin"], "answer": "je-suis-reste-chez-moi", "why": { "nous-sommes-partis-ce-matin": "That is “We left this morning.” But you did not leave your sofa." } },
+          { "who": "Emma", "says": "et-ta-soeur" },
+          { "then": "Your sister loves the sea in the rain. She came home with sand in her shoes." },
+          { "choices": ["elle-est-allee-a-la-plage", "je-suis-alle-au-marche"], "answer": "elle-est-allee-a-la-plage", "why": { "je-suis-alle-au-marche": "That is about you. Emma asks about your sister." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Came, arrived, left",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Somebody asks about your rainy Sunday. You sat on your sofa all day. What do you say?", "options": ["je-suis-alle-au-marche", "je-suis-reste-chez-moi", "elle-est-allee-a-la-plage"], "answer": "je-suis-reste-chez-moi",
+          "why": { "je-suis-alle-au-marche": "That is “I went to the market.” But you sat on your sofa.", "elle-est-allee-a-la-plage": "That is about a woman at the beach. Talk about your own day." } },
+        { "do": "meet", "phrase": "le-train-est-parti" },
+        { "do": "write", "phrase": "le-train-est-parti" },
+        { "do": "meet", "phrase": "je-suis-arrive-hier" },
+        { "do": "write", "phrase": "je-suis-arrive-hier" },
+        { "do": "rule", "title": "Which verbs take *êtr[e]*?",
+          "text": ["Only a small group: *alle[r]*, *venir*, *arrive[r]*, *partir*, *reste[r]*, *rentre[r]* and a few more.", "They tell where somebody goes or stays. If you are not sure, take *avoir*: most verbs do."],
+          "examples": ["aller", "venir", "partir", "rester", "rentrer"] },
+        { "do": "sort", "ask": "Which verb helps to make the past?", "boxes": ["*avoir*", "*êtr[e]*"],
+          "items": { "manger": "*avoir*", "rester": "*êtr[e]*", "regarder": "*avoir*", "aller": "*êtr[e]*" },
+          "why": { "manger": "You ate, but you went nowhere. It is *J'ai mangé*.", "rester": "It tells where somebody stays. It is *Je sui[s] resté*.", "regarder": "You watched, but you went nowhere. It is *J'ai regardé*.", "aller": "It tells where somebody goes. It is *Je suis allé*." } },
+        { "do": "meet", "phrase": "elle-est-venue-avec-moi" },
+        { "do": "write", "phrase": "elle-est-venue-avec-moi" },
+        { "do": "form", "line": "le-train-est-arrive", "hide": "arrivé", "hint": "Use *arrive[r]*, “to arrive”.", "because": "“er” becomes “é”, as it does after *avoir*. *train* is masculine, so there is no extra e." },
+        { "do": "meet", "phrase": "je-ne-suis-pas-sorti" },
+        { "do": "rule", "title": "“I didn’t go”",
+          "text": ["*ne* and *pa[s]* go around the form of *êtr[e]*. The second word comes after them, as it does with *avoir*."],
+          "examples": ["je-ne-suis-pas-sorti", "elle-nest-pas-venue"] },
+        { "do": "build", "line": "je-ne-suis-pas-sorti", "extra": ["ai", "sortir"] },
+        { "do": "write", "phrase": "je-ne-suis-pas-sorti" },
+        { "do": "meet", "phrase": "je-suis-rentre-a-dix-heures" },
+        { "do": "gap", "ask": "Camille’s father was tired, and now he is in his own bed.", "line": "il-est-rentre", "hide": "e[st]", "options": ["a", "e[st]"],
+          "why": { "a": "*rentre[r]* tells where somebody goes, so it takes *êtr[e]*." } },
+        { "do": "write", "phrase": "je-suis-rentre-a-dix-heures" },
+        { "do": "match", "phrases": ["le-train-est-parti", "je-suis-arrive-hier", "je-ne-suis-pas-sorti", "je-suis-rentre-a-dix-heures"] },
+        { "do": "talk", "scene": "You are in a small hotel by the sea. At breakfast, Camille sits down with you. She is curious.", "lines": [
+          { "who": "Camille", "says": "quest-ce-que-tu-as-fait-hier-soir" },
+          { "then": "You were tired. You read a book in your room, and you never left the hotel." },
+          { "choices": ["je-suis-rentre-a-dix-heures", "je-ne-suis-pas-sorti"], "answer": "je-ne-suis-pas-sorti", "why": { "je-suis-rentre-a-dix-heures": "That is “I got home at ten.” But you never left the hotel." } },
+          { "who": "Camille", "says": "ou-est-ton-frere" },
+          { "then": "Your brother has to work today. He went home very early, before the sun came up." },
+          { "choices": ["il-est-parti", "je-suis-arrive-hier"], "answer": "il-est-parti", "why": { "je-suis-arrive-hier": "That is about you. Camille asks about your brother." } },
+          { "who": "Camille", "says": "lea-est-venue-en-train" },
+          { "then": "No: Léa sat beside you in your car, and she sang all the way." },
+          { "choices": ["le-train-est-parti", "elle-est-venue-avec-moi"], "answer": "elle-est-venue-avec-moi", "why": { "le-train-est-parti": "That is “The train has left.” But Léa sat beside you in your car." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Born, fell, didn’t come",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Your bell rang at nine last night. You came back an hour later. What do you say?", "options": ["je-ne-suis-pas-sorti", "je-suis-rentre-a-dix-heures", "je-suis-arrive-hier"], "answer": "je-suis-rentre-a-dix-heures",
+          "why": { "je-ne-suis-pas-sorti": "That is “I didn’t go out.” But you were out until ten.", "je-suis-arrive-hier": "That is “I arrived yesterday.” Say when you got home." } },
+        { "do": "meet", "phrase": "vous-etes-ne-ou" },
+        { "do": "meet", "phrase": "je-suis-ne-a-paris" },
+        { "do": "write", "phrase": "je-suis-ne-a-paris" },
+        { "do": "rule", "title": "In a town, in a country",
+          "text": ["For a town, use *à*. For most countries that end in e, use *en*. For most others, use *au*.", "These words are also “to”: *Je suis allé au Canada*."],
+          "examples": ["a-paris", "en-france", "au-canada"] },
+        { "do": "gap", "ask": "Paul talks about the first day of his life. His passport is French.", "line": "je-suis-ne-en-france", "hide": "en", "options": ["au", "en"],
+          "why": { "au": "*Franc[e]* ends in e, so it takes *en*. *au* is for countries such as *Canada*." } },
+        { "do": "write", "phrase": "vous-etes-ne-ou" },
+        { "do": "meet", "phrase": "je-suis-tombe" },
+        { "do": "write", "phrase": "je-suis-tombe" },
+        { "do": "meet", "phrase": "il-nest-pas-venu" },
+        { "do": "write", "phrase": "il-nest-pas-venu" },
+        { "do": "meet", "phrase": "mes-parents-sont-partis" },
+        { "do": "form", "line": "elles-sont-parties", "hide": "parti[es]", "hint": "Use *partir*, “to leave”. This time, it is about several women.", "because": "After *êtr[e]*, several women take “es”. You cannot hear it." },
+        { "do": "write", "phrase": "mes-parents-sont-partis" },
+        { "do": "hear", "line": "ils-sont-partis", "options": ["il-est-parti", "elle-est-partie", "ils-sont-partis"] },
+        { "do": "rule", "title": "Two helpers, two habits",
+          "text": ["After *avoir*, the form stays the same for a man and a woman. After *êtr[e]*, it changes with the person."],
+          "examples": ["elle-a-mange", "elle-est-partie"] },
+        { "do": "build", "line": "elle-a-mange", "extra": ["e[st]", "parti[e]"] },
+        { "do": "match", "phrases": ["je-suis-ne-a-paris", "je-suis-tombe", "il-nest-pas-venu", "mes-parents-sont-partis"] },
+        { "do": "talk", "scene": "You were on your bike, and now your knee hurts. At the hospital, a doctor sits down with a form.", "lines": [
+          { "who": "Doctor", "says": "quest-ce-qui-sest-passe" },
+          { "choices": ["je-suis-tombe", "je-suis-reste-chez-moi"], "answer": "je-suis-tombe", "why": { "je-suis-reste-chez-moi": "That is “I stayed at home.” Tell her about the bike and your knee." } },
+          { "who": "Doctor", "says": "vous-etes-ne-ou" },
+          { "then": "It is the city with the tall iron tower." },
+          { "choices": ["je-suis-arrive-hier", "je-suis-ne-a-paris"], "answer": "je-suis-ne-a-paris", "why": { "je-suis-arrive-hier": "That is “I arrived yesterday.” She asks for the town where your life began." } },
+          { "who": "Doctor", "says": "votre-amie-est-la" },
+          { "then": "Emma brought you here in her car. Then she had to go to work." },
+          { "choices": ["elle-est-partie", "mes-parents-sont-partis"], "answer": "elle-est-partie", "why": { "mes-parents-sont-partis": "That is about your parents. She asks about your friend Emma." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Where you went, aloud",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "le-train-est-parti" },
+      { "do": "aloud", "phrase": "je-suis-alle-au-marche" },
+      { "do": "aloud", "phrase": "je-suis-reste-chez-moi" },
+      { "do": "aloud", "phrase": "je-suis-arrive-hier" },
+      { "do": "aloud", "phrase": "elle-est-allee-a-la-plage" },
+      { "do": "aloud", "phrase": "elle-est-venue-avec-moi" },
+      { "do": "aloud", "phrase": "je-suis-rentre-a-dix-heures" },
+      { "do": "aloud", "phrase": "nous-sommes-partis-ce-matin" },
+      { "do": "aloud", "phrase": "tu-es-venu-comment" },
+      { "do": "aloud", "phrase": "vous-etes-ne-ou" },
+      { "do": "aloud", "phrase": "je-suis-tombe", "scene": "Your trousers are torn, and your knee is red. Tell the doctor why.", "who": "Doctor", "says": "quest-ce-qui-sest-passe" },
+      { "do": "aloud", "phrase": "je-ne-suis-pas-sorti", "scene": "Camille asks about last night. You were in your kitchen all evening. Say that you did not go out.", "who": "Camille", "says": "quest-ce-que-tu-as-fait-hier-soir" },
+      { "do": "aloud", "phrase": "il-nest-pas-venu", "scene": "Emma looks for your brother at the party, but his chair is empty. Tell her.", "who": "Emma", "says": "ou-est-ton-frere" },
+      { "do": "aloud", "phrase": "mes-parents-sont-partis", "scene": "Your guests went home this morning. Emma does not know. Tell her.", "who": "Emma", "says": "ou-sont-tes-parents" }
+    ]
+  },
+
+  "verbs": {
+    "suis": ["être", "je"], "es": ["être", "tu"], "est": ["être", "il"], "sommes": ["être", "nous"], "êtes": ["être", "vous"], "sont": ["être", "ils"],
+    "allé": ["aller", "", "K"], "allée": ["aller", "", "K"], "resté": ["rester", "", "K"], "arrivé": ["arriver", "", "K"], "sorti": ["sortir", "", "K"], "rentré": ["rentrer", "", "K"],
+    "parti": ["partir", "", "K"], "partie": ["partir", "", "K"], "partis": ["partir", "", "K"], "parties": ["partir", "", "K"],
+    "venu": ["venir", "", "K"], "venue": ["venir", "", "K"], "né": ["naître", "", "K"], "tombé": ["tomber", "", "K"], "passé": ["passer", "", "K"],
+    "mangé": ["manger", "", "K"], "compris": ["comprendre", "", "K"], "oublié": ["oublier", "", "K"], "perdu": ["perdre", "", "K"], "fait": ["faire", "", "K"],
+    "ai": ["avoir", "je"], "as": ["avoir", "tu"], "a": ["avoir", "il"], "va": ["aller", "il"],
+    "aller": ["aller", "", "W"], "venir": ["venir", "", "W"], "partir": ["partir", "", "W"], "rester": ["rester", "", "W"], "rentrer": ["rentrer", "", "W"], "manger": ["manger", "", "W"], "regarder": ["regarder", "", "W"]
+  },
+  "nouns": { "marché": "M", "plage": "F", "hôtel": "M", "train": "M", "matin": "M", "soir": "M", "heure": "F", "frère": "M", "amie": "F", "sac": "M" },
+  "confirmed": ["ai", "arrivé", "es", "la", "le", "là", "mangé", "marché", "matin", "ne", "né", "oublié", "où", "passé", "que", "rentré", "resté", "sommes", "tes", "toilettes", "tombé", "votre", "êtes"],
+
+  "sources": [
+    { "for": "Which verbs take être", "name": "The University of Texas at Austin (PDF)", "url": "https://laits.utexas.edu/tex/pdf/tap3.pdf" },
+    { "for": "avoir or être", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/auxiliary-verbs/" },
+    { "for": "The e and the s after être", "name": "Kwiziq French (Lawless French)", "url": "https://progress.lawlessfrench.com/revision/grammar/agree-past-participle-with-subjects-gender-and-number-with-etre-verbs-in-le-passe-compose-conversational-past" },
+    { "for": "au, aux", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/contractions/" },
+    { "for": "à, en, au with towns and countries", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-grammar/french-prepositions-countries-cities-regions/" }
+  ]
+}

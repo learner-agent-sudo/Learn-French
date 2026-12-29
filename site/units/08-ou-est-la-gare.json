@@ -144,10 +144,6 @@
     "super": { "fr": "Super !", "en": "Great!", "ipa": "sypɛʁ" }
   },
 
-  "variants": {
-    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaît*, the traditional way." }
-  },
-
   "lessons": [
     {
       "title": "Where is it?",

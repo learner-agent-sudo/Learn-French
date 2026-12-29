@@ -85,6 +85,15 @@ test('another accepted spelling is right, and is explained', () => {
   assert.deepEqual(answer('comment allez-vous plait', 'Comment alle[z]-vou[s] ?')[1].includes('*plait* is accepted too.'), false, 'only where that word is the answer');
 });
 
+test('what a woman writes about herself is right, but not where the sentence is about a man', () => {
+  const forWomen = { 'je suis allée': { word: 'je suis allé', note: 'That is how a woman writes it.' } };
+  const answer = (typed, right) => { const { verdict: result, notes: said } = checkSpelling(typed, right, { groups, variants: forWomen }); return [result, said]; };
+  assert.deepEqual(answer('Je suis allée au marché', 'Je suis allé au marché.'), ['right', ['That is how a woman writes it.']]);
+  assert.deepEqual(answer('Je suis allé au marché', 'Je suis allé au marché.'), ['right', []]);
+  assert.deepEqual(answer('Il est allée au marché', 'Il e[s]t allé au marché.'), ['wrong', ['*allé* ends with é.']]);
+  assert.deepEqual(answer('je suis allée', 'Je suis allé[e].'), ['right', []], 'where the sentence itself is about a woman, there is nothing to add');
+});
+
 test('a completely different answer is not picked apart letter by letter', () => {
   const answer = checkSpelling('hello', 'Bonjour !', { groups });
   assert.equal(answer.verdict, 'wrong');

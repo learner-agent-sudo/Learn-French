@@ -10,6 +10,7 @@ import { placesOf } from '../../site/app/ear.js';
 import { phrases as pieces, plain, segments, typeset } from '../../site/app/french.js';
 import { boxesOf, elsewhere, join, whyNot } from '../../site/app/letters.js';
 import { REMARKS, REWARD } from '../../site/app/remarks.js';
+import { checkSpelling } from '../../site/app/spelling.js';
 import { spells } from './sounds.js';
 
 const require = createRequire(import.meta.url);
@@ -92,6 +93,18 @@ for (const unit of units) {
       // A dictionary cannot tell which of two real words was meant, so these are confirmed by hand.
       const used = new Set(Object.values(all).flatMap((item) => words(item.fr)));
       assert.deepEqual([...used].filter((word) => word.length > 1 && !names.includes(word) && twins(word).length).sort(), [...unit.confirmed].sort());
+    });
+
+    test('every other accepted spelling is right in the sentences that it is for', () => {
+      for (const [variant, { word, note }] of Object.entries(unit.variants ?? {})) {
+        const whole = new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'u');
+        const sentences = Object.values(all).map(({ fr }) => fr).filter((fr) => whole.test(plain(fr).toLowerCase()));
+        assert.ok(sentences.length, `"${word}" is in the unit`);
+        for (const fr of sentences) {
+          const { verdict, notes } = checkSpelling(plain(fr).toLowerCase().replace(whole, variant), fr, { variants: unit.variants });
+          assert.deepEqual([verdict, notes], ['right', [note]], fr);
+        }
+      }
     });
 
     test('the letters in ink spell exactly the sounds, so the right letters are marked as silent', () => {

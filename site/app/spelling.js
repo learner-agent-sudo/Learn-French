@@ -130,10 +130,10 @@ function explain(mark, groups) {
 /** Replaces accepted other spellings, such as "plait", with the one this course uses, and collects what to say about them. */
 function standard(typed, right, variants) {
   const notes = [];
+  const whole = (word) => new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'gu'); // "enchanté", but not the beginning of "enchantée"
   for (const [variant, { word, note }] of Object.entries(variants)) {
-    const found = new RegExp(`(?<!\\p{L})${variant}(?!\\p{L})`, 'gu');
-    if (right.includes(word) && found.test(typed)) {
-      typed = typed.replace(found, word);
+    if (whole(word).test(right) && whole(variant).test(typed)) {
+      typed = typed.replace(whole(variant), word);
       notes.push(note);
     }
   }
