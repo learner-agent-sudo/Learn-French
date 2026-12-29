@@ -68,6 +68,10 @@
   "ain": { "unit": 8, "write": "ain", "ipa": "ɛ̃", "say": "in", "like": "the “a” of “bad” through your nose", "more": "It sounds just like *in*.", "english": "the “ain” of “rain”", "mix": ["ai-eh", "an", "on"] },
   "x-z": { "unit": 8, "write": "x", "ipa": "z", "say": "z", "like": "the “z” of “zoo”", "more": "Only where the x links to a vowel, as before *[h]eur[es]*.", "english": "the “x” of “taxi”", "mix": ["ch", "j", "v"] },
 
+  "ill": { "unit": 9, "write": "ill", "ipa": "ij", "like": "“ee”, and then a quick “y”", "more": "That is how it sounds after a consonant. The l’s are not said.", "english": "the “ill” of “hill”", "mix": ["aill", "i", "ai-eh"] },
+  "oeu": { "unit": 9, "write": "œu", "ipa": "œ", "say": "eu-open", "like": "“uh” with round lips", "more": "It sounds just like the *eu* of *[h]eur[e]*.", "mix": ["ou", "eau", "u"] },
+  "e-a": { "unit": 9, "write": "e", "ipa": "a", "say": "a", "like": "“ah”", "more": "Only in very few words, such as *femm[e]*.", "english": "the “e” of “hen”", "mix": ["i", "o", "u"] },
+
   "oui": { "write": "oui", "ipa": "wi", "like": "the English word “we”" },
 
   "b": { "write": "b", "ipa": "b" },

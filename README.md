@@ -6,7 +6,7 @@ A free web app that teaches French to complete beginners: grammar, spelling, lis
 
 ## What works today
 
-- **8 of 15 units**, from *Bonjour !* to *Où est la gare ?*. Each has 13 to 17 phrases in three lessons, then a mixed check that asks the weakest ones first. The later units teach the tenses: see [the plan](specs/0004-units-and-tenses.md).
+- **9 of 15 units**, from *Bonjour !* to *Ma famille*. Each has 13 to 17 phrases in three lessons, then a mixed check that asks the weakest ones first. The later units teach the tenses: see [the plan](specs/0004-units-and-tenses.md).
 - **Grammar:** short cards with the rules, tables with all forms of a verb, and exercises in which you type the missing word. If you type a form that belongs to another person, the app says so. The Grammar page keeps every rule and table for looking up.
 - **Phonics:** before you write a word by ear, a card shows which letters write which sound, and you can hear each one. The same help is one tap away while you write. The Phonics page lists all letters with their sounds, and its quiz asks the weakest ones first. See [how it works](specs/0003-phonics.md).
 - **Fifteen kinds of exercises:** listen, choose, pair, sort, build sentences, put letters in boxes, find missing letters, say how letters sound, mark silent letters, type a missing word, and write with letter-by-letter corrections
@@ -15,7 +15,7 @@ A free web app that teaches French to complete beginners: grammar, spelling, lis
 - **A listening part with a YouTube video, in Unit 1:** two neighbours meet in a lift, and you answer six questions about what they say. The video is only loaded when you ask for it.
 - **Progress** that stays in your browser, so every lesson can be left and continued
 
-Still to come: units 9 to 15, reviews timed so that you remember, and a backup file. The plan and the known limits are in [the approved specification](specs/0001-french-app.md).
+Still to come: units 10 to 15, reviews timed so that you remember, and a backup file. The plan and the known limits are in [the approved specification](specs/0001-french-app.md).
 
 It needs a browser from 2023 or later.
 

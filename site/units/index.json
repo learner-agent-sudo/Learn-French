@@ -7,7 +7,7 @@
   { "id": "06-je-parle", "number": 6, "title": "Je parle un peu français", "goal": "Say what you do", "ready": true },
   { "id": "07-je-ne-comprends-pas", "number": 7, "title": "Je ne comprends pas", "goal": "Say no, ask for help", "ready": true },
   { "id": "08-ou-est-la-gare", "number": 8, "title": "Où est la gare ?", "goal": "Ask questions, find your way", "ready": true },
-  { "id": "09-ma-famille", "number": 9, "title": "Ma famille", "goal": "Talk about your family", "ready": false },
+  { "id": "09-ma-famille", "number": 9, "title": "Ma famille", "goal": "Talk about your family", "ready": true },
   { "id": "10-petit-petite", "number": 10, "title": "Petit, petite", "goal": "Describe people and things", "ready": false },
   { "id": "11-je-vais-manger", "number": 11, "title": "Je vais manger", "goal": "Say what you are going to do", "ready": false },
   { "id": "12-jai-mange", "number": 12, "title": "J'ai mangé", "goal": "Say what you did", "ready": false },

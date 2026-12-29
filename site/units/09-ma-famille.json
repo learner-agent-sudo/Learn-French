@@ -1,0 +1,329 @@
+{
+  "id": "09-ma-famille",
+  "number": 9,
+  "title": "Ma famille",
+  "goal": "Talk about your family",
+
+  "phrases": {
+    "voici-ma-famille": {
+      "fr": "Voici ma famill[e].", "en": "This is my family.", "ipa": "vwasimafamij",
+      "note": "*voici* shows what is close to you. In everyday speech, *voilà* does the same.",
+      "how": "The end is “ee” and a quick “y”: “fa-meey”. The l’s are not said.",
+      "when": "You show a friend a photo of a long table: your parents, your aunts, your cousins. What do you say?",
+      "mix": ["cest-ma-mere", "jai-un-frere", "cest-son-chien"], "like": [], "near": ["voila-mes-parents"]
+    },
+    "cest-mon-pere": {
+      "fr": "C'e[st] mon pèr[e].", "en": "That’s my father.", "ipa": "sɛmɔ̃pɛʁ",
+      "note": "Children say *papa*, and many adults do, too.",
+      "how": "*mon* goes through your nose. *pèr[e]* is like “pair”, with the r in your throat.",
+      "when": "A friend points at a man with a grey beard in your photo. He is your dad. What do you say?",
+      "mix": ["cest-ma-mere", "voila-mon-mari", "cest-mon-cousin"], "like": [], "near": ["cest-ma-mere"]
+    },
+    "cest-ma-mere": {
+      "fr": "C'e[st] ma mèr[e].", "en": "That’s my mother.", "ipa": "sɛmamɛʁ",
+      "note": "The everyday word is *maman*, “mum”.",
+      "how": "*mèr[e]* is like the English “mare”, with the r in your throat.",
+      "when": "A friend points at a woman in your photo. She is your mum. What do you say?",
+      "mix": ["cest-mon-pere", "ma-femme-sappelle-lea", "cest-mon-amie-camille"], "like": [], "near": ["cest-mon-pere"]
+    },
+    "voila-mes-parents": {
+      "fr": "Voilà me[s] paren[ts].", "en": "Those are my parents.", "ipa": "vwalamepaʁɑ̃",
+      "note": "As in English, *paren[ts]* is mother and father. It can also mean relatives.",
+      "how": "*me[s]* rhymes with “day”. *paren[ts]* ends through your nose, and both last letters are silent.",
+      "when": "Two people wave at you from the door of your old home: your mum and your dad. What do you tell your friend?",
+      "mix": ["cest-mon-cousin", "voila-mon-mari", "jai-deux-soeurs"], "like": ["voici-ma-famille"], "near": ["voila-mon-mari"]
+    },
+    "cest-mon-cousin": {
+      "fr": "C'e[st] mon cousin.", "en": "That’s my cousin.", "ipa": "sɛmɔ̃kuzɛ̃",
+      "note": "For a girl, it is *ma cousin[e]*, and you hear the n.",
+      "how": "The s is a z, and the end goes through your nose: “koo-zan”.",
+      "when": "A friend asks about the boy in your photo. He is the son of your aunt. What do you say?",
+      "mix": ["cest-mon-pere", "jai-un-frere", "cest-son-chien"], "like": [], "near": ["cest-mon-pere"]
+    },
+    "tu-as-des-freres-des-soeurs": {
+      "fr": "Tu a[s] de[s] frèr[es], de[s] sœur[s] ?", "en": "Do you have brothers and sisters?", "ipa": "tyadefʁɛʁdesœʁ",
+      "note": "You also hear *de[s] frèr[es] e[t] sœur[s]*, in one go. To a stranger, begin with *Vous ave[z]*.",
+      "how": "The last s of each word is silent. *sœur[s]* has the sound of *[h]eur[e]*.",
+      "when": "You want to know if a new friend grew up alone, or with others. What do you ask?",
+      "mix": ["tu-as-des-enfants", "comment-sappelle-ta-soeur", "jai-un-frere"], "like": [], "near": ["tu-as-des-enfants"]
+    },
+    "jai-un-frere": {
+      "fr": "J'ai un frèr[e].", "en": "I have a brother.", "ipa": "ʒeœ̃fʁɛʁ",
+      "note": "With an age: *Il a dix an[s]*.",
+      "how": "*frèr[e]* has two French r’s, one after the f and one at the end.",
+      "when": "Somebody asks about your family. There is one boy who has the same parents as you. What do you say?",
+      "mix": ["jai-deux-soeurs", "cest-mon-cousin", "jai-un-fils-et-une-fille"], "like": [], "near": ["jai-deux-soeurs"]
+    },
+    "jai-deux-soeurs": {
+      "fr": "J'ai deu[x] sœur[s].", "en": "I have two sisters.", "ipa": "ʒedøsœʁ",
+      "note": "One sister is *un[e] sœur*. The two sound alike: only the number tells you.",
+      "how": "Round lips for both words. In *deu[x]*, your mouth is nearly closed. In *sœur[s]*, it is more open.",
+      "when": "Somebody asks about your family. There are two girls who have the same parents as you. What do you say?",
+      "mix": ["jai-un-frere", "jai-un-fils-et-une-fille", "tu-as-des-freres-des-soeurs"], "like": [], "near": ["jai-un-frere"]
+    },
+    "comment-sappelle-ta-soeur": {
+      "fr": "Commen[t] s'appell[e] ta sœur ?", "en": "What’s your sister’s name?", "ipa": "kɔmɑ̃sapɛltasœʁ",
+      "note": "*Commen[t] tu t'appell[es] ?* asks for your friend’s own name. *s'appell[e]* is for him, her or it.",
+      "how": "*s'appell[e]* sounds like “sa-pell”.",
+      "when": "A friend talks about a sister all the time, and you do not know what she is called. What do you ask?",
+      "mix": ["tu-as-des-freres-des-soeurs", "ma-femme-sappelle-lea", "cest-mon-amie-camille"], "like": [], "near": ["ma-femme-sappelle-lea"]
+    },
+    "cest-mon-amie-camille": {
+      "fr": "C'e[st] mon ami[e] Camill[e].", "en": "This is my friend Camille. (a woman)", "ipa": "sɛmɔ̃namikamij",
+      "note": "For a man, it is *mon ami*. The e at the end tells you, but nobody hears it.",
+      "how": "The n of *mon* links: “mohn-na-mee”.",
+      "when": "You come to a party with a good friend, and nobody there knows her. What do you say?",
+      "mix": ["ma-femme-sappelle-lea", "cest-ma-mere", "jai-deux-soeurs"], "like": [], "near": ["cest-ma-mere"]
+    },
+    "tu-as-des-enfants": {
+      "fr": "Tu a[s] des enfan[ts] ?", "en": "Do you have children?", "ipa": "tyadezɑ̃fɑ̃",
+      "note": "With somebody you hardly know, wait until they talk about it.",
+      "how": "The s of *des* links with a z: “day-zahn-fahn”.",
+      "when": "You would like to know if a new friend is a mother or a father. What do you ask?",
+      "mix": ["tu-as-des-freres-des-soeurs", "jai-un-fils-et-une-fille", "voila-mes-parents"], "like": [], "near": ["tu-as-des-freres-des-soeurs"]
+    },
+    "jai-un-fils-et-une-fille": {
+      "fr": "J'ai un fi[l]s e[t] un[e] fill[e].", "en": "I have a son and a daughter.", "ipa": "ʒeœ̃fiseynfij",
+      "note": "*fill[e]* is “daughter” and also “girl”. For a boy who is not your son, say *garçon*.",
+      "how": "In *fi[l]s*, the l is silent, but you hear the s: “feess”. *fill[e]* is “feey”.",
+      "when": "Imagine that you have a boy and a girl. Somebody asks if you have children. What do you say?",
+      "mix": ["jai-un-frere", "jai-deux-soeurs", "voila-mes-parents"], "like": [], "near": ["jai-un-frere"]
+    },
+    "voila-mon-mari": {
+      "fr": "Voilà mon mari.", "en": "That’s my husband.", "ipa": "vwalamɔ̃maʁi",
+      "note": "For a partner, married or not, people also say *mon copain* or *ma copin[e]*.",
+      "how": "Every letter of *mari* is said: “ma-ree”.",
+      "when": "Imagine that you are married to a man, and he comes round the corner. What do you tell your friend?",
+      "mix": ["cest-mon-pere", "ma-femme-sappelle-lea", "cest-mon-cousin"], "like": [], "near": ["voila-mes-parents"]
+    },
+    "ma-femme-sappelle-lea": {
+      "fr": "Ma femm[e] s'appell[e] Léa.", "en": "My wife’s name is Léa.", "ipa": "mafamsapɛllea",
+      "note": "*femm[e]* is “woman” and also “wife”. With *ma*, it is “my wife”.",
+      "how": "The first e of *femm[e]* sounds like an a: “fam”.",
+      "when": "Imagine that you are married to a woman called Léa. Somebody asks for her name. What do you say?",
+      "mix": ["voila-mon-mari", "cest-mon-amie-camille", "comment-sappelle-ta-soeur"], "like": [], "near": ["comment-sappelle-ta-soeur"]
+    },
+    "cest-son-chien": {
+      "fr": "C'e[st] son chien.", "en": "That’s his dog. (or: her dog)", "ipa": "sɛsɔ̃ʃjɛ̃",
+      "note": "French uses one word for “his” and “her”. Who the owner is, you know from the situation.",
+      "how": "Two sounds through your nose: “sohn”, then “shyan”.",
+      "when": "A big dog stands in your garden. It belongs to your neighbour, and you point at the house. What do you say?",
+      "mix": ["cest-mon-cousin", "voila-mon-mari", "cest-mon-amie-camille"], "like": [], "near": ["cest-mon-cousin"]
+    }
+  },
+
+  "lines": {
+    "ou-est-la-gare": { "fr": "Où e[st] la gar[e] ?", "en": "Where is the station?", "ipa": "uɛlaɡaʁ" },
+    "cest-loin": { "fr": "C'e[st] loin ?", "en": "Is it far?", "ipa": "sɛlwɛ̃" },
+    "a-quelle-heure": { "fr": "À quell[e] [h]eur[e] ?", "en": "At what time?", "ipa": "akɛlœʁ" },
+    "cest-qui": { "fr": "C'e[st] qui ?", "en": "Who is that?", "ipa": "sɛki" },
+    "et-la": { "fr": "E[t] là ?", "en": "And there?", "ipa": "ela" },
+
+    "mon-pere": { "fr": "mon pèr[e]", "en": "my father", "ipa": "mɔ̃pɛʁ" },
+    "ma-mere": { "fr": "ma mèr[e]", "en": "my mother", "ipa": "mamɛʁ" },
+    "mes-parents": { "fr": "me[s] paren[ts]", "en": "my parents", "ipa": "mepaʁɑ̃" },
+    "mon-cousin": { "fr": "mon cousin", "en": "my cousin (a boy or a man)", "ipa": "mɔ̃kuzɛ̃" },
+    "ma-cousine": { "fr": "ma cousin[e]", "en": "my cousin (a girl or a woman)", "ipa": "makuzin" },
+    "combien": { "fr": "Combien ?", "en": "How much? How many?", "ipa": "kɔ̃bjɛ̃" },
+    "quand": { "fr": "Quan[d] ?", "en": "When?", "ipa": "kɑ̃" },
+
+    "ton-frere": { "fr": "ton frèr[e]", "en": "your brother", "ipa": "tɔ̃fʁɛʁ" },
+    "ta-soeur": { "fr": "ta sœur", "en": "your sister", "ipa": "tasœʁ" },
+    "tes-parents": { "fr": "te[s] paren[ts]", "en": "your parents", "ipa": "tepaʁɑ̃" },
+    "comment-sappelle-ton-frere": { "fr": "Commen[t] s'appell[e] ton frèr[e] ?", "en": "What’s your brother’s name?", "ipa": "kɔmɑ̃sapɛltɔ̃fʁɛʁ" },
+    "jai-une-soeur": { "fr": "J'ai un[e] sœur.", "en": "I have a sister.", "ipa": "ʒeynsœʁ" },
+    "elle-sappelle-camille": { "fr": "Ell[e] s'appell[e] Camill[e].", "en": "Her name is Camille.", "ipa": "ɛlsapɛlkamij" },
+    "cest-ta-soeur": { "fr": "C'e[st] ta sœur ?", "en": "Is that your sister?", "ipa": "sɛtasœʁ" },
+    "mon-ecole": { "fr": "mon écol[e]", "en": "my school", "ipa": "mɔ̃nekɔl" },
+    "cest-mon-ecole": { "fr": "C'e[st] mon écol[e].", "en": "That’s my school.", "ipa": "sɛmɔ̃nekɔl" },
+    "mon-amie": { "fr": "mon ami[e]", "en": "my friend (a girl or a woman)", "ipa": "mɔ̃nami" },
+
+    "un-fils": { "fr": "un fi[l]s", "en": "a son", "ipa": "œ̃fis" },
+    "une-fille": { "fr": "un[e] fill[e]", "en": "a daughter, a girl", "ipa": "ynfij" },
+    "son-chien": { "fr": "son chien", "en": "his dog, her dog", "ipa": "sɔ̃ʃjɛ̃" },
+    "sa-soeur": { "fr": "sa sœur", "en": "his sister, her sister", "ipa": "sasœʁ" },
+    "ses-enfants": { "fr": "ses enfan[ts]", "en": "his children, her children", "ipa": "sezɑ̃fɑ̃" },
+    "cest-sa-soeur": { "fr": "C'e[st] sa sœur.", "en": "That’s his sister. (or: her sister)", "ipa": "sɛsasœʁ" },
+    "notre-ami": { "fr": "notr[e] ami", "en": "our friend", "ipa": "nɔtʁami" },
+    "votre-ami": { "fr": "votr[e] ami", "en": "your friend (polite, or of several people)", "ipa": "vɔtʁami" },
+    "leur-ami": { "fr": "leur ami", "en": "their friend", "ipa": "lœʁami" },
+    "vous-avez-des-enfants": { "fr": "Vous ave[z] des enfan[ts] ?", "en": "Do you have children? (polite)", "ipa": "vuzavedezɑ̃fɑ̃" },
+    "voila-ma-fille": { "fr": "Voilà ma fill[e].", "en": "That’s my daughter.", "ipa": "vwalamafij" },
+    "il-sappelle-comment": { "fr": "Il s'appell[e] commen[t] ?", "en": "What’s his name?", "ipa": "ilsapɛlkɔmɑ̃" },
+    "elle-sappelle-comment": { "fr": "Ell[e] s'appell[e] commen[t] ?", "en": "What’s her name?", "ipa": "ɛlsapɛlkɔmɑ̃" },
+    "filou-cest-son-chien": { "fr": "Filou. C'e[st] son chien.", "en": "Filou. That’s her dog.", "ipa": "filusɛsɔ̃ʃjɛ̃" },
+    "bonjour-filou": { "fr": "Bonjour, Filou !", "en": "Hello, Filou!", "ipa": "bɔ̃ʒuʁfilu" }
+  },
+
+  "names": ["Camille", "Léa", "Filou"],
+
+  "variants": {
+    "soeur": { "word": "sœur", "note": "*soeur* is fine when you type. In print, the o and the e are joined: *sœur*." },
+    "soeurs": { "word": "sœurs", "note": "*soeurs* is fine when you type. In print, the o and the e are joined: *sœurs*." }
+  },
+
+  "lessons": [
+    {
+      "title": "The family photo",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You have to catch a train, and you do not know the town. What do you ask?", "options": ["a-quelle-heure", "ou-est-la-gare", "cest-loin"], "answer": "ou-est-la-gare",
+          "why": { "a-quelle-heure": "That is “At what time?” First, find the place where trains leave.", "cest-loin": "That is “Is it far?” First, ask where it is." } },
+        { "do": "meet", "phrase": "voici-ma-famille" },
+        { "do": "sounds", "phrase": "voici-ma-famille", "new": ["ill"],
+          "text": ["After a vowel, as in *je travaill[e]*, the letters *ill* are only the quick “y”. After a consonant, you hear “ee” first."] },
+        { "do": "write", "phrase": "voici-ma-famille" },
+        { "do": "meet", "phrase": "cest-mon-pere" },
+        { "do": "meet", "phrase": "cest-ma-mere" },
+        { "do": "rule", "title": "“My”: *mon*, *ma* or *me[s]*",
+          "text": ["A “he” word takes *mon*, and a “she” word takes *ma*. For several, it is *me[s]*.", "It does not matter who is speaking. What counts is the word after it."],
+          "forms": { "mon-pere": "mon", "ma-mere": "ma", "mes-parents": "me[s]" } },
+        { "do": "gap", "ask": "Your friend points at the woman in the middle of the photo.", "line": "cest-ma-mere", "hide": "ma", "options": ["mon", "ma"],
+          "why": { "mon": "*mèr[e]* is a “she” word. So it takes *ma*, whoever is speaking." } },
+        { "do": "write", "phrase": "cest-mon-pere" },
+        { "do": "write", "phrase": "cest-ma-mere" },
+        { "do": "meet", "phrase": "voila-mes-parents" },
+        { "do": "build", "line": "voila-mes-parents", "extra": ["ma", "mon"] },
+        { "do": "write", "phrase": "voila-mes-parents" },
+        { "do": "meet", "phrase": "cest-mon-cousin" },
+        { "do": "boxes", "phrase": "cest-mon-cousin", "extra": ["an", "u"] },
+        { "do": "rule", "title": "*cousin* and *cousin[e]*",
+          "text": ["For a girl, the word gets an e. The e itself is silent, but because of it, you hear the n.", "So nothing goes through your nose any more: the end sounds like “een”."],
+          "examples": ["mon-cousin", "ma-cousine"] },
+        { "do": "hear", "line": "ma-cousine", "options": ["mon-cousin", "ma-cousine"] },
+        { "do": "sort", "ask": "Two sounds go through your nose. Which one is at the end?", "boxes": ["As in *vin[gt]*", "As in *an[s]*"],
+          "items": { "mon-cousin": "As in *vin[gt]*", "mes-parents": "As in *an[s]*", "combien": "As in *vin[gt]*", "quand": "As in *an[s]*" },
+          "why": { "mon-cousin": "The letters are “in”, as in *vin[gt]*: spread your lips.", "mes-parents": "The letters are “en”. They sound like “an”: open your mouth.", "combien": "The letters are “ien”: a quick “y”, and then the sound of *vin[gt]*.", "quand": "The letters are “an”: open your mouth, as for “ah”. The d is silent." } },
+        { "do": "match", "phrases": ["cest-mon-pere", "cest-ma-mere", "voila-mes-parents", "cest-mon-cousin"] },
+        { "do": "talk", "scene": "You show Emma the photos on your phone. In the first one, your mum is laughing. Emma points at her.", "lines": [
+          { "who": "Emma", "says": "cest-qui" },
+          { "choices": ["cest-mon-pere", "cest-ma-mere"], "answer": "cest-ma-mere", "why": { "cest-mon-pere": "That is “That’s my father.” But she points at your mum." } },
+          { "who": "Emma", "says": "et-la" },
+          { "then": "The second photo shows a big table with twenty people, young and old. You know them all." },
+          { "choices": ["voici-ma-famille", "cest-mon-cousin"], "answer": "voici-ma-famille", "why": { "cest-mon-cousin": "That is one boy. There are twenty people in this photo." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Brothers and sisters",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You see your mum and your dad on the other side of the street. What do you tell your friend?", "options": ["voila-mes-parents", "cest-mon-cousin", "cest-ma-mere"], "answer": "voila-mes-parents",
+          "why": { "cest-mon-cousin": "That is “That’s my cousin.” It is your mum and your dad.", "cest-ma-mere": "That is only your mother. Your father is there, too." } },
+        { "do": "meet", "phrase": "tu-as-des-freres-des-soeurs" },
+        { "do": "sounds", "phrase": "tu-as-des-freres-des-soeurs", "new": ["oeu"],
+          "text": ["In *œu*, the o and the e are joined. You find *œ* in the row of extra letters above your keyboard, but “oe” is fine, too."] },
+        { "do": "build", "line": "tu-as-des-freres-des-soeurs", "extra": ["un[e]", "le"] },
+        { "do": "meet", "phrase": "jai-un-frere" },
+        { "do": "write", "phrase": "jai-un-frere" },
+        { "do": "meet", "phrase": "jai-deux-soeurs" },
+        { "do": "write", "phrase": "jai-deux-soeurs" },
+        { "do": "meet", "phrase": "comment-sappelle-ta-soeur" },
+        { "do": "form", "line": "jai-une-soeur", "hide": "J'ai", "hint": "“I have”, in one go.", "because": "*je* and *ai* become *J'ai*. Before a vowel, *je* loses its e." },
+        { "do": "rule", "title": "“Your”: *ton*, *ta* or *te[s]*",
+          "text": ["To a friend, it works just like “my”: *mon* and *ton*, *ma* and *ta*, *me[s]* and *te[s]*.", "Again, look only at the word that comes after it."],
+          "forms": { "ton-frere": "ton", "ta-soeur": "ta", "tes-parents": "te[s]" } },
+        { "do": "gap", "ask": "Emma talks about her brother in Paris. You would like to know his name.", "line": "comment-sappelle-ton-frere", "hide": "ton", "options": ["ta", "ton"],
+          "why": { "ta": "Emma is a woman, but *frèr[e]* is a “he” word. So it is *ton frèr[e]*." } },
+        { "do": "write", "phrase": "comment-sappelle-ta-soeur" },
+        { "do": "meet", "phrase": "cest-mon-amie-camille" },
+        { "do": "rule", "title": "*mon* before a vowel",
+          "text": ["*écol[e]* and *ami[e]* are “she” words. But *ma* would end in a vowel, just before another vowel.", "So French takes *mon*, *ton* or *son* here, and the n links."],
+          "examples": ["mon-ecole", "mon-amie"] },
+        { "do": "gap", "ask": "You drive through your home town, and you see an old building with a playground.", "line": "cest-mon-ecole", "hide": "mon", "options": ["ma", "mon"],
+          "why": { "ma": "*écol[e]* is a “she” word, but it begins with a vowel. So it takes *mon*." } },
+        { "do": "write", "phrase": "cest-mon-amie-camille" },
+        { "do": "match", "phrases": ["tu-as-des-freres-des-soeurs", "jai-un-frere", "jai-deux-soeurs", "comment-sappelle-ta-soeur"] },
+        { "do": "talk", "scene": "You and Emma talk about your families. For this talk, you have two sisters, and no brother.", "lines": [
+          { "who": "Emma", "says": "tu-as-des-freres-des-soeurs" },
+          { "choices": ["jai-deux-soeurs", "jai-un-frere"], "answer": "jai-deux-soeurs", "why": { "jai-un-frere": "That is “I have a brother.” For this talk, you have two sisters." } },
+          { "who": "Emma", "says": "jai-une-soeur" },
+          { "choices": ["voila-mes-parents", "comment-sappelle-ta-soeur"], "answer": "comment-sappelle-ta-soeur", "why": { "voila-mes-parents": "That is “Those are my parents.” Ask Emma for her sister’s name." } },
+          { "who": "Emma", "says": "elle-sappelle-camille" },
+          { "then": "The door opens, and a young woman comes in. She looks just like Emma." },
+          { "choices": ["cest-qui", "cest-ta-soeur"], "answer": "cest-ta-soeur", "why": { "cest-qui": "That is “Who is that?” But you can guess: she looks just like Emma. Ask if it is her sister." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Partners, children and a dog",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? A friend tells you a story about a sister. You want to know what she is called. What do you ask?", "options": ["tu-as-des-freres-des-soeurs", "jai-deux-soeurs", "comment-sappelle-ta-soeur"], "answer": "comment-sappelle-ta-soeur",
+          "why": { "tu-as-des-freres-des-soeurs": "You know already that there is a sister. Ask for her name.", "jai-deux-soeurs": "That is about your own sisters. Ask for the name of your friend’s sister." } },
+        { "do": "meet", "phrase": "tu-as-des-enfants" },
+        { "do": "write", "phrase": "tu-as-des-enfants" },
+        { "do": "meet", "phrase": "jai-un-fils-et-une-fille" },
+        { "do": "hear", "line": "un-fils", "options": ["une-fille", "un-fils"] },
+        { "do": "write", "phrase": "jai-un-fils-et-une-fille" },
+        { "do": "meet", "phrase": "voila-mon-mari" },
+        { "do": "write", "phrase": "voila-mon-mari" },
+        { "do": "meet", "phrase": "ma-femme-sappelle-lea" },
+        { "do": "sounds", "phrase": "ma-femme-sappelle-lea", "new": ["e-a"],
+          "text": ["*femm[e]* is written with an e, but you say an a. It is one of very few such words."] },
+        { "do": "write", "phrase": "ma-femme-sappelle-lea" },
+        { "do": "meet", "phrase": "cest-son-chien" },
+        { "do": "rule", "title": "“His” and “her” are the same",
+          "text": ["*son chien* is “his dog” and also “her dog”. French looks at the dog, not at the owner.", "So it works like “my” and “your”: *son* for a “he” word, *sa* for a “she” word, *se[s]* for several."],
+          "forms": { "son-chien": "son", "sa-soeur": "sa", "ses-enfants": "ses" } },
+        { "do": "gap", "ask": "This is Marc. And the girl beside him has the same parents as Marc.", "line": "cest-sa-soeur", "hide": "sa", "options": ["son", "sa"],
+          "why": { "son": "Marc is a man, but *sœur* is a “she” word. French looks only at that: *sa sœur*." } },
+        { "do": "write", "phrase": "cest-son-chien" },
+        { "do": "rule", "title": "“Our”, “your”, “their”",
+          "text": ["When something belongs to several people, there is only one form for “he” and “she” words.", "*votr[e]* is also the polite “your” for one person, just like *vou[s]*."],
+          "examples": ["notre-ami", "votre-ami", "leur-ami"] },
+        { "do": "mean", "line": "votre-ami", "options": ["notre-ami", "leur-ami", "votre-ami"] },
+        { "do": "match", "phrases": ["tu-as-des-enfants", "voila-mon-mari", "ma-femme-sappelle-lea", "cest-son-chien"] },
+        { "do": "talk", "scene": "You are at a school party. For this talk, you have a boy and a girl. A woman beside you begins to chat.", "lines": [
+          { "who": "Woman", "says": "vous-avez-des-enfants" },
+          { "choices": ["jai-deux-soeurs", "jai-un-fils-et-une-fille"], "answer": "jai-un-fils-et-une-fille", "why": { "jai-deux-soeurs": "That is “I have two sisters.” She asks about your children." } },
+          { "who": "Woman", "says": "voila-ma-fille" },
+          { "then": "She points at a small girl. A very big dog stands beside the girl, and you would like to know its name." },
+          { "choices": ["elle-sappelle-comment", "il-sappelle-comment"], "answer": "il-sappelle-comment", "why": { "elle-sappelle-comment": "That asks for the name of the girl. *chien* is a “he” word, so the dog is *il*." } },
+          { "who": "Woman", "says": "filou-cest-son-chien" },
+          { "then": "The dog runs to you, and puts a wet nose into your hand." },
+          { "choices": ["bonjour-filou", "voila-mon-mari"], "answer": "bonjour-filou", "why": { "voila-mon-mari": "That is “That’s my husband.” Greet the dog by its name." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Your family, aloud",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "cest-ma-mere" },
+      { "do": "aloud", "phrase": "cest-mon-pere" },
+      { "do": "aloud", "phrase": "voila-mon-mari" },
+      { "do": "aloud", "phrase": "voila-mes-parents" },
+      { "do": "aloud", "phrase": "voici-ma-famille" },
+      { "do": "aloud", "phrase": "jai-un-frere" },
+      { "do": "aloud", "phrase": "tu-as-des-enfants" },
+      { "do": "aloud", "phrase": "cest-mon-amie-camille" },
+      { "do": "aloud", "phrase": "ma-femme-sappelle-lea" },
+      { "do": "aloud", "phrase": "tu-as-des-freres-des-soeurs" },
+      { "do": "aloud", "phrase": "cest-mon-cousin", "scene": "Emma points at a boy in your photo. He is your cousin. Tell her.", "who": "Emma", "says": "cest-qui" },
+      { "do": "aloud", "phrase": "jai-un-fils-et-une-fille", "scene": "A woman asks about your children. Imagine that you have a son and a daughter.", "who": "Woman", "says": "vous-avez-des-enfants" },
+      { "do": "aloud", "phrase": "comment-sappelle-ta-soeur", "scene": "Emma tells you that she has a sister. Ask for her name.", "who": "Emma", "says": "jai-une-soeur" },
+      { "do": "aloud", "phrase": "jai-deux-soeurs", "scene": "Emma asks about brothers and sisters. Imagine that you have two sisters.", "who": "Emma", "says": "tu-as-des-freres-des-soeurs" }
+    ]
+  },
+
+  "verbs": {
+    "ai": ["avoir", "je"], "as": ["avoir", "tu"], "a": ["avoir", "il"], "avez": ["avoir", "vous"], "est": ["être", "il"],
+    "appelle": ["appeler", "je il"], "appelles": ["appeler", "tu"], "travaille": ["travailler", "je il"]
+  },
+  "nouns": { "famille": "F", "père": "M", "mère": "F", "frère": "M", "cousin": "M", "cousine": "F", "fils": "M", "fille": "F", "mari": "M", "femme": "F", "chien": "M", "amie": "F", "école": "F", "maison": "F", "gare": "F", "heure": "F" },
+  "confirmed": ["ai", "cousine", "des", "gare", "la", "là", "notre", "où", "tes", "voilà", "votre"],
+
+  "sources": [
+    { "for": "mon, ma, mes, and mon before a vowel", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/possessive-adjectives-singular-possessors/" },
+    { "for": "son chien: his dog or her dog", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-grammar/how-to-better-understand-french-possessive-adjectives/" },
+    { "for": "notre, votre, leur", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/det6.html" },
+    { "for": "voici and voilà", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/presentatives/" },
+    { "for": "Words for the family", "name": "Lawless French", "url": "https://www.lawlessfrench.com/vocabulary/family/" },
+    { "for": "How ill sounds in fille and famille", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/ll/" },
+    { "for": "femme is said like “fame” (in French)", "name": "Dictionnaire de l’Académie française", "url": "https://www.dictionnaire-academie.fr/article/A9F0437" },
+    { "for": "fils: the l is silent, the s is said (in French)", "name": "Dictionnaire de l’Académie française", "url": "https://www.dictionnaire-academie.fr/article/A9F0794" }
+  ]
+}
