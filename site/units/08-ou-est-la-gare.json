@@ -1,0 +1,306 @@
+{
+  "id": "08-ou-est-la-gare",
+  "number": 8,
+  "title": "Où est la gare ?",
+  "goal": "Ask questions, find your way",
+
+  "phrases": {
+    "excusez-moi-madame": {
+      "fr": "Excuse[z]-moi, madam[e].", "en": "Excuse me. (to a woman)", "ipa": "ɛkskyzemwamadam",
+      "note": "To a man, say *Excuse[z]-moi, monsieu[r].* It opens the door to every question.",
+      "how": "The s is a z, and the z at the end is silent: “ex-kü-zay-mwah”.",
+      "when": "You want to ask a woman in the street for the way. What do you say first?",
+      "mix": ["daccord", "pourquoi-pas", "cest-tout-droit"], "like": [], "near": ["parce-que-je-travaille"]
+    },
+    "ou-est-la-gare": {
+      "fr": "Où e[st] la gar[e] ?", "en": "Where is the station?", "ipa": "uɛlaɡaʁ",
+      "note": "Change the end for other places: *Où e[st] l'[h]ôtel ?*",
+      "how": "*gar[e]* begins like “go”. The r comes from your throat, and the e is silent.",
+      "when": "Your train leaves soon, and you do not know this town. What do you ask?",
+      "mix": ["ou-sont-les-toilettes", "cest-tout-droit", "pourquoi-pas"], "like": [], "near": ["ou-sont-les-toilettes"]
+    },
+    "cest-tout-droit": {
+      "fr": "C'e[st] tou[t] droi[t].", "en": "It’s straight ahead.", "ipa": "sɛtudʁwa",
+      "note": "Listen well: *droi[t]* is straight on. With a t that you hear, *droit[e]* is right.",
+      "how": "Both t’s are silent: “seh too drwah”.",
+      "when": "A driver asks you for the way to the beach. It is at the end of this road. What do you say?",
+      "mix": ["cest-a-droite", "cest-a-gauche", "a-dix-heures"], "like": [], "near": ["cest-a-droite", "cest-tout-pres"]
+    },
+    "cest-a-droite": {
+      "fr": "C'e[s]t à droit[e].", "en": "It’s on the right.", "ipa": "sɛtadʁwat",
+      "note": "With *Tourne[z]* before it, it tells you to turn: *Tourne[z] à droit[e].*",
+      "how": "The e is silent, so you hear the t: “seh-tah drwaht”.",
+      "when": "Somebody asks you where the bakery is, and you point to your right. What do you say?",
+      "mix": ["cest-a-gauche", "cest-tout-droit", "a-dix-heures"], "like": [], "near": ["cest-tout-droit"]
+    },
+    "cest-a-gauche": {
+      "fr": "C'e[s]t à gauch[e].", "en": "It’s on the left.", "ipa": "sɛtaɡoʃ",
+      "note": "*gauch[e]* is also a “left” in politics, as in English.",
+      "how": "*gauch[e]* begins like “go”, and ends in “sh”: “gohsh”.",
+      "when": "Somebody asks you where the bakery is, and you point to your left. What do you say?",
+      "mix": ["cest-a-droite", "cest-tout-droit", "daccord"], "like": [], "near": ["cest-a-droite"]
+    },
+    "cest-loin": {
+      "fr": "C'e[st] loin ?", "en": "Is it far?", "ipa": "sɛlwɛ̃",
+      "note": "Without the question, it is an answer: *C'e[st] loin.* Only your voice changes.",
+      "how": "*loin* goes through your nose: “lwan”, and the n itself is not said.",
+      "when": "A woman has told you the way. You want to know if you should take a taxi. What do you ask?",
+      "mix": ["pourquoi-pas", "a-quelle-heure", "ou-sont-les-toilettes"], "like": [], "near": ["cest-tout-pres"]
+    },
+    "cest-tout-pres": {
+      "fr": "C'e[st] tou[t] prè[s].", "en": "It’s very close.", "ipa": "sɛtupʁɛ",
+      "note": "*tou[t]* means “all” or “quite”. Here, it makes the word stronger.",
+      "how": "The s is silent: “seh too preh”.",
+      "when": "A tourist asks if the museum is far. It is just round the corner. What do you say?",
+      "mix": ["a-dix-heures", "parce-que-je-travaille", "excusez-moi-madame"], "like": [], "near": ["cest-tout-droit"]
+    },
+    "est-ce-quil-y-a-un-metro": {
+      "fr": "E[st]-c[e] qu'il y a un métro ?", "en": "Is there a metro?", "ipa": "ɛskiliaœ̃metʁo",
+      "note": "It works for everything that you need: *E[st]-c[e] qu'il y a un café ?*",
+      "how": "*E[st]-c[e] qu'il* is one block: “ess-keel”.",
+      "when": "You are in a big city, and you do not want to walk. You hope for a train under the ground. What do you ask at your hotel?",
+      "mix": ["ou-sont-les-toilettes", "le-train-part-quand", "a-quelle-heure"], "like": [], "near": ["le-train-part-quand"]
+    },
+    "ou-sont-les-toilettes": {
+      "fr": "Où son[t] le[s] toilett[es] ?", "en": "Where are the toilets?", "ipa": "usɔ̃letwalɛt",
+      "note": "In a café, add *s'il vou[s] plaî[t]*.",
+      "how": "*son[t]* goes through your nose, and its t is silent. *toilett[es]* is “twah-let”.",
+      "when": "You are in a restaurant, and you want to wash your hands. What do you ask?",
+      "mix": ["ou-est-la-gare", "est-ce-quil-y-a-un-metro", "cest-loin"], "like": [], "near": ["ou-est-la-gare"]
+    },
+    "le-train-part-quand": {
+      "fr": "Le train par[t] quan[d] ?", "en": "When does the train leave?", "ipa": "lətʁɛ̃paʁkɑ̃",
+      "note": "It works for *le bus*, too. More careful: *Quan[d] par[t] le train ?*",
+      "how": "*train* and *quan[d]* both go through your nose. The t of *par[t]* is silent.",
+      "when": "You stand on the platform, and you want to know how much time you have left. What do you ask?",
+      "mix": ["ou-est-la-gare", "cest-loin", "pourquoi-pas"], "like": ["a-quelle-heure"], "near": ["est-ce-quil-y-a-un-metro"]
+    },
+    "a-quelle-heure": {
+      "fr": "À quell[e] [h]eur[e] ?", "en": "At what time?", "ipa": "akɛlœʁ",
+      "note": "*[h]eur[e]* is “hour”. French asks: “at which hour?”",
+      "how": "The h is silent, so the l runs into the next word: “ah kell-ur”.",
+      "when": "A friend says that you will meet tomorrow, and you want to write it in your calendar. What do you ask?",
+      "mix": ["cest-loin", "pourquoi-pas", "excusez-moi-madame"], "like": [], "near": ["a-dix-heures"]
+    },
+    "a-dix-heures": {
+      "fr": "À dix [h]eur[es].", "en": "At ten o’clock.", "ipa": "adizœʁ",
+      "note": "On French signs, you often see *10 h*.",
+      "how": "The x links to the next word, and becomes a z: “ah dee-zur”.",
+      "when": "Somebody asks when the shop opens. The sign on the door says 10. What do you say?",
+      "mix": ["cest-tout-pres", "cest-a-gauche", "parce-que-je-travaille"], "like": [], "near": ["a-quelle-heure"]
+    },
+    "pourquoi-pas": {
+      "fr": "Pourquoi pa[s] ?", "en": "Why not?", "ipa": "puʁkwapa",
+      "note": "As in English, it is often a friendly yes.",
+      "how": "*qu* is a “k”: “poor-kwah pah”.",
+      "when": "A friend suggests a trip to the sea, and you rather like the idea. What do you say?",
+      "mix": ["parce-que-je-travaille", "cest-a-gauche", "excusez-moi-madame"], "like": ["daccord", "a-quelle-heure"], "near": ["parce-que-je-travaille"]
+    },
+    "parce-que-je-travaille": {
+      "fr": "Parc[e] que je travaill[e].", "en": "Because I’m working.", "ipa": "paʁskəʒətʁavaj",
+      "note": "Before a vowel, *que* becomes *qu'*: *Parc[e] qu'il travaill[e].*",
+      "how": "*Parc[e] que* is “parss-kuh”, in one go.",
+      "when": "Your friends are at the beach, and you are at your desk. They call, and ask you why. What do you say?",
+      "mix": ["pourquoi-pas", "daccord", "a-dix-heures"], "like": [], "near": ["pourquoi-pas"]
+    },
+    "daccord": {
+      "fr": "D'accor[d] !", "en": "OK, agreed!", "ipa": "dakɔʁ",
+      "note": "You will hear it all day long. It says that you agree, or that you have understood.",
+      "how": "The d at the end is silent, so the word ends in the r: “dah-kor”.",
+      "when": "A friend says that you will meet at the station at ten. That suits you. What do you say?",
+      "mix": ["parce-que-je-travaille", "ou-sont-les-toilettes", "cest-a-droite"], "like": ["pourquoi-pas"], "near": ["cest-tout-droit"]
+    }
+  },
+
+  "lines": {
+    "vous-pouvez-maider": { "fr": "Vou[s] pouve[z] m'aide[r] ?", "en": "Can you help me?", "ipa": "vupuvemɛde" },
+    "vous-pouvez-repeter": { "fr": "Vou[s] pouve[z] répéte[r] ?", "en": "Can you say that again?", "ipa": "vupuveʁepete" },
+    "je-nai-pas-faim": { "fr": "Je n'ai pa[s] faim.", "en": "I’m not hungry.", "ipa": "ʒənepafɛ̃" },
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+    "merci-au-revoir": { "fr": "Merci, au revoir !", "en": "Thank you, goodbye!", "ipa": "mɛʁsioʁəvwaʁ" },
+    "je-ne-sais-pas": { "fr": "Je ne sai[s] pa[s].", "en": "I don’t know.", "ipa": "ʒənəsɛpa" },
+
+    "ou": { "fr": "Où ?", "en": "Where?", "ipa": "u" },
+    "quand": { "fr": "Quan[d] ?", "en": "When?", "ipa": "kɑ̃" },
+    "comment": { "fr": "Commen[t] ?", "en": "How?", "ipa": "kɔmɑ̃" },
+    "combien": { "fr": "Combien ?", "en": "How much? How many?", "ipa": "kɔ̃bjɛ̃" },
+    "pourquoi": { "fr": "Pourquoi ?", "en": "Why?", "ipa": "puʁkwa" },
+    "qui": { "fr": "Qui ?", "en": "Who?", "ipa": "ki" },
+    "cest-combien": { "fr": "C'e[st] combien ?", "en": "How much is it?", "ipa": "sɛkɔ̃bjɛ̃" },
+    "ou-est-lhotel": { "fr": "Où e[st] l'[h]ôtel ?", "en": "Where is the hotel?", "ipa": "uɛlotɛl" },
+
+    "est-ce-que-cest-loin": { "fr": "E[st]-c[e] que c'e[st] loin ?", "en": "Is it far? (longer)", "ipa": "ɛskəsɛlwɛ̃" },
+    "tu-as-faim": { "fr": "Tu a[s] faim ?", "en": "Are you hungry? (to a friend)", "ipa": "tyafɛ̃" },
+    "est-ce-que-tu-as-faim": { "fr": "E[st]-c[e] que tu a[s] faim ?", "en": "Are you hungry? (longer)", "ipa": "ɛskətyafɛ̃" },
+    "non-cest-tout-pres": { "fr": "Non, c'e[st] tou[t] prè[s].", "en": "No, it’s very close.", "ipa": "nɔ̃sɛtupʁɛ" },
+    "ou-est-la-cle": { "fr": "Où e[st] la clé ?", "en": "Where is the key?", "ipa": "uɛlakle" },
+    "ou-sont-les-cles": { "fr": "Où son[t] le[s] clé[s] ?", "en": "Where are the keys?", "ipa": "usɔ̃lekle" },
+
+    "a-deux-heures": { "fr": "À deux [h]eur[es].", "en": "At two o’clock.", "ipa": "adøzœʁ" },
+    "a-trois-heures": { "fr": "À trois [h]eur[es].", "en": "At three o’clock.", "ipa": "atʁwazœʁ" },
+    "a-neuf-heures": { "fr": "À neuf [h]eur[es].", "en": "At nine o’clock.", "ipa": "anœvœʁ" },
+    "le-train-part-a-neuf-heures": { "fr": "Le train par[t] à neuf [h]eur[es].", "en": "The train leaves at nine o’clock.", "ipa": "lətʁɛ̃paʁanœvœʁ" },
+    "pourquoi-tu-nes-pas-la": { "fr": "Pourquoi tu n'e[s] pa[s] là ?", "en": "Why aren’t you here?", "ipa": "puʁkwatynɛpala" },
+    "super": { "fr": "Super !", "en": "Great!", "ipa": "sypɛʁ" }
+  },
+
+  "variants": {
+    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaît*, the traditional way." }
+  },
+
+  "lessons": [
+    {
+      "title": "Where is it?",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Your suitcase is too heavy for the stairs. What do you ask a stranger?", "options": ["vous-pouvez-repeter", "vous-pouvez-maider", "je-nai-pas-faim"], "answer": "vous-pouvez-maider",
+          "why": { "vous-pouvez-repeter": "That is “Can you say that again?” You need two strong arms.", "je-nai-pas-faim": "That is “I’m not hungry.” You need two strong arms." } },
+        { "do": "meet", "phrase": "excusez-moi-madame" },
+        { "do": "sounds", "phrase": "excusez-moi-madame", "new": ["ex"],
+          "text": ["The s stands between two vowels, so it is a z. The z at the end is silent, as in *vou[s] parle[z]*."] },
+        { "do": "write", "phrase": "excusez-moi-madame" },
+        { "do": "meet", "phrase": "ou-est-la-gare" },
+        { "do": "rule", "title": "The question words",
+          "text": ["They can stand first: *Où e[st] la gar[e] ?* In everyday speech, many people put them last: *Tu [h]abit[es] où ?*", "*où* has an accent. Without it, *ou* is another word, “or”. Both sound the same."],
+          "forms": { "ou": "Où", "quand": "Quan[d]", "comment": "Commen[t]", "combien": "Combien", "pourquoi": "Pourquoi", "qui": "Qui" } },
+        { "do": "gap", "ask": "You see a nice jacket in a shop, and you want to know the price.", "line": "cest-combien", "hide": "combien", "options": ["combien", "commen[t]"],
+          "why": { "commen[t]": "That is “how”. For a price, ask “how much”: *combien*." } },
+        { "do": "write", "phrase": "ou-est-la-gare" },
+        { "do": "build", "line": "ou-est-lhotel", "extra": ["Quan[d]", "la"] },
+        { "do": "meet", "phrase": "cest-tout-droit" },
+        { "do": "write", "phrase": "cest-tout-droit" },
+        { "do": "meet", "phrase": "cest-a-droite" },
+        { "do": "hear", "phrase": "cest-a-droite", "options": ["cest-tout-droit", "cest-a-droite"] },
+        { "do": "write", "phrase": "cest-a-droite" },
+        { "do": "meet", "phrase": "cest-a-gauche" },
+        { "do": "boxes", "phrase": "cest-a-gauche", "extra": ["j", "ou"] },
+        { "do": "hear", "phrase": "cest-tout-droit", "options": ["cest-a-gauche", "cest-a-droite", "cest-tout-droit"] },
+        { "do": "match", "phrases": ["excusez-moi-madame", "cest-tout-droit", "cest-a-droite", "cest-a-gauche"] },
+        { "do": "talk", "scene": "You are new in town, and you have to catch a train. A woman is waiting at the bus stop.", "lines": [
+          { "choices": ["cest-a-gauche", "excusez-moi-madame"], "answer": "excusez-moi-madame", "why": { "cest-a-gauche": "That is “It’s on the left.” First, ask politely for her attention." } },
+          { "who": "Woman", "says": "bonjour" },
+          { "choices": ["ou-est-la-gare", "cest-combien"], "answer": "ou-est-la-gare", "why": { "cest-combien": "That is “How much is it?” Ask her where the trains are." } },
+          { "who": "Woman", "says": "cest-tout-droit" },
+          { "then": "She points down the road, and you see the station clock." },
+          { "choices": ["merci-au-revoir", "cest-a-droite"], "answer": "merci-au-revoir", "why": { "cest-a-droite": "That is “It’s on the right.” She has helped you: thank her." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Is it far?",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? A man asks you where the beach is. You point to your left. What do you say?", "options": ["cest-a-droite", "cest-tout-droit", "cest-a-gauche"], "answer": "cest-a-gauche",
+          "why": { "cest-a-droite": "That is “It’s on the right.” Your arm points to the left.", "cest-tout-droit": "That is “It’s straight ahead.” Your arm points to the left." } },
+        { "do": "meet", "phrase": "cest-loin" },
+        { "do": "sounds", "phrase": "cest-loin", "new": ["oin"],
+          "text": ["Three letters make one quick sound here. It is a “w”, and then the sound of *in*."] },
+        { "do": "write", "phrase": "cest-loin" },
+        { "do": "rule", "title": "*E[st]-c[e] que* makes a question",
+          "text": ["Put *E[st]-c[e] que* before a sentence, and it is a question. The words after it stay in their order.", "It does the work of “do” or “is” in English. Among friends, a voice that goes up is enough: *C'e[st] loin ?*"],
+          "examples": ["tu-as-faim", "est-ce-que-tu-as-faim", "est-ce-que-cest-loin"] },
+        { "do": "build", "line": "est-ce-que-cest-loin", "extra": ["où", "un"] },
+        { "do": "meet", "phrase": "cest-tout-pres" },
+        { "do": "write", "phrase": "cest-tout-pres" },
+        { "do": "meet", "phrase": "est-ce-quil-y-a-un-metro" },
+        { "do": "gap", "ask": "You would like to go by train under the ground. You ask at your hotel.", "line": "est-ce-quil-y-a-un-metro", "hide": "qu'il", "options": ["que il", "qu'il"],
+          "why": { "que il": "Two vowels would meet. So *que* loses its e: *qu'il*." } },
+        { "do": "silent", "phrase": "est-ce-quil-y-a-un-metro" },
+        { "do": "write", "phrase": "est-ce-quil-y-a-un-metro" },
+        { "do": "meet", "phrase": "ou-sont-les-toilettes" },
+        { "do": "rule", "title": "*e[st]* or *son[t]*?",
+          "text": ["For one thing, use *e[st]*, “is”. For several things, use *son[t]*, “are”.", "French asks for *le[s] toilett[es]* as several, even if there is only one."],
+          "examples": ["ou-est-la-cle", "ou-sont-les-cles"] },
+        { "do": "form", "line": "ou-sont-les-toilettes", "hide": "son[t]", "hint": "Use *être*, “to be”.", "because": "*le[s]* shows that it is several, so the verb is *son[t]*, “are”." },
+        { "do": "write", "phrase": "ou-sont-les-toilettes" },
+        { "do": "mean", "line": "est-ce-que-tu-as-faim", "options": ["est-ce-que-cest-loin", "est-ce-que-tu-as-faim", "ou-sont-les-cles"] },
+        { "do": "match", "phrases": ["cest-loin", "cest-tout-pres", "est-ce-quil-y-a-un-metro", "ou-sont-les-toilettes"] },
+        { "do": "talk", "scene": "You are in a big park. You drank a lot of coffee, and now you are looking for something. A woman comes along with her dog.", "lines": [
+          { "choices": ["ou-sont-les-toilettes", "ou-est-la-gare"], "answer": "ou-sont-les-toilettes", "why": { "ou-est-la-gare": "That is “Where is the station?” Think of all that coffee." } },
+          { "who": "Woman", "says": "cest-a-gauche" },
+          { "choices": ["cest-tout-pres", "cest-loin"], "answer": "cest-loin", "why": { "cest-tout-pres": "That is “It’s very close.” You do not know that yet, so ask her." } },
+          { "who": "Woman", "says": "non-cest-tout-pres" },
+          { "choices": ["merci-au-revoir", "est-ce-que-tu-as-faim"], "answer": "merci-au-revoir", "why": { "est-ce-que-tu-as-faim": "That is “Are you hungry?” Thank her, and hurry." } }
+        ] }
+      ]
+    },
+    {
+      "title": "When, and why?",
+      "minutes": 9,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You are in a café, and you want to wash your hands. What do you ask?", "options": ["ou-sont-les-toilettes", "cest-tout-pres", "est-ce-quil-y-a-un-metro"], "answer": "ou-sont-les-toilettes",
+          "why": { "cest-tout-pres": "That is “It’s very close.” Ask where you can wash your hands.", "est-ce-quil-y-a-un-metro": "That is “Is there a metro?” Ask where you can wash your hands." } },
+        { "do": "meet", "phrase": "le-train-part-quand" },
+        { "do": "sounds", "phrase": "le-train-part-quand", "new": ["ain"],
+          "text": ["The French r comes from your throat, also after another letter: *train*, *droi[t]*, *prè[s]*."] },
+        { "do": "write", "phrase": "le-train-part-quand" },
+        { "do": "meet", "phrase": "a-quelle-heure" },
+        { "do": "write", "phrase": "a-quelle-heure" },
+        { "do": "meet", "phrase": "a-dix-heures" },
+        { "do": "sounds", "phrase": "a-dix-heures", "new": ["x-z"],
+          "text": ["Alone, *dix* ends in an s. Before *[h]eur[es]*, it links with a z."] },
+        { "do": "rule", "title": "The hours",
+          "text": ["Say the number, and then *[h]eur[es]*. The h is silent, so the number links to it.", "The s and the x become a z, and the f of *neuf* becomes a v."],
+          "examples": ["a-deux-heures", "a-trois-heures", "a-neuf-heures"] },
+        { "do": "hear", "line": "a-neuf-heures", "options": ["a-deux-heures", "a-neuf-heures", "a-trois-heures"] },
+        { "do": "write", "phrase": "a-dix-heures" },
+        { "do": "meet", "phrase": "pourquoi-pas" },
+        { "do": "write", "phrase": "pourquoi-pas" },
+        { "do": "meet", "phrase": "parce-que-je-travaille" },
+        { "do": "gap", "ask": "A friend asks why you cannot come to the beach.", "line": "parce-que-je-travaille", "hide": "Parc[e] que", "options": ["Pourquoi", "Parc[e] que"],
+          "why": { "Pourquoi": "*Pourquoi* asks “why”. The answer begins with *Parc[e] que*, “because”." } },
+        { "do": "form", "line": "le-train-part-a-neuf-heures", "hide": "par[t]", "hint": "Use *partir*, “to leave”.", "because": "A train is an “it”, so the verb has the same form as with *il*. The t is silent." },
+        { "do": "meet", "phrase": "daccord" },
+        { "do": "write", "phrase": "daccord" },
+        { "do": "match", "phrases": ["le-train-part-quand", "a-quelle-heure", "pourquoi-pas", "parce-que-je-travaille"] },
+        { "do": "talk", "scene": "It is Saturday. Your friends are in a café, but you still have work to do. Léa calls you.", "lines": [
+          { "who": "Léa", "says": "pourquoi-tu-nes-pas-la" },
+          { "choices": ["parce-que-je-travaille", "cest-a-droite"], "answer": "parce-que-je-travaille", "why": { "cest-a-droite": "That is “It’s on the right.” Tell her why you are not there." } },
+          { "then": "She understands. Then she tells you about her plan for tomorrow: a day in Nice, by train. It sounds good." },
+          { "choices": ["je-ne-sais-pas", "pourquoi-pas"], "answer": "pourquoi-pas", "why": { "je-ne-sais-pas": "That is “I don’t know.” But you like her plan, so say a friendly yes." } },
+          { "who": "Léa", "says": "super" },
+          { "choices": ["le-train-part-quand", "ou-sont-les-toilettes"], "answer": "le-train-part-quand", "why": { "ou-sont-les-toilettes": "That is “Where are the toilets?” Ask when you have to be at the station." } },
+          { "who": "Léa", "says": "a-neuf-heures" },
+          { "choices": ["daccord", "cest-loin"], "answer": "daccord", "why": { "cest-loin": "That is “Is it far?” She has told you the time: tell her that it suits you." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Ask your way",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "ou-est-la-gare" },
+      { "do": "aloud", "phrase": "cest-a-gauche" },
+      { "do": "aloud", "phrase": "cest-a-droite" },
+      { "do": "aloud", "phrase": "cest-tout-droit" },
+      { "do": "aloud", "phrase": "excusez-moi-madame" },
+      { "do": "aloud", "phrase": "ou-sont-les-toilettes" },
+      { "do": "aloud", "phrase": "pourquoi-pas" },
+      { "do": "aloud", "phrase": "le-train-part-quand" },
+      { "do": "aloud", "phrase": "a-dix-heures" },
+      { "do": "aloud", "phrase": "daccord" },
+      { "do": "aloud", "phrase": "cest-loin", "scene": "A woman tells you that the station is on the left. Ask if it is far.", "who": "Woman", "says": "cest-a-gauche" },
+      { "do": "aloud", "phrase": "a-quelle-heure", "scene": "Léa has a ticket for you, too. Ask her: at what time?", "who": "Léa", "says": "super" },
+      { "do": "aloud", "phrase": "parce-que-je-travaille", "scene": "Your friends are waiting for you, but you are at your desk. Tell Léa why.", "who": "Léa", "says": "pourquoi-tu-nes-pas-la" },
+      { "do": "aloud", "phrase": "cest-tout-pres", "scene": "A woman asks you where the hotel is. It is just round the corner. Say that it is very close.", "who": "Woman", "says": "ou-est-lhotel" }
+    ]
+  },
+
+  "verbs": {
+    "est": ["être", "il"], "sont": ["être", "ils"], "es": ["être", "tu"], "as": ["avoir", "tu"], "ai": ["avoir", "je"], "a": ["avoir", "il"],
+    "part": ["partir", "il"], "travaille": ["travailler", "je il"], "pouvez": ["pouvoir", "vous"], "sais": ["savoir", "je tu"], "habites": ["habiter", "tu"]
+  },
+  "nouns": { "gare": "F", "hôtel": "M", "métro": "M", "train": "M", "heure": "F", "clé": "F" },
+  "confirmed": ["ai", "es", "gare", "la", "le", "les", "là", "ne", "où", "près", "que", "sais", "toilettes", "travaille"],
+
+  "sources": [
+    { "for": "Three ways to ask, and est-ce que", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/questions/" },
+    { "for": "Question words at the end, in everyday speech", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/informal-questions/" },
+    { "for": "où, quand, comment, pourquoi, combien", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/int7.html" },
+    { "for": "tout droit, à droite, à gauche", "name": "Lawless French", "url": "https://www.lawlessfrench.com/vocabulary/directions/" },
+    { "for": "à and the hour", "name": "Lawless French", "url": "https://progress.lawlessfrench.com/revision/grammar/how-to-express-at-time-a" },
+    { "for": "Numbers that link to heures", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-pronunciation/liaison/" }
+  ]
+}

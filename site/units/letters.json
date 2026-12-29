@@ -63,6 +63,11 @@
   "i-y": { "unit": 6, "write": "i", "ipa": "j", "like": "the “y” of “yes”", "more": "Before another vowel, an i is quick.", "english": "the “i” of “time”", "mix": ["j", "ui", "e-acute"] },
   "o-end": { "unit": 6, "write": "o", "ipa": "o", "say": "oh", "like": "“oh”", "more": "That is how an o sounds at the end of a word.", "mix": ["ou", "on", "a"] },
 
+  "ex": { "unit": 8, "write": "ex", "ipa": "ɛks", "like": "the “ex” of “expert”", "more": "That is how it sounds before a consonant.", "mix": ["e-acute", "qu", "s-z"] },
+  "oin": { "unit": 8, "write": "oin", "ipa": "wɛ̃", "like": "“w”, and then the sound of *in*", "more": "It goes through your nose, and the n itself is not said.", "english": "the “oin” of “coin”", "mix": ["on", "oi", "ien"] },
+  "ain": { "unit": 8, "write": "ain", "ipa": "ɛ̃", "say": "in", "like": "the “a” of “bad” through your nose", "more": "It sounds just like *in*.", "english": "the “ain” of “rain”", "mix": ["ai-eh", "an", "on"] },
+  "x-z": { "unit": 8, "write": "x", "ipa": "z", "say": "z", "like": "the “z” of “zoo”", "more": "Only where the x links to a vowel, as before *[h]eur[es]*.", "english": "the “x” of “taxi”", "mix": ["ch", "j", "v"] },
+
   "oui": { "write": "oui", "ipa": "wi", "like": "the English word “we”" },
 
   "b": { "write": "b", "ipa": "b" },

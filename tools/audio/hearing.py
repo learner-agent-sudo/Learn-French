@@ -28,9 +28,9 @@ BLANK = VOCAB["[PAD]"]
 # Differences between French speakers, not mistakes: open and closed vowels, and the two nasal vowels of "un" and "vin".
 SAME = {"ɑ": "a", "ɛ": "e", "ɔ": "o", "œ": "ø", "ə": "ø", "ɥ": "y", "œ̃": "ɛ̃"}
 # What the model writes wrongly, however well it is said. Measured in the sound itself: after the k of "quatorze" there is
-# no more of a [w] than in "quatre", the z of "dix-huit" is as voiced as any other z of this voice, and before the t of
-# "dit-on" the voice stops for 50 ms.
-MISHEARD = {"katɔʁz": "kwatɔʁz", "dizɥ": "disɥ", "ditɔ̃": "diɔ̃"}
+# no more of a [w] than in "quatre", the z of "dix-huit" is as voiced as any other z of this voice, before the t of
+# "dit-on" the voice stops for 50 ms, and between the s and the k of "est-ce que" there is nothing but silence.
+MISHEARD = {"katɔʁz": "kwatɔʁz", "dizɥ": "disɥ", "ditɔ̃": "diɔ̃", "ɛskə": "ɛsəkə", "ɛski": "ɛsəki"}
 VOWELS = set("aeiouyøœəɛɔɑ")
 QUESTION_WORDS = {"comment", "où", "qui", "que", "quoi", "quand", "combien", "pourquoi", "quel", "quelle"}
 

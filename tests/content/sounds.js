@@ -1,7 +1,7 @@
 // How the letters that are written in ink sound. Used to prove that the right letters are marked as silent.
 const SOUNDS = {
   monsieu: ['məsjø'], // the one word in unit 1 whose spelling breaks the rules
-  tion: ['sjɔ̃'], ien: ['jɛ̃'], aill: ['aj'], oin: ['wɛ̃'], ain: ['ɛ̃'], oui: ['wi'], eau: ['o'], ui: ['ɥi'],
+  tion: ['sjɔ̃'], ien: ['jɛ̃'], aill: ['aj'], ex: ['ɛks'], oin: ['wɛ̃'], ain: ['ɛ̃'], oui: ['wi'], eau: ['o'], ui: ['ɥi'],
   oi: ['wa'], ou: ['u'], on: ['ɔ̃', 'ɔ̃n', 'ɔn'], om: ['ɔ̃', 'ɔm'], en: ['ɑ̃', 'ɑ̃n'], an: ['ɑ̃'], un: ['œ̃', 'œ̃n', 'yn'], au: ['o', 'ɔ'], ai: ['ɛ', 'e'], 'aî': ['ɛ'], ei: ['ɛ'], eu: ['ø', 'œ'], in: ['ɛ̃'], aim: ['ɛ̃', 'ɛm'], 'où': ['u'],
   ll: ['l'], mm: ['m'], omm: ['ɔm'], pp: ['p'], ss: ['s'], tt: ['t'], dd: ['d'], cc: ['k'], ci: ['si'], cin: ['sɛ̃'], ch: ['ʃ'], ph: ['f'], th: ['t'], qu: ['k'], gu: ['ɡ'], // gu: before e and i
   a: ['a'], 'à': ['a'], 'â': ['a'], b: ['b'], c: ['k', 's'], 'ç': ['s'], d: ['d'], e: ['ə', 'e', 'ɛ'], 'é': ['e'], 'è': ['ɛ'], 'ê': ['ɛ'], f: ['f', 'v'], g: ['ʒ', 'ɡ'], i: ['i', 'j'], j: ['ʒ'], l: ['l'],
