@@ -96,11 +96,9 @@ export function boxesOf({ phrases, letters: table }, id) {
   return words.filter((word) => word.length);
 }
 
-/** Can this phrase be dictated? Only if the unit's phonics cards have taught all its letters, except those that sound as in English. */
-export function isTaught(unit, id) {
-  const taught = new Set(unit.lessons.flatMap(({ steps }) => steps).filter((step) => step.do === 'sounds').flatMap((step) => step.new));
-  return boxesOf(unit, id)?.flat().every(({ key, silent }) => silent || !unit.letters[key].like || taught.has(key)) ?? false;
-}
+/** Can this phrase be dictated? Only if a phonics card of this unit or an earlier one has taught each of its letters, except those that sound as in English. */
+export const isTaught = ({ letters: table, number, ...unit }, id) => (
+  boxesOf({ ...unit, letters: table }, id)?.flat().every(({ key, silent }) => silent || !table[key].like || table[key].unit <= number) ?? false);
 
 /** The phrases of a unit in which these letters have this sound. */
 export const phrasesWith = (unit, key) => Object.keys(unit.phrases).filter((id) => boxesOf(unit, id)?.flat().some((box) => box.key === key));

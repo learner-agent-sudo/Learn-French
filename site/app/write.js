@@ -13,6 +13,9 @@ export function french(marked, tag = 'span', props = {}) {
     h('span', { 'aria-hidden': 'true' }, pieces.map((piece) => (piece.silent ? h('span', { class: 'silent' }, piece.text) : piece.text))));
 }
 
+/** The name of a unit, as a link or a heading shows it: "Unit 2: Je m’appelle…" */
+export const unitName = ({ number, title }) => h('span', {}, `Unit ${number}: `, h('span', { lang: 'fr' }, typeset(title)));
+
 /** An English explanation with its French examples. */
 export const explain = (text) => phrases(text).map((piece) => piece.text ?? french(piece.french, 'b'));
 

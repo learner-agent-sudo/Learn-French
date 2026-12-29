@@ -49,6 +49,7 @@ function mistakes(unit, { phrase, extra }) {
 }
 
 const taughtByCards = new Set(); // letters with their sound, over all units, in the order of the course
+const taught = new Set(); // words, likewise
 
 for (const unit of units) {
   const all = { ...unit.phrases, ...unit.lines };
@@ -76,8 +77,8 @@ for (const unit of units) {
       const reformed = Object.keys(unit.variants); // accepted spellings that the reference dictionary does not have
       assert.deepEqual([...checked].filter((word) => !spelling.correct(word) && !reformed.includes(word)), []);
       // A dictionary cannot tell which of two real words was meant, so these are confirmed by hand.
-      const taught = new Set(Object.values(all).flatMap((item) => words(item.fr)));
-      assert.deepEqual([...taught].filter((word) => word.length > 1 && twins(word).length).sort(), [...unit.confirmed].sort());
+      const used = new Set(Object.values(all).flatMap((item) => words(item.fr)));
+      assert.deepEqual([...used].filter((word) => word.length > 1 && twins(word).length).sort(), [...unit.confirmed].sort());
     });
 
     test('the letters in ink spell exactly the sounds, so the right letters are marked as silent', () => {
@@ -116,7 +117,8 @@ for (const unit of units) {
         assert.equal(step.do === 'aloud', step.lesson === 'reading aloud', 'reading aloud has a part of its own, because it needs the listener');
         switch (step.do) {
           case 'meet': case 'write': case 'silent': break;
-          case 'hear': case 'mean': step.options.forEach(known); assert.ok(step.options.includes(step.phrase)); break;
+          case 'hear': assert.equal(new Set(step.options.map((id) => all[id].ipa)).size, step.options.length, `${step.options} sound different`); // falls through
+          case 'mean': step.options.forEach(known); assert.ok(step.options.includes(step.phrase)); break;
           case 'match': step.phrases.forEach(known); assert.equal(new Set(step.phrases.map((id) => all[id].en)).size, step.phrases.length); break;
           case 'rule': step.examples.forEach(known); assert.ok(step.title && step.text.length); break;
           case 'choose': assert.ok(step.ask); chosen(step.options, step.answer, step.why); break;
@@ -182,8 +184,7 @@ for (const unit of units) {
       for (const loud of ['meet', 'hear', 'write', 'talk']) assert.ok(!kinds.has(loud), `"${loud}" plays a recording by itself`);
     });
 
-    test('nothing is asked before it has been taught', () => {
-      const taught = new Set();
+    test('nothing is asked before it has been taught, in this unit or an earlier one', () => {
       for (const step of steps) {
         const teach = (id) => words(all[id].fr).forEach((word) => taught.add(word));
         const needs = [

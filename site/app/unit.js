@@ -1,28 +1,18 @@
 // A unit: its lessons, all its phrases with their sound, and where its facts come from. Its lessons open from here.
 import { nextPart, parts } from './course.js';
 import { h } from './dom.js';
-import { read } from './files.js';
 import { home } from './home.js';
 import { icon } from './icons.js';
 import { lesson } from './lesson.js';
+import { allUnits, contentOf } from './library.js';
 import { isHere } from './listener.js';
 import { offer } from './offer.js';
 import { listenSmall } from './sound.js';
 import { progress } from './store.js';
-import { french } from './write.js';
-
-/** All that the app knows about a unit. */
-export async function contentOf(id) {
-  const [written, letters, times] = await Promise.all([
-    read(`units/${id}.json`),
-    read('units/letters.json'), // the phonics table, the same for all units
-    read(`audio/${id}.json`).catch(() => ({})), // when each sound begins in the slow recordings. Without it, only the lights are missing.
-  ]);
-  return { ...written, letters, times };
-}
+import { french, unitName } from './write.js';
 
 export async function unit(id, part) {
-  const listed = (await read('units/index.json')).find((item) => item.id === id);
+  const listed = (await allUnits()).find((item) => item.id === id);
   if (!listed?.ready) return home();
   const content = await contentOf(id);
   const list = parts(content, progress());
@@ -45,6 +35,7 @@ function overview(content, list) {
         h('a', { href: item.address, 'data-next': item === next },
           h('span', {}, h('b', {}, item.name), ' ', item.title),
           h('small', {}, item.open ? 'Continue' : item.done ? [icon('tick'), 'Done'] : `${item.minutes} minutes`))))),
+      next.done && !next.open && content.next && h('p', {}, h('a', { class: 'button', href: `#/unit/${content.next.id}` }, 'Go on to ', unitName(content.next))),
       h('h2', {}, 'All phrases'),
       h('p', {}, 'Tap a phrase’s speaker to hear it. Letters in grey pencil are silent. For the others, see ', h('a', { href: '#/phonics' }, 'which letters write which sound'), '.'),
       h('ul', { class: 'phrases' }, Object.entries(content.phrases).map(([phrase, { fr, en }]) => h('li', {}, listenSmall(content, phrase), french(fr), h('span', { class: 'meaning' }, en)))),

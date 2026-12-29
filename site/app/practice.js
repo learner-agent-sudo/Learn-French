@@ -39,8 +39,14 @@ const makers = {
   },
   hear: (unit, id, random) => {
     const { near } = unit.phrases[id];
-    const others = shuffle(Object.keys(unit.phrases).filter((other) => other !== id && !near.includes(other)), random);
-    return { do: 'hear', phrase: id, options: shuffle([id, near[0], others[0]], random) };
+    const options = [id];
+    const add = (some) => { // at most one of them, and none that sounds like another option: *parle* and *parles* cannot be told apart
+      const other = some.find((one) => !options.some((option) => unit.phrases[option].ipa === unit.phrases[one].ipa));
+      if (other) options.push(other);
+    };
+    add(near);
+    add(shuffle(Object.keys(unit.phrases).filter((other) => !near.includes(other)), random));
+    return { do: 'hear', phrase: id, options: shuffle(options, random) };
   },
   write: (unit, id) => (isTaught(unit, id) ? { do: 'write', phrase: id } : null),
   boxes: (unit, id, random) => {
@@ -77,7 +83,7 @@ export function unitCheck(unit, log, random = Math.random) {
 
 /**
  * The phonics quiz: which letters are missing, and how do letters sound? It asks what the finished lessons have taught, weakest first.
- * Before the first lesson is finished, it asks what that one teaches.
+ * Before the first lesson is finished, it asks what that one teaches. Letters of earlier units come back in the words of this one.
  */
 export function phonicsQuiz(unit, { log, lessons }, random = Math.random) {
   const { letters: table } = unit;
@@ -89,8 +95,11 @@ export function phonicsQuiz(unit, { log, lessons }, random = Math.random) {
     says: (key) => [table[key].english && 'english', ...shuffle(table[key].mix, random).filter((other) => table[other].ipa !== table[key].ipa)].filter(Boolean).slice(0, 2),
   };
   const kinds = shuffle(Object.keys(makes), random);
-  const weakest = shuffle(steps.filter((step) => step.do === 'sounds').flatMap((step) => step.new), random)
-    .sort((a, b) => strength(log, `letters/${a}`) - strength(log, `letters/${b}`));
+  const fresh = steps.filter((step) => step.do === 'sounds').flatMap((step) => step.new);
+  const inWords = new Set([...met].flatMap((id) => boxesOf(unit, id)?.flat() ?? []).map((box) => box.key));
+  const older = Object.keys(table).filter((key) => table[key].unit < unit.number && inWords.has(key));
+  const weakness = (key) => strength(log, `letters/${key}`) - (fresh.includes(key) ? 0.01 : 0); // what is new comes first, if both are known equally well
+  const weakest = shuffle([...fresh, ...older], random).sort((a, b) => weakness(a) - weakness(b));
   const first = weakest.slice(0, SOUNDS).map((key, index) => [key, kinds[index % 2]]);
   const second = first.slice(0, SOUNDS - first.length).map(([key, kind]) => [key, kinds.find((other) => other !== kind)]); // few letters: ask the weakest both ways
   return [...shuffle(first, random), ...shuffle(second, random)].map(([key, kind]) => {

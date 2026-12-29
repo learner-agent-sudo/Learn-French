@@ -129,6 +129,20 @@ test('the unit check puts the weakest phrases first', () => {
   }
 });
 
+test('a listening question never offers two phrases that sound alike', () => {
+  const phrase = (fr, ipa, near) => ({ fr, en: fr, ipa, near, like: [], mix: [], when: '' });
+  const phrases = { parle: phrase('Il parl[e]', 'ilpaʁl', ['parlent', 'parlait']), parlent: phrase('Il[s] parl[ent]', 'ilpaʁl', ['parle']), parlait: phrase('Il parlai[t]', 'ilpaʁlɛ', ['parle']), non: phrase('Non', 'nɔ̃', ['parle']) };
+  let count = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    for (const step of unitCheck({ ...unit, phrases }, [], dice(seed)).filter(({ do: kind }) => kind === 'hear')) {
+      count += 1;
+      assert.equal(new Set(step.options.map((id) => phrases[id].ipa)).size, step.options.length);
+      assert.ok(step.options.length >= 2 && step.options.includes(step.phrase));
+    }
+  }
+  assert.ok(count > 20, `${count}`);
+});
+
 const finished = (...parts) => Object.fromEntries(parts.map((part) => [`${unit.id}/${part}`, 1]));
 const taught = (lesson) => unit.lessons[lesson - 1].steps.filter((step) => step.do === 'sounds').flatMap((step) => step.new);
 
@@ -151,6 +165,17 @@ test('the phonics quiz asks what the finished lessons have taught, in both direc
       }
     }
     assert.deepEqual([...asked].sort(), [...keys].sort());
+  }
+});
+
+test('the phonics quiz of a later unit asks its own letters first, then those of earlier units', () => {
+  const [bonjour, , , c] = ['on', 'j', 'ou', 'c-tail'];
+  const later = { ...unit, id: '02-x', number: 2, letters: { ...unit.letters, [c]: { ...unit.letters[c], unit: 2 } }, lessons: [{ steps: [{ do: 'meet', phrase: 'bonjour' }, { do: 'meet', phrase: 'ca-va' }, { do: 'sounds', phrase: 'ca-va', new: [c] }] }] };
+  for (let seed = 1; seed <= 50; seed++) {
+    const keys = phonicsQuiz(later, { log: [], lessons: {} }, dice(seed)).map((step) => step.key);
+    assert.ok(keys.includes(c), 'its own letter');
+    assert.ok(keys.includes(bonjour), 'and those of unit 1 in the words that this unit repeats');
+    assert.ok(!keys.includes('oi'), 'but none that is in no word of this unit');
   }
 });
 

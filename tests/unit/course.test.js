@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { nextPart, parts, resume, stepsOf } from '../../site/app/course.js';
+import { lastUsed, nextPart, parts, resume, stepsOf } from '../../site/app/course.js';
 import { advance, begin, current, isReturning } from '../../site/app/session.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
@@ -24,6 +24,12 @@ test('the next part is what is in progress, then what is not done, then practice
   assert.equal(next(done('1', '2', '3', 'aloud', 'watch', 'check')), 'phonics', 'who finished the unit before it had phonics is told about it');
   assert.equal(next(done('1', '3', 'check')), '2', 'but a lesson that was passed over is still suggested');
   assert.equal(next(done('1'), { id: '02-other/1' }), '2', 'a session of another unit does not count');
+});
+
+test('the unit in use is that of the latest session, or else of the part that was finished last', () => {
+  assert.equal(lastUsed(state()), undefined);
+  assert.equal(lastUsed(state({ '01-a/1': 5, '02-b/1': 9, '01-a/2': 7 })), '02-b');
+  assert.equal(lastUsed(state({ '02-b/1': 9 }, { id: '01-a/2' })), '01-a');
 });
 
 test('practice in the middle of a lesson leads back to the lesson', () => {

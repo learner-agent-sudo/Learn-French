@@ -1,14 +1,18 @@
+import { readFileSync } from 'node:fs';
 import { expect, expectAccessible, test } from './watch.js';
+
+const units = JSON.parse(readFileSync(new URL('../../site/units/index.json', import.meta.url), 'utf8'));
 
 for (const colorScheme of ['light', 'dark']) {
   test.describe(`${colorScheme} colours`, () => {
     test.use({ colorScheme });
 
-    test('the home screen shows all ten units and is accessible', async ({ page }) => {
+    test('the home screen shows all units and is accessible', async ({ page }) => {
       await page.goto('./');
       await expect(page.getByRole('heading', { level: 1, name: 'Learn French' })).toBeVisible();
       await expect(page.getByRole('region', { name: 'Bonjour !' })).toBeVisible();
-      await expect(page.getByRole('listitem')).toHaveCount(9);
+      await expect(page.getByRole('listitem')).toHaveCount(units.length - 1); // the unit in use is the open notebook
+      await expect(page.getByRole('region', { name: 'More units' }).getByRole('link')).toHaveCount(units.filter(({ ready }) => ready).length - 1);
       await expectAccessible(page);
     });
 

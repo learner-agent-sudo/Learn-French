@@ -46,7 +46,7 @@ test('nothing is loaded from another website, except a video that the learner as
 
 test('the list of units is complete', () => {
   const units = JSON.parse(text(join(site, 'units/index.json')));
-  assert.equal(units.length, 10);
+  assert.equal(units.length, 15);
   units.forEach((unit, position) => {
     assert.equal(unit.number, position + 1);
     assert.match(unit.id, /^\d\d-[a-z0-9-]+$/);

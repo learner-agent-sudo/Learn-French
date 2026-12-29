@@ -12,7 +12,7 @@ import { advance, begin, current, isReturning, passed, score } from './session.j
 import { listenSmall, recording, singleSound, stop, warm } from './sound.js';
 import { canSave, progress, record, save, turnTo, unfinished } from './store.js';
 import { video } from './video.js';
-import { explain, french } from './write.js';
+import { explain, french, unitName } from './write.js';
 
 /** "Say *Salu[t]*." -> "Say Salut." */
 const spokenText = (text) => pieces(text).map((piece) => piece.text ?? plain(piece.french)).join('');
@@ -199,7 +199,9 @@ export function lesson(unit, part, { hears = false } = {}) {
         letters.length > 0 && h('ul', { class: 'letter-lines' }, letters.map((key) => letterLine(unit.letters, key)))),
       !canSave() && h('p', { class: 'warning' }, 'Your browser is not keeping your progress. This is normal in a private window.'),
       h('div', { class: 'finish-next' },
-        next.part === part ? h('button', { type: 'button', class: 'button', onclick: restart }, 'Practise again') : h('a', { class: 'button', href: next.address }, `${next.name}: ${next.part === 'check' ? '12 mixed questions' : next.title}`),
+        next.part !== part ? h('a', { class: 'button', href: next.address }, `${next.name}: ${next.part === 'check' ? '12 mixed questions' : next.title}`)
+          : unit.next && h('a', { class: 'button', href: `#/unit/${unit.next.id}` }, unitName(unit.next)),
+        next.part === part && h('button', { type: 'button', class: unit.next ? 'button quiet' : 'button', onclick: restart }, 'Practise again'),
         h('a', { href: `#/unit/${unit.id}` }, 'Back to the unit')),
       h('p', { class: 'aside' }, 'French schools have long rewarded good work with small cards called ', h('b', { lang: 'fr' }, REWARD.many), '.')));
     if (page.isConnected) toTop(page);

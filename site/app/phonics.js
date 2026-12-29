@@ -1,25 +1,26 @@
-// Phonics: which letters write which sound, for all letters that the units so far have. The place to look a sound up, and to practise.
+// Phonics: which letters write which sound, for all units that are written. The place to look a sound up, and to practise.
 import { letterLine } from './boxes.js';
-import { parts } from './course.js';
 import { h } from './dom.js';
-import { read } from './files.js';
-import { boxesOf, phrasesWith } from './letters.js';
+import { boxesOf } from './letters.js';
+import { readyUnits, unitInUse } from './library.js';
 import { listenSmall, listenSound } from './sound.js';
-import { progress } from './store.js';
-import { contentOf } from './unit.js';
-import { explain, spelled } from './write.js';
+import { explain, spelled, unitName } from './write.js';
+
+const count = (number) => `${number} new ${number === 1 ? 'spelling' : 'spellings'}`;
 
 export async function phonics() {
-  const [open] = (await read('units/index.json')).filter((item) => item.ready); // one unit so far
-  const unit = await contentOf(open.id);
-  const { letters: table } = unit;
-  const quiz = parts(unit, progress()).find((item) => item.part === 'phonics');
-  const line = (key, phrase = phrasesWith(unit, key)[0]) => letterLine(table, key, h('p', { class: 'in-word' }, listenSmall(unit, phrase), spelled(unit, phrase, key)));
-  const lessons = unit.lessons.map(({ title, steps }) => ({ title, cards: steps.filter((step) => step.do === 'sounds') }));
-  const taught = new Set(lessons.flatMap(({ cards }) => cards.flatMap((card) => card.new)));
-  const found = new Set(Object.keys(unit.phrases).flatMap((id) => boxesOf(unit, id)?.flat() ?? []).map((box) => box.key).filter(Boolean));
-  const rest = Object.keys(table).filter((key) => found.has(key) && !taught.has(key));
-  const lines = (keys) => h('ul', { class: 'letter-lines' }, keys);
+  const [units, { unit: current, list }] = await Promise.all([readyUnits(), unitInUse()]);
+  const { letters: table } = current;
+  const quiz = list.find((item) => item.part === 'phonics');
+  const found = new Map(); // where each group of letters comes first: [unit, phrase]
+  for (const unit of units) {
+    for (const phrase of Object.keys(unit.phrases)) {
+      for (const { key } of boxesOf(unit, phrase)?.flat() ?? []) if (key && !found.has(key)) found.set(key, [unit, phrase]);
+    }
+  }
+  const line = (key, unit, phrase) => letterLine(table, key, h('p', { class: 'in-word' }, listenSmall(unit, phrase), spelled(unit, phrase, key)));
+  const lines = (items) => h('ul', { class: 'letter-lines' }, items);
+  const rest = Object.keys(table).filter((key) => found.has(key) && !table[key].unit); // letters without a card of their own
   return {
     title: 'Phonics',
     page: h('article', { class: 'sheet' },
@@ -27,12 +28,14 @@ export async function phonics() {
       h('h1', {}, 'Phonics'),
       h('p', {}, 'Which letters write which sound. Tap a speaker to hear the sound alone, or in a word.'),
       h('p', {}, h('a', { class: 'button', href: quiz.address }, quiz.open ? 'Continue the quiz' : 'Quiz: 10 questions')),
-      lessons.map(({ title, cards }, index) => [
-        h('h2', {}, `Lesson ${index + 1}: ${title}`),
-        lines(cards.flatMap((card) => card.new.map((key) => line(key, card.phrase)))),
-      ]),
-      h('h2', {}, 'In other words of this unit'),
-      lines(rest.filter((key) => table[key].like).map((key) => line(key))),
+      units.map((unit) => {
+        const cards = unit.lessons.flatMap(({ steps }) => steps).filter((step) => step.do === 'sounds' && step.new.length > 0);
+        return cards.length > 0 && h('details', { class: 'by-unit', open: unit.id === current.id },
+          h('summary', {}, h('h2', {}, unitName(unit)), h('span', { class: 'summary-more' }, count(cards.flatMap((card) => card.new).length))),
+          lines(cards.flatMap((card) => card.new.map((key) => line(key, unit, card.phrase)))));
+      }),
+      h('h2', {}, 'In other words'),
+      lines(rest.filter((key) => table[key].like).map((key) => line(key, ...found.get(key)))),
       h('h2', {}, 'Almost as in English'),
       h('p', {}, 'The voice cannot say these alone, so you hear a very short “uh” after them.'),
       h('ul', { class: 'plain-letters' }, rest.filter((key) => !table[key].like).map((key) => h('li', {}, listenSound(key, `Listen to “${table[key].write}”`), h('b', { lang: 'fr' }, table[key].write)))),
@@ -41,6 +44,6 @@ export async function phonics() {
         h('li', {}, explain('Letters in grey pencil are silent: *Salu[t]*, *Madam[e]*, *vou[s]*.')),
         h('li', {}, explain('From letters to sound, French has clear rules. The other way round, one sound can have several spellings: the “s” sound is written s in *Salu[t]*, c in *Merci* and ç in *Ça va*. So learn how each word is written together with how it sounds.')),
         h('li', {}, 'The comparisons with English are approximate. The recordings are closer.')),
-      h('p', {}, h('a', { href: `#/unit/${unit.id}` }, 'Where these facts come from'))),
+      h('p', {}, h('a', { href: `#/unit/${units[0].id}` }, 'Where these facts come from'))),
   };
 }

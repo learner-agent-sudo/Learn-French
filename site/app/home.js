@@ -1,19 +1,23 @@
-// The first screen: the notebook in use, and the pile of notebooks still to come.
-import { nextPart, parts } from './course.js';
+// The first screen: the notebook in use, and the pile of all other notebooks.
 import { h } from './dom.js';
-import { read } from './files.js';
 import { typeset } from './french.js';
 import { icon } from './icons.js';
+import { allUnits, unitInUse } from './library.js';
 import { installed } from './phone.js';
 import { progress } from './store.js';
 
 export async function home() {
-  const units = await read('units/index.json');
-  const [open, ...pile] = units;
-  const content = await read(`units/${open.id}.json`);
-  const list = parts(content, progress());
-  const next = nextPart(list);
+  const [units, { unit: open, list, next }] = await Promise.all([allUnits(), unitInUse()]);
   const aloud = list.find((item) => item.part === 'aloud' && item !== next); // always at hand, whatever comes next
+  const finished = Object.keys(progress().lessons);
+  const others = units.filter((unit) => unit.id !== open.id);
+  const [written, planned] = [true, false].map((ready) => others.filter((unit) => unit.ready === ready));
+
+  const spine = (unit) => [h('b', {}, String(unit.number)), h('span', { lang: 'fr' }, typeset(unit.title)), h('small', {}, unit.goal)];
+  const how = ({ id }) => { // how far a unit is
+    if (finished.includes(`${id}/check`)) return h('span', { class: 'spine-state' }, icon('tick'), h('span', { class: 'unseen' }, 'Done'));
+    return finished.some((name) => name.startsWith(`${id}/`)) && h('span', { class: 'spine-state' }, 'Begun');
+  };
   return {
     title: 'Learn French',
     page: h('div', { class: 'home' },
@@ -32,11 +36,13 @@ export async function home() {
             h('a', { class: 'button quiet', href: '#/phonics' }, icon('sound'), 'Phonics'),
             aloud && h('a', { class: 'button quiet', href: aloud.address }, icon('microphone'), aloud.name)),
           h('a', { href: `#/unit/${open.id}` }, 'All lessons and phrases'))),
-      h('section', { class: 'pile', 'aria-labelledby': 'pile' },
-        h('h2', { id: 'pile' }, 'Next in the pile'),
-        h('ol', {}, pile.map((unit) => h('li', { class: 'spine', 'data-cover': unit.number },
-          h('b', {}, String(unit.number)), h('span', { lang: 'fr' }, typeset(unit.title)), h('small', {}, unit.goal)))),
-        h('p', { class: 'pile-note' }, 'These units are not written yet.')),
+      h('div', { class: 'piles' },
+        written.length > 0 && h('section', { class: 'pile', 'aria-labelledby': 'more-units' },
+          h('h2', { id: 'more-units' }, 'More units'),
+          h('ol', {}, written.map((unit) => h('li', { 'data-cover': unit.number }, h('a', { class: 'spine', href: `#/unit/${unit.id}` }, spine(unit), how(unit)))))),
+        planned.length > 0 && h('section', { class: 'pile', 'aria-labelledby': 'planned-units' },
+          h('h2', { id: 'planned-units' }, 'Not written yet'),
+          h('ol', {}, planned.map((unit) => h('li', { class: 'spine', 'data-cover': unit.number }, spine(unit)))))),
       h('footer', { class: 'home-foot' },
         !installed() && h('a', { href: '#/phone' }, 'Put this app on your phone'),
         h('a', { href: '#/about' }, 'About this app and your privacy'))),

@@ -1,18 +1,26 @@
 // The phonics table: which letters write which sound, with a clue for each. All units share it.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import dictionary from 'dictionary-fr';
 import nspell from 'nspell';
 import { phrases as pieces, plain } from '../../site/app/french.js';
 import { join, whyNot, whyNotLike } from '../../site/app/letters.js';
 
-const table = JSON.parse(readFileSync(new URL('../../site/units/letters.json', import.meta.url), 'utf8'));
+const folder = new URL('../../site/units/', import.meta.url);
+const read = (name) => JSON.parse(readFileSync(new URL(name, folder), 'utf8'));
+const table = read('letters.json');
 const entries = Object.entries(table);
 
 test('all letters can write their sound, and no pair is listed twice', () => {
   for (const [key, { write, ipa }] of entries) assert.ok(join(write, ipa), `${key}: *${write}* does not write [${ipa}]`);
   assert.equal(new Set(entries.map(([, { write, ipa }]) => `${write} ${ipa.normalize('NFD')}`)).size, entries.length);
+});
+
+test('the table knows in which unit a card teaches each letter', () => {
+  const taught = readdirSync(folder).filter((name) => /^\d/.test(name)).map(read)
+    .flatMap(({ number, lessons }) => lessons.flatMap(({ steps }) => steps).filter((step) => step.do === 'sounds').flatMap((step) => step.new.map((key) => [key, number])));
+  assert.deepEqual(Object.fromEntries(entries.filter(([, { unit }]) => unit).map(([key, { unit }]) => [key, unit])), Object.fromEntries(taught));
 });
 
 test('only letters that sound about as in English have no clue', () => {

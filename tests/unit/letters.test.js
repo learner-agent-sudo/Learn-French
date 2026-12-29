@@ -94,7 +94,8 @@ test('only a word whose letters were taught can be dictated', () => {
   assert.ok(isTaught(unit, 'pardon'), 'all its letters are taught by other words');
   assert.ok(!isTaught(unit, 'au-revoir'), 'no card has taught au');
   assert.ok(!isTaught(unit, 'monsieur'), 'it breaks the rules');
-  assert.ok(!isTaught({ ...unit, lessons: [] }, 'bonjour'));
+  assert.ok(!isTaught({ ...unit, number: 0 }, 'bonjour'), 'before unit 1, no card has taught *on*');
+  assert.ok(isTaught({ ...unit, number: 2, lessons: [] }, 'bonjour'), 'what an earlier unit has taught counts');
 });
 
 test('a wrong letter is explained by its sound, and by the rule for the right one if they are easily mixed up', () => {

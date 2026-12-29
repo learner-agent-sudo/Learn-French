@@ -185,6 +185,12 @@ button.in-box:disabled { cursor: default; }
 .in-word { display: flex; align-items: center; margin-left: -0.7rem; font-size: 1.1875rem; }
 .sheet .in-word { margin-top: 0; }
 .these { text-decoration: underline 0.11em; text-underline-offset: 0.14em; } /* the letters in a word that the question is about */
+.by-unit { border-bottom: 1px solid var(--rule-strong); }
+.by-unit summary { padding: 0.8rem 0; }
+.by-unit h2 { display: inline; margin: 0; }
+.by-unit > ul { border-top: 1px solid var(--rule-strong); }
+.by-unit li:last-child { border-bottom: 0; }
+.summary-more { display: block; padding-left: 1rem; color: var(--ink-soft); }
 .plain-letters { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.4rem; }
 .plain-letters li { display: flex; align-items: center; min-width: 4rem; }
 .plain-letters b { font-size: 1.375rem; line-height: 1.2; }

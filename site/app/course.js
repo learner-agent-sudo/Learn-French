@@ -27,6 +27,12 @@ export function nextPart(list) {
     ?? list.find((item) => !item.done && !(['aloud', 'watch'].includes(item.part) && check.done)) ?? check;
 }
 
+/** The unit in which the learner did something last: that of the latest session, or else of the part that was finished last. */
+export function lastUsed({ session, lessons }) {
+  const [latest] = Object.entries(lessons).sort(([, a], [, b]) => b - a)[0] ?? [];
+  return (session?.id ?? latest)?.split('/')[0];
+}
+
 const written = (unit, part) => (unit[part] ?? unit.lessons[part - 1]).steps; // part: 'aloud', 'watch' or the number of a lesson
 
 /** Parts that are made afresh each time, from what the learner knows least. */
