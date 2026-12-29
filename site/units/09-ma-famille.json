@@ -91,7 +91,7 @@
     },
     "voila-mon-mari": {
       "fr": "Voilà mon mari.", "en": "That’s my husband.", "ipa": "vwalamɔ̃maʁi",
-      "note": "For a partner, married or not, people also say *mon copain* or *ma copin[e]*.",
+      "note": "A boyfriend is *mon copain*, and a girlfriend is *ma copin[e]*.",
       "how": "Every letter of *mari* is said: “ma-ree”.",
       "when": "Imagine that you are married to a man, and he comes round the corner. What do you tell your friend?",
       "mix": ["cest-mon-pere", "ma-femme-sappelle-lea", "cest-mon-cousin"], "like": [], "near": ["voila-mes-parents"]
@@ -159,7 +159,7 @@
 
   "variants": {
     "soeur": { "word": "sœur", "note": "*soeur* is fine when you type. In print, the o and the e are joined: *sœur*." },
-    "soeurs": { "word": "sœurs", "note": "*soeurs* is fine when you type. In print, the o and the e are joined: *sœurs*." }
+    "soeurs": { "word": "sœurs", "note": "*soeurs* is fine when you type. In print, the o and the e are joined: *sœur[s]*." }
   },
 
   "lessons": [
@@ -270,7 +270,7 @@
           "why": { "son": "Marc is a man, but *sœur* is a “she” word. French looks only at that: *sa sœur*." } },
         { "do": "write", "phrase": "cest-son-chien" },
         { "do": "rule", "title": "“Our”, “your”, “their”",
-          "text": ["When something belongs to several people, there is only one form for “he” and “she” words.", "*votr[e]* is also the polite “your” for one person, just like *vou[s]*."],
+          "text": ["When something belongs to several people, there is only one form for “he” and “she” words. For several things, it is *no[s]*, *vo[s]* and *leur[s]*.", "*votr[e]* is also the polite “your” for one person, just like *vou[s]*."],
           "examples": ["notre-ami", "votre-ami", "leur-ami"] },
         { "do": "mean", "line": "votre-ami", "options": ["notre-ami", "leur-ami", "votre-ami"] },
         { "do": "match", "phrases": ["tu-as-des-enfants", "voila-mon-mari", "ma-femme-sappelle-lea", "cest-son-chien"] },

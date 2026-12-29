@@ -219,7 +219,7 @@
         { "do": "write", "phrase": "jai-pris-le-train" },
         { "do": "meet", "phrase": "jai-bu-un-cafe" },
         { "do": "rule", "title": "Short forms to learn by heart",
-          "text": ["Some common verbs have a short form for the past. You cannot guess it from the basic form.", "They are *fair[e]*, *prendr[e]*, *boir[e]* and *voir*. *dormir* is regular: it only loses the r."],
+          "text": ["Some common verbs have a short form for the past. You cannot guess it from the basic form.", "Four of them are *fair[e]*, *prendr[e]*, *boir[e]* and *voir*. *dormir* is regular: it only loses the r."],
           "forms": { "jai-fait": "fai[t]", "jai-pris": "pri[s]", "jai-bu": "bu", "jai-vu": "vu", "jai-dormi": "dormi" } },
         { "do": "write", "phrase": "jai-bu-un-cafe" },
         { "do": "form", "line": "jai-pris-un-the", "hide": "pri[s]", "hint": "Use *prendr[e]*, “to take”.", "because": "The short form is *pri[s]*, with a silent s." },

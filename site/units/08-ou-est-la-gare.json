@@ -207,7 +207,7 @@
         { "do": "rule", "title": "*e[st]* or *son[t]*?",
           "text": ["For one thing, use *e[st]*, “is”. For several things, use *son[t]*, “are”.", "French asks for *le[s] toilett[es]* as several, even if there is only one."],
           "examples": ["ou-est-la-cle", "ou-sont-les-cles"] },
-        { "do": "form", "line": "ou-sont-les-toilettes", "hide": "son[t]", "hint": "Use *être*, “to be”.", "because": "*le[s]* shows that it is several, so the verb is *son[t]*, “are”." },
+        { "do": "form", "line": "ou-sont-les-toilettes", "hide": "son[t]", "hint": "Use *êtr[e]*, “to be”.", "because": "*le[s]* shows that it is several, so the verb is *son[t]*, “are”." },
         { "do": "write", "phrase": "ou-sont-les-toilettes" },
         { "do": "mean", "line": "est-ce-que-tu-as-faim", "options": ["est-ce-que-cest-loin", "est-ce-que-tu-as-faim", "ou-sont-les-cles"] },
         { "do": "match", "phrases": ["cest-loin", "cest-tout-pres", "est-ce-quil-y-a-un-metro", "ou-sont-les-toilettes"] },

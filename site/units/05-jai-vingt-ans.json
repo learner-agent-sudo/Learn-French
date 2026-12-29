@@ -268,7 +268,7 @@
         { "do": "build", "line": "il-a-dix-ans", "extra": ["e[st]"] },
         { "do": "write", "phrase": "elle-a-trois-ans" },
         { "do": "rule", "title": "Your own age",
-          "text": ["Learn the tens. Then add the small number, with a hyphen: *trent[e]-deu[x]* is 32.", "With *un*, French adds *e[t]*: *trent[e] e[t] un* is 31."],
+          "text": ["Learn the tens. Then add the small number, with a hyphen: *trent[e]-deu[x]* is 32.", "With *un*, French adds *e[t]*: *trent[e] e[t] un* is 31. This works up to 69."],
           "forms": { "jai-trente-ans": "trent[e]", "jai-quarante-ans": "quarant[e]", "jai-cinquante-ans": "cinquant[e]", "jai-soixante-ans": "soixant[e]", "jai-trente-deux-ans": "trent[e]-deux" } },
         { "do": "gap", "ask": "Somebody was born 40 years ago. What do they say?", "line": "jai-quarante-ans", "hide": "quarant[e]", "options": ["cinquant[e]", "quarant[e]"],
           "why": { "cinquant[e]": "*cinquant[e]* begins like *cinq*, so it is 50. *quarant[e]* begins like *quatr[e]*." } },

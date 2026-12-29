@@ -254,7 +254,7 @@
         { "do": "meet", "phrase": "un-jour-jirai-a-paris" },
         { "do": "write", "phrase": "un-jour-jirai-a-paris" },
         { "do": "rule", "title": "Some day, next week, next year",
-          "text": ["*prochain[e]* is “next”. It stands after its noun, and French keeps the word for “the”.", "So *la semain[e] prochain[e]* is, word for word, “the week next”."],
+          "text": ["*prochain[e]* is “next”. With a week or a year, it stands after the noun, and French keeps the word for “the”.", "So *la semain[e] prochain[e]* is, word for word, “the week next”."],
           "examples": ["un-jour", "la-semaine-prochaine", "lannee-prochaine"] },
         { "do": "meet", "phrase": "nous-partirons-lundi" },
         { "do": "write", "phrase": "nous-partirons-lundi" },
@@ -330,6 +330,7 @@
   "sources": [
     { "for": "How to build this future", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/future-tense-conjugations/" },
     { "for": "The six beginnings to learn by heart", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/irregular-future-and-conditional-stems/" },
+    { "for": "Where “next” stands", "name": "Collins", "url": "https://grammar.collinsdictionary.com/french-easy-learning/what-is-the-word-order-with-french-adjectives" },
     { "for": "Which future to use", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/taf4.html" },
     { "for": "Which future to use", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-verb-conjugation/2-french-future-tenses-futur-proche-simple/" }
   ]

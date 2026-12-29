@@ -22,7 +22,7 @@
     "un-jus-dorange": {
       "fr": "Un ju[s] d'orang[e]", "en": "an orange juice", "ipa": "œ̃ʒydɔʁɑ̃ʒ",
       "note": "Word by word: “a juice of orange”. Before a vowel, *de* becomes *d'*.",
-      "how": "The s of *jus* is silent. The g of *orang[e]* sounds just like the j of *jus*.",
+      "how": "The s of *ju[s]* is silent. The g of *orang[e]* sounds just like the j of *ju[s]*.",
       "when": "You want something cold and fruity with your breakfast. What do you order?",
       "mix": ["un-the", "un-croissant", "une-table"], "like": [], "near": ["un-the"]
     },
@@ -128,7 +128,7 @@
   "groups": { "tion": "“syoh” through your nose", "ien": "“yeh” through your nose" },
 
   "variants": {
-    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaît*, the traditional way." }
+    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaî[t]*, the traditional way." }
   },
 
   "lessons": [
@@ -153,7 +153,7 @@
         { "do": "sounds", "phrase": "une-table", "new": ["eu"],
           "text": ["*un* is one sound. In *un[e]*, the u and the n are two."] },
         { "do": "rule", "title": "*un* or *un[e]*?",
-          "text": ["In French, every thing is a “he” or a “she”, even a table. *un* goes with a “he”, and *un[e]* with a “she”.", "You cannot see it from the thing itself. So learn each word together with its *un* or *un[e]*."],
+          "text": ["In French, every thing is a “he” or a “she”, even a table. *un* goes with a “he”, and *un[e]* with a “she”.", "You cannot see it from the thing itself. So learn each word together with its *un* or *un[e]*.", "“It” is *il* for a café, and *ell[e]* for a table. Several cafés are *il[s]*, and several tables are *ell[es]*."],
           "examples": ["un-the", "un-jus-dorange", "une-table"] },
         { "do": "meet", "phrase": "une-carafe-deau" },
         { "do": "sounds", "phrase": "une-carafe-deau", "new": ["eau"],

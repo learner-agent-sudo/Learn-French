@@ -77,7 +77,7 @@
     },
     "ou-est-ce-que-tu-etais": {
       "fr": "Où e[st]-c[e] que tu étai[s] ?", "en": "Where were you?", "ipa": "uɛskətyetɛ",
-      "note": "Among friends, many people just say *Tu étais où ?*",
+      "note": "Among friends, many people just say *Tu étai[s] où ?*",
       "how": "Three vowels follow each other: *tu*, then “ay”, then “teh”.",
       "when": "Yesterday, you waited in front of the cinema for an hour, and Emma never came. Now she sits in front of you. What do you ask her?",
       "mix": ["cetait-comment", "il-y-avait-beaucoup-de-monde", "je-dormais"], "like": [], "near": ["je-ne-savais-pas"]

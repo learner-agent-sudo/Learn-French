@@ -153,7 +153,7 @@
   },
 
   "variants": {
-    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaît*, the traditional way." },
+    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaî[t]*, the traditional way." },
     "désolée": { "word": "désolé", "note": "*désolé[e]* is right too: that is how a woman writes it. It sounds the same." }
   },
 
@@ -250,7 +250,7 @@
         { "do": "write", "phrase": "ca-ne-marche-pas" },
         { "do": "meet", "phrase": "je-nai-pas-de-cle" },
         { "do": "rule", "title": "After *pa[s]*, “a” becomes *de*",
-          "text": ["*un*, *un[e]* and *de[s]* all become *de* after *pa[s]*. It is like “not any” in English.", "*le*, *la* and *le[s]* stay as they are: *Je n'aim[e] pa[s] le café.*"],
+          "text": ["*un*, *un[e]* and *de[s]* all become *de* after *pa[s]*. It is like “not any” in English.", "*le*, *la* and *le[s]* stay as they are: *Je n'aim[e] pa[s] le café.* And after *êtr[e]*, nothing changes: *Ce n'e[st] pa[s] un livr[e].*"],
           "examples": ["jai-une-cle", "je-nai-pas-de-cle", "jai-un-sac", "je-nai-pas-de-sac"] },
         { "do": "gap", "ask": "You have done your shopping, and you have nothing to carry it in.", "line": "je-nai-pas-de-sac", "hide": "de", "options": ["un", "de"],
           "why": { "un": "It is *J'ai un sac*. But after *pa[s]*, *un* becomes *de*." } },
@@ -316,6 +316,7 @@
     { "for": "ne … pas around the verb, and n’ before a vowel", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/neg1.html" },
     { "for": "Everyday speech without ne", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/informal-negation/" },
     { "for": "un, une and des become de after pas", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-grammar/french-negative/" },
+    { "for": "No change after être", "name": "The University of Texas at Austin", "url": "https://laits.utexas.edu/tex/gr/det4.html" },
     { "for": "What to say when you do not understand", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-vocabulary/what-to-say-when-you-dont-understand-hear-something-in-french/" },
     { "for": "vous pouvez and tu peux", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/pouvoir-lesson/" },
     { "for": "Ce n’est pas grave", "name": "Lawless French", "url": "https://www.lawlessfrench.com/expressions/ce-nest-pas-grave/" },

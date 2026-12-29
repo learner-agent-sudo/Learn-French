@@ -24,7 +24,7 @@
   "an": { "unit": 2, "write": "an", "ipa": "ɑ̃", "say": "en", "like": "“ah” through your nose", "more": "The same sound as *en*, written another way.", "english": "the “an” of “man”", "mix": ["en", "on", "a"] },
   "ch": { "unit": 2, "write": "ch", "ipa": "ʃ", "like": "“sh”", "english": "the “ch” of “cheese”", "mix": ["s", "j", "c-hard"] },
   "e-acute": { "unit": 2, "write": "é", "ipa": "e", "say": "ay", "like": "a short “ay”", "more": "With this accent, an e always sounds like that.", "mix": ["e-bed", "e-short", "i"] },
-  "ui": { "unit": 2, "write": "ui", "ipa": "ɥi", "like": "“wee”, with tight, round lips", "more": "Start with the *u* of *salut*, and go straight on to “ee”.", "english": "the “ui” of “fruit”", "mix": ["u", "oui", "ou"] },
+  "ui": { "unit": 2, "write": "ui", "ipa": "ɥi", "like": "“wee”, with tight, round lips", "more": "Start with the *u* of *salu[t]*, and go straight on to “ee”.", "english": "the “ui” of “fruit”", "mix": ["u", "oui", "ou"] },
   "ou-where": { "unit": 2, "write": "où", "ipa": "u", "say": "ou", "like": "“oo”, as in “soup”", "more": "The accent makes no difference to the sound.", "english": "the “ou” of “house”", "mix": ["u", "o", "oi"] },
   "qu": { "unit": 2, "write": "qu", "ipa": "k", "say": "k", "like": "“k”", "more": "The u is not said.", "english": "the “qu” of “queen”", "mix": ["c-soft", "ch", "gu"] },
   "gu": { "unit": 2, "write": "gu", "ipa": "ɡ", "say": "g", "like": "the “g” of “go”", "more": "Before e and i, the u keeps the g hard. It is not said.", "english": "the “gu” of “language”", "mix": ["j", "qu", "ch"] },
