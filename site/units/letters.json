@@ -74,6 +74,8 @@
 
   "ai-uh": { "unit": 14, "write": "ai", "ipa": "ə", "say": "uh", "like": "a very short “uh”", "more": "Only in some forms of *fair[e]*, such as *faisai[t]*.", "english": "the “ai” of “rain”", "mix": ["e-acute", "a", "i"] },
 
+  "em": { "unit": 15, "write": "em", "ipa": "ɑ̃", "say": "en", "like": "“ah” through your nose", "more": "Before p, b and m, French writes m in place of n. It sounds just like *en*.", "english": "the “em” of “them”", "mix": ["on", "in", "e-bed"] },
+
   "oui": { "write": "oui", "ipa": "wi", "like": "the English word “we”" },
 
   "b": { "write": "b", "ipa": "b" },

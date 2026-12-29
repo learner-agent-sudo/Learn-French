@@ -1,0 +1,336 @@
+{
+  "id": "15-demain",
+  "number": 15,
+  "title": "Demain, il fera beau",
+  "goal": "Talk about the future",
+
+  "phrases": {
+    "demain-il-fera-beau": {
+      "fr": "Demain, il fera beau.", "en": "The weather will be nice tomorrow.", "ipa": "dəmɛ̃ilfəʁabo",
+      "note": "*fera* belongs to *fair[e]*, as in *Il fai[t] beau*.",
+      "how": "“fuh-rah”: the e is only a very short “uh”.",
+      "when": "You and Emma want to have lunch outdoors tomorrow. In your forecast, you see a big yellow sun. What do you tell her?",
+      "mix": ["il-pleuvra", "il-fera-froid", "on-verra"], "like": [], "near": ["il-fera-froid"]
+    },
+    "il-fera-froid": {
+      "fr": "Il fera froi[d].", "en": "It’ll be cold.", "ipa": "ilfəʁafʁwa",
+      "note": "For heat, say *Il fera chau[d]*.",
+      "how": "*froi[d]* is “frwah”. The d is silent.",
+      "when": "Emma leaves the house in a thin shirt. Your forecast says minus five for tonight. What do you tell her?",
+      "mix": ["demain-il-fera-beau", "je-serai-la", "on-verra"], "like": [], "near": ["demain-il-fera-beau"]
+    },
+    "il-pleuvra": {
+      "fr": "Il pleuvra.", "en": "It’ll rain.", "ipa": "ilpløvʁa",
+      "note": "It belongs to *pleuvoir*. *Il va pleuvoir* is fine, too.",
+      "how": "“pluh-vrah”: keep your lips round for the *eu*.",
+      "when": "Emma wants to wash her car on Sunday. In your forecast, Sunday has a black cloud with drops. What do you tell her?",
+      "mix": ["demain-il-fera-beau", "je-serai-la", "ce-sera-super"], "like": [], "near": ["on-verra"]
+    },
+    "je-serai-la": {
+      "fr": "Je serai là.", "en": "I’ll be there.", "ipa": "ʒəsəʁela",
+      "note": "*là* is “there”. In everyday French, it is often “here”.",
+      "how": "“suh-ray lah”: the letters *ai* are a short “ay” here.",
+      "when": "Emma plays the piano on a big stage on Friday. She would like to see your face in the first row. What do you promise?",
+      "mix": ["je-ne-viendrai-pas", "on-verra", "il-fera-froid"], "like": [], "near": ["je-ferai-des-photos"]
+    },
+    "on-verra": {
+      "fr": "On verra.", "en": "We’ll see.", "ipa": "ɔ̃vɛʁa",
+      "note": "It is good for all plans that are not sure. *verra* belongs to *voir*.",
+      "how": "“vair-ah”: you say one r, although you write two.",
+      "when": "Camille wants to go away with you next weekend. Maybe you have to work, but you do not know yet. What do you say?",
+      "mix": ["je-serai-la", "il-pleuvra", "je-tappellerai-demain"], "like": [], "near": ["il-pleuvra"]
+    },
+    "je-tappellerai-demain": {
+      "fr": "Je t'appell[e]rai demain.", "en": "I’ll call you tomorrow.", "ipa": "ʒətapɛlʁedəmɛ̃",
+      "note": "It belongs to *appele[r]*, “to call”, as in *Je m'appell[e]*.",
+      "how": "“ta-pel-ray”: the e in the middle is silent.",
+      "when": "It is late, and you have no time for the telephone. Léa wants to hear all your news. What do you promise?",
+      "mix": ["je-viendrai-avec-toi", "quest-ce-que-tu-feras-demain", "je-ferai-des-photos"], "like": [], "near": ["je-viendrai-avec-toi"]
+    },
+    "quest-ce-que-tu-feras-demain": {
+      "fr": "Qu'e[st]-c[e] que tu fera[s] demain ?", "en": "What will you do tomorrow?", "ipa": "kɛskətyfəʁadəmɛ̃",
+      "note": "*Qu'e[st]-c[e] que tu va[s] fair[e] demain ?* means nearly the same.",
+      "how": "The s of *fera[s]* is silent: “fuh-rah”.",
+      "when": "It is Friday evening, and you are curious about Emma’s Saturday. What do you ask her?",
+      "mix": ["on-verra", "je-tappellerai-demain", "demain-il-fera-beau"], "like": [], "near": ["je-tappellerai-demain"]
+    },
+    "je-ferai-des-photos": {
+      "fr": "Je ferai de[s] photo[s].", "en": "I’ll take photos.", "ipa": "ʒəfəʁedefoto",
+      "note": "Word for word: “I will make photos.”",
+      "how": "“fuh-ray”: the end sounds like the *ai* of *J'ai*.",
+      "when": "Léa needs helpers for her big party. You have a new camera. What do you offer?",
+      "mix": ["je-tappellerai-demain", "je-ne-viendrai-pas", "nous-partirons-lundi"], "like": [], "near": ["je-serai-la"]
+    },
+    "je-viendrai-avec-toi": {
+      "fr": "Je viendrai avec toi.", "en": "I’ll come with you.", "ipa": "ʒəvjɛ̃dʁeavɛktwa",
+      "note": "It belongs to *venir*, but its beginning is new. Learn it by heart.",
+      "how": "“vyan” through your nose, and then “dray”.",
+      "when": "Léa has to go to the dentist, and she is afraid. You have time. What do you say?",
+      "mix": ["je-ne-viendrai-pas", "je-ferai-des-photos", "on-verra"], "like": [], "near": ["je-ne-viendrai-pas"]
+    },
+    "je-ne-viendrai-pas": {
+      "fr": "Je ne viendrai pa[s].", "en": "I won’t come.", "ipa": "ʒənəvjɛ̃dʁepa",
+      "note": "It is friendlier with *Je sui[s] désolé* before it.",
+      "how": "The end is “dray pah”. The s is silent.",
+      "when": "There is a party on Saturday, but you are at work until midnight. What do you tell Léa?",
+      "mix": ["je-viendrai-avec-toi", "je-serai-la", "jaurai-le-temps"], "like": [], "near": ["je-viendrai-avec-toi"]
+    },
+    "un-jour-jirai-a-paris": {
+      "fr": "Un jour, j'irai à Pari[s].", "en": "One day, I’ll go to Paris.", "ipa": "œ̃ʒuʁʒiʁeapaʁi",
+      "note": "*J'irai* belongs to *alle[r]*. You can put any town after *à*.",
+      "how": "“zhee-ray ah”: nothing links these two.",
+      "when": "Above your desk, there is a picture of a tall iron tower. You do not know when, but you are sure. What do you say?",
+      "mix": ["nous-partirons-lundi", "un-jour-je-parlerai-bien-francais", "je-tappellerai-demain"], "like": [], "near": ["un-jour-je-parlerai-bien-francais"]
+    },
+    "nous-partirons-lundi": {
+      "fr": "Nou[s] partiron[s] lundi.", "en": "We’ll leave on Monday.", "ipa": "nupaʁtiʁɔ̃lœ̃di",
+      "note": "“On Monday” is only *lundi*, without a word for “on”.",
+      "how": "“par-tee-rohn”: the end goes through your nose.",
+      "when": "You and Emma have tickets for the first day of the week. Somebody asks when your trip begins. What do you say?",
+      "mix": ["un-jour-jirai-a-paris", "jaurai-le-temps", "je-viendrai-avec-toi"], "like": [], "near": ["un-jour-jirai-a-paris"]
+    },
+    "jaurai-le-temps": {
+      "fr": "J'aurai le tem[ps].", "en": "I’ll have time.", "ipa": "ʒoʁelətɑ̃",
+      "note": "*le tem[ps]* is “time”, and also “the weather”.",
+      "how": "“zhoh-ray luh tahn”: the p and the s are silent.",
+      "when": "This week, your calendar is full. Next week, it is empty, and Léa needs your help then. What do you tell her?",
+      "mix": ["je-ne-viendrai-pas", "ce-sera-super", "nous-partirons-lundi"], "like": [], "near": ["je-serai-la"]
+    },
+    "ce-sera-super": {
+      "fr": "Ce sera super !", "en": "It’ll be great!", "ipa": "səsəʁasypɛʁ",
+      "note": "It is the future of *C'e[st] super !*",
+      "how": "Two very short “uh” follow each other: “suh suh-rah”.",
+      "when": "Emma tells you about your trip next week: the sea, the sun, and fish every evening. What do you say?",
+      "mix": ["il-fera-froid", "jaurai-le-temps", "il-pleuvra"], "like": [], "near": ["je-serai-la"]
+    },
+    "un-jour-je-parlerai-bien-francais": {
+      "fr": "Un jour, je parlerai bien françai[s].", "en": "One day, I’ll speak French well.", "ipa": "œ̃ʒuʁʒəpaʁləʁebjɛ̃fʁɑ̃sɛ",
+      "note": "*bien* stands right after the verb.",
+      "how": "“par-luh-ray”: here, you hear the e in the middle.",
+      "when": "A friend sees you with this app every evening, and asks why you do it. What do you say?",
+      "mix": ["un-jour-jirai-a-paris", "jaurai-le-temps", "je-ne-viendrai-pas"], "like": [], "near": ["un-jour-jirai-a-paris"]
+    }
+  },
+
+  "lines": {
+    "je-ne-savais-pas": { "fr": "Je ne savai[s] pa[s].", "en": "I didn’t know.", "ipa": "ʒənəsavɛpa" },
+    "je-dormais": { "fr": "Je dormai[s].", "en": "I was asleep.", "ipa": "ʒədɔʁmɛ" },
+    "il-pleuvait": { "fr": "Il pleuvai[t].", "en": "It was raining.", "ipa": "ilpløvɛ" },
+
+    "il-fait-froid": { "fr": "Il fai[t] froi[d].", "en": "It’s cold.", "ipa": "ilfɛfʁwa" },
+    "il-faisait-froid": { "fr": "Il faisai[t] froi[d].", "en": "It was cold.", "ipa": "ilfəzɛfʁwa" },
+    "il-fera-chaud": { "fr": "Il fera chau[d].", "en": "It’ll be hot.", "ipa": "ilfəʁaʃo" },
+    "tu-seras-la": { "fr": "Tu sera[s] là.", "en": "You’ll be there. (to a friend)", "ipa": "tysəʁala" },
+    "il-sera-la": { "fr": "Il sera là.", "en": "He’ll be there.", "ipa": "ilsəʁala" },
+    "elle-sera-la": { "fr": "Ell[e] sera là.", "en": "She’ll be there.", "ipa": "ɛlsəʁala" },
+    "nous-serons-la": { "fr": "Nou[s] seron[s] là.", "en": "We’ll be there.", "ipa": "nusəʁɔ̃la" },
+    "vous-serez-la": { "fr": "Vou[s] sere[z] là.", "en": "You’ll be there. (polite, or several people)", "ipa": "vusəʁela" },
+    "ils-seront-la": { "fr": "Il[s] seron[t] là.", "en": "They’ll be there.", "ipa": "ilsəʁɔ̃la" },
+    "elles-seront-la": { "fr": "Ell[es] seron[t] là.", "en": "They’ll be there. (only women)", "ipa": "ɛlsəʁɔ̃la" },
+    "il-pleuvra-demain": { "fr": "Il pleuvra demain ?", "en": "Will it rain tomorrow?", "ipa": "ilpløvʁadəmɛ̃" },
+    "tu-seras-la-question": { "fr": "Tu sera[s] là ?", "en": "Will you be there?", "ipa": "tysəʁala" },
+    "on-va-au-cinema-lundi": { "fr": "On va au cinéma lundi ?", "en": "Shall we go to the cinema on Monday?", "ipa": "ɔ̃vaosinemalœ̃di" },
+
+    "je-mangerai": { "fr": "Je mang[e]rai.", "en": "I’ll eat.", "ipa": "ʒəmɑ̃ʒʁe" },
+    "tu-mangeras": { "fr": "Tu mang[e]ra[s].", "en": "You’ll eat. (to a friend)", "ipa": "tymɑ̃ʒʁa" },
+    "il-mangera": { "fr": "Il mang[e]ra.", "en": "He’ll eat.", "ipa": "ilmɑ̃ʒʁa" },
+    "elle-mangera": { "fr": "Ell[e] mang[e]ra.", "en": "She’ll eat.", "ipa": "ɛlmɑ̃ʒʁa" },
+    "nous-mangerons": { "fr": "Nou[s] mang[e]ron[s].", "en": "We’ll eat.", "ipa": "numɑ̃ʒʁɔ̃" },
+    "vous-mangerez": { "fr": "Vou[s] mang[e]re[z].", "en": "You’ll eat. (polite, or several people)", "ipa": "vumɑ̃ʒʁe" },
+    "ils-mangeront": { "fr": "Il[s] mang[e]ron[t].", "en": "They’ll eat.", "ipa": "ilmɑ̃ʒʁɔ̃" },
+    "elles-mangeront": { "fr": "Ell[es] mang[e]ron[t].", "en": "They’ll eat. (only women)", "ipa": "ɛlmɑ̃ʒʁɔ̃" },
+    "je-serai": { "fr": "Je serai", "en": "I’ll be", "ipa": "ʒəsəʁe" },
+    "jaurai": { "fr": "J'aurai", "en": "I’ll have", "ipa": "ʒoʁe" },
+    "je-ferai": { "fr": "Je ferai", "en": "I’ll do, I’ll make", "ipa": "ʒəfəʁe" },
+    "jirai": { "fr": "J'irai", "en": "I’ll go", "ipa": "ʒiʁe" },
+    "je-viendrai": { "fr": "Je viendrai", "en": "I’ll come", "ipa": "ʒəvjɛ̃dʁe" },
+    "je-verrai": { "fr": "Je verrai", "en": "I’ll see", "ipa": "ʒəvɛʁe" },
+    "il-ne-pleuvra-pas": { "fr": "Il ne pleuvra pa[s].", "en": "It won’t rain.", "ipa": "ilnəpløvʁapa" },
+    "quest-ce-que-tu-feras-samedi": { "fr": "Qu'e[st]-c[e] que tu fera[s] sam[e]di ?", "en": "What will you do on Saturday?", "ipa": "kɛskətyfəʁasamdi" },
+    "demain-je-vais-chercher-les-fleurs": { "fr": "Demain, je vai[s] cherche[r] le[s] fleur[s].", "en": "I’m going to get the flowers tomorrow.", "ipa": "dəmɛ̃ʒəvɛʃɛʁʃeleflœʁ" },
+    "tu-mappelles-ce-soir": { "fr": "Tu m'appell[es] ce soir ?", "en": "Will you call me tonight?", "ipa": "tymapɛlsəswaʁ" },
+
+    "un-jour": { "fr": "un jour", "en": "one day, some day", "ipa": "œ̃ʒuʁ" },
+    "la-semaine-prochaine": { "fr": "la semain[e] prochain[e]", "en": "next week", "ipa": "lasəmɛnpʁɔʃɛn" },
+    "lannee-prochaine": { "fr": "l'anné[e] prochain[e]", "en": "next year", "ipa": "lanepʁɔʃɛn" },
+    "je-mange": { "fr": "Je mang[e].", "en": "I’m eating.", "ipa": "ʒəmɑ̃ʒ" },
+    "jai-mange": { "fr": "J'ai mangé.", "en": "I’ve eaten.", "ipa": "ʒemɑ̃ʒe" },
+    "je-mangeais": { "fr": "Je mang[e]ai[s].", "en": "I was eating, I used to eat.", "ipa": "ʒəmɑ̃ʒɛ" },
+    "je-vais-manger": { "fr": "Je vai[s] mange[r].", "en": "I’m going to eat.", "ipa": "ʒəvɛmɑ̃ʒe" },
+    "quest-ce-que-tu-feras-lannee-prochaine": { "fr": "Qu'e[st]-c[e] que tu fera[s] l'anné[e] prochain[e] ?", "en": "What will you do next year?", "ipa": "kɛskətyfəʁalanepʁɔʃɛn" },
+    "tu-parleras-francais": { "fr": "Tu parlera[s] françai[s] ?", "en": "Will you speak French?", "ipa": "typaʁləʁafʁɑ̃sɛ" },
+    "on-part-quand": { "fr": "On par[t] quan[d] ?", "en": "When do we leave?", "ipa": "ɔ̃paʁkɑ̃" },
+    "jadore-paris": { "fr": "J'ador[e] Pari[s] !", "en": "I love Paris!", "ipa": "ʒadɔʁpaʁi" },
+    "tu-viendras-samedi": { "fr": "Tu viendra[s] sam[e]di ?", "en": "Will you come on Saturday?", "ipa": "tyvjɛ̃dʁasamdi" }
+  },
+
+  "names": ["Emma", "Léa", "Camille", "Paris"],
+
+  "lessons": [
+    {
+      "title": "Sun, rain, we’ll see",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You and Emma stand in front of a museum, and it is closed today. She looks at you. What do you say?", "options": ["je-dormais", "il-pleuvait", "je-ne-savais-pas"], "answer": "je-ne-savais-pas",
+          "why": { "je-dormais": "That is “I was asleep.” Say that the closed door is news to you.", "il-pleuvait": "That is “It was raining.” Say that the closed door is news to you." } },
+        { "do": "meet", "phrase": "demain-il-fera-beau" },
+        { "do": "write", "phrase": "demain-il-fera-beau" },
+        { "do": "meet", "phrase": "il-fera-froid" },
+        { "do": "hear", "phrase": "il-fera-froid", "options": ["il-faisait-froid", "il-fera-froid", "il-fait-froid"] },
+        { "do": "write", "phrase": "il-fera-froid" },
+        { "do": "meet", "phrase": "il-pleuvra" },
+        { "do": "write", "phrase": "il-pleuvra" },
+        { "do": "meet", "phrase": "je-serai-la" },
+        { "do": "rule", "title": "The future in one word",
+          "text": ["You know *Je vai[s] mange[r]*. French also has a future in one word. Before its ending, you always hear an r.", "The endings look like *avoir*: *j'ai*, *tu a[s]*, *il a*. For *êtr[e]*, the beginning is “ser”."],
+          "forms": { "je-serai-la": "serai", "tu-seras-la": "sera[s]", "il-sera-la": "sera", "elle-sera-la": "sera", "nous-serons-la": "seron[s]", "vous-serez-la": "sere[z]", "ils-seront-la": "seron[t]", "elles-seront-la": "seron[t]" } },
+        { "do": "form", "line": "nous-serons-la", "hide": "seron[s]", "hint": "Use *êtr[e]*, “to be”, in the future.", "because": "After *nou[s]*, the ending is “ons”, as in *nous avon[s]*." },
+        { "do": "write", "phrase": "je-serai-la" },
+        { "do": "meet", "phrase": "on-verra" },
+        { "do": "gap", "ask": "The forecast for Sunday says thirty-five degrees.", "line": "il-fera-chaud", "hide": "fera", "options": ["fai[t]", "fera", "faisai[t]"],
+          "why": { "fai[t]": "That is about now. Sunday is still to come.", "faisai[t]": "That is about the past. Sunday is still to come." } },
+        { "do": "write", "phrase": "on-verra" },
+        { "do": "match", "phrases": ["demain-il-fera-beau", "il-pleuvra", "je-serai-la", "on-verra"] },
+        { "do": "talk", "scene": "It is Friday evening. Tomorrow, you and Emma want to have lunch by the lake. You have the forecast on your phone.", "lines": [
+          { "who": "Emma", "says": "il-pleuvra-demain" },
+          { "then": "For tomorrow, your phone shows a big yellow sun." },
+          { "choices": ["il-fera-froid", "demain-il-fera-beau"], "answer": "demain-il-fera-beau", "why": { "il-fera-froid": "That is “It’ll be cold.” But your phone shows a big yellow sun." } },
+          { "who": "Emma", "says": "tu-seras-la-question" },
+          { "then": "Of course! The bread is already in your bag." },
+          { "choices": ["je-serai-la", "on-verra"], "answer": "je-serai-la", "why": { "on-verra": "That is “We’ll see.” But you are sure, and the bread is in your bag." } },
+          { "who": "Emma", "says": "on-va-au-cinema-lundi" },
+          { "then": "Maybe you have to work on Monday. You do not know yet." },
+          { "choices": ["il-pleuvra", "on-verra"], "answer": "on-verra", "why": { "il-pleuvra": "That is “It’ll rain.” Tell her that you cannot say it yet." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Promises",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Camille has plans for next weekend. You do not know yet if you have to work. What do you say?", "options": ["on-verra", "je-serai-la", "il-fera-froid"], "answer": "on-verra",
+          "why": { "je-serai-la": "That is “I’ll be there.” But you do not know it yet.", "il-fera-froid": "That is “It’ll be cold.” She asks about your plans." } },
+        { "do": "meet", "phrase": "je-tappellerai-demain" },
+        { "do": "rule", "title": "The basic form and an ending",
+          "text": ["Most verbs keep their whole basic form: *mange[r]*, and then “ai”, “as”, “a”, “ons”, “ez”, “ont”.", "Now you hear the r, and the e before it is often silent. Verbs in “re” lose their last e."],
+          "forms": { "je-mangerai": "ai", "tu-mangeras": "a[s]", "il-mangera": "a", "elle-mangera": "a", "nous-mangerons": "on[s]", "vous-mangerez": "e[z]", "ils-mangeront": "on[t]", "elles-mangeront": "on[t]" } },
+        { "do": "write", "phrase": "je-tappellerai-demain" },
+        { "do": "form", "line": "vous-mangerez", "hide": "mang[e]re[z]", "hint": "Use *mange[r]*, “to eat”, in the future.", "because": "It is the whole basic form and “ez”: *mange[r]*, *mang[e]re[z]*." },
+        { "do": "meet", "phrase": "quest-ce-que-tu-feras-demain" },
+        { "do": "build", "line": "quest-ce-que-tu-feras-demain", "extra": ["va[s]", "fair[e]"] },
+        { "do": "meet", "phrase": "je-ferai-des-photos" },
+        { "do": "write", "phrase": "je-ferai-des-photos" },
+        { "do": "rule", "title": "Six beginnings to learn by heart",
+          "text": ["Some common verbs change their beginning. The endings stay the same.", "These six belong to *êtr[e]*, *avoir*, *fair[e]*, *alle[r]*, *venir* and *voir*. There are a few more, such as *pleuvra*."],
+          "forms": { "je-serai": "ser", "jaurai": "aur", "je-ferai": "fer", "jirai": "ir", "je-viendrai": "viendr", "je-verrai": "verr" } },
+        { "do": "meet", "phrase": "je-viendrai-avec-toi" },
+        { "do": "write", "phrase": "je-viendrai-avec-toi" },
+        { "do": "meet", "phrase": "je-ne-viendrai-pas" },
+        { "do": "rule", "title": "“Won’t”",
+          "text": ["This future is one word, so *ne* and *pa[s]* simply go around it."],
+          "examples": ["je-ne-viendrai-pas", "il-ne-pleuvra-pas"] },
+        { "do": "build", "line": "il-ne-pleuvra-pas", "extra": ["va", "pleuvoir"] },
+        { "do": "write", "phrase": "je-ne-viendrai-pas" },
+        { "do": "match", "phrases": ["je-tappellerai-demain", "je-ferai-des-photos", "je-viendrai-avec-toi", "je-ne-viendrai-pas"] },
+        { "do": "talk", "scene": "On Saturday, Léa will have a big party. There is much to do, and you want to help her.", "lines": [
+          { "who": "Léa", "says": "quest-ce-que-tu-feras-samedi" },
+          { "then": "You have a new camera in your bag, and you love happy faces." },
+          { "choices": ["je-ne-viendrai-pas", "je-ferai-des-photos"], "answer": "je-ferai-des-photos", "why": { "je-ne-viendrai-pas": "That is “I won’t come.” But you want to help her with your camera." } },
+          { "who": "Léa", "says": "demain-je-vais-chercher-les-fleurs" },
+          { "then": "A hundred flowers are too many for one person." },
+          { "choices": ["je-viendrai-avec-toi", "il-fera-froid"], "answer": "je-viendrai-avec-toi", "why": { "il-fera-froid": "That is “It’ll be cold.” Offer her your two hands." } },
+          { "who": "Léa", "says": "tu-mappelles-ce-soir" },
+          { "then": "Your phone is broken. You will get it back in the morning." },
+          { "choices": ["je-viendrai-avec-toi", "je-tappellerai-demain"], "answer": "je-tappellerai-demain", "why": { "je-viendrai-avec-toi": "That is “I’ll come with you.” She asks when you will call." } }
+        ] }
+      ]
+    },
+    {
+      "title": "One day",
+      "minutes": 9,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Léa has to go to the dentist, and she is afraid. You have time. What do you say?", "options": ["je-ne-viendrai-pas", "je-tappellerai-demain", "je-viendrai-avec-toi"], "answer": "je-viendrai-avec-toi",
+          "why": { "je-ne-viendrai-pas": "That is “I won’t come.” But you have time for her.", "je-tappellerai-demain": "That is “I’ll call you tomorrow.” But she needs you beside her." } },
+        { "do": "meet", "phrase": "un-jour-jirai-a-paris" },
+        { "do": "write", "phrase": "un-jour-jirai-a-paris" },
+        { "do": "rule", "title": "Some day, next week, next year",
+          "text": ["*prochain[e]* is “next”. It stands after its noun, and French keeps the word for “the”.", "So *la semain[e] prochain[e]* is, word for word, “the week next”."],
+          "examples": ["un-jour", "la-semaine-prochaine", "lannee-prochaine"] },
+        { "do": "meet", "phrase": "nous-partirons-lundi" },
+        { "do": "write", "phrase": "nous-partirons-lundi" },
+        { "do": "meet", "phrase": "jaurai-le-temps" },
+        { "do": "sounds", "phrase": "jaurai-le-temps", "new": ["em"], "text": ["*tem[ps]* ends in two silent letters. Say only the t, and then “ah” through your nose."] },
+        { "do": "write", "phrase": "jaurai-le-temps" },
+        { "do": "meet", "phrase": "ce-sera-super" },
+        { "do": "rule", "title": "Which future?",
+          "text": ["Both are right, and people mix them. When you talk about a near plan, *alle[r]* is more common.", "The future in one word is common in writing, and for a day that is far away."],
+          "examples": ["je-vais-manger", "je-mangerai"] },
+        { "do": "write", "phrase": "ce-sera-super" },
+        { "do": "form", "line": "ils-seront-la", "hide": "seron[t]", "hint": "Use *êtr[e]*, “to be”, in the future.", "because": "After *il[s]*, the ending is “ont”. The t is silent." },
+        { "do": "rule", "title": "One verb, five times",
+          "text": ["You can now talk about today, yesterday, the old days, tonight, and some day in the future."],
+          "examples": ["je-mange", "jai-mange", "je-mangeais", "je-vais-manger", "je-mangerai"] },
+        { "do": "sort", "ask": "Is it over, or is it still to come?", "boxes": ["Over", "To come"],
+          "items": { "je-mangeais": "Over", "je-mangerai": "To come", "jai-mange": "Over", "je-vais-manger": "To come" },
+          "why": { "je-mangeais": "The ending “ais” tells how things were. It is over.", "je-mangerai": "You see the whole basic form and the ending “ai”. It is still to come.", "jai-mange": "It has the helper *ai* and a form in “é”. It is over.", "je-vais-manger": "*vai[s]* and the basic form make a plan. It is still to come." } },
+        { "do": "meet", "phrase": "un-jour-je-parlerai-bien-francais" },
+        { "do": "write", "phrase": "un-jour-je-parlerai-bien-francais" },
+        { "do": "match", "phrases": ["un-jour-jirai-a-paris", "nous-partirons-lundi", "jaurai-le-temps", "ce-sera-super"] },
+        { "do": "talk", "scene": "It is New Year’s Eve. You and Emma sit on a roof and look at the lights of the town.", "lines": [
+          { "who": "Emma", "says": "quest-ce-que-tu-feras-lannee-prochaine" },
+          { "then": "You dream of a small café table, with the tall iron tower behind it." },
+          { "choices": ["un-jour-jirai-a-paris", "jaurai-le-temps"], "answer": "un-jour-jirai-a-paris", "why": { "jaurai-le-temps": "That is “I’ll have time.” Tell her about the town of your dreams." } },
+          { "who": "Emma", "says": "tu-parleras-francais" },
+          { "then": "You began with *Bonjour*, and now you understand her. You will not stop here." },
+          { "choices": ["je-ne-viendrai-pas", "un-jour-je-parlerai-bien-francais"], "answer": "un-jour-je-parlerai-bien-francais", "why": { "je-ne-viendrai-pas": "That is “I won’t come.” Tell her how well you will speak one day." } },
+          { "who": "Emma", "says": "on-part-quand" },
+          { "then": "She wants to come with you! Your holidays begin on Sunday, and the train goes one day later." },
+          { "choices": ["nous-partirons-lundi", "on-verra"], "answer": "nous-partirons-lundi", "why": { "on-verra": "That is “We’ll see.” But you know the day: it is the one after Sunday." } },
+          { "who": "Emma", "says": "jadore-paris" },
+          { "then": "You already see the two of you by the river, each with a croissant." },
+          { "choices": ["il-pleuvra", "ce-sera-super"], "answer": "ce-sera-super", "why": { "il-pleuvra": "That is “It’ll rain.” Let us hope not! Tell her how the trip will be." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "The future, aloud",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "on-verra" },
+      { "do": "aloud", "phrase": "il-pleuvra" },
+      { "do": "aloud", "phrase": "je-serai-la" },
+      { "do": "aloud", "phrase": "il-fera-froid" },
+      { "do": "aloud", "phrase": "demain-il-fera-beau" },
+      { "do": "aloud", "phrase": "jaurai-le-temps" },
+      { "do": "aloud", "phrase": "je-ferai-des-photos" },
+      { "do": "aloud", "phrase": "je-tappellerai-demain" },
+      { "do": "aloud", "phrase": "je-viendrai-avec-toi" },
+      { "do": "aloud", "phrase": "nous-partirons-lundi" },
+      { "do": "aloud", "phrase": "un-jour-jirai-a-paris" },
+      { "do": "aloud", "phrase": "je-ne-viendrai-pas", "scene": "Léa’s party is on Saturday, and you have to work until midnight. Tell her.", "who": "Léa", "says": "tu-viendras-samedi" },
+      { "do": "aloud", "phrase": "ce-sera-super", "scene": "Emma is happy about your trip next week. So are you. Tell her how it will be.", "who": "Emma", "says": "jadore-paris" },
+      { "do": "aloud", "phrase": "un-jour-je-parlerai-bien-francais", "scene": "It is New Year’s Eve, and Emma asks about your plans. Tell her your wish.", "who": "Emma", "says": "tu-parleras-francais" }
+    ]
+  },
+
+  "verbs": {
+    "serai": ["être", "je", "F"], "seras": ["être", "tu", "F"], "sera": ["être", "il", "F"], "serons": ["être", "nous", "F"], "serez": ["être", "vous", "F"], "seront": ["être", "ils", "F"],
+    "mangerai": ["manger", "je", "F"], "mangeras": ["manger", "tu", "F"], "mangera": ["manger", "il", "F"], "mangerons": ["manger", "nous", "F"], "mangerez": ["manger", "vous", "F"], "mangeront": ["manger", "ils", "F"],
+    "aurai": ["avoir", "je", "F"], "ferai": ["faire", "je", "F"], "feras": ["faire", "tu", "F"], "fera": ["faire", "il", "F"], "irai": ["aller", "je", "F"], "viendrai": ["venir", "je", "F"], "viendras": ["venir", "tu", "F"], "verrai": ["voir", "je", "F"], "verra": ["voir", "il", "F"],
+    "pleuvra": ["pleuvoir", "il", "F"], "partirons": ["partir", "nous", "F"], "parlerai": ["parler", "je", "F"], "parleras": ["parler", "tu", "F"], "appellerai": ["appeler", "je", "F"],
+    "savais": ["savoir", "je tu", "I"], "dormais": ["dormir", "je tu", "I"], "pleuvait": ["pleuvoir", "il", "I"], "faisait": ["faire", "il", "I"], "mangeais": ["manger", "je tu", "I"],
+    "fait": ["faire", "il"], "mange": ["manger", "je il"], "mangé": ["manger", "", "K"], "ai": ["avoir", "je"], "vais": ["aller", "je"], "va": ["aller", "il"], "appelles": ["appeler", "tu"], "part": ["partir", "il"], "adore": ["adorer", "je il"],
+    "manger": ["manger", "", "W"], "chercher": ["chercher", "", "W"], "pleuvoir": ["pleuvoir", "", "W"]
+  },
+  "nouns": { "jour": "M", "temps": "M", "semaine": "F", "année": "F", "cinéma": "M", "soir": "M", "français": "M" },
+  "confirmed": ["adore", "ai", "des", "fera", "feras", "la", "le", "les", "là", "mange", "mangé", "ne", "que"],
+
+  "sources": [
+    { "for": "How to build this future", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/future-tense-conjugations/" },
+    { "for": "The six beginnings to learn by heart", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/irregular-future-and-conditional-stems/" },
+    { "for": "Which future to use", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/taf4.html" },
+    { "for": "Which future to use", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-verb-conjugation/2-french-future-tenses-futur-proche-simple/" }
+  ]
+}

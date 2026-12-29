@@ -1,10 +1,10 @@
 # Spec 0004: units 2 to 15, with grammar and the tenses
 
-**Status:** in progress since 29 December 2026, at the learner's request. Units 2 to 10 were approved with [spec 0001](0001-french-app.md). Units 11 to 15 are new.
+**Status:** built on 29 December 2026, at the learner's request. Units 2 to 10 were approved with [spec 0001](0001-french-app.md). Units 11 to 15 are new.
 
 ## Problem
 
-Only Unit 1 can be used. The approved plan teaches one tense, the present. The learner also wants to say what happened and what will happen.
+When this was written, only Unit 1 could be used. The approved plan taught one tense, the present. The learner also wants to say what happened and what will happen.
 
 ## Proposed change
 
