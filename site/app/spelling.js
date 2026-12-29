@@ -99,6 +99,9 @@ function groupAt({ word, at }, groups) {
   });
 }
 
+/** "le hôtel" for "l'hôtel": a short word has kept the vowel that it loses there. */
+const keepsVowel = ({ kind, last, typed, word, joined }) => kind === 'extra' && last && 'ea'.includes(typed) && word.length < 3 && joined.includes(`${word}'`);
+
 function explain(mark, groups) {
   const { kind, typed, right, silent, word, joined, at } = mark;
   if (kind === 'accent') {
@@ -111,6 +114,7 @@ function explain(mark, groups) {
     return right === ' ' ? 'Leave a space between the words.' : `There is no ${{ ' ': 'space', '-': 'hyphen', "'": 'apostrophe' }[typed]} in *${joined}*.`;
   }
   if (kind === 'extra') {
+    if (keepsVowel(mark)) return `Before a vowel or a silent h, *${word}${typed}* becomes *${word}'*.`;
     if (mark.last) return `*${word}* ends with ${word.at(-1)}.`;
     return word.includes(typed) ? `There is one ${typed} too many in *${word}*.` : `There is no ${typed} in *${word}*.`;
   }
@@ -154,10 +158,11 @@ export function checkSpelling(typed, marked, { groups = {}, variants = {} } = {}
   const slips = marks.filter((mark) => mark.kind !== 'right');
   const wrongLetters = slips.filter((mark) => !['accent', 'sign'].includes(mark.kind));
   const far = wrongLetters.length > letters.length / 2;
+  const toExplain = slips.filter((mark) => !(mark.right === "'" && slips.some((other) => keepsVowel(other) && other.joined === mark.joined))); // then the apostrophe goes without saying
   return {
     verdict: !slips.length ? 'right' : wrongLetters.length ? 'wrong' : 'nearly',
     marks,
-    notes: far ? [] : [...new Set(slips.map((mark) => explain(mark, groups))), ...answer.notes],
+    notes: far ? [] : [...new Set(toExplain.map((mark) => explain(mark, groups))), ...answer.notes],
     far,
   };
 }

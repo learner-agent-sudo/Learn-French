@@ -28,6 +28,14 @@ test('a missing, extra or different accent is told apart from a wrong letter', (
   assert.equal(verdict('za va', 'Ça va ?'), 'wrong');
 });
 
+test('a short word that keeps its vowel before another vowel gets the rule', () => {
+  assert.deepEqual(checkSpelling('le hôtel', "L'[h]ôtel").notes, ["Before a vowel or a silent h, *le* becomes *l'*."]);
+  assert.deepEqual(checkSpelling('je ai faim', "J'ai faim.").notes, ["Before a vowel or a silent h, *je* becomes *j'*."]);
+  assert.deepEqual(checkSpelling('que est-ce que c’est', "Qu'e[st]-c[e] que c'e[st] ?").notes, ["Before a vowel or a silent h, *que* becomes *qu'*."]);
+  assert.equal(checkSpelling('le hôtel', "L'[h]ôtel").verdict, 'wrong');
+  assert.deepEqual(checkSpelling('lhôtel', "L'[h]ôtel").notes, ["*l'hôtel* needs its apostrophe."]);
+});
+
 test('a missed apostrophe, hyphen or space is a small slip', () => {
   assert.deepEqual(checkSpelling('sil te plaît', "S'il te plaî[t].").notes, ["*s'il* needs its apostrophe."]);
   assert.deepEqual(notes('comment allez vous', 'Comment alle[z]-vou[s] ?'), ['*allez-vous* takes a hyphen.']);

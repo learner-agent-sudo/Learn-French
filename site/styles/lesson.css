@@ -98,7 +98,8 @@
 /* ---------- Options ---------- */
 
 .choices { display: grid; gap: 0.6rem; }
-.choices.side-by-side { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.choices.side-by-side { display: flex; flex-wrap: wrap; } /* a long word gets a row of its own */
+.side-by-side .choice { position: relative; flex: 1 1 8rem; }
 .choice { display: flex; align-items: center; min-height: 3.4rem; border: 2px solid var(--edge); border-radius: 0.6rem; background: var(--paper); }
 .choice label { flex: 1; display: flex; align-items: center; gap: 0.8rem; min-height: 3.2rem; padding: 0.5rem 0.9rem; font-size: 1.1875rem; line-height: 1.35; cursor: pointer; }
 .choice:has(:checked):not([data-mark]), .sort-boxes label:has(:checked):not([data-mark]) { border-color: var(--french); box-shadow: inset 0 0 0 1px var(--french); }
@@ -109,6 +110,9 @@
 .lesson input[type="radio"]::before { content: ""; display: block; width: 1.7rem; height: 1.7rem; margin: -0.5rem 0 0 -0.15rem; background: var(--french); -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path 0.2s ease-out; }
 .lesson input[type="radio"]:checked::before { clip-path: inset(-20%); }
 .choice .icon { margin-inline: 0.25rem 0.75rem; stroke-width: 3; }
+/* side by side, the tick or the cross takes the place of the box: so no word becomes wider, and none moves */
+.side-by-side .choice[data-mark] input { opacity: 0; }
+.side-by-side .choice[data-mark] > .icon { position: absolute; left: 0.75rem; width: 1.65rem; height: 1.65rem; margin: 0; }
 .choice .icon + .unseen + .listen-small, .choice > label + .listen-small { margin-right: 0.35rem; }
 .choice label:has(:disabled), .sort-boxes label:has(:disabled) { cursor: default; }
 
@@ -150,8 +154,8 @@
 /* ---------- Silent letters ---------- */
 
 .letters { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5em 0.35em; padding-top: 0.4em; font-size: clamp(1.9rem, 9.5vw, 3rem); font-weight: 700; line-height: 1.35; }
-.word { display: inline-flex; align-items: baseline; gap: 0.1em; }
-.letter { position: relative; min-width: 0.92em; padding: 0 0.06em; border: 0; border-bottom: 3px solid var(--rule-strong); border-radius: 0; background: none; font-weight: 700; color: inherit; text-align: center; }
+.word { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em; max-width: 100%; }
+.letter { position: relative; min-width: max(1.5rem, 0.8em); padding: 0 0.06em; border: 0; border-bottom: 3px solid var(--rule-strong); border-radius: 0; background: none; font-weight: 700; color: inherit; text-align: center; }
 .letter[aria-pressed="true"] { color: var(--pencil); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 2px; border-bottom-style: dashed; border-color: var(--pencil); }
 .letter:disabled { cursor: default; }
 .letter[data-mark="missed"] { --pen: var(--amber-pen); --wash: var(--amber-wash); color: var(--pencil); font-weight: 400; }
@@ -162,10 +166,10 @@
 
 /* ---------- Phonics: a word as boxes, one for each sound ---------- */
 
-.boxes { display: grid; gap: 0.6rem; }
+.boxes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .boxes-row { display: flex; flex-wrap: wrap; gap: 0.75rem 0.85rem; }
-.box-word { display: flex; gap: 0.25rem; }
-.box { display: grid; grid-template-rows: 2.5rem auto; justify-items: center; min-width: clamp(2.5rem, 12.2vw, 3.4rem); }
+.box-word { display: flex; gap: 0.25rem; min-width: 0; max-width: 100%; }
+.box { display: grid; grid-template-rows: 2.5rem auto; justify-items: center; width: clamp(2.5rem, 12.2vw, 3.4rem); min-width: min-content; } /* in a long word, the boxes become narrower */
 .box .listen-small { width: 100%; max-width: 2.75rem; height: 2.5rem; border-radius: 0.6rem; }
 .box small { align-self: end; padding-bottom: 0.3rem; color: var(--ink-soft); }
 .in-box { position: relative; display: grid; color: var(--french); place-items: center; width: 100%; height: 3rem; padding: 0 0.25rem; border: 2px solid var(--french); border-radius: 0.3rem; background: var(--paper); font-size: 1.5rem; font-weight: 700; line-height: 1; }

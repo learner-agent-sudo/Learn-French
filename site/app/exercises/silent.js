@@ -24,10 +24,15 @@ export function silent({ phrase }, lesson) {
   const { fr, en } = unit.phrases[phrase];
   const sound = listen(unit, phrase);
   const letters = [];
-  const text = spell(fr).map((part) => {
-    if (!Array.isArray(part)) return part;
+  const text = [];
+  for (const part of spell(fr)) {
+    if (!Array.isArray(part)) { // a comma or a question mark stays with its word, also at the end of a line
+      if (part === ' ' || !text.at(-1)?.append) text.push(part);
+      else text.at(-1).append(part);
+      continue;
+    }
     const word = part.map(({ sign }) => sign).join('');
-    return h('span', { class: 'word', role: 'group', 'aria-label': word }, part.map((letter) => {
+    text.push(h('span', { class: 'word', role: 'group', 'aria-label': word }, part.map((letter) => {
       if (letter.sign === '’') return letter.sign;
       const button = h('button', { type: 'button', class: 'letter', 'aria-pressed': 'false', onclick: () => {
         letter.tapped = !letter.tapped;
@@ -36,8 +41,8 @@ export function silent({ phrase }, lesson) {
       } }, letter.sign);
       letters.push(Object.assign(letter, { button, word, ending: part.filter((other) => other.silent).map(({ sign }) => sign).join('') }));
       return button;
-    }));
-  });
+    })));
+  }
   return {
     title: question('Which last letters are silent? Tap them.'),
     body: [h('p', { class: 'letters', lang: 'fr' }, text), h('p', { class: 'meaning' }, en), sound.element],

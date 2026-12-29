@@ -1,9 +1,11 @@
-// Plays every unit after the first one, at phone size: each exercise wrong at first, then right.
+// Plays every unit after the first one on a small phone: each exercise wrong at first, then right. Nothing may be wider than the screen.
 // Unit 1 is played in every browser, and in more detail, by lessons.spec.js.
 import { currentStep, goOn, isCard, learnerOf, prepare, ready, saved, verdict } from './learner.js';
 import { expect, expectAccessible, test } from './watch.js';
 
-test.use({ contextOptions: { reducedMotion: 'reduce' } });
+test.use({ contextOptions: { reducedMotion: 'reduce' }, viewport: { width: 320, height: 640 } });
+
+const expectNarrow = async (page, step) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `pixels wider than the screen: ${JSON.stringify(step)}`).toBeLessThanOrEqual(0);
 
 const all = (id) => Object.fromEntries(['1', '2', '3', 'phonics', 'aloud', 'watch', 'check'].map((part) => [`${id}/${part}`, 1]));
 
@@ -17,6 +19,7 @@ for (const { id, number, title } of ready.slice(1)) {
         await openLesson(page, part);
         const missed = new Set();
         for (let step = await currentStep(page); step; step = await currentStep(page)) {
+          await expectNarrow(page, step);
           if (!isCard(step)) {
             const text = JSON.stringify(step);
             const again = missed.has(text);
@@ -24,6 +27,7 @@ for (const { id, number, title } of ready.slice(1)) {
             await answer(page, step, again);
             await expect(verdict(page), text).toHaveAttribute('data-verdict', again ? 'right' : 'wrong');
             if (!again) expect(await page.locator('.right-answer, .notes li').count(), text).toBeGreaterThan(0);
+            await expectNarrow(page, step);
           }
           await goOn(page);
         }
@@ -39,6 +43,7 @@ for (const { id, number, title } of ready.slice(1)) {
         const { steps } = (await saved(page)).session;
         expect(steps).toHaveLength(count);
         for (const step of steps) {
+          await expectNarrow(page, step);
           await answer(page, step);
           await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', 'right');
           await goOn(page);
@@ -47,6 +52,20 @@ for (const { id, number, title } of ready.slice(1)) {
         await expect(page.getByText(`${count} of ${count} exercises right first time.`)).toBeVisible();
       });
     }
+
+    // the unit check draws lots, and this is the exercise in which a long word needs the most room
+    test('the letters of every phrase fit the screen', async ({ page }) => {
+      const steps = Object.entries(unit.phrases).filter(([, { fr }]) => /\]/.test(fr)).map(([phrase]) => ({ do: 'silent', phrase }));
+      await prepare(page, { lessons: { [`${id}/1`]: 1, [`${id}/2`]: 1, [`${id}/3`]: 1 }, session: { id: `${id}/check`, steps, began: 0, queue: steps.map((_, index) => index), tries: steps.map(() => 0), first: 0 } });
+      await openLesson(page, 'check');
+      for (const step of steps) {
+        expect(await currentStep(page)).toEqual(step);
+        await expectNarrow(page, step);
+        await page.getByRole('button', { name: 'I don’t know' }).click();
+        await expectNarrow(page, step);
+        await goOn(page);
+      }
+    });
 
     test('its page and its rules are accessible', async ({ page }) => {
       await page.goto(`./#/unit/${id}`);
