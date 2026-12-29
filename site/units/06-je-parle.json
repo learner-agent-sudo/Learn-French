@@ -1,0 +1,311 @@
+{
+  "id": "06-je-parle",
+  "number": 6,
+  "title": "Je parle un peu français",
+  "goal": "Say what you do",
+
+  "phrases": {
+    "je-parle-un-peu-francais": {
+      "fr": "Je parl[e] un peu françai[s].", "en": "I speak a little French.", "ipa": "ʒəpaʁlœ̃pøfʁɑ̃sɛ",
+      "note": "Say it early in a conversation. Many people will then speak more slowly for you.",
+      "how": "The e of *parl[e]* is silent: “zhuh parl”. *peu* has the vowel of *deu[x]*.",
+      "when": "In a shop, somebody asks if you speak French. You have learned it for a few weeks. What do you say?",
+      "mix": ["vous-parlez-anglais", "ils-parlent-francais", "jaime-le-chocolat"], "like": [], "near": ["ils-parlent-francais"]
+    },
+    "vous-parlez-anglais": {
+      "fr": "Vou[s] parlez anglai[s] ?", "en": "Do you speak English?", "ipa": "vupaʁlezɑ̃ɡlɛ",
+      "note": "First say *Bonjour !*, and then ask. That is polite, and it helps.",
+      "how": "*parlez* ends like *café*. Alone, its z is silent. Here it links to *anglai[s]*, but it does not have to.",
+      "when": "You need help in a French town, and your French is not enough. What do you ask a stranger?",
+      "mix": ["je-parle-un-peu-francais", "jetudie-le-francais", "ils-parlent-francais"], "like": [], "near": ["je-parle-un-peu-francais"]
+    },
+    "jetudie-le-francais": {
+      "fr": "J'étudi[e] le françai[s].", "en": "I’m studying French.", "ipa": "ʒetydiləfʁɑ̃sɛ",
+      "note": "It also means “I study French”. French has one form for both.",
+      "how": "The e at the end of *étudi[e]* is silent: “zhay-tü-dee”.",
+      "when": "A friend sees you with this app, and asks what you are doing. What do you say?",
+      "mix": ["vous-parlez-anglais", "ils-parlent-francais", "on-mange-ici"], "like": [], "near": ["je-parle-un-peu-francais"]
+    },
+    "ils-parlent-francais": {
+      "fr": "Il[s] parl[ent] françai[s].", "en": "They speak French.", "ipa": "ilpaʁlfʁɑ̃sɛ",
+      "note": "“He speaks French” sounds just the same: *Il parl[e] françai[s]*. The situation tells you how many people it is about.",
+      "how": "The letters “ent” at the end of a verb are silent.",
+      "when": "Two people next to you on the train are talking, and your friend asks which language it is. What do you say?",
+      "mix": ["je-parle-un-peu-francais", "vous-parlez-anglais", "nous-cherchons-lhotel"], "like": [], "near": ["je-parle-un-peu-francais"]
+    },
+    "jhabite-a-paris": {
+      "fr": "J'[h]abit[e] à Pari[s].", "en": "I live in Paris.", "ipa": "ʒabitapaʁi",
+      "note": "Change the end: put the name of your own town after *à*.",
+      "how": "The h is silent, so the word begins with “ah” to the ear: “zha-beet”.",
+      "when": "Imagine that your home is in Paris. Somebody asks where you live. What do you say?",
+      "mix": ["tu-habites-ou", "je-travaille-dans-un-bureau", "jaime-le-chocolat"], "like": [], "near": ["tu-habites-ou", "jadore-la-musique"]
+    },
+    "tu-habites-ou": {
+      "fr": "Tu [h]abit[es] où ?", "en": "Where do you live? (to a friend)", "ipa": "tyabitu",
+      "note": "The question word comes last. That is the easy, everyday way to ask.",
+      "how": "The letters *es* are silent, so the t runs into *où*: “tü-ah-bee-too”.",
+      "when": "You have met somebody nice at a party, and you want to know where their home is. What do you ask?",
+      "mix": ["jhabite-a-paris", "tu-aimes-le-cafe", "je-travaille-dans-un-bureau"], "like": [], "near": ["jhabite-a-paris", "tu-aimes-le-cafe"]
+    },
+    "je-travaille-dans-un-bureau": {
+      "fr": "Je travaill[e] dans un bureau.", "en": "I work in an office.", "ipa": "ʒətʁavajdɑ̃zœ̃byʁo",
+      "note": "Change the end for other places: *dans un café*, *dans un[e] écol[e]*, *dans un [h]ôtel*.",
+      "how": "*travaill[e]* ends in “eye”: “tra-vye”. The s of *dans* links to *un* as a z.",
+      "when": "You spend your day at a desk, in front of a computer. Somebody asks about your work. What do you say?",
+      "mix": ["jhabite-a-paris", "je-regarde-la-tele", "jaime-le-chocolat"], "like": [], "near": ["je-regarde-la-tele"]
+    },
+    "jaime-le-chocolat": {
+      "fr": "J'aim[e] le chocola[t].", "en": "I like chocolate.", "ipa": "ʒɛmləʃɔkɔla",
+      "note": "*aim[e]* is “like” and also “love”. It depends on what you talk about.",
+      "how": "*ch* is “sh”, not as in English, and the t is silent: “shoh-koh-lah”.",
+      "when": "There are ten cakes on the table, and somebody asks which one you would like best. It is the dark brown one. What do you say?",
+      "mix": ["je-travaille-dans-un-bureau", "tu-aimes-le-cafe", "je-regarde-la-tele"], "like": [], "near": ["jadore-la-musique", "tu-aimes-le-cafe"]
+    },
+    "jadore-la-musique": {
+      "fr": "J'ador[e] la musiqu[e] !", "en": "I love music!", "ipa": "ʒadɔʁlamyzik",
+      "note": "*ador[e]* is stronger than *aim[e]*. People use it for food, films, songs and places.",
+      "how": "The s of *musiqu[e]* is a z, and *qu* is a “k”: “mü-zeek”.",
+      "when": "A friend asks if you would like to come to a concert. You cannot live without songs. What do you say?",
+      "mix": ["je-regarde-la-tele", "jaime-le-chocolat", "nous-cherchons-lhotel"], "like": [], "near": ["jaime-le-chocolat"]
+    },
+    "tu-aimes-le-cafe": {
+      "fr": "Tu aim[es] le café ?", "en": "Do you like coffee? (to a friend)", "ipa": "tyɛmləkafe",
+      "note": "With another drink, change the end: *Tu aim[es] le thé ?*",
+      "how": "The letters *es* are silent. Your voice goes up at the end.",
+      "when": "A friend visits you for the first time, and you want to know if you can offer an espresso. What do you ask?",
+      "mix": ["on-mange-ici", "jaime-le-chocolat", "tu-habites-ou"], "like": [], "near": ["jaime-le-chocolat", "tu-habites-ou"]
+    },
+    "je-regarde-la-tele": {
+      "fr": "Je regard[e] la télé.", "en": "I’m watching TV.", "ipa": "ʒəʁəɡaʁdlatele",
+      "note": "*la télé* is short for *la télévision*.",
+      "how": "The first e of *regard[e]* is a short “uh”. The last one is silent, so you hear the d.",
+      "when": "You are at home, and there is a film on. Your phone rings, and a friend asks what you are doing. What do you say?",
+      "mix": ["jecoute-la-radio", "je-travaille-dans-un-bureau", "nous-cherchons-lhotel"], "like": [], "near": ["je-travaille-dans-un-bureau", "jecoute-la-radio"]
+    },
+    "jecoute-la-radio": {
+      "fr": "J'écout[e] la radio.", "en": "I’m listening to the radio.", "ipa": "ʒekutlaʁadjo",
+      "note": "English says “listen to”. French does not need a word for “to” here.",
+      "how": "In *radio*, the i is a quick “y”: “ra-dyoh”.",
+      "when": "You are cooking, and you can hear the news. There is no screen in your kitchen. What are you doing?",
+      "mix": ["je-regarde-la-tele", "jetudie-le-francais", "tu-habites-ou"], "like": [], "near": ["je-regarde-la-tele", "jetudie-le-francais"]
+    },
+    "on-mange-ici": {
+      "fr": "On mang[e] ici ?", "en": "Shall we eat here?", "ipa": "ɔ̃mɑ̃ʒisi",
+      "note": "*on* is the everyday “we”. As a question, it invites people: “Shall we…?”",
+      "how": "“ohn mahnzh”, both through your nose. The soft g runs into *ici*, “ee-see”.",
+      "when": "You walk through the town with a friend, and you see a nice little restaurant. What do you ask?",
+      "mix": ["tu-habites-ou", "je-regarde-la-tele", "jetudie-le-francais"], "like": [], "near": ["nous-cherchons-lhotel"]
+    },
+    "nous-cherchons-lhotel": {
+      "fr": "Nou[s] cherchon[s] l'[h]ôtel.", "en": "We’re looking for the hotel.", "ipa": "nuʃɛʁʃɔ̃lotɛl",
+      "note": "Among friends, people say *On cherch[e] l'[h]ôtel*. It means the same.",
+      "how": "*cherchon[s]* ends in “ohn”, through your nose. The s is silent.",
+      "when": "You and a friend stand in the street with your suitcases, and somebody asks if you need help. What do you say?",
+      "mix": ["ils-parlent-francais", "je-travaille-dans-un-bureau", "jhabite-a-paris"], "like": [], "near": ["on-mange-ici", "tu-habites-ou"]
+    }
+  },
+
+  "lines": {
+    "merci": { "fr": "Merci !", "en": "Thank you!", "ipa": "mɛʁsi" },
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+    "jai-faim": { "fr": "J'ai faim.", "en": "I’m hungry.", "ipa": "ʒefɛ̃" },
+    "jai-froid": { "fr": "J'ai froi[d].", "en": "I’m cold.", "ipa": "ʒefʁwa" },
+    "jai-une-idee": { "fr": "J'ai un[e] idé[e] !", "en": "I have an idea!", "ipa": "ʒeynide" },
+
+    "je-parle": { "fr": "Je parl[e]", "en": "I speak", "ipa": "ʒəpaʁl" },
+    "tu-parles": { "fr": "Tu parl[es]", "en": "you speak (to a friend)", "ipa": "typaʁl" },
+    "il-parle": { "fr": "Il parl[e]", "en": "he speaks", "ipa": "ilpaʁl" },
+    "elle-parle": { "fr": "Ell[e] parl[e]", "en": "she speaks", "ipa": "ɛlpaʁl" },
+    "nous-parlons": { "fr": "Nou[s] parlon[s]", "en": "we speak", "ipa": "nupaʁlɔ̃" },
+    "vous-parlez": { "fr": "Vou[s] parle[z]", "en": "you speak (polite, or several people)", "ipa": "vupaʁle" },
+    "ils-parlent": { "fr": "Il[s] parl[ent]", "en": "they speak", "ipa": "ilpaʁl" },
+    "elles-parlent": { "fr": "Ell[es] parl[ent]", "en": "they speak (only women)", "ipa": "ɛlpaʁl" },
+
+    "je-travaille": { "fr": "Je travaill[e]", "en": "I work", "ipa": "ʒətʁavaj" },
+    "jhabite": { "fr": "J'[h]abit[e]", "en": "I live", "ipa": "ʒabit" },
+    "je-regarde": { "fr": "Je regard[e]", "en": "I watch", "ipa": "ʒəʁəɡaʁd" },
+    "jecoute": { "fr": "J'écout[e]", "en": "I listen", "ipa": "ʒekut" },
+
+    "jaime": { "fr": "J'aim[e]", "en": "I like", "ipa": "ʒɛm" },
+    "tu-aimes": { "fr": "Tu aim[es]", "en": "you like (to a friend)", "ipa": "tyɛm" },
+    "il-aime": { "fr": "Il aim[e]", "en": "he likes", "ipa": "ilɛm" },
+    "nous-aimons": { "fr": "Nous aimon[s]", "en": "we like", "ipa": "nuzɛmɔ̃" },
+    "vous-aimez": { "fr": "Vous aime[z]", "en": "you like (polite, or several people)", "ipa": "vuzɛme" },
+    "ils-aiment": { "fr": "Ils aim[ent]", "en": "they like", "ipa": "ilzɛm" },
+
+    "vous-parlez-francais": { "fr": "Vou[s] parle[z] françai[s] ?", "en": "Do you speak French?", "ipa": "vupaʁlefʁɑ̃sɛ" },
+    "non-vous-parlez-francais": { "fr": "Non. Vou[s] parle[z] françai[s] ?", "en": "No. Do you speak French?", "ipa": "nɔ̃vupaʁlefʁɑ̃sɛ" },
+    "tu-parles-francais": { "fr": "Tu parl[es] françai[s] ?", "en": "Do you speak French? (to a friend)", "ipa": "typaʁlfʁɑ̃sɛ" },
+    "nous-parlons-francais": { "fr": "Nou[s] parlon[s] françai[s].", "en": "We speak French.", "ipa": "nupaʁlɔ̃fʁɑ̃sɛ" },
+    "elle-habite-a-nice": { "fr": "Ell[e] [h]abit[e] à Nic[e].", "en": "She lives in Nice.", "ipa": "ɛlabitanis" },
+    "je-travaille-dans-un-cafe-et-toi": { "fr": "Je travaill[e] dans un café. E[t] toi ?", "en": "I work in a café. And you?", "ipa": "ʒətʁavajdɑ̃zœ̃kafeetwa" },
+    "jadore-les-croissants": { "fr": "J'ador[e] le[s] croissan[ts] !", "en": "I love croissants!", "ipa": "ʒadɔʁlekʁwasɑ̃" },
+    "il-aime-le-cafe": { "fr": "Il aim[e] le café.", "en": "He likes coffee.", "ipa": "ilɛmləkafe" },
+    "ils-aiment-le-cafe": { "fr": "Ils aim[ent] le café.", "en": "They like coffee.", "ipa": "ilzɛmləkafe" },
+    "on-regarde-la-tele": { "fr": "On regard[e] la télé ?", "en": "Shall we watch TV?", "ipa": "ɔ̃ʁəɡaʁdlatele" },
+    "oui-tu-as-faim": { "fr": "Oui ! Tu a[s] faim ?", "en": "Yes! Are you hungry?", "ipa": "wityafɛ̃" }
+  },
+
+  "names": ["Paris", "Nice"],
+
+  "lessons": [
+    {
+      "title": "Do you speak English?",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? It is time for lunch, and your stomach makes a noise. How do you feel?", "options": ["jai-froid", "jai-faim", "jai-une-idee"], "answer": "jai-faim",
+          "why": { "jai-froid": "That is “I’m cold.” Think of your stomach.", "jai-une-idee": "That is “I have an idea!” But first, you want to eat." } },
+        { "do": "meet", "phrase": "je-parle-un-peu-francais" },
+        { "do": "write", "phrase": "je-parle-un-peu-francais" },
+        { "do": "meet", "phrase": "vous-parlez-anglais" },
+        { "do": "sounds", "phrase": "vous-parlez-anglais", "new": ["g-hard"],
+          "text": ["The *an* of *anglai[s]* goes through your nose, as in *vin[g]t an[s]*. The *ai* is the “e” of “bed”."] },
+        { "do": "rule", "title": "Verbs like *parle[r]*",
+          "text": ["*parle[r]* is “to speak”. Most French verbs end in “er”. Take these two letters away, and add the ending for each person.", "You hear only the endings with *nou[s]* and *vou[s]*. All the others are silent."],
+          "forms": { "je-parle": "[e]", "tu-parles": "[es]", "il-parle": "[e]", "elle-parle": "[e]", "nous-parlons": "on[s]", "vous-parlez": "e[z]", "ils-parlent": "[ent]", "elles-parlent": "[ent]" } },
+        { "do": "gap", "ask": "You talk to a boy at the beach.", "line": "tu-parles-francais", "hide": "parl[es]", "options": ["parl[e]", "parl[es]"],
+          "why": { "parl[e]": "It sounds the same. But after *tu*, French writes an s: *parl[es]*." } },
+        { "do": "hear", "line": "nous-parlons", "options": ["ils-parlent", "nous-parlons", "vous-parlez"] },
+        { "do": "write", "phrase": "vous-parlez-anglais" },
+        { "do": "meet", "phrase": "jetudie-le-francais" },
+        { "do": "write", "phrase": "jetudie-le-francais" },
+        { "do": "form", "line": "nous-parlons-francais", "hide": "parlon[s]", "hint": "Use *parle[r]*, “to speak”.", "because": "With *nou[s]*, the ending is “ons”. You hear the vowel, but not the s." },
+        { "do": "meet", "phrase": "ils-parlent-francais" },
+        { "do": "silent", "phrase": "ils-parlent-francais" },
+        { "do": "sort", "ask": "Is it one person, or several?", "boxes": ["One", "Several"],
+          "items": { "elles-parlent": "Several", "il-parle": "One", "nous-parlons": "Several", "tu-parles": "One" },
+          "why": { "elles-parlent": "*ell[es]* and the ending “ent” show several women.", "il-parle": "*il* without an s is one man.", "nous-parlons": "*nou[s]* is “we”.", "tu-parles": "*tu* is always one person. The s belongs to *tu*, not to several people." } },
+        { "do": "form", "line": "ils-parlent-francais", "hide": "parl[ent]", "hint": "Use *parle[r]*, “to speak”.", "because": "With *il[s]* and *ell[es]*, French writes *parl[ent]*. You do not hear the last three letters." },
+        { "do": "write", "phrase": "ils-parlent-francais" },
+        { "do": "match", "phrases": ["je-parle-un-peu-francais", "vous-parlez-anglais", "jetudie-le-francais", "ils-parlent-francais"] },
+        { "do": "talk", "scene": "You are lost in a French town. You say *Bonjour !* to a man in the street, and he stops.", "lines": [
+          { "choices": ["vous-parlez-anglais", "ils-parlent-francais"], "answer": "vous-parlez-anglais", "why": { "ils-parlent-francais": "That is “They speak French.” Ask him if he speaks your language." } },
+          { "who": "Man", "says": "non-vous-parlez-francais" },
+          { "choices": ["jai-une-idee", "je-parle-un-peu-francais"], "answer": "je-parle-un-peu-francais", "why": { "jai-une-idee": "That is “I have an idea!” He asks if you speak French." } },
+          { "then": "He speaks slowly, and shows you the way with his hands. You understand him!" },
+          { "choices": ["merci", "jai-froid"], "answer": "merci", "why": { "jai-froid": "That is “I’m cold.” He has helped you, so thank him." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Where you live, what you like",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? A waiter asks if you speak French. You are a beginner. What do you say?", "options": ["je-parle-un-peu-francais", "ils-parlent-francais", "jai-une-idee"], "answer": "je-parle-un-peu-francais",
+          "why": { "ils-parlent-francais": "That is “They speak French.” He asks about you.", "jai-une-idee": "That is “I have an idea!” Tell him how much French you speak." } },
+        { "do": "meet", "phrase": "jhabite-a-paris" },
+        { "do": "rule", "title": "*je* or *j'*?",
+          "text": ["Before a vowel, *je* loses its e. It becomes *j'*, and the two words sound like one.", "It is the same before a silent h: *j'[h]abit[e]*."],
+          "forms": { "je-travaille": "Je", "jhabite": "J'", "je-regarde": "Je", "jecoute": "J'" } },
+        { "do": "write", "phrase": "jhabite-a-paris" },
+        { "do": "meet", "phrase": "tu-habites-ou" },
+        { "do": "form", "line": "elle-habite-a-nice", "hide": "[h]abit[e]", "hint": "Use *[h]abite[r]*, “to live” in a place.", "because": "With *il* and *ell[e]*, the ending is a silent e. The h at the beginning is silent, too." },
+        { "do": "write", "phrase": "tu-habites-ou" },
+        { "do": "meet", "phrase": "je-travaille-dans-un-bureau" },
+        { "do": "sounds", "phrase": "je-travaille-dans-un-bureau", "new": ["aill"],
+          "text": ["*bureau* ends like *eau*, “water”: three letters for one “oh”."] },
+        { "do": "write", "phrase": "je-travaille-dans-un-bureau" },
+        { "do": "meet", "phrase": "jaime-le-chocolat" },
+        { "do": "boxes", "phrase": "jaime-le-chocolat", "extra": ["qu", "ou"] },
+        { "do": "meet", "phrase": "jadore-la-musique" },
+        { "do": "write", "phrase": "jadore-la-musique" },
+        { "do": "rule", "title": "What you like keeps its “the”",
+          "text": ["English says “I like coffee”. After *aime[r]* and *adore[r]*, French keeps “the”: *J'aim[e] le café.*", "It means coffee in general, not one special cup."],
+          "examples": ["jaime-le-chocolat", "jadore-la-musique", "jadore-les-croissants"] },
+        { "do": "gap", "ask": "Somebody asks what you like for breakfast.", "line": "jadore-les-croissants", "hide": "le[s]", "options": ["le[s]", "de[s]"],
+          "why": { "de[s]": "*de[s]* is “some”. What you love keeps its “the”: *le[s]*." } },
+        { "do": "build", "line": "jaime-le-chocolat", "extra": ["Je", "la"] },
+        { "do": "match", "phrases": ["jhabite-a-paris", "tu-habites-ou", "je-travaille-dans-un-bureau", "jadore-la-musique"] },
+        { "do": "talk", "scene": "You are at a party. For this evening, you live in Paris and work in an office. Emma sits down next to you.", "lines": [
+          { "who": "Emma", "says": "tu-habites-ou" },
+          { "choices": ["je-travaille-dans-un-bureau", "jhabite-a-paris"], "answer": "jhabite-a-paris", "why": { "je-travaille-dans-un-bureau": "That is about your work. She asks where you live." } },
+          { "who": "Emma", "says": "je-travaille-dans-un-cafe-et-toi" },
+          { "choices": ["je-travaille-dans-un-bureau", "tu-habites-ou"], "answer": "je-travaille-dans-un-bureau", "why": { "tu-habites-ou": "First answer her: she wants to know where you work." } },
+          { "then": "A band begins to play, and you both look up." },
+          { "choices": ["jai-faim", "jadore-la-musique"], "answer": "jadore-la-musique", "why": { "jai-faim": "That is “I’m hungry.” Say how much you like what you hear." } }
+        ] }
+      ]
+    },
+    {
+      "title": "What we do in the evening",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Somebody asks about your job. You sit at a desk all day. What do you say?", "options": ["jhabite-a-paris", "jadore-la-musique", "je-travaille-dans-un-bureau"], "answer": "je-travaille-dans-un-bureau",
+          "why": { "jhabite-a-paris": "That says where you live. The question is about your job.", "jadore-la-musique": "That is “I love music!” The question is about your job." } },
+        { "do": "meet", "phrase": "tu-aimes-le-cafe" },
+        { "do": "write", "phrase": "tu-aimes-le-cafe" },
+        { "do": "rule", "title": "Sometimes, you do hear how many",
+          "text": ["Before a vowel, *nous*, *vous*, *ils* and *elles* link to the verb with a z.", "So *il aim[e]* and *ils aim[ent]* do not sound the same: listen for the z."],
+          "forms": { "jaime": "[e]", "tu-aimes": "[es]", "il-aime": "[e]", "nous-aimons": "on[s]", "vous-aimez": "e[z]", "ils-aiment": "[ent]" } },
+        { "do": "hear", "line": "ils-aiment-le-cafe", "options": ["il-aime-le-cafe", "ils-aiment-le-cafe"] },
+        { "do": "form", "line": "ils-aiment-le-cafe", "hide": "aim[ent]", "hint": "Use *aime[r]*, “to like”.", "because": "With *ils*, the ending is “ent”, three silent letters. The z that you hear belongs to *ils*." },
+        { "do": "meet", "phrase": "je-regarde-la-tele" },
+        { "do": "write", "phrase": "je-regarde-la-tele" },
+        { "do": "meet", "phrase": "jecoute-la-radio" },
+        { "do": "sounds", "phrase": "jecoute-la-radio", "new": ["i-y", "o-end"],
+          "text": ["*écout[e]* begins with the short “ay” of *étudi[e]* and *écol[e]*."] },
+        { "do": "rule", "title": "“I watch” or “I’m watching”?",
+          "text": ["French has one present for both. *Je regard[e] la télé* is “I watch TV” and also “I’m watching TV”.", "So there is no word for the “am” here."],
+          "examples": ["je-regarde-la-tele", "jecoute-la-radio"] },
+        { "do": "gap", "ask": "The news is on in your kitchen. What are you doing?", "line": "jecoute-la-radio", "hide": "J'écout[e]", "options": ["Je sui[s]", "J'écout[e]"],
+          "why": { "Je sui[s]": "That is “I am”. French has no “am” here, only the verb: *J'écout[e]*." } },
+        { "do": "write", "phrase": "jecoute-la-radio" },
+        { "do": "meet", "phrase": "on-mange-ici" },
+        { "do": "rule", "title": "*on*: the everyday “we”",
+          "text": ["When people speak, they say *on* more often than *nou[s]*. The verb has the same form as with *il*.", "As a question, it is an invitation: “Shall we…?”"],
+          "examples": ["on-mange-ici", "on-regarde-la-tele"] },
+        { "do": "build", "line": "on-regarde-la-tele", "extra": ["Nou[s]"] },
+        { "do": "write", "phrase": "on-mange-ici" },
+        { "do": "meet", "phrase": "nous-cherchons-lhotel" },
+        { "do": "form", "line": "nous-cherchons-lhotel", "hide": "cherchon[s]", "hint": "Use *cherche[r]*, “to look for”.", "because": "With *nou[s]*, the ending is “ons”, as in *nou[s] parlon[s]*." },
+        { "do": "match", "phrases": ["tu-aimes-le-cafe", "je-regarde-la-tele", "jecoute-la-radio", "nous-cherchons-lhotel"] },
+        { "do": "talk", "scene": "You come home after a long day. You hear voices in the kitchen, but Léa is alone.", "lines": [
+          { "who": "Léa", "says": "jecoute-la-radio" },
+          { "then": "You are tired. Tonight, you only want to sit in front of a good film with her." },
+          { "choices": ["nous-cherchons-lhotel", "on-regarde-la-tele"], "answer": "on-regarde-la-tele", "why": { "nous-cherchons-lhotel": "That is “We’re looking for the hotel.” But you are at home." } },
+          { "who": "Léa", "says": "oui-tu-as-faim" },
+          { "choices": ["jai-faim", "je-regarde-la-tele"], "answer": "jai-faim", "why": { "je-regarde-la-tele": "That is “I’m watching TV.” She asks if you are hungry." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Say what you do",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "jhabite-a-paris" },
+      { "do": "aloud", "phrase": "jaime-le-chocolat" },
+      { "do": "aloud", "phrase": "jadore-la-musique" },
+      { "do": "aloud", "phrase": "tu-habites-ou" },
+      { "do": "aloud", "phrase": "vous-parlez-anglais" },
+      { "do": "aloud", "phrase": "jetudie-le-francais" },
+      { "do": "aloud", "phrase": "ils-parlent-francais" },
+      { "do": "aloud", "phrase": "je-regarde-la-tele" },
+      { "do": "aloud", "phrase": "jecoute-la-radio" },
+      { "do": "aloud", "phrase": "nous-cherchons-lhotel" },
+      { "do": "aloud", "phrase": "je-parle-un-peu-francais", "scene": "A woman in a shop asks if you speak French. Say that you speak a little.", "who": "Woman", "says": "vous-parlez-francais" },
+      { "do": "aloud", "phrase": "je-travaille-dans-un-bureau", "scene": "Emma tells you about her work, and asks about yours. Say that you work in an office.", "who": "Emma", "says": "je-travaille-dans-un-cafe-et-toi" },
+      { "do": "aloud", "phrase": "tu-aimes-le-cafe", "scene": "A friend comes to your home. Ask if they like coffee.", "who": "Alex", "says": "bonjour" },
+      { "do": "aloud", "phrase": "on-mange-ici", "scene": "You walk past a nice restaurant with Léa. Ask her: shall we eat here?", "who": "Léa", "says": "jai-faim" }
+    ]
+  },
+
+  "verbs": {
+    "parle": ["parler", "je il"], "parles": ["parler", "tu"], "parlons": ["parler", "nous"], "parlez": ["parler", "vous"], "parlent": ["parler", "ils"],
+    "aime": ["aimer", "je il"], "aimes": ["aimer", "tu"], "aimons": ["aimer", "nous"], "aimez": ["aimer", "vous"], "aiment": ["aimer", "ils"],
+    "habite": ["habiter", "je il"], "habites": ["habiter", "tu"], "cherche": ["chercher", "je il"], "cherchons": ["chercher", "nous"],
+    "étudie": ["étudier", "je il"], "travaille": ["travailler", "je il"], "adore": ["adorer", "je il"], "regarde": ["regarder", "je il"], "écoute": ["écouter", "je il"], "mange": ["manger", "je il"]
+  },
+  "nouns": { "bureau": "M", "chocolat": "M", "français": "M", "musique": "F", "télé": "F" },
+  "confirmed": ["adore", "ai", "aime", "aimes", "habite", "habites", "la", "le", "les", "mange", "musique", "oui", "où", "parle", "parles", "regarde", "travaille", "écoute", "étudie"],
+
+  "sources": [
+    { "for": "Verbs like parler, and which endings you hear", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/ver1.html" },
+    { "for": "The endings of verbs in -er", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/regular-er-verbs/" },
+    { "for": "J’aime le chocolat: “the” after aimer and adorer", "name": "Lawless French", "url": "https://progress.lawlessfrench.com/revision/grammar/use-le-la-l-or-les-before-nouns-when-generalising-definite-articles" },
+    { "for": "on, the everyday “we”", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/subject-pronoun-on/" },
+    { "for": "How aill sounds", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/ail/" },
+    { "for": "How g sounds", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/g/" }
+  ]
+}

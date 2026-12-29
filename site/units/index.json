@@ -4,7 +4,7 @@
   { "id": "03-un-cafe", "number": 3, "title": "Un café, s'il vous plaît", "goal": "Order something", "ready": true },
   { "id": "04-le-la-les", "number": 4, "title": "Le, la, les", "goal": "Name things around you", "ready": true },
   { "id": "05-jai-vingt-ans", "number": 5, "title": "J'ai vingt ans", "goal": "Give your age, count to 20", "ready": true },
-  { "id": "06-je-parle", "number": 6, "title": "Je parle un peu français", "goal": "Say what you do", "ready": false },
+  { "id": "06-je-parle", "number": 6, "title": "Je parle un peu français", "goal": "Say what you do", "ready": true },
   { "id": "07-je-ne-comprends-pas", "number": 7, "title": "Je ne comprends pas", "goal": "Say no, ask for help", "ready": false },
   { "id": "08-ou-est-la-gare", "number": 8, "title": "Où est la gare ?", "goal": "Ask questions, find your way", "ready": false },
   { "id": "09-ma-famille", "number": 9, "title": "Ma famille", "goal": "Talk about your family", "ready": false },

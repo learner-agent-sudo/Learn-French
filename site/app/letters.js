@@ -86,8 +86,8 @@ export function boxesOf({ phrases, lines, letters: table }, id) {
       if (some.length < size || some.some((group) => !group.sounds)) continue;
       const written = some.map((group) => group.letters).join('');
       const heard = some.flatMap((group) => group.sounds);
-      const spelt = written.replace(/(.)\1/, '$1'); // a double letter sounds like a single one
-      const key = keys.get(`${spelt} ${heard.join('')}`) ?? (size === 2 && heard[1] === 'n' && keys.get(`${spelt} ${heard[0]}`)); // "un ami": *un*, and its n links
+      const spelt = written.replace(/(.)\1/, '$1'); // a double letter sounds like a single one, but not in "aill"
+      const key = keys.get(`${written} ${heard.join('')}`) ?? keys.get(`${spelt} ${heard.join('')}`) ?? (size === 2 && heard[1] === 'n' && keys.get(`${spelt} ${heard[0]}`)); // "un ami": *un*, and its n links
       if (key) box = { letters: written, key, first, count: heard.length, size };
     }
     if (!box) return null;
