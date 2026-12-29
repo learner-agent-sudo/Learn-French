@@ -1,8 +1,8 @@
-// Makes mixed exercises from the phrases of a unit, weakest phrases first.
-import { segments } from './french.js';
+// Makes mixed exercises from the phrases and the grammar of a unit, the weakest first.
 import { boxesOf, isTaught, phrasesWith } from './letters.js';
 
-const LENGTH = 12;
+const PHRASES = 8; // questions about phrases in a unit check
+const GRAMMAR = 4; // and about grammar
 const SOUNDS = 10; // questions in the phonics quiz
 const RECENT = 5; // answers that count when judging how well a phrase is known
 
@@ -56,26 +56,38 @@ const makers = {
     const extra = shuffle([...others], random).filter((key) => !inside.some((box) => box.letters === unit.letters[key].write)).slice(0, 2);
     return { do: 'boxes', phrase: id, extra };
   },
-  silent: (unit, id) => (segments(unit.phrases[id].fr).some((piece) => piece.silent) ? { do: 'silent', phrase: id } : null),
+  // it asks about last letters, so a word with a silent letter elsewhere, such as the h of *[h]uit*, does not fit
+  silent: (unit, id) => (/\]/.test(unit.phrases[id].fr) && !/\]\p{L}/u.test(unit.phrases[id].fr) ? { do: 'silent', phrase: id } : null),
 };
 
 /** The reading task that replaces a listening task while the learner cannot listen. */
 export const meaningOf = (unit, id, random = Math.random) => makers.mean(unit, id, random);
 
-/** A mixed check of a unit: each phrase at most once, with the kinds of exercise spread evenly. */
+/** The grammar exercises of the unit's lessons, the weakest first, and each sentence once. */
+function grammarOf(unit, log, random) {
+  const about = (step) => (step.do === 'sort' ? Object.keys(step.items) : [step.line]);
+  const weakness = (step) => about(step).reduce((sum, id) => sum + strength(log, `${unit.id}/${id}`), 0) / about(step).length;
+  const steps = shuffle(unit.lessons.flatMap((lesson) => lesson.steps).filter((step) => ['gap', 'form', 'build', 'sort'].includes(step.do)), random);
+  const found = new Map(); // by what they are about
+  for (const step of steps) found.set(about(step).join(), step);
+  return [...found.values()].sort((a, b) => weakness(a) - weakness(b)).slice(0, GRAMMAR);
+}
+
+/** A mixed check of a unit: its weakest phrases, each at most once, with the kinds of exercise spread evenly, and after every second one a question about its grammar. */
 export function unitCheck(unit, log, random = Math.random) {
   const phrases = shuffle(Object.keys(unit.phrases), random)
-    .sort((a, b) => strength(log, `${unit.id}/${a}`) - strength(log, `${unit.id}/${b}`)).slice(0, LENGTH);
+    .sort((a, b) => strength(log, `${unit.id}/${a}`) - strength(log, `${unit.id}/${b}`)).slice(0, PHRASES);
+  const grammar = shuffle(grammarOf(unit, log, random), random);
   const used = Object.fromEntries(Object.keys(makers).map((kind) => [kind, 0]));
   let last = '';
-  return shuffle(phrases, random).map((id) => {
+  return shuffle(phrases, random).flatMap((id, index) => {
     const kinds = shuffle(Object.keys(makers), random).sort((a, b) => used[a] - used[b] + (a === last ? 9 : 0) - (b === last ? 9 : 0));
     for (const kind of kinds) {
       const step = makers[kind](unit, id, random);
       if (!step) continue;
       used[kind] += 1;
       last = kind;
-      return step;
+      return [step, index % 2 ? grammar[(index - 1) / 2] : null].filter(Boolean);
     }
     throw new Error(`No exercise can be made for ${id}`);
   });

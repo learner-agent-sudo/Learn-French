@@ -19,11 +19,19 @@ export const unitName = ({ number, title }) => h('span', {}, `Unit ${number}: `,
 /** An English explanation with its French examples. */
 export const explain = (text) => phrases(text).map((piece) => piece.text ?? french(piece.french, 'b'));
 
-/** A phrase in which some letters stand out, by their name in the phonics table: "B(on)jour !" */
-export function spelled(unit, phrase, key, tag = 'span', props = {}) {
-  const [before, letters, after] = aroundLetters(unit, phrase, key);
+/** Marked French in three pieces, of which the middle one stands out. */
+function standingOut([before, these, after], tag, props) {
   const pencil = (marked) => segments(marked).map((piece) => (piece.silent ? h('span', { class: 'silent' }, piece.text) : piece.text));
   return h(tag, { lang: 'fr', ...props },
-    h('span', { class: 'unseen' }, plain(before + letters + after)),
-    h('span', { 'aria-hidden': 'true' }, pencil(before), h('b', { class: 'these' }, letters), pencil(after)));
+    h('span', { class: 'unseen' }, plain(before + these + after)),
+    h('span', { 'aria-hidden': 'true' }, pencil(before), h('b', { class: 'these' }, pencil(these)), pencil(after)));
+}
+
+/** A phrase in which some letters stand out, by their name in the phonics table: "B(on)jour !" */
+export const spelled = (unit, phrase, key, tag = 'span', props = {}) => standingOut(aroundLetters(unit, phrase, key), tag, props);
+
+/** A phrase in which its last such part stands out: "Nous parl(ons)" */
+export function withPart(marked, part) {
+  const at = typeset(marked).lastIndexOf(typeset(part));
+  return standingOut([typeset(marked).slice(0, at), typeset(part), typeset(marked).slice(at + part.length)], 'span', {});
 }

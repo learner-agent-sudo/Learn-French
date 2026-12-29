@@ -3,7 +3,7 @@ import { h } from '../dom.js';
 import { entry } from '../french.js';
 import { listen, listenSmall } from '../sound.js';
 import { away, onYouTube } from '../video.js';
-import { explain, french } from '../write.js';
+import { explain, french, withPart } from '../write.js';
 import { question } from './parts.js';
 
 export function meet({ phrase }, { unit, quiet }) {
@@ -38,14 +38,18 @@ export function watch({ title, text, last }, { unit }) {
   };
 }
 
-export function rule({ title, text, examples }, { unit }) {
-  return {
-    label: 'How French works',
-    title: question(title),
-    body: [
-      ...text.map((paragraph) => h('p', {}, explain(paragraph))),
-      h('ul', { class: 'examples' }, examples.map((id) => h('li', {},
-        listenSmall(unit, id), h('div', {}, french(entry(unit, id).fr, 'span', { class: 'written' }), h('span', { class: 'meaning' }, entry(unit, id).en))))),
-    ],
-  };
+/**
+ * What a rule card says: its text, a table of forms if it has one, and examples.
+ * forms: { "nous-parlons": "on[s]" }, the lines of the table, each with the part that should stand out.
+ */
+export function ruleBody({ text, forms, examples = [] }, unit) {
+  return [
+    ...text.map((paragraph) => h('p', {}, explain(paragraph))),
+    forms && h('ul', { class: 'forms' }, Object.entries(forms).map(([id, part]) => h('li', {},
+      listenSmall(unit, id), withPart(entry(unit, id).fr, part), h('span', { class: 'meaning' }, entry(unit, id).en)))),
+    examples.length > 0 && h('ul', { class: 'examples' }, examples.map((id) => h('li', {},
+      listenSmall(unit, id), h('div', {}, french(entry(unit, id).fr, 'span', { class: 'written' }), h('span', { class: 'meaning' }, entry(unit, id).en))))),
+  ].filter(Boolean);
 }
+
+export const rule = (step, { unit }) => ({ label: 'How French works', title: question(explain(step.title)), body: ruleBody(step, unit) });

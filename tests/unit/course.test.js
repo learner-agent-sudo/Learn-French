@@ -59,7 +59,7 @@ test('a saved session is continued, if it belongs to this part', () => {
     assert.equal(resume(session, unit, '2'), null);
     assert.equal(resume(null, unit, part), null);
   }
-  const gone = [['check', { do: 'write', phrase: 'removed' }], ['check', { do: 'mean', phrase: 'salut', options: ['salut', 'removed'] }], ['check', { do: 'boxes', phrase: 'salut', extra: ['removed'] }],
+  const gone = [['check', { do: 'write', phrase: 'removed' }], ['check', { do: 'mean', phrase: 'salut', options: ['salut', 'removed'] }], ['check', { do: 'boxes', phrase: 'salut', extra: ['removed'] }], ['check', { do: 'gap', line: 'removed', hide: 'te', options: ['te', 'toi'] }], ['check', { do: 'sort', items: { salut: 'A friend' } }],
     ['phonics', { do: 'says', phrase: 'salut', key: 'removed', options: ['a'] }], ['phonics', { do: 'missing', phrase: 'salut', key: 'a', options: ['a', 'removed'] }]];
   for (const [part, step] of gone) assert.equal(resume(begin(`${unit.id}/${part}`, [step]), unit, part), null, `a question about something that is gone: ${JSON.stringify(step)}`);
 });

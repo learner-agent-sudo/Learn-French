@@ -1,6 +1,8 @@
 // A unit: its lessons, all its phrases with their sound, and where its facts come from. Its lessons open from here.
 import { nextPart, parts } from './course.js';
 import { h } from './dom.js';
+import { ruleBody } from './exercises/cards.js';
+import { rulesOf } from './grammar.js';
 import { home } from './home.js';
 import { icon } from './icons.js';
 import { lesson } from './lesson.js';
@@ -9,7 +11,7 @@ import { isHere } from './listener.js';
 import { offer } from './offer.js';
 import { listenSmall } from './sound.js';
 import { progress } from './store.js';
-import { french, unitName } from './write.js';
+import { explain, french, unitName } from './write.js';
 
 export async function unit(id, part) {
   const listed = (await allUnits()).find((item) => item.id === id);
@@ -36,6 +38,8 @@ function overview(content, list) {
           h('span', {}, h('b', {}, item.name), ' ', item.title),
           h('small', {}, item.open ? 'Continue' : item.done ? [icon('tick'), 'Done'] : `${item.minutes} minutes`))))),
       next.done && !next.open && content.next && h('p', {}, h('a', { class: 'button', href: `#/unit/${content.next.id}` }, 'Go on to ', unitName(content.next))),
+      h('h2', {}, 'How French works'),
+      rulesOf(content).map((rule) => h('details', { class: 'rule' }, h('summary', {}, explain(rule.title)), ruleBody(rule, content))),
       h('h2', {}, 'All phrases'),
       h('p', {}, 'Tap a phrase’s speaker to hear it. Letters in grey pencil are silent. For the others, see ', h('a', { href: '#/phonics' }, 'which letters write which sound'), '.'),
       h('ul', { class: 'phrases' }, Object.entries(content.phrases).map(([phrase, { fr, en }]) => h('li', {}, listenSmall(content, phrase), french(fr), h('span', { class: 'meaning' }, en)))),

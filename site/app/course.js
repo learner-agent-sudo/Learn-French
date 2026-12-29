@@ -8,7 +8,7 @@ export function parts(unit, { lessons, session, aside = {} }) {
   list.push({ part: 'phonics', name: 'Phonics quiz', title: 'Which letters write which sound?', minutes: 3 });
   if (unit.aloud) list.push({ part: 'aloud', name: 'Read aloud', title: unit.aloud.title, minutes: unit.aloud.minutes });
   if (unit.watch) list.push({ part: 'watch', name: 'Listening', title: unit.watch.title, minutes: unit.watch.minutes });
-  list.push({ part: 'check', name: 'Unit check', title: 'Mixed questions, weakest phrases first', minutes: 4 });
+  list.push({ part: 'check', name: 'Unit check', title: 'Mixed questions, weakest first', minutes: 4 });
   return list.map((item) => {
     const id = `${unit.id}/${item.part}`;
     const latest = session?.id === id;
@@ -41,9 +41,12 @@ const MADE = { phonics: phonicsQuiz, check: (unit, { log }) => unitCheck(unit, l
 /** The steps of a part. progress: what store.js keeps. */
 export const stepsOf = (unit, part, progress) => MADE[part]?.(unit, progress) ?? written(unit, part);
 
-/** Is everything that a question is about still in the unit? */
-const fits = ({ phrases, letters }, { phrase, answer, options = [], key, extra = [] }) => (
-  [phrase ?? answer, ...(key ? [] : options)].every((id) => phrases[id]) && [key, ...extra, ...(key ? options : [])].every((name) => !name || name === 'english' || letters[name]));
+/** Is everything that a question is about still in the unit? A question about grammar has to be in one of its lessons as it was. */
+const fits = ({ phrases, letters, lessons }, step) => {
+  const { phrase, answer, options = [], key, extra = [] } = step;
+  if (step.line || step.items) return lessons.some(({ steps }) => steps.some((other) => JSON.stringify(other) === JSON.stringify(step)));
+  return [phrase ?? answer, ...(key ? [] : options)].every((id) => phrases[id]) && [key, ...extra, ...(key ? options : [])].every((name) => !name || name === 'english' || letters[name]);
+};
 
 /** The saved session of a part, to be continued, or null if the part has to start from the beginning. */
 export function resume(session, unit, part) {

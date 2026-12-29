@@ -1,5 +1,5 @@
 // Which letters write which sound. "Bonjour" and [bɔ̃ʒuʁ] -> b [b], on [ɔ̃], j [ʒ], ou [u], r [ʁ]
-import { segments, typeset } from './french.js';
+import { entry, segments, typeset } from './french.js';
 
 /** "bɔ̃ʒuʁ" -> ['b', 'ɔ̃', 'ʒ', 'u', 'ʁ'] */
 export const soundsIn = (ipa) => ipa.normalize('NFD').match(/\p{L}\u0303?/gu) ?? [];
@@ -59,14 +59,15 @@ export function join(marked, ipa) {
 }
 
 /**
- * A phrase as the boxes of a phonics exercise: its words, each a list of letters with the sound that they write there.
+ * A phrase or a line as the boxes of a phonics exercise: its words, each a list of letters with the sound that they write there.
  * "Ça va bien." -> [[{ letters: 'ç', key: 'c-tail', first: 0, count: 1 }, { letters: 'a', … }], [v, a], [b, ien]]
  * key: the letters and their sound in the phonics table, units/letters.json. first and count: which sounds of the phrase these are.
  * Returns null if the table does not have them all, as for "monsieur", which breaks the rules.
  */
-export function boxesOf({ phrases, letters: table }, id) {
+export function boxesOf({ phrases, lines, letters: table }, id) {
   const keys = new Map(Object.entries(table).map(([key, { write, ipa }]) => [`${write} ${soundsIn(ipa).join('')}`, key]));
-  const groups = join(typeset(phrases[id].fr).toLowerCase(), phrases[id].ipa);
+  const { fr, ipa } = entry({ phrases, lines }, id);
+  const groups = join(typeset(fr).toLowerCase(), ipa);
   const words = [[]];
   let first = 0;
   for (let i = 0; i < groups.length;) {
@@ -99,6 +100,13 @@ export function boxesOf({ phrases, letters: table }, id) {
 /** Can this phrase be dictated? Only if a phonics card of this unit or an earlier one has taught each of its letters, except those that sound as in English. */
 export const isTaught = ({ letters: table, number, ...unit }, id) => (
   boxesOf({ ...unit, letters: table }, id)?.flat().every(({ key, silent }) => silent || !table[key].like || table[key].unit <= number) ?? false);
+
+/** What the letters of a phrase or a line stand for, where a sound takes several letters: { on: '“oh” through your nose', … }. For notes on wrong letters. */
+export const groupsIn = (unit, id) => ({
+  ...Object.fromEntries((boxesOf(unit, id)?.flat() ?? []).filter(({ letters, key }) => key && letters === unit.letters[key].write && letters.length > 1 && unit.letters[key].like)
+    .map(({ letters, key }) => [letters, unit.letters[key].like])),
+  ...unit.groups,
+});
 
 /** The phrases of a unit in which these letters have this sound. */
 export const phrasesWith = (unit, key) => Object.keys(unit.phrases).filter((id) => boxesOf(unit, id)?.flat().some((box) => box.key === key));

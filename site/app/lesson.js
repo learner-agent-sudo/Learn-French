@@ -4,7 +4,7 @@ import { letterLine } from './boxes.js';
 import { nextPart, parts, resume, stepsOf } from './course.js';
 import { announce, h, toTop } from './dom.js';
 import { changesWithSound, open } from './exercises/index.js';
-import { entry, phrases as pieces, plain, typeset } from './french.js';
+import { entry, phrases as pieces, phrasesIn, plain, typeset } from './french.js';
 import { icon } from './icons.js';
 import { boxesOf, recordingOf } from './letters.js';
 import { REMARKS, REWARD } from './remarks.js';
@@ -20,7 +20,7 @@ const spokenText = (text) => pieces(text).map((piece) => piece.text ?? plain(pie
 /** The recordings a step will need: phrases and lines, and the single sounds of a word that is written. A phonics card starts with the slow one. */
 function recordingsOf(unit, step) {
   if (step.do === 'grasp') return [];
-  const spoken = [step.phrase, step.line, step.answer, ...(step.examples ?? []), ...(step.lines ?? []).map((line) => line.says)].filter(Boolean);
+  const spoken = [step.phrase, step.line, step.answer, ...(step.examples ?? []), ...Object.keys(step.forms ?? {}), ...(step.lines ?? []).map((line) => line.says)].filter(Boolean);
   const boxes = ['sounds', 'boxes', 'write'].includes(step.do) ? boxesOf(unit, step.phrase)?.flat() ?? [] : [];
   const keys = [...boxes.map((box) => box.key), ...(step.do === 'boxes' ? step.extra : []), step.do === 'says' && step.key].filter(Boolean);
   return [...spoken.map((id) => recording(unit, id, step.do === 'sounds')), ...keys.map((key) => singleSound(recordingOf(unit.letters, key)))];
@@ -182,7 +182,8 @@ export function lesson(unit, part, { hears = false } = {}) {
     const marked = part !== 'aloud' || progress().log.some(([when, , kind]) => when >= session.began && kind === 'aloud'); // without the listener, nothing is
     const sounds = inShort(unit, session.faults ?? []);
     const weak = progress().log.filter(([when, , , result]) => when >= session.began && result < 1).map(([, name]) => name.split('/'));
-    const missed = [...new Set(weak.filter(([where, name]) => where === unit.id && unit.phrases[name]).map(([, name]) => name))];
+    const names = weak.filter(([where, name]) => where === unit.id && entry(unit, name)).map(([, name]) => name);
+    const missed = [...new Set(names)].filter((id) => unit.phrases[id] || !phrasesIn(unit, id).some((phrase) => names.includes(phrase))); // a line, or else the phrases in it
     const letters = [...new Set(weak.filter(([where, name]) => where === 'letters' && unit.letters[name]).map(([, name]) => name))];
     save({ session: null, lessons: { ...progress().lessons, [session.id]: Date.now() } });
     const next = nextPart(parts(unit, progress()));
@@ -195,7 +196,7 @@ export function lesson(unit, part, { hears = false } = {}) {
         h('ul', { class: 'sounds-left' }, sounds.map(({ advice, example }) => h('li', {}, listenSmall(unit, example), h('p', {}, explain(advice)))))),
       missed.length + letters.length > 0 && h('section', { 'aria-labelledby': 'missed' },
         h('h2', { id: 'missed' }, 'Worth another look'),
-        missed.length > 0 && h('ul', { class: 'phrases' }, missed.map((phrase) => h('li', {}, listenSmall(unit, phrase), french(unit.phrases[phrase].fr), h('span', { class: 'meaning' }, unit.phrases[phrase].en)))),
+        missed.length > 0 && h('ul', { class: 'phrases' }, missed.map((id) => h('li', {}, listenSmall(unit, id), french(entry(unit, id).fr), h('span', { class: 'meaning' }, entry(unit, id).en)))),
         letters.length > 0 && h('ul', { class: 'letter-lines' }, letters.map((key) => letterLine(unit.letters, key)))),
       !canSave() && h('p', { class: 'warning' }, 'Your browser is not keeping your progress. This is normal in a private window.'),
       h('div', { class: 'finish-next' },

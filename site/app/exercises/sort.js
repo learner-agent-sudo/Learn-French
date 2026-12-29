@@ -33,7 +33,7 @@ export function sort({ ask, boxes, items, why }, lesson) {
       }
       return {
         verdict: wrong.length ? 'wrong' : 'right', notes: wrong.slice(0, 3).map((id) => why[id]),
-        results: Object.fromEntries(rows.filter(({ id }) => unit.phrases[id]).map(({ id }) => [id, Number(!wrong.includes(id))])),
+        results: Object.fromEntries(rows.map(({ id }) => [id, Number(!wrong.includes(id))])),
       };
     },
   };

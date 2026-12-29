@@ -28,9 +28,9 @@ ALL = list(single_sounds().values())
 
 
 def stressed(ipa: str) -> str:
-    """[wa] -> [wˈa]: the voice wants to know where the vowel is."""
+    """[wa] -> [wˈa]: the voice wants to know where the vowel is. It writes the first sound of "huit" as [y], and does not know [ɥ]."""
     start = 0 if ipa[0] in "aeiouyøœɛɔɑə" else 1
-    return f"{ipa[:start]}ˈ{ipa[start:]}"
+    return f"{ipa[:start]}ˈ{ipa[start:]}".replace("ɥ", "y")
 
 
 def after_the_pause(audio: np.ndarray, rate: int) -> np.ndarray | None:

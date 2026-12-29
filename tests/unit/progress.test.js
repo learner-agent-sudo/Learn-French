@@ -93,12 +93,19 @@ test('the unit check is mixed, valid and different each time', () => {
   for (let seed = 1; seed <= 200; seed++) {
     const steps = unitCheck(unit, [], dice(seed));
     assert.equal(steps.length, 12);
-    const phrases = steps.map((step) => step.phrase ?? step.answer);
-    assert.equal(new Set(phrases).size, 12, 'no phrase twice');
-    const kinds = Object.groupBy(steps, (step) => step.do);
-    assert.equal(Object.keys(kinds).length, 6, 'every kind of exercise');
-    for (const kind of Object.values(kinds)) assert.ok(kind.length <= 4, 'spread evenly');
-    for (const step of steps) {
+    const isGrammar = (step) => ['gap', 'form', 'build', 'sort'].includes(step.do);
+    const grammar = steps.filter(isGrammar);
+    assert.deepEqual(steps.map(isGrammar), steps.map((_, index) => index % 3 === 2), 'every third question is about grammar');
+    assert.equal(new Set(grammar.map((step) => step.line ?? Object.keys(step.items).join())).size, 4, 'no sentence twice');
+    const inLessons = unit.lessons.flatMap((lesson) => lesson.steps);
+    assert.ok(grammar.every((step) => inLessons.includes(step)), 'they are the exercises of the lessons');
+    const about = steps.filter((step) => !isGrammar(step));
+    const phrases = about.map((step) => step.phrase ?? step.answer);
+    assert.equal(new Set(phrases).size, 8, 'no phrase twice');
+    const kinds = Object.groupBy(about, (step) => step.do);
+    assert.ok(Object.keys(kinds).length >= 5, 'nearly every kind of exercise');
+    for (const kind of Object.values(kinds)) assert.ok(kind.length <= 3, 'spread evenly');
+    for (const step of about) {
       if (step.do === 'write') dictated.add(step.phrase);
       if (step.do === 'boxes') {
         const inside = boxesOf(unit, step.phrase).flat().map((box) => box.letters);
@@ -127,6 +134,20 @@ test('the unit check puts the weakest phrases first', () => {
     const phrases = unitCheck(unit, log, dice(seed)).map((step) => step.phrase ?? step.answer);
     for (const weak of ['et-vous', 'pardon', 'salut']) assert.ok(phrases.includes(weak), weak);
   }
+});
+
+test('the unit check puts the weakest grammar first', () => {
+  const lines = unit.lessons.flatMap((lesson) => lesson.steps).filter((step) => ['gap', 'build'].includes(step.do)).map((step) => step.line);
+  const log = lines.map((line) => [0, `${unit.id}/${line}`, 'gap', 1]).concat(Object.keys(unit.phrases).map((id) => [0, `${unit.id}/${id}`, 'write', 1]), [[1, `${unit.id}/non-merci`, 'build', 0]]);
+  for (let seed = 1; seed <= 50; seed++) assert.ok(unitCheck(unit, log, dice(seed)).some((step) => step.line === 'non-merci'));
+});
+
+test('only words with a silent letter at their end are asked for their last letters', () => {
+  const phrase = (fr, ipa) => ({ fr, en: fr, ipa, near: ['non'], like: [], mix: [], when: '' });
+  const phrases = { huit: phrase('[H]uit', 'ɥit'), grand: phrase('Peti[t]', 'pəti'), non: phrase('Non', 'nɔ̃') };
+  const asked = new Set();
+  for (let seed = 1; seed <= 100; seed++) unitCheck({ ...unit, phrases }, [], dice(seed)).filter((step) => step.do === 'silent').forEach((step) => asked.add(step.phrase));
+  assert.deepEqual([...asked], ['grand']);
 });
 
 test('a listening question never offers two phrases that sound alike', () => {

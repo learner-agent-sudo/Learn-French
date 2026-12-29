@@ -7,37 +7,39 @@ import { listen, listenSound, saySound } from '../sound.js';
 import { explain, french, spelled } from '../write.js';
 import { cannotListen, choices, mark, question, scores } from './parts.js';
 
-export function hear({ phrase, options }, lesson) {
+export function hear({ phrase, line, options }, lesson) {
   const { unit } = lesson;
-  const sound = listen(unit, phrase);
+  const id = phrase ?? line;
+  const sound = listen(unit, id);
   const list = choices(lesson, options);
   return {
     title: question('Which one do you hear?'),
     body: [sound.element, list.element, cannotListen(lesson)],
     start: () => sound.play(),
     check() {
-      const right = list.picked() === phrase;
-      list.reveal(phrase);
-      return { verdict: right ? 'right' : 'wrong', answer: phrase, notes: right ? [] : ['Listen to both, one after the other.'], results: { [phrase]: Number(right) } };
+      const right = list.picked() === id;
+      list.reveal(id);
+      return { verdict: right ? 'right' : 'wrong', answer: id, notes: right ? [] : ['Listen to both, one after the other.'], results: { [id]: Number(right) } };
     },
   };
 }
 
-export function mean({ phrase, options }, lesson) {
+export function mean({ phrase, line, options }, lesson) {
   const { unit, quiet } = lesson;
-  const sound = listen(unit, phrase);
+  const id = phrase ?? line;
+  const sound = listen(unit, id);
   const list = choices(lesson, options, { show: 'meaning' });
   return {
     title: question('What does this mean?'),
-    body: [french(unit.phrases[phrase].fr, 'p', { class: 'written' }), sound.element, list.element],
+    body: [french(entry(unit, id).fr, 'p', { class: 'written' }), sound.element, list.element],
     start: () => { if (!quiet) sound.play(); },
     check() {
       const picked = list.picked();
-      list.reveal(phrase);
-      const other = unit.phrases[picked];
+      list.reveal(id);
+      const other = entry(unit, picked);
       return {
-        verdict: picked === phrase ? 'right' : 'wrong', answer: phrase, results: { [phrase]: Number(picked === phrase) },
-        notes: picked === phrase ? [] : [`“${other.en}” is *${other.fr}*`],
+        verdict: picked === id ? 'right' : 'wrong', answer: id, results: { [id]: Number(picked === id) },
+        notes: picked === id ? [] : [`“${other.en}” is *${other.fr}*`],
       };
     },
   };
@@ -116,7 +118,7 @@ export function gap({ ask, line, hide, options, why }, lesson) {
       words.reveal(hide);
       // only the phrases that contain the missing word were tested
       const tested = phrasesIn(unit, line).filter((id) => unit.phrases[id].fr.includes(hide));
-      return { verdict: right ? 'right' : 'wrong', answer: line, notes: right ? [] : [why[words.picked()]], results: Object.fromEntries(tested.map((id) => [id, Number(right)])) };
+      return { verdict: right ? 'right' : 'wrong', answer: line, notes: right ? [] : [why[words.picked()]], results: Object.fromEntries([line, ...tested].map((id) => [id, Number(right)])) };
     },
   };
 }

@@ -17,6 +17,7 @@
   --ink-soft: #535b7e;
   --french: #1a3cc0;
   --pencil: #6d7490;
+  --pencil-on-wash: #626984; /* a little darker on the coloured panels, so that it stays easy to read */
   --edge: #858bb9;
   --rule: #dcdff6;
   --rule-strong: #a9aee6;
@@ -41,6 +42,7 @@
     --ink-soft: #b9c0cd;
     --french: #a8c2ff;
     --pencil: #97a1b3;
+    --pencil-on-wash: #97a1b3;
     --edge: #76819a;
     --rule: #2c3543;
     --rule-strong: #46546c;
@@ -133,12 +135,17 @@ button { cursor: pointer; }
     repeating-linear-gradient(transparent 0 calc(0.5em - 1px), #dcdff6 calc(0.5em - 1px) 0.5em) 0 0.05em / 100% 100% no-repeat;
 }
 .book-label .book-goal { padding-top: 0.5rem; }
-.book-next { margin-top: 1.4rem; display: grid; gap: 0.15rem; justify-items: start; }
+.book-next { margin-top: 1.4rem; display: grid; gap: 0.15rem; }
 .book-next strong { font-size: 1.25rem; line-height: 1.35; }
-.book-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.8rem; }
-.book-next .button { min-width: 7rem; padding-inline: 1.1rem; background: #ffffff; border-color: #ffffff; color: #1b2350; }
-.book-next .button.quiet { background: transparent; border-color: currentColor; color: inherit; }
-.book-next a:not(.button) { margin-top: 0.7rem; color: inherit; }
+.book-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.8rem; max-width: 26rem; }
+.book-next .button { background: #ffffff; border-color: #ffffff; color: #1b2350; }
+.book-buttons > :first-child { grid-column: 1 / -1; } /* what comes next, and under it what is always at hand */
+.book-next .button.quiet { flex-direction: column; gap: 0.15rem; padding: 0.5rem 0.1rem 0.45rem; background: transparent; border-color: currentColor; color: inherit; font-size: 0.9375rem; line-height: 1.25; text-align: center; }
+@media (max-width: 21.9rem) { /* the smallest phones have no room for three beside each other */
+  .book-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book-buttons > :last-child { grid-column: 1 / -1; }
+}
+.book-next a:not(.button) { margin-top: 0.7rem; justify-self: start; color: inherit; }
 .book :focus-visible { outline-color: #ffffff; }
 
 .piles { display: grid; align-content: start; gap: 1.5rem; }

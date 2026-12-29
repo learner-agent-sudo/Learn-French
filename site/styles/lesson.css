@@ -75,6 +75,11 @@
 .facts { display: grid; border-top: 1px solid var(--rule-strong); }
 .facts div { display: grid; grid-template-columns: 4.5rem 1fr; padding: 0.7rem 0; border-bottom: 1px solid var(--rule-strong); }
 .facts dt { color: var(--ink-soft); }
+.forms { display: grid; grid-template-columns: 2.75rem fit-content(62%) 1fr; column-gap: 0.75rem; border-top: 1px solid var(--rule-strong); } /* the French is as wide as its longest line */
+.forms li { display: grid; grid-column: 1 / -1; grid-template-columns: 2.75rem 1fr 1fr; grid-template-columns: subgrid; align-items: center; border-bottom: 1px solid var(--rule-strong); }
+.forms [lang="fr"] { font-size: 1.25rem; font-weight: 700; }
+.forms .these { padding: 0 0.1em; border-radius: 0.15em; background: color-mix(in srgb, var(--french) 14%, transparent); text-decoration: none; }
+.sheet .forms li + li, .sheet .examples li + li { margin-top: 0; }
 .examples { display: grid; gap: 0.75rem; }
 .examples li { display: flex; align-items: center; gap: 0.5rem; }
 .examples li > div { flex: 1; min-width: 0; }
@@ -185,6 +190,13 @@ button.in-box:disabled { cursor: default; }
 .in-word { display: flex; align-items: center; margin-left: -0.7rem; font-size: 1.1875rem; }
 .sheet .in-word { margin-top: 0; }
 .these { text-decoration: underline 0.11em; text-underline-offset: 0.14em; } /* the letters in a word that the question is about */
+.sheet section.rule, .sheet .rule[open] { padding-bottom: 1rem; }
+.sheet .rule .forms, .sheet .rule .examples { margin-top: 0.6rem; }
+.sheet .rule .examples .written { font-size: 1.375rem; }
+.sheet h3 { font-size: 1.0625rem; margin: 0.75rem 0 0.35rem; }
+details.rule { border-bottom: 1px solid var(--rule-strong); }
+details.rule summary { font-weight: 700; }
+.hint { color: var(--ink-soft); }
 .by-unit { border-bottom: 1px solid var(--rule-strong); }
 .by-unit summary { padding: 0.8rem 0; }
 .by-unit h2 { display: inline; margin: 0; }
@@ -283,7 +295,7 @@ input.written::placeholder { color: var(--ink-soft); font-size: 1.125rem; opacit
 [data-verdict="nearly"], [data-verdict="again"] { --pen: var(--amber-pen); --wash: var(--amber-wash); }
 [data-verdict="wrong"] { --pen: var(--red-pen); --wash: var(--red-wash); }
 [data-verdict="right"] .link, [data-verdict="nearly"] .link, [data-verdict="wrong"] .link { display: none; }
-[data-verdict] .lesson-foot { background: var(--wash); border-top: 3px solid var(--pen); }
+[data-verdict] .lesson-foot { --pencil: var(--pencil-on-wash); background: var(--wash); border-top: 3px solid var(--pen); }
 .remark { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; margin-top: -0.4rem; color: var(--ink); }
 .remark b { font: 400 1.55rem/1.95 var(--cursive); color: var(--pen); }
 .right-answer { display: flex; align-items: center; gap: 0.5rem; margin-left: -0.6rem; }

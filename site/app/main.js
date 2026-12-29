@@ -1,13 +1,14 @@
 // Starts the app and shows the page named in the address, for example "#/about".
 import { h, toTop } from './dom.js';
 import { about } from './about.js';
+import { grammar } from './grammar.js';
 import { home } from './home.js';
 import { phone } from './phone.js';
 import { phonics } from './phonics.js';
 import { unit } from './unit.js';
 
 const main = document.getElementById('main');
-const pages = { '': home, about, phone, phonics, unit };
+const pages = { '': home, about, grammar, phone, phonics, unit };
 let visit = 0;
 
 async function show() {

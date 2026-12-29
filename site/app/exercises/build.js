@@ -66,7 +66,7 @@ export function build({ line, extra, also = [] }, lesson) {
       for (const button of [...sentence.querySelectorAll('button'), ...pool.children]) button.disabled = true;
       sentence.dataset.mark = right ? 'right' : 'wrong';
       return {
-        verdict: right ? 'right' : 'wrong', answer: line, results: scores(unit, line, Number(right)),
+        verdict: right ? 'right' : 'wrong', answer: line, results: { [line]: Number(right), ...scores(unit, line, Number(right)) },
         notes: right || gaveUp ? [] : tooMany.length || missing.length
           ? [...missing.map((word) => `*${word}* is missing.`), ...tooMany.map((word) => `*${word}* does not belong here.`)].slice(0, 3)
           : ['The words are right, but not their order.'],

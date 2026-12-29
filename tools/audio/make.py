@@ -2,11 +2,16 @@
 
   python tools/audio/make.py 01-bonjour            everything
   python tools/audio/make.py 01-bonjour merci oui  only these
+  python tools/audio/make.py 01-bonjour --missing  only what has no recording yet
+
+A sentence that an earlier unit has already is copied from there, so that it sounds the same everywhere.
+Recordings that the unit no longer uses are removed.
 
 The voice is Piper's "siwis", a synthetic French voice (CC BY 4.0). Each take is a little different, so several are made,
 the recognition model listens to all of them, and the clearest right one is kept.
 """
 import multiprocessing
+import shutil
 import sys
 
 import numpy as np
@@ -21,18 +26,21 @@ SPEEDS = {"": 1.15, "-slow": 1.7}  # how much longer than the voice's own pace
 PAUSE = {"": 0.3, "-slow": 0.5}  # seconds between two sentences
 TAKES, ROUNDS = 8, 6
 NATURAL_RISE = 6  # semitones, in the last syllable of a question
-# The voice misses the link in "Comment‿allez-vous", so it is given the sounds directly.
-SAY = {"Comment allez-vous ?": "[[kɔmɑ̃ talˈevˈu?]]"}
+# Where the voice misses a link, it is given the sounds directly.
+SAY = {
+    "Comment allez-vous ?": "[[kɔmɑ̃ talˈevˈu?]]",
+}
 
 
 def sentences(text: str) -> list[str]:
-    """"Salut ! Ça va ?" -> "Salut !", "Ça va ?" """
+    """"Salut ! Ça va ?" -> "Salut !", "Ça va ?". A piece without an end, such as "Je suis", gets a full stop: then the voice comes down."""
     parts, start = [], 0
     for end, character in enumerate(text):
         if character in ".!?" and text[end + 1 : end + 2] in ("", " "):
             parts.append(text[start : end + 1].strip())
             start = end + 1
-    return parts
+    rest = text[start:].strip(" …")
+    return parts + [rest + "."] if rest else parts
 
 
 def tidy(audio: np.ndarray, rate: int) -> np.ndarray:
@@ -91,9 +99,36 @@ def record(job):
 
 QUALITY = 0.6
 
+
+def copied(unit: str, name: str, text: str, ipa: str) -> bool:
+    """Has an earlier unit the same sentence? Then take both of its recordings."""
+    for earlier in sorted(path.stem for path in (SITE / "units").glob("[0-9]*.json") if path.stem < unit):
+        for other, same_text, same_ipa in recordings(earlier):
+            files = [SITE / "audio" / earlier / f"{other}{speed}.mp3" for speed in SPEEDS]
+            if (same_text, same_ipa) == (text, ipa) and all(file.exists() for file in files):
+                (SITE / "audio" / unit).mkdir(parents=True, exist_ok=True)
+                for speed, file in zip(SPEEDS, files):
+                    shutil.copyfile(file, SITE / "audio" / unit / f"{name}{speed}.mp3")
+                return True
+    return False
+
+
 if __name__ == "__main__":
     unit, *only = sys.argv[1:]
-    jobs = [(unit, name, text, ipa, speed) for name, text, ipa in recordings(unit) if not only or name in only for speed in SPEEDS]
+    folder, everything = SITE / "audio" / unit, list(recordings(unit))
+    names = {f"{name}{speed}" for name, _, _ in everything for speed in SPEEDS}
+    for file in folder.glob("*.mp3"):
+        if file.stem not in names:
+            print("removed", file.name)
+            file.unlink()
+    if only == ["--missing"]:
+        only = [name for name, _, _ in everything if not all((folder / f"{name}{speed}.mp3").exists() for speed in SPEEDS)]
+        if not only:
+            sys.exit("nothing is missing")
+    wanted = [item for item in everything if not only or item[0] in only]
+    new = [item for item in wanted if not copied(unit, *item)]
+    print(f"{len(wanted) - len(new)} phrases are copied from earlier units, {len(new)} are new", flush=True)
+    jobs = [(unit, name, text, ipa, speed) for name, text, ipa in new for speed in SPEEDS]
     wrong = 0
     with multiprocessing.Pool(initializer=start) as pool:
         for name, text, ipa, verdict, seconds in pool.imap_unordered(record, jobs):

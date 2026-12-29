@@ -34,7 +34,7 @@ export function silent({ phrase }, lesson) {
         button.setAttribute('aria-pressed', String(letter.tapped));
         lesson.ready(letters.some(({ tapped }) => tapped));
       } }, letter.sign);
-      letters.push(Object.assign(letter, { button, word }));
+      letters.push(Object.assign(letter, { button, word, ending: part.filter((other) => other.silent).map(({ sign }) => sign).join('') }));
       return button;
     }));
   });
@@ -55,7 +55,7 @@ export function silent({ phrase }, lesson) {
       return {
         verdict: right ? 'right' : 'wrong', answer: phrase, results: { [phrase]: Number(right) },
         notes: gaveUp ? [] : [
-          ...missed.map(({ sign, word }) => `The ${sign} at the end of *${word}* is silent.`),
+          ...new Set(missed.map(({ ending, word }) => `The ${ending} at the end of *${word}* ${ending.length > 1 ? 'are' : 'is'} silent.`)),
           ...extra.filter(({ last }) => last).map(({ sign, word }) => `You do hear the ${sign} at the end of *${word}* here.`),
           ...(extra.some(({ last }) => !last) ? ['Look only at the last letter of each word.'] : []),
         ],
