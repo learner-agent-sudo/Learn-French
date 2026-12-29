@@ -1,0 +1,324 @@
+{
+  "id": "10-petit-petite",
+  "number": 10,
+  "title": "Petit, petite",
+  "goal": "Describe people and things",
+
+  "phrases": {
+    "il-est-comment": {
+      "fr": "Il e[st] commen[t] ?", "en": "What is he like?", "ipa": "ilɛkɔmɑ̃",
+      "note": "You can ask it about people and about things. The answer is a description, not “fine”.",
+      "how": "The voice goes up at the end. The last t is silent.",
+      "when": "Emma talks about her new teacher. You have never seen him, and you want a description. What do you ask?",
+      "mix": ["il-est-grand", "cest-beau", "cest-trop-cher"], "like": [], "near": ["il-est-grand"]
+    },
+    "il-est-grand": {
+      "fr": "Il e[st] gran[d].", "en": "He is tall.", "ipa": "ilɛɡʁɑ̃",
+      "note": "For a thing, *gran[d]* is “big”: *un gran[d] bureau*, a big desk.",
+      "how": "*gran[d]* ends through your nose. The d is silent.",
+      "when": "Somebody asks what your brother looks like. He has to bend down at every door. What do you say?",
+      "mix": ["elle-est-grande", "la-maison-est-petite", "elle-est-gentille"], "like": [], "near": ["elle-est-grande"]
+    },
+    "elle-est-grande": {
+      "fr": "Ell[e] e[st] grand[e].", "en": "She is tall.", "ipa": "ɛlɛɡʁɑ̃d",
+      "note": "For a “she” thing, too: *la tabl[e] e[st] grand[e]*, the table is big.",
+      "how": "Now you hear the d. Let it ring at the end: “grahn-d”.",
+      "when": "Somebody asks what your sister looks like. She plays basketball, and she looks down on everybody. What do you say?",
+      "mix": ["il-est-grand", "la-maison-est-petite", "il-est-comment"], "like": [], "near": ["il-est-grand"]
+    },
+    "cest-un-petit-cafe": {
+      "fr": "C'e[s]t un peti[t] café.", "en": "It’s a small café.", "ipa": "sɛtœ̃pətikafe",
+      "note": "*un peti[t] café* is also a small cup of coffee.",
+      "how": "The e of *peti[t]* is short and weak, and the last t is silent: “puh-tee”.",
+      "when": "A friend asks about the place where you have breakfast. It has only three tables. What do you say?",
+      "mix": ["la-maison-est-petite", "cest-une-belle-ville", "cest-une-bonne-idee"], "like": [], "near": ["cest-une-bonne-idee"]
+    },
+    "la-maison-est-petite": {
+      "fr": "La maison e[st] petit[e].", "en": "The house is small.", "ipa": "lamɛzɔ̃ɛpətit",
+      "note": "*maison* is a “she” word. So “small” gets an e.",
+      "how": "You hear the last t: “puh-teet”.",
+      "when": "A friend asks about the place that you have rented for the summer. It has a kitchen and one bed. What do you say?",
+      "mix": ["cest-un-petit-cafe", "la-porte-est-verte", "elle-est-grande"], "like": [], "near": ["la-porte-est-verte"]
+    },
+    "cest-bon": {
+      "fr": "C'e[st] bon !", "en": "It’s good!", "ipa": "sɛbɔ̃",
+      "note": "This is for food and drink. It can also mean “that’s fine” or “that’s enough”.",
+      "how": "*bon* goes through your nose. The n itself is not said.",
+      "when": "You try the first spoon of a soup, and you want more. What do you say?",
+      "mix": ["cest-beau", "cest-trop-cher", "cest-une-belle-ville"], "like": ["cest-parfait"], "near": ["cest-beau"]
+    },
+    "cest-une-bonne-idee": {
+      "fr": "C'e[s]t un[e] bonn[e] idé[e].", "en": "That’s a good idea.", "ipa": "sɛtynbɔnide",
+      "note": "*Bonn[e] idé[e] !* alone is fine, too.",
+      "how": "In *bonn[e]*, nothing goes through your nose. You hear a clear n: “bon-nee-day”.",
+      "when": "It is hot, and Emma says: “Let’s go for a swim!” You like that very much. What do you say?",
+      "mix": ["cest-trop-cher", "elle-est-gentille", "cest-un-petit-cafe"], "like": ["cest-parfait"], "near": ["cest-un-petit-cafe"]
+    },
+    "cest-beau": {
+      "fr": "C'e[st] beau !", "en": "It’s beautiful!", "ipa": "sɛbo",
+      "note": "This is for what you see or hear: a view, a painting, a song.",
+      "how": "The letters *eau* make one long “oh”, with round lips.",
+      "when": "You stand on a hill, and the sun goes down over the sea. What do you say?",
+      "mix": ["cest-bon", "cest-trop-cher", "il-est-grand"], "like": ["cest-parfait"], "near": ["cest-bon"]
+    },
+    "cest-une-belle-ville": {
+      "fr": "C'e[s]t un[e] bell[e] vill[e].", "en": "It’s a beautiful town.", "ipa": "sɛtynbɛlvil",
+      "note": "*vill[e]* is a town or a city, of any size.",
+      "how": "In *vill[e]*, the l’s are said: “veel”. It is not like *famill[e]*.",
+      "when": "You walk through old streets, past fountains and flowers. Your friend asks how you like the place. What do you say?",
+      "mix": ["cest-un-petit-cafe", "la-maison-est-petite", "cest-une-bonne-idee"], "like": ["cest-beau"], "near": ["cest-une-bonne-idee"]
+    },
+    "elle-est-gentille": {
+      "fr": "Ell[e] e[st] gentill[e].", "en": "She is kind.", "ipa": "ɛlɛʒɑ̃tij",
+      "note": "For a man, it is *Il e[st] genti[l]*, and the l is silent.",
+      "how": "The g is soft, and *ill* is like in *famill[e]*: “zhahn-teey”.",
+      "when": "Your new neighbour is a woman. She has brought you a cake and helped you with your boxes. What do you say about her?",
+      "mix": ["elle-est-grande", "cest-une-bonne-idee", "il-est-grand"], "like": [], "near": ["elle-est-grande"]
+    },
+    "jai-une-voiture-blanche": {
+      "fr": "J'ai un[e] voitur[e] blanch[e].", "en": "I have a white car.", "ipa": "ʒeynvwatyʁblɑ̃ʃ",
+      "note": "The colour comes after the thing.",
+      "how": "The last sound is “sh”: “blahnsh”.",
+      "when": "The man at the car park asks what your car looks like. It is as white as snow. What do you say?",
+      "mix": ["je-cherche-un-sac-noir", "la-porte-est-verte", "la-maison-est-petite"], "like": [], "near": ["je-cherche-un-sac-noir"]
+    },
+    "je-cherche-un-sac-noir": {
+      "fr": "Je cherch[e] un sac noir.", "en": "I’m looking for a black bag.", "ipa": "ʒəʃɛʁʃœ̃saknwaʁ",
+      "note": "It works in a shop, and also when you have lost your bag.",
+      "how": "Every letter of *sac* and *noir* is said. *oi* is “wa”.",
+      "when": "You left your bag on the train. It is black. What do you say at the desk for lost things?",
+      "mix": ["jai-une-voiture-blanche", "la-porte-est-verte", "cest-trop-cher"], "like": [], "near": ["jai-une-voiture-blanche"]
+    },
+    "la-porte-est-verte": {
+      "fr": "La port[e] e[st] vert[e].", "en": "The door is green.", "ipa": "lapɔʁtɛvɛʁt",
+      "note": "For a “he” word, it is *ver[t]*, and the t is silent: *un livr[e] ver[t]*.",
+      "how": "You hear the t in both words: “port”, “vairt”.",
+      "when": "Friends look for your house on the phone. All the houses look the same, but your entrance is as green as grass. What do you say?",
+      "mix": ["la-maison-est-petite", "jai-une-voiture-blanche", "elle-est-grande"], "like": [], "near": ["la-maison-est-petite"]
+    },
+    "cest-trop-cher": {
+      "fr": "C'e[st] tro[p] cher.", "en": "It’s too expensive.", "ipa": "sɛtʁoʃɛʁ",
+      "note": "*tro[p]* is “too” or “too much”. *cher* alone is “expensive”.",
+      "how": "The p is silent, but you hear the last r: “troh share”.",
+      "when": "You like a pair of shoes, but the price is more than you earn in a month. What do you say?",
+      "mix": ["cest-beau", "cest-une-bonne-idee", "cest-bon"], "like": [], "near": ["cest-parfait"]
+    },
+    "cest-parfait": {
+      "fr": "C'e[st] parfai[t] !", "en": "It’s perfect!", "ipa": "sɛpaʁfɛ",
+      "note": "People also say it when a plan or a time suits them.",
+      "how": "*ai* is an open “eh”, and the t is silent: “par-feh”.",
+      "when": "The bag has the right size, the right colour and the right price. What do you say?",
+      "mix": ["cest-trop-cher", "il-est-comment", "la-porte-est-verte"], "like": ["cest-bon", "cest-beau"], "near": ["cest-trop-cher"]
+    }
+  },
+
+  "lines": {
+    "cest-ma-mere": { "fr": "C'e[st] ma mèr[e].", "en": "That’s my mother.", "ipa": "sɛmamɛʁ" },
+    "jai-un-frere": { "fr": "J'ai un frèr[e].", "en": "I have a brother.", "ipa": "ʒeœ̃fʁɛʁ" },
+    "voici-ma-famille": { "fr": "Voici ma famill[e].", "en": "This is my family.", "ipa": "vwasimafamij" },
+    "cest-combien": { "fr": "C'e[st] combien ?", "en": "How much is it?", "ipa": "sɛkɔ̃bjɛ̃" },
+    "cest-loin": { "fr": "C'e[st] loin ?", "en": "Is it far?", "ipa": "sɛlwɛ̃" },
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+
+    "il-est-petit": { "fr": "Il e[st] peti[t].", "en": "He is small.", "ipa": "ilɛpəti" },
+    "elle-est-petite": { "fr": "Ell[e] e[st] petit[e].", "en": "She is small.", "ipa": "ɛlɛpətit" },
+    "ils-sont-grands": { "fr": "Il[s] son[t] gran[ds].", "en": "They are tall.", "ipa": "ilsɔ̃ɡʁɑ̃" },
+    "elles-sont-grandes": { "fr": "Ell[es] son[t] grand[es].", "en": "They are tall. (only women)", "ipa": "ɛlsɔ̃ɡʁɑ̃d" },
+    "une-maison": { "fr": "un[e] maison", "en": "a house", "ipa": "ynmɛzɔ̃" },
+    "un-sac": { "fr": "un sac", "en": "a bag", "ipa": "œ̃sak" },
+    "une-table": { "fr": "un[e] tabl[e]", "en": "a table", "ipa": "yntabl" },
+    "un-cafe": { "fr": "un café", "en": "a café", "ipa": "œ̃kafe" },
+    "la-maison-est-comment": { "fr": "La maison e[st] commen[t] ?", "en": "What is the house like?", "ipa": "lamɛzɔ̃ɛkɔmɑ̃" },
+    "elle-est-petite-le-jardin-est-grand": { "fr": "Ell[e] e[st] petit[e]. Le jardin e[st] gran[d].", "en": "It’s small. The garden is big.", "ipa": "ɛlɛpətitləʒaʁdɛ̃ɛɡʁɑ̃" },
+    "deux-mille-euros": { "fr": "Deu[x] mill[e] euro[s].", "en": "Two thousand euros.", "ipa": "dømiløʁo" },
+    "au-revoir": { "fr": "Au revoir !", "en": "Goodbye!", "ipa": "oʁəvwaʁ" },
+
+    "un-petit-cafe": { "fr": "un peti[t] café", "en": "a small café", "ipa": "œ̃pətikafe" },
+    "un-bon-cafe": { "fr": "un bon café", "en": "a good coffee", "ipa": "œ̃bɔ̃kafe" },
+    "une-bonne-idee": { "fr": "un[e] bonn[e] idé[e]", "en": "a good idea", "ipa": "ynbɔnide" },
+    "un-beau-jardin": { "fr": "un beau jardin", "en": "a beautiful garden", "ipa": "œ̃boʒaʁdɛ̃" },
+    "une-belle-ville": { "fr": "un[e] bell[e] vill[e]", "en": "a beautiful town", "ipa": "ynbɛlvil" },
+    "il-est-gentil": { "fr": "Il e[st] genti[l].", "en": "He is kind.", "ipa": "ilɛʒɑ̃ti" },
+    "cest-un-bon-cafe": { "fr": "C'e[s]t un bon café.", "en": "It’s a good coffee.", "ipa": "sɛtœ̃bɔ̃kafe" },
+    "oui-cest-bon": { "fr": "Oui ! C'e[st] bon !", "en": "Yes! It’s good!", "ipa": "wisɛbɔ̃" },
+    "cest-bon-question": { "fr": "C'e[st] bon ?", "en": "Is it good?", "ipa": "sɛbɔ̃" },
+    "on-mange-ici": { "fr": "On mang[e] ici ?", "en": "Shall we eat here?", "ipa": "ɔ̃mɑ̃ʒisi" },
+
+    "un-sac-noir": { "fr": "un sac noir", "en": "a black bag", "ipa": "œ̃saknwaʁ" },
+    "une-porte-noire": { "fr": "un[e] port[e] noir[e]", "en": "a black door", "ipa": "ynpɔʁtnwaʁ" },
+    "un-sac-blanc": { "fr": "un sac blan[c]", "en": "a white bag", "ipa": "œ̃sakblɑ̃" },
+    "une-porte-blanche": { "fr": "un[e] port[e] blanch[e]", "en": "a white door", "ipa": "ynpɔʁtblɑ̃ʃ" },
+    "un-sac-vert": { "fr": "un sac ver[t]", "en": "a green bag", "ipa": "œ̃sakvɛʁ" },
+    "une-porte-verte": { "fr": "un[e] port[e] vert[e]", "en": "a green door", "ipa": "ynpɔʁtvɛʁt" },
+    "un-sac-rouge": { "fr": "un sac roug[e]", "en": "a red bag", "ipa": "œ̃sakʁuʒ" },
+    "une-porte-rouge": { "fr": "un[e] port[e] roug[e]", "en": "a red door", "ipa": "ynpɔʁtʁuʒ" },
+    "cest-tres-cher": { "fr": "C'e[st] trè[s] cher.", "en": "It’s very expensive.", "ipa": "sɛtʁɛʃɛʁ" },
+    "voila-un-sac-noir": { "fr": "Voilà un sac noir.", "en": "Here’s a black bag.", "ipa": "vwalaœ̃saknwaʁ" },
+    "vingt-euros": { "fr": "Vin[g]t euro[s].", "en": "Twenty euros.", "ipa": "vɛ̃tøʁo" }
+  },
+
+  "names": ["Emma"],
+
+  "lessons": [
+    {
+      "title": "Small and big",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Emma points at a woman in your photo. She is your mum. What do you say?", "options": ["jai-un-frere", "cest-ma-mere", "voici-ma-famille"], "answer": "cest-ma-mere",
+          "why": { "jai-un-frere": "That is “I have a brother.” Emma points at your mum.", "voici-ma-famille": "That shows a whole family. Emma points at one woman." } },
+        { "do": "meet", "phrase": "il-est-comment" },
+        { "do": "write", "phrase": "il-est-comment" },
+        { "do": "meet", "phrase": "il-est-grand" },
+        { "do": "write", "phrase": "il-est-grand" },
+        { "do": "meet", "phrase": "elle-est-grande" },
+        { "do": "rule", "title": "“He” words, “she” words",
+          "text": ["A word like “tall” goes with the person or the thing. For “she”, it gets an e.", "You do not hear this e. But because of it, you hear the letter before it: *gran[d]*, *grand[e]*."],
+          "forms": { "il-est-grand": "[d]", "elle-est-grande": "d[e]", "il-est-petit": "[t]", "elle-est-petite": "t[e]" } },
+        { "do": "hear", "phrase": "elle-est-grande", "options": ["il-est-grand", "elle-est-grande"] },
+        { "do": "write", "phrase": "elle-est-grande" },
+        { "do": "gap", "ask": "Emma’s sister is six years old, and she cannot reach the light.", "line": "elle-est-petite", "hide": "petit[e]", "options": ["peti[t]", "petit[e]"],
+          "why": { "peti[t]": "That is for “he”. For *ell[e]*, the word gets an e, and you hear the t." } },
+        { "do": "meet", "phrase": "cest-un-petit-cafe" },
+        { "do": "write", "phrase": "cest-un-petit-cafe" },
+        { "do": "meet", "phrase": "la-maison-est-petite" },
+        { "do": "write", "phrase": "la-maison-est-petite" },
+        { "do": "sort", "ask": "It is all small. Which form of “small” goes with it?", "boxes": ["*peti[t]*", "*petit[e]*"],
+          "items": { "une-maison": "*petit[e]*", "un-sac": "*peti[t]*", "une-table": "*petit[e]*", "un-cafe": "*peti[t]*" },
+          "why": { "une-maison": "*un[e]* tells you that it is a “she” word: *un[e] petit[e] maison*.", "un-sac": "*un* tells you that it is a “he” word: *un peti[t] sac*.", "une-table": "*un[e]* tells you that it is a “she” word: *un[e] petit[e] tabl[e]*.", "un-cafe": "*un* tells you that it is a “he” word: *un peti[t] café*." } },
+        { "do": "rule", "title": "For more than one: an s",
+          "text": ["The s is silent, as at the end of *le[s] sac[s]*. So “he” and “they” sound the same.", "But *grand[e]* and *grand[es]* still have the d that you hear."],
+          "forms": { "ils-sont-grands": "[ds]", "elles-sont-grandes": "d[es]" } },
+        { "do": "form", "line": "elles-sont-grandes", "hide": "grand[es]", "hint": "Use *gran[d]*, “tall”, for several women.", "because": "*ell[es]* needs both letters: an e for “she”, and an s for more than one." },
+        { "do": "match", "phrases": ["il-est-comment", "il-est-grand", "elle-est-grande", "la-maison-est-petite"] },
+        { "do": "talk", "scene": "You look for a house for the summer. You found one, and you call the owner, a woman.", "lines": [
+          { "who": "Owner", "says": "bonjour" },
+          { "choices": ["la-maison-est-comment", "voici-ma-famille"], "answer": "la-maison-est-comment", "why": { "voici-ma-famille": "That is “This is my family.” Ask what the house is like." } },
+          { "who": "Owner", "says": "elle-est-petite-le-jardin-est-grand" },
+          { "then": "That sounds nice. Now you want to know the price for one week." },
+          { "choices": ["cest-loin", "cest-combien"], "answer": "cest-combien", "why": { "cest-loin": "That is “Is it far?” Ask for the price." } },
+          { "who": "Owner", "says": "deux-mille-euros" },
+          { "then": "That is far too much for you. You thank her, and you want to end the call." },
+          { "choices": ["au-revoir", "la-maison-est-comment"], "answer": "au-revoir", "why": { "la-maison-est-comment": "She has told you already. Say goodbye." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Good and beautiful",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Somebody asks about your sister. She is two metres tall. What do you say?", "options": ["il-est-grand", "elle-est-grande", "la-maison-est-petite"], "answer": "elle-est-grande",
+          "why": { "il-est-grand": "That is about a man. For your sister, you say *ell[e]*, and you hear the d.", "la-maison-est-petite": "That is “The house is small.” You talk about your tall sister." } },
+        { "do": "meet", "phrase": "cest-bon" },
+        { "do": "write", "phrase": "cest-bon" },
+        { "do": "meet", "phrase": "cest-une-bonne-idee" },
+        { "do": "write", "phrase": "cest-une-bonne-idee" },
+        { "do": "meet", "phrase": "cest-beau" },
+        { "do": "boxes", "phrase": "cest-beau", "extra": ["ou", "on"] },
+        { "do": "write", "phrase": "cest-beau" },
+        { "do": "meet", "phrase": "cest-une-belle-ville" },
+        { "do": "write", "phrase": "cest-une-belle-ville" },
+        { "do": "meet", "phrase": "elle-est-gentille" },
+        { "do": "rule", "title": "Some words change more",
+          "text": ["*bon* and *bonn[e]* are both “good”. With the e, the n is said, and nothing goes through your nose.", "*beau* and *bell[e]* are both “beautiful”. You have to learn this pair by heart."],
+          "forms": { "un-bon-cafe": "bon", "une-bonne-idee": "bonn[e]", "un-beau-jardin": "beau", "une-belle-ville": "bell[e]", "il-est-gentil": "genti[l]", "elle-est-gentille": "gentill[e]" } },
+        { "do": "gap", "ask": "You drink the first coffee of the day, and it is really good.", "line": "cest-un-bon-cafe", "hide": "bon", "options": ["bonn[e]", "bon"],
+          "why": { "bonn[e]": "That is for “she” words. *café* is a “he” word: *un café*." } },
+        { "do": "hear", "line": "il-est-gentil", "options": ["elle-est-gentille", "il-est-gentil"] },
+        { "do": "write", "phrase": "elle-est-gentille" },
+        { "do": "rule", "title": "Before the thing",
+          "text": ["A few short words come before the thing, as in English. They are about size, age and beauty, and about good or bad."],
+          "examples": ["un-petit-cafe", "un-bon-cafe", "une-belle-ville"] },
+        { "do": "build", "line": "cest-un-petit-cafe", "extra": ["petit[e]", "un[e]"] },
+        { "do": "match", "phrases": ["cest-bon", "cest-beau", "cest-une-bonne-idee", "elle-est-gentille"] },
+        { "do": "talk", "scene": "You and Emma walk through an old town. It is noon, and it smells of fresh bread.", "lines": [
+          { "who": "Emma", "says": "on-mange-ici" },
+          { "choices": ["cest-une-bonne-idee", "elle-est-gentille"], "answer": "cest-une-bonne-idee", "why": { "elle-est-gentille": "That is “She is kind.” Tell Emma that you like her idea." } },
+          { "then": "You sit down, and the soup comes. You try it, and it tastes wonderful." },
+          { "who": "Emma", "says": "cest-bon-question" },
+          { "choices": ["oui-cest-bon", "cest-beau"], "answer": "oui-cest-bon", "why": { "cest-beau": "That is for what you see or hear. For food, use *bon*." } },
+          { "then": "After lunch, you climb a tower. The whole town lies under you, with its red roofs and the river." },
+          { "choices": ["cest-bon", "cest-une-belle-ville"], "answer": "cest-une-belle-ville", "why": { "cest-bon": "That is for food and drink. Say that the town is beautiful." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Colours",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Emma has cooked for you. You try the soup, and you want more. What do you say?", "options": ["cest-beau", "il-est-comment", "cest-bon"], "answer": "cest-bon",
+          "why": { "cest-beau": "That is for what you see or hear. For food, use *bon*.", "il-est-comment": "That asks for a description. Say that the soup is good." } },
+        { "do": "meet", "phrase": "jai-une-voiture-blanche" },
+        { "do": "write", "phrase": "jai-une-voiture-blanche" },
+        { "do": "meet", "phrase": "je-cherche-un-sac-noir" },
+        { "do": "rule", "title": "Colours come after the thing",
+          "text": ["In English, it is “a white car”. In French, it is “a car white”: *un[e] voitur[e] blanch[e]*.", "Most other describing words come after the thing, too."],
+          "examples": ["un-sac-noir", "une-porte-blanche"] },
+        { "do": "build", "line": "je-cherche-un-sac-noir", "extra": ["blanch[e]", "un[e]"] },
+        { "do": "write", "phrase": "je-cherche-un-sac-noir" },
+        { "do": "meet", "phrase": "la-porte-est-verte" },
+        { "do": "rule", "title": "Colours change with the thing",
+          "text": ["*blan[c]* and *ver[t]* change their sound. *noir* and *noir[e]* only change in writing.", "*roug[e]* ends in an e already, so it stays as it is."],
+          "forms": { "un-sac-blanc": "blan[c]", "une-porte-blanche": "blanch[e]", "un-sac-vert": "ver[t]", "une-porte-verte": "vert[e]", "un-sac-noir": "noir", "une-porte-noire": "noir[e]", "un-sac-rouge": "roug[e]", "une-porte-rouge": "roug[e]" } },
+        { "do": "hear", "line": "un-sac-blanc", "options": ["un-sac-noir", "un-sac-blanc", "un-sac-vert"] },
+        { "do": "form", "line": "une-porte-verte", "hide": "vert[e]", "hint": "Use *ver[t]*, “green”.", "because": "*port[e]* is a “she” word. So the colour gets an e, and you hear the t." },
+        { "do": "write", "phrase": "la-porte-est-verte" },
+        { "do": "form", "line": "une-porte-noire", "hide": "noir[e]", "hint": "Use *noir*, “black”.", "because": "*port[e]* is a “she” word, so *noir* gets an e. You cannot hear it." },
+        { "do": "meet", "phrase": "cest-trop-cher" },
+        { "do": "rule", "title": "*trè[s]* is “very”, *tro[p]* is “too”",
+          "text": ["*trè[s]* only makes the next word stronger. *tro[p]* says that it is too much: there is a problem."],
+          "examples": ["cest-tres-cher", "cest-trop-cher"] },
+        { "do": "gap", "ask": "You would love to have this lamp, but you cannot pay for it.", "line": "cest-trop-cher", "hide": "tro[p]", "options": ["trè[s]", "tro[p]"],
+          "why": { "trè[s]": "That is only “very”. With *tro[p]*, you say that it is more than you can pay." } },
+        { "do": "write", "phrase": "cest-trop-cher" },
+        { "do": "meet", "phrase": "cest-parfait" },
+        { "do": "write", "phrase": "cest-parfait" },
+        { "do": "match", "phrases": ["je-cherche-un-sac-noir", "la-porte-est-verte", "cest-trop-cher", "cest-parfait"] },
+        { "do": "talk", "scene": "You are in a shop with bags in every colour. You need a black one. A shop assistant smiles at you.", "lines": [
+          { "who": "Shop assistant", "says": "bonjour" },
+          { "choices": ["jai-une-voiture-blanche", "je-cherche-un-sac-noir"], "answer": "je-cherche-un-sac-noir", "why": { "jai-une-voiture-blanche": "That is “I have a white car.” Say what you are looking for." } },
+          { "who": "Shop assistant", "says": "voila-un-sac-noir" },
+          { "then": "You turn the price tag round. Nine hundred euros!" },
+          { "choices": ["cest-trop-cher", "cest-parfait"], "answer": "cest-trop-cher", "why": { "cest-parfait": "That is “It’s perfect!” But nobody pays nine hundred euros for this bag." } },
+          { "then": "She shows you another black bag. It is just as nice, and you look for the price." },
+          { "who": "Shop assistant", "says": "vingt-euros" },
+          { "choices": ["cest-parfait", "cest-trop-cher"], "answer": "cest-parfait", "why": { "cest-trop-cher": "That is “It’s too expensive.” But twenty euros for such a bag is a good price." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Describe it, aloud",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "cest-bon" },
+      { "do": "aloud", "phrase": "cest-beau" },
+      { "do": "aloud", "phrase": "il-est-grand" },
+      { "do": "aloud", "phrase": "elle-est-grande" },
+      { "do": "aloud", "phrase": "elle-est-gentille" },
+      { "do": "aloud", "phrase": "la-maison-est-petite" },
+      { "do": "aloud", "phrase": "la-porte-est-verte" },
+      { "do": "aloud", "phrase": "cest-un-petit-cafe" },
+      { "do": "aloud", "phrase": "cest-une-belle-ville" },
+      { "do": "aloud", "phrase": "jai-une-voiture-blanche" },
+      { "do": "aloud", "phrase": "cest-une-bonne-idee", "scene": "Emma asks if you want to eat here. You like the idea. Tell her.", "who": "Emma", "says": "on-mange-ici" },
+      { "do": "aloud", "phrase": "je-cherche-un-sac-noir", "scene": "The shop assistant greets you. You need a black bag. Say what you are looking for.", "who": "Shop assistant", "says": "bonjour" },
+      { "do": "aloud", "phrase": "cest-trop-cher", "scene": "You asked for the price of a week in a small house. It is far too much for you.", "who": "Owner", "says": "deux-mille-euros" },
+      { "do": "aloud", "phrase": "cest-parfait", "scene": "This bag costs twenty euros, and you love it. Tell the shop assistant.", "who": "Shop assistant", "says": "vingt-euros" }
+    ]
+  },
+
+  "verbs": {
+    "est": ["être", "il"], "sont": ["être", "ils"], "ai": ["avoir", "je"], "cherche": ["chercher", "je il"], "mange": ["manger", "je il"]
+  },
+  "nouns": { "maison": "F", "café": "M", "sac": "M", "table": "F", "idée": "F", "ville": "F", "jardin": "M", "voiture": "F", "porte": "F", "famille": "F", "mère": "F", "frère": "M" },
+  "confirmed": ["ai", "cherche", "la", "le", "mange", "oui", "porte", "table", "voilà"],
+
+  "sources": [
+    { "for": "How adjectives change, and where they stand", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/adj2.html" },
+    { "for": "The silent e makes the letter before it audible", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-grammar/french-adjectives/" },
+    { "for": "petit, grand, bon, beau come before the noun", "name": "Kwiziq French (Lawless French)", "url": "https://progress.lawlessfrench.com/revision/grammar/short-and-common-adjectives-that-go-before-the-noun-positions-of-adjectives" },
+    { "for": "beau and belle", "name": "Kwiziq French (Lawless French)", "url": "https://progress.lawlessfrench.com/revision/grammar/beau-nouveau-vieux-fou-mou-two-masculine-and-one-feminine-form" },
+    { "for": "Colours come after the noun and agree with it", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-grammar/color-adjectives/" }
+  ]
+}
