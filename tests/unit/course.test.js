@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { lastUsed, nextPart, parts, resume, stepsOf } from '../../site/app/course.js';
+import { lastUsed, nextPart, parts, resume, resumeReview, stepsOf } from '../../site/app/course.js';
+import { dayOf } from '../../site/app/memory.js';
 import { advance, begin, current, isReturning } from '../../site/app/session.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
@@ -84,4 +85,15 @@ test('a lesson that has changed since then goes on at the same place, with its n
 test('a lesson of which nothing is left starts from the beginning', () => {
   const session = advance(begin(`${unit.id}/1`, [{ do: 'write', phrase: 'removed' }, { do: 'write', phrase: 'bonjour' }]), true);
   assert.equal(resume(session, unit, '1'), null);
+});
+
+test('a memory review is continued on the same day, as long as its questions are still in the course', () => {
+  const noon = new Date(2026, 0, 10, 12).getTime();
+  const asking = (...steps) => ({ ...begin('review', steps), day: dayOf(noon) });
+  const review = asking({ do: 'recall', phrase: 'salut', unit: unit.id }, { do: 'says', phrase: 'salut', key: 'a', options: ['a', 'english'], unit: unit.id }, { ...unit.lessons[1].steps.find((step) => step.do === 'gap'), unit: unit.id });
+  assert.equal(resumeReview(JSON.parse(JSON.stringify(review)), [unit], noon + 11 * 3600_000).steps.length, 3);
+  assert.equal(resumeReview(review, [unit], noon + 13 * 3600_000), null, 'the next day brings a new one');
+  assert.equal(resumeReview(review, [], noon), null, 'its unit has left the course');
+  assert.equal(resumeReview(asking({ do: 'recall', phrase: 'removed', unit: unit.id }), [unit], noon), null);
+  assert.equal(resumeReview(null, [unit], noon), null);
 });

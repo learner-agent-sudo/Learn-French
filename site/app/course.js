@@ -1,4 +1,5 @@
 // The order of things: which lesson comes next, and whether a lesson in progress can be continued.
+import { dayOf } from './memory.js';
 import { phonicsQuiz, unitCheck } from './practice.js';
 import { carry } from './session.js';
 
@@ -42,12 +43,18 @@ const MADE = { phonics: phonicsQuiz, check: (unit, { log }) => unitCheck(unit, l
 export const stepsOf = (unit, part, progress) => MADE[part]?.(unit, progress) ?? written(unit, part);
 
 /** Is a question that was made or taken earlier still part of its unit? One about a sentence has to be in a lesson as it was, and one about a phrase needs all its options. */
-export function fits({ phrases, letters, lessons }, { unit, ...step }) {
+export function fits({ phrases, letters, lessons }, step) {
   const asIs = JSON.stringify(step);
   if (lessons.some(({ steps }) => steps.some((other) => JSON.stringify(other) === asIs))) return true;
   const { phrase, answer, options = [], key, extra = [] } = step;
   if (step.line || step.items) return false;
   return [phrase ?? answer, ...(key ? [] : options)].every((id) => phrases[id]) && [key, ...extra, ...(key ? options : [])].every((name) => !name || name === 'english' || letters[name]);
+}
+
+/** The memory review in progress, to be continued, or null. The next day brings a new one, with everything that this one has not asked. */
+export function resumeReview(review, units, now = Date.now()) {
+  const known = ({ unit: id, ...step }) => units.some((unit) => unit.id === id && fits(unit, step));
+  return review?.day === dayOf(now) && review.steps.every(known) ? review : null;
 }
 
 /** The saved session of a part, to be continued, or null if the part has to start from the beginning. */

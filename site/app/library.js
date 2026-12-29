@@ -23,6 +23,13 @@ export async function readyUnits() {
   return Promise.all(units.filter(({ ready }) => ready).map(({ id }) => contentOf(id)));
 }
 
+/** The units in which a lesson is finished, with their content. */
+export async function begunUnits() {
+  const begun = new Set(Object.keys(progress().lessons).map((id) => id.split('/')).filter(([, part]) => Number(part)).map(([id]) => id));
+  const units = await allUnits();
+  return Promise.all(units.filter(({ id, ready }) => ready && begun.has(id)).map(({ id }) => contentOf(id)));
+}
+
 /** The unit to go on with, its parts and the next one of them. It is the unit that was used last or, if nothing is left to do there, the one after it. */
 export async function unitInUse() {
   const state = progress();

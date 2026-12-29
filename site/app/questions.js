@@ -98,3 +98,9 @@ export function reviewOf(units, progress, now = Date.now(), random = Math.random
   }
   return { steps: shuffle(steps, random), waiting: due.filter((name) => !asked.has(name)).length };
 }
+
+/** After how many days something comes back again, if nothing is due today. Undefined if there is nothing to come back. */
+export function daysToNext(units, progress, now = Date.now()) {
+  const days = Object.values(comesBack(units, progress, now));
+  return days.length ? Math.min(...days) : undefined;
+}

@@ -1,9 +1,10 @@
-// The first screen: the notebook in use, and the pile of all other notebooks.
+// The first screen: the memory review, the notebook in use, and the pile of all other notebooks.
 import { h } from './dom.js';
 import { typeset } from './french.js';
 import { icon } from './icons.js';
 import { allUnits, unitInUse } from './library.js';
 import { installed } from './phone.js';
+import { reviewCard } from './review.js';
 import { progress } from './store.js';
 
 export async function home() {
@@ -24,19 +25,21 @@ export async function home() {
       h('header', { class: 'home-top' },
         h('h1', {}, 'Learn French'),
         h('p', {}, 'A free course for complete beginners, in short lessons.')),
-      h('section', { class: 'book', 'data-cover': open.number, 'aria-labelledby': 'open-book' },
-        h('div', { class: 'book-label' },
-          h('h2', { id: 'open-book', lang: 'fr' }, typeset(open.title)),
-          h('p', { class: 'book-goal' }, `Unit ${open.number}. ${open.goal}`)),
-        h('div', { class: 'book-next' },
-          h('p', {}, `${next.name}, ${next.minutes} minutes`),
-          h('strong', {}, next.title),
-          h('div', { class: 'book-buttons' },
-            h('a', { class: 'button', href: next.address }, next.open ? 'Continue' : next.done ? 'Practise' : 'Start'),
-            h('a', { class: 'button quiet', href: '#/phonics' }, icon('sound'), 'Phonics'),
-            h('a', { class: 'button quiet', href: '#/grammar' }, icon('table'), 'Grammar'),
-            aloud && h('a', { class: 'button quiet', href: aloud.address }, icon('microphone'), aloud.name)),
-          h('a', { href: `#/unit/${open.id}` }, 'All lessons and phrases'))),
+      h('div', { class: 'today' },
+        reviewCard(),
+        h('section', { class: 'book', 'data-cover': open.number, 'aria-labelledby': 'open-book' },
+          h('div', { class: 'book-label' },
+            h('h2', { id: 'open-book', lang: 'fr' }, typeset(open.title)),
+            h('p', { class: 'book-goal' }, `Unit ${open.number}. ${open.goal}`)),
+          h('div', { class: 'book-next' },
+            h('p', {}, `${next.name}, ${next.minutes} minutes`),
+            h('strong', {}, next.title),
+            h('div', { class: 'book-buttons' },
+              h('a', { class: 'button', href: next.address }, next.open ? 'Continue' : next.done ? 'Practise' : 'Start'),
+              h('a', { class: 'button quiet', href: '#/phonics' }, icon('sound'), 'Phonics'),
+              h('a', { class: 'button quiet', href: '#/grammar' }, icon('table'), 'Grammar'),
+              aloud && h('a', { class: 'button quiet', href: aloud.address }, icon('microphone'), aloud.name)),
+            h('a', { href: `#/unit/${open.id}` }, 'All lessons and phrases')))),
       h('div', { class: 'piles' },
         written.length > 0 && h('section', { class: 'pile', 'aria-labelledby': 'more-units' },
           h('h2', { id: 'more-units' }, 'More units'),

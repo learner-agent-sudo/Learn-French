@@ -110,6 +110,19 @@ button { cursor: pointer; }
 .home-top h1 { font-size: 1.5rem; }
 .home-top p { color: var(--ink-soft); max-width: 34rem; }
 
+.today { display: grid; align-content: start; gap: 1.25rem; }
+/* The memory review is a revision card on squared paper. If questions are waiting, it lies on a stack of others. */
+.card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem 0.85rem; border: 1px solid var(--edge); border-radius: 0.4rem; }
+.card h2 { font-size: 1.125rem; }
+.card p { color: var(--ink-soft); line-height: 1.35; }
+.card[data-due] {
+  border-color: var(--rule-strong);
+  background: linear-gradient(var(--rule) 1px, transparent 1px) 0 -1px / 0.55rem 0.55rem, linear-gradient(90deg, var(--rule) 1px, transparent 1px) -1px 0 / 0.55rem 0.55rem, var(--paper);
+  box-shadow: 0 3px 0 -1px var(--paper), 0 4px 0 -1px var(--rule-strong), 0 7px 0 -3px var(--paper), 0 8px 0 -3px var(--rule-strong);
+}
+.card[data-due] p { color: var(--ink); }
+.card .button { flex: none; }
+
 [data-cover="1"] { --cover: #1f47c4; } [data-cover="2"] { --cover: #b01f39; } [data-cover="3"] { --cover: #0c6b45; }
 [data-cover="4"] { --cover: #f0b81f; --cover-ink: #2b2200; } [data-cover="5"] { --cover: #5a3aa6; } [data-cover="6"] { --cover: #ad4610; }
 [data-cover="7"] { --cover: #0b6b87; } [data-cover="8"] { --cover: #ab2d6a; } [data-cover="9"] { --cover: #75502f; } [data-cover="10"] { --cover: #3a4156; }
