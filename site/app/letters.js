@@ -8,7 +8,7 @@ export const soundsIn = (ipa) => ipa.normalize('NFD').match(/\p{L}\u0303?/gu) ??
 // A single vowel goes through the nose where its n links to the next word: "un ami" is [œ̃] and then [n].
 const SPELLINGS = {
   a: 'a|ɑ|ɑ̃', à: 'a', â: 'a|ɑ', e: 'ə|e|ɛ|a|ɑ̃|ɛ̃', é: 'e', è: 'ɛ', ê: 'ɛ', ë: 'ɛ', i: 'i|j', î: 'i', ï: 'i|j', o: 'o|ɔ|ɔ̃', ô: 'o', u: 'y|ɥ|ɔ|œ̃|ɛ̃', û: 'y', ù: 'y', y: 'i|j',
-  ai: 'ɛ|e', aî: 'ɛ', ei: 'ɛ', ay: 'ɛ|ɛ j', au: 'o|ɔ', eau: 'o', eu: 'ø|œ|y', œu: 'ø|œ', œ: 'œ|e', ou: 'u|w', où: 'u', oû: 'u', oi: 'w a', oî: 'w a', oy: 'w a|w a j', ui: 'ɥ i',
+  ai: 'ɛ|e|ə', aî: 'ɛ', ei: 'ɛ', ay: 'ɛ|ɛ j', au: 'o|ɔ', eau: 'o', eu: 'ø|œ|y', œu: 'ø|œ', œ: 'œ|e', ou: 'u|w', où: 'u', oû: 'u', oi: 'w a', oî: 'w a', oy: 'w a|w a j', ui: 'ɥ i',
   an: 'ɑ̃', am: 'ɑ̃', en: 'ɑ̃|ɛ̃', em: 'ɑ̃', in: 'ɛ̃', im: 'ɛ̃', yn: 'ɛ̃', ym: 'ɛ̃', ain: 'ɛ̃', aim: 'ɛ̃', ein: 'ɛ̃', oin: 'w ɛ̃', on: 'ɔ̃|ə', om: 'ɔ̃', un: 'œ̃|ɛ̃', um: 'œ̃|ɛ̃',
   il: 'j', ill: 'j|i j', b: 'b|p', bb: 'b', c: 'k|s|ɡ', cc: 'k|k s', ç: 's', ch: 'ʃ|k', d: 'd|t', dd: 'd', f: 'f|v', ff: 'f', g: 'ɡ|ʒ', gg: 'ɡ', ge: 'ʒ', gu: 'ɡ', gn: 'ɲ', h: '', j: 'ʒ',
   k: 'k', l: 'l', ll: 'l', m: 'm', mm: 'm', n: 'n', nn: 'n', p: 'p', pp: 'p', ph: 'f', q: 'k', qu: 'k', r: 'ʁ', rr: 'ʁ', s: 's|z', ss: 's', sc: 's', t: 't|s', tt: 't', th: 't',

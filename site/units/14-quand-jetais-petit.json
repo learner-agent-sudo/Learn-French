@@ -1,0 +1,333 @@
+{
+  "id": "14-quand-jetais-petit",
+  "number": 14,
+  "title": "Quand j'étais petit",
+  "goal": "Say how things used to be",
+
+  "phrases": {
+    "cetait-comment": {
+      "fr": "C'étai[t] commen[t] ?", "en": "How was it?", "ipa": "setɛkɔmɑ̃",
+      "note": "*C'étai[t]* is “it was”. It is the past of *c'e[st]*.",
+      "how": "“say-teh”: first a short “ay”, and then the “e” of “bed”.",
+      "when": "Emma comes back from the new film with Camille. You wonder if you should go, too. What do you ask her?",
+      "mix": ["ou-est-ce-que-tu-etais", "cetait-super", "il-pleuvait"], "like": [], "near": ["cetait-super"]
+    },
+    "cetait-super": {
+      "fr": "C'étai[t] super !", "en": "It was great!", "ipa": "setɛsypɛʁ",
+      "note": "Change the last word as you like: *C'étai[t] bon*, *C'étai[t] tro[p] cher*.",
+      "how": "The r at the end of *super* is said: “sü-pair”.",
+      "when": "You come home from a concert, and your eyes shine. Somebody asks about it. What do you say?",
+      "mix": ["jetais-fatigue", "il-pleuvait", "je-dormais"], "like": [], "near": ["cetait-comment"]
+    },
+    "jetais-fatigue": {
+      "fr": "J'étai[s] fatigué.", "en": "I was tired.", "ipa": "ʒetɛfatiɡe",
+      "note": "A woman writes *fatigué[e]*. It sounds the same.",
+      "how": "“zhay-teh”: the s at the end is silent.",
+      "when": "Your friends danced until three last night. You went to bed at ten. They ask you why. What do you say?",
+      "mix": ["cetait-super", "il-faisait-beau", "javais-dix-ans"], "like": [], "near": ["javais-dix-ans"]
+    },
+    "il-faisait-beau": {
+      "fr": "Il faisai[t] beau.", "en": "The weather was nice.", "ipa": "ilfəzɛbo",
+      "note": "Word for word: “It made beautiful.” French uses *fair[e]* for the weather.",
+      "how": "“fuh-zeh boh”: the first *ai* is only a very short “uh”.",
+      "when": "You show Emma a holiday photo. The sky is blue, and everybody wears a sun hat. What do you say about those days?",
+      "mix": ["il-pleuvait", "cetait-comment", "je-ne-savais-pas"], "like": [], "near": ["il-pleuvait"]
+    },
+    "il-pleuvait": {
+      "fr": "Il pleuvai[t].", "en": "It was raining.", "ipa": "ilpløvɛ",
+      "note": "It belongs to *pleuvoir*, as in *Il va pleuvoir*.",
+      "how": "“pluh-veh”: keep your lips round for the *eu*.",
+      "when": "You come in with wet hair and water in your shoes. Emma has been indoors all day, and she looks surprised. What do you say?",
+      "mix": ["il-faisait-beau", "je-dormais", "cetait-super"], "like": [], "near": ["il-faisait-beau"]
+    },
+    "quand-jetais-petit": {
+      "fr": "Quan[d] j'étai[s] peti[t]…", "en": "When I was little…", "ipa": "kɑ̃ʒetɛpəti",
+      "note": "A woman says *petit[e]*, and then you hear the t. The rest stays the same.",
+      "how": "*quan[d]* begins with a k, and its d is silent.",
+      "when": "You want to tell Emma about your first years in a tiny village. How do you begin?",
+      "mix": ["avant-je-prenais-le-bus", "jetais-fatigue", "je-ne-savais-pas"], "like": [], "near": ["jetais-fatigue"]
+    },
+    "javais-dix-ans": {
+      "fr": "J'avai[s] dix an[s].", "en": "I was ten.", "ipa": "ʒavɛdizɑ̃",
+      "note": "For an age, French uses *avoir*: “I had ten years.”",
+      "how": "The x links with a z: “dee-zahn”.",
+      "when": "An old photo shows you behind a cake with ten candles. Somebody asks how old you were. What do you say?",
+      "mix": ["jetais-fatigue", "jhabitais-chez-mes-parents", "on-regardait-la-tele"], "like": [], "near": ["jetais-fatigue"]
+    },
+    "jhabitais-chez-mes-parents": {
+      "fr": "J'[h]abitai[s] che[z] me[s] paren[ts].", "en": "I lived with my parents.", "ipa": "ʒabitɛʃemepaʁɑ̃",
+      "note": "*che[z]* is “at somebody’s home”, as in *che[z] moi*.",
+      "how": "“zha-bee-teh”: the h and the s are silent.",
+      "when": "Somebody asks where your home was when you were at school. Your mother cooked, and your father washed your shirts. What do you say?",
+      "mix": ["jaimais-beaucoup-lecole", "on-regardait-la-tele", "javais-dix-ans"], "like": [], "near": ["jaimais-beaucoup-lecole"]
+    },
+    "jaimais-beaucoup-lecole": {
+      "fr": "J'aimai[s] beaucou[p] l'écol[e].", "en": "I liked school a lot.", "ipa": "ʒɛmɛbokulekɔl",
+      "note": "*beaucou[p]* is “a lot”. It stands right after the verb.",
+      "how": "*J'aimai[s]* has the same vowel twice: “zheh-meh”.",
+      "when": "You were the one child who was sad when the holidays began. Somebody asks you why. What do you say?",
+      "mix": ["jhabitais-chez-mes-parents", "quand-jetais-petit", "je-ne-savais-pas"], "like": [], "near": ["jhabitais-chez-mes-parents"]
+    },
+    "on-regardait-la-tele": {
+      "fr": "On regardai[t] la télé.", "en": "We used to watch TV.", "ipa": "ɔ̃ʁəɡaʁdɛlatele",
+      "note": "*On* is “we” among friends and family.",
+      "how": "The end of *regardai[t]* is the “e” of “bed”. The end of *regardé* is “ay”.",
+      "when": "Somebody asks how your family spent the evenings twenty years ago. You all sat on the sofa, in blue light. What do you say?",
+      "mix": ["avant-je-prenais-le-bus", "jhabitais-chez-mes-parents", "jaimais-beaucoup-lecole"], "like": [], "near": ["avant-je-prenais-le-bus"]
+    },
+    "ou-est-ce-que-tu-etais": {
+      "fr": "Où e[st]-c[e] que tu étai[s] ?", "en": "Where were you?", "ipa": "uɛskətyetɛ",
+      "note": "Among friends, many people just say *Tu étais où ?*",
+      "how": "Three vowels follow each other: *tu*, then “ay”, then “teh”.",
+      "when": "Yesterday, you waited in front of the cinema for an hour, and Emma never came. Now she sits in front of you. What do you ask her?",
+      "mix": ["cetait-comment", "il-y-avait-beaucoup-de-monde", "je-dormais"], "like": [], "near": ["je-ne-savais-pas"]
+    },
+    "je-dormais": {
+      "fr": "Je dormai[s].", "en": "I was asleep.", "ipa": "ʒədɔʁmɛ",
+      "note": "Word for word: “I was sleeping.” It belongs to *dormir*.",
+      "how": "“dor-meh”: the r is said, and the s is not.",
+      "when": "Your phone rang at six in the morning, and you did not hear it. Somebody asks you why. What do you say?",
+      "mix": ["ou-est-ce-que-tu-etais", "avant-je-prenais-le-bus", "cetait-super"], "like": [], "near": ["je-ne-savais-pas"]
+    },
+    "je-ne-savais-pas": {
+      "fr": "Je ne savai[s] pa[s].", "en": "I didn’t know.", "ipa": "ʒənəsavɛpa",
+      "note": "*Je ne sai[s] pa[s]* is “I don’t know”. Only one syllable is different.",
+      "how": "“sa-veh pah”: both s at the end are silent.",
+      "when": "You and Emma stand in front of a closed museum. On the door, it says: closed on Mondays. She looks at you. What do you say?",
+      "mix": ["je-dormais", "ou-est-ce-que-tu-etais", "il-y-avait-beaucoup-de-monde"], "like": [], "near": ["je-dormais"]
+    },
+    "il-y-avait-beaucoup-de-monde": {
+      "fr": "Il y avai[t] beaucou[p] de mond[e].", "en": "There were a lot of people.", "ipa": "iliavɛbokudəmɔ̃d",
+      "note": "*Il y avai[t]* is the past of *Il y a*. *le mond[e]* also means “the world”.",
+      "how": "“eel-ya-veh”, and then *beaucou[p]*, “boh-koo”.",
+      "when": "You were at the market on Saturday, and you could hardly move between the stalls. Somebody asks how it was. What do you say?",
+      "mix": ["je-ne-savais-pas", "on-regardait-la-tele", "je-dormais"], "like": [], "near": ["avant-je-prenais-le-bus"]
+    },
+    "avant-je-prenais-le-bus": {
+      "fr": "Avan[t], je prenai[s] le bus.", "en": "I used to take the bus.", "ipa": "avɑ̃ʒəpʁənɛləbys",
+      "note": "*avan[t]* is “before”. At the beginning of a sentence, it is “in the past”.",
+      "how": "The s of *bus* is said. At the end of a word, that is rare.",
+      "when": "Every morning, you come to work on your bike. Somebody asks if it was always like that. What do you say?",
+      "mix": ["on-regardait-la-tele", "je-dormais", "quand-jetais-petit"], "like": [], "near": ["on-regardait-la-tele"]
+    }
+  },
+
+  "lines": {
+    "je-suis-tombe": { "fr": "Je sui[s] tombé.", "en": "I fell.", "ipa": "ʒəsɥitɔ̃be" },
+    "il-nest-pas-venu": { "fr": "Il n'e[st] pa[s] venu.", "en": "He didn’t come.", "ipa": "ilnɛpavəny" },
+    "je-suis-ne-a-paris": { "fr": "Je sui[s] né à Pari[s].", "en": "I was born in Paris.", "ipa": "ʒəsɥineapaʁi" },
+
+    "jetais-la": { "fr": "J'étai[s] là.", "en": "I was there.", "ipa": "ʒetɛla" },
+    "tu-etais-la": { "fr": "Tu étai[s] là.", "en": "You were there. (to a friend)", "ipa": "tyetɛla" },
+    "il-etait-la": { "fr": "Il étai[t] là.", "en": "He was there.", "ipa": "iletɛla" },
+    "elle-etait-la": { "fr": "Ell[e] étai[t] là.", "en": "She was there.", "ipa": "ɛletɛla" },
+    "nous-etions-la": { "fr": "Nous étion[s] là.", "en": "We were there.", "ipa": "nuzetjɔ̃la" },
+    "vous-etiez-la": { "fr": "Vous étie[z] là.", "en": "You were there. (polite, or several people)", "ipa": "vuzetjela" },
+    "ils-etaient-la": { "fr": "Ils étai[ent] là.", "en": "They were there.", "ipa": "ilzetɛla" },
+    "elles-etaient-la": { "fr": "Ell[e]s étai[ent] là.", "en": "They were there. (only women)", "ipa": "ɛlzetɛla" },
+
+    "il-fait-beau": { "fr": "Il fai[t] beau.", "en": "The weather is nice.", "ipa": "ilfɛbo" },
+    "il-fait-froid": { "fr": "Il fai[t] froi[d].", "en": "It’s cold.", "ipa": "ilfɛfʁwa" },
+    "il-faisait-froid": { "fr": "Il faisai[t] froi[d].", "en": "It was cold.", "ipa": "ilfəzɛfʁwa" },
+    "il-pleut": { "fr": "Il pleu[t].", "en": "It’s raining.", "ipa": "ilplø" },
+    "il-va-pleuvoir": { "fr": "Il va pleuvoir.", "en": "It’s going to rain.", "ipa": "ilvapløvwaʁ" },
+    "il-faisait-beau-question": { "fr": "Il faisai[t] beau ?", "en": "Was the weather nice?", "ipa": "ilfəzɛbo" },
+    "et-le-restaurant": { "fr": "E[t] le restauran[t] ?", "en": "And the restaurant?", "ipa": "eləʁɛstoʁɑ̃" },
+    "cetait-trop-cher": { "fr": "C'étai[t] tro[p] cher.", "en": "It was too expensive.", "ipa": "setɛtʁoʃɛʁ" },
+
+    "jaimais-la-plage": { "fr": "J'aimai[s] la plag[e].", "en": "I liked the beach.", "ipa": "ʒɛmɛlaplaʒ" },
+    "tu-aimais-la-plage": { "fr": "Tu aimai[s] la plag[e].", "en": "You liked the beach. (to a friend)", "ipa": "tyɛmɛlaplaʒ" },
+    "il-aimait-la-plage": { "fr": "Il aimai[t] la plag[e].", "en": "He liked the beach.", "ipa": "ilɛmɛlaplaʒ" },
+    "elle-aimait-la-plage": { "fr": "Ell[e] aimai[t] la plag[e].", "en": "She liked the beach.", "ipa": "ɛlɛmɛlaplaʒ" },
+    "nous-aimions-la-plage": { "fr": "Nous aimion[s] la plag[e].", "en": "We liked the beach.", "ipa": "nuzɛmjɔ̃laplaʒ" },
+    "vous-aimiez-la-plage": { "fr": "Vous aimie[z] la plag[e].", "en": "You liked the beach. (polite, or several people)", "ipa": "vuzɛmjelaplaʒ" },
+    "ils-aimaient-la-plage": { "fr": "Ils aimai[ent] la plag[e].", "en": "They liked the beach.", "ipa": "ilzɛmɛlaplaʒ" },
+    "elles-aimaient-la-plage": { "fr": "Ell[e]s aimai[ent] la plag[e].", "en": "They liked the beach. (only women)", "ipa": "ɛlzɛmɛlaplaʒ" },
+    "avant": { "fr": "avan[t]", "en": "before, in the past", "ipa": "avɑ̃" },
+    "tous-les-jours": { "fr": "tou[s] le[s] jour[s]", "en": "every day", "ipa": "tuleʒuʁ" },
+    "souvent": { "fr": "souven[t]", "en": "often", "ipa": "suvɑ̃" },
+    "cest-qui": { "fr": "C'e[st] qui ?", "en": "Who is it?", "ipa": "sɛki" },
+    "cest-moi": { "fr": "C'e[st] moi.", "en": "It’s me.", "ipa": "sɛmwa" },
+    "tu-avais-quel-age": { "fr": "Tu avai[s] quel âg[e] ?", "en": "How old were you?", "ipa": "tyavɛkɛlaʒ" },
+    "cest-ta-maison": { "fr": "C'e[st] ta maison ?", "en": "Is that your house?", "ipa": "sɛtamɛzɔ̃" },
+    "lecole-cetait-bien": { "fr": "L'écol[e], c'étai[t] bien ?", "en": "Was school nice?", "ipa": "lekɔlsetɛbjɛ̃" },
+
+    "je-ne-sais-pas": { "fr": "Je ne sai[s] pa[s].", "en": "I don’t know.", "ipa": "ʒənəsɛpa" },
+    "il-pleuvait-quand-je-suis-parti": { "fr": "Il pleuvai[t] quan[d] je sui[s] parti.", "en": "It was raining when I left.", "ipa": "ilpløvɛkɑ̃ʒəsɥipaʁti" },
+    "je-dormais-quand-le-telephone-a-sonne": { "fr": "Je dormai[s] quan[d] le téléphon[e] a sonné.", "en": "I was asleep when the phone rang.", "ipa": "ʒədɔʁmɛkɑ̃lətelefɔnasɔne" },
+    "hier-il-y-avait-une-fete-chez-lea": { "fr": "[H]ier, il y avait un[e] fêt[e] che[z] Léa.", "en": "There was a party at Léa’s place yesterday.", "ipa": "jɛʁiliavɛtynfɛtʃelea" },
+    "tu-prends-le-bus": { "fr": "Tu pren[ds] le bus ?", "en": "Do you take the bus?", "ipa": "typʁɑ̃ləbys" },
+    "jai-regarde-un-film": { "fr": "J'ai regardé un film.", "en": "I watched a film.", "ipa": "ʒeʁəɡaʁdeœ̃film" }
+  },
+
+  "variants": {
+    "j'étais fatiguée": { "word": "j'étais fatigué", "note": "*fatigué[e]* is right too: that is how a woman writes it. It sounds the same." }
+  },
+
+  "names": ["Emma", "Léa", "Camille", "Paris"],
+
+  "lessons": [
+    {
+      "title": "How was it?",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Your trousers are torn, and your knee is red. A doctor asks what happened. What do you say?", "options": ["il-nest-pas-venu", "je-suis-tombe", "je-suis-ne-a-paris"], "answer": "je-suis-tombe",
+          "why": { "il-nest-pas-venu": "That is “He didn’t come.” The doctor asks about your knee.", "je-suis-ne-a-paris": "That is “I was born in Paris.” The doctor asks about your knee." } },
+        { "do": "meet", "phrase": "cetait-comment" },
+        { "do": "meet", "phrase": "cetait-super" },
+        { "do": "write", "phrase": "cetait-super" },
+        { "do": "rule", "title": "“Was” and “were”: *êtr[e]*",
+          "text": ["This past tells how things were: tired, great, far away. It needs no helper such as *avoir*.", "*étai[s]*, *étai[t]* and *étai[ent]* all sound the same."],
+          "forms": { "jetais-la": "étai[s]", "tu-etais-la": "étai[s]", "il-etait-la": "étai[t]", "elle-etait-la": "étai[t]", "nous-etions-la": "étion[s]", "vous-etiez-la": "étie[z]", "ils-etaient-la": "étai[ent]", "elles-etaient-la": "étai[ent]" } },
+        { "do": "write", "phrase": "cetait-comment" },
+        { "do": "meet", "phrase": "jetais-fatigue" },
+        { "do": "form", "line": "nous-etions-la", "hide": "étion[s]", "hint": "Use *êtr[e]*, “to be”, in the past.", "because": "After *nou[s]*, the ending is “ions”. The s is silent." },
+        { "do": "write", "phrase": "jetais-fatigue" },
+        { "do": "meet", "phrase": "il-faisait-beau" },
+        { "do": "sounds", "phrase": "il-faisait-beau", "new": ["ai-uh"], "text": ["In *faisai[t]*, the letters *ai* stand twice, with two sounds. The first is a very short “uh”, and the second is the “e” of “bed”."] },
+        { "do": "rule", "title": "The weather, now and then",
+          "text": ["For the weather, French says *il fai[t]*, “it makes”. In the past, it is *il faisai[t]*.", "Rain has its own verb: *pleuvoir*."],
+          "examples": ["il-fait-beau", "il-fait-froid", "il-faisait-froid", "il-pleut"] },
+        { "do": "write", "phrase": "il-faisait-beau" },
+        { "do": "build", "line": "il-faisait-froid", "extra": ["étai[t]", "fai[t]"] },
+        { "do": "meet", "phrase": "il-pleuvait" },
+        { "do": "hear", "phrase": "il-pleuvait", "options": ["il-pleut", "il-va-pleuvoir", "il-pleuvait"] },
+        { "do": "write", "phrase": "il-pleuvait" },
+        { "do": "match", "phrases": ["cetait-comment", "cetait-super", "jetais-fatigue", "il-faisait-beau"] },
+        { "do": "talk", "scene": "On Saturday, you and Léa went to the sea for a day. Emma wants to know everything.", "lines": [
+          { "who": "Emma", "says": "cetait-comment" },
+          { "then": "You saw dolphins, and you ate the best fish of your life." },
+          { "choices": ["jetais-fatigue", "cetait-super"], "answer": "cetait-super", "why": { "jetais-fatigue": "That is “I was tired.” But you saw dolphins! Say how the day was." } },
+          { "who": "Emma", "says": "il-faisait-beau-question" },
+          { "then": "The sky was grey, and the water ran down your neck." },
+          { "choices": ["il-pleuvait", "il-fait-beau"], "answer": "il-pleuvait", "why": { "il-fait-beau": "That is “The weather is nice.” It is about now, and there was no sun." } },
+          { "who": "Emma", "says": "et-le-restaurant" },
+          { "then": "The food was wonderful. But then the bill came, and you had to sit down again." },
+          { "choices": ["cetait-trop-cher", "il-faisait-froid"], "answer": "cetait-trop-cher", "why": { "il-faisait-froid": "That is “It was cold.” But the bill was the problem." } }
+        ] }
+      ]
+    },
+    {
+      "title": "When I was little",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Your friends danced until three, but you went to bed at ten. They ask why. What do you say?", "options": ["cetait-super", "jetais-fatigue", "il-faisait-beau"], "answer": "jetais-fatigue",
+          "why": { "cetait-super": "That is “It was great!” Say why you went to bed.", "il-faisait-beau": "That is about the weather. Say why you went to bed." } },
+        { "do": "meet", "phrase": "quand-jetais-petit" },
+        { "do": "write", "phrase": "quand-jetais-petit" },
+        { "do": "meet", "phrase": "javais-dix-ans" },
+        { "do": "rule", "title": "How to build this past",
+          "text": ["Take the form for *nou[s]*, and take “ons” away: *nous aimon[s]*, “aim”. Then add the endings in this table.", "It works for all verbs but *êtr[e]*. From *nous avon[s]* comes *j'avai[s]*."],
+          "forms": { "jaimais-la-plage": "ai[s]", "tu-aimais-la-plage": "ai[s]", "il-aimait-la-plage": "ai[t]", "elle-aimait-la-plage": "ai[t]", "nous-aimions-la-plage": "ion[s]", "vous-aimiez-la-plage": "ie[z]", "ils-aimaient-la-plage": "ai[ent]", "elles-aimaient-la-plage": "ai[ent]" } },
+        { "do": "write", "phrase": "javais-dix-ans" },
+        { "do": "form", "line": "ils-aimaient-la-plage", "hide": "aimai[ent]", "hint": "Use *aime[r]*, “to like”, in the past.", "because": "After *ils*, the ending is “aient”. It sounds just like “ais”." },
+        { "do": "meet", "phrase": "jhabitais-chez-mes-parents" },
+        { "do": "write", "phrase": "jhabitais-chez-mes-parents" },
+        { "do": "meet", "phrase": "jaimais-beaucoup-lecole" },
+        { "do": "build", "line": "jaimais-beaucoup-lecole", "extra": ["super", "le"] },
+        { "do": "write", "phrase": "jaimais-beaucoup-lecole" },
+        { "do": "rule", "title": "Habits: “used to”",
+          "text": ["*J'[h]abitai[s]* is “I lived”, “I was living”, and also “I used to live”.", "So this past is good for habits. These words often stand beside it."],
+          "examples": ["avant", "souvent", "tous-les-jours"] },
+        { "do": "meet", "phrase": "on-regardait-la-tele" },
+        { "do": "gap", "ask": "Every evening, all of you sat on the big sofa.", "line": "on-regardait-la-tele", "hide": "regardai[t]", "options": ["regardé", "regardai[t]"],
+          "why": { "regardé": "*regardé* needs a helper before it: *on a regardé*. And this was a habit, so take “ait”." } },
+        { "do": "write", "phrase": "on-regardait-la-tele" },
+        { "do": "match", "phrases": ["quand-jetais-petit", "javais-dix-ans", "jhabitais-chez-mes-parents", "on-regardait-la-tele"] },
+        { "do": "talk", "scene": "You show Léa an old photo. A child stands in front of a small house, with a big cake.", "lines": [
+          { "who": "Léa", "says": "cest-qui" },
+          { "then": "The child has your eyes and your nose." },
+          { "choices": ["cest-moi", "on-regardait-la-tele"], "answer": "cest-moi", "why": { "on-regardait-la-tele": "That is “We used to watch TV.” Léa asks who the child is." } },
+          { "who": "Léa", "says": "tu-avais-quel-age" },
+          { "then": "There are ten candles on the cake." },
+          { "choices": ["jetais-fatigue", "javais-dix-ans"], "answer": "javais-dix-ans", "why": { "jetais-fatigue": "That is “I was tired.” Léa asks for your age." } },
+          { "who": "Léa", "says": "cest-ta-maison" },
+          { "then": "The house belonged to your mother and your father." },
+          { "choices": ["jhabitais-chez-mes-parents", "jaimais-beaucoup-lecole"], "answer": "jhabitais-chez-mes-parents", "why": { "jaimais-beaucoup-lecole": "That is “I liked school a lot.” Léa asks about the house." } },
+          { "who": "Léa", "says": "lecole-cetait-bien" },
+          { "then": "You cried when the holidays began, because you missed your teacher." },
+          { "choices": ["on-regardait-la-tele", "jaimais-beaucoup-lecole"], "answer": "jaimais-beaucoup-lecole", "why": { "on-regardait-la-tele": "That is about your evenings at home. Léa asks about school." } }
+        ] }
+      ]
+    },
+    {
+      "title": "The picture and the event",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Somebody asks where your home was when you were at school. What do you say?", "options": ["jhabitais-chez-mes-parents", "on-regardait-la-tele", "javais-dix-ans"], "answer": "jhabitais-chez-mes-parents",
+          "why": { "on-regardait-la-tele": "That is “We used to watch TV.” Say where you lived.", "javais-dix-ans": "That is “I was ten.” Say where you lived." } },
+        { "do": "meet", "phrase": "ou-est-ce-que-tu-etais" },
+        { "do": "build", "line": "ou-est-ce-que-tu-etais", "extra": ["e[s]", "commen[t]"] },
+        { "do": "meet", "phrase": "je-dormais" },
+        { "do": "write", "phrase": "je-dormais" },
+        { "do": "meet", "phrase": "je-ne-savais-pas" },
+        { "do": "hear", "phrase": "je-ne-savais-pas", "options": ["je-ne-savais-pas", "je-ne-sais-pas", "je-dormais"] },
+        { "do": "write", "phrase": "je-ne-savais-pas" },
+        { "do": "meet", "phrase": "il-y-avait-beaucoup-de-monde" },
+        { "do": "rule", "title": "Two pasts in one sentence",
+          "text": ["*Il pleuvai[t]* paints the picture. *Je sui[s] parti* is the event that happened in it.", "For the picture, use “ait”. For the event, use *avoir* or *êtr[e]* and a form such as *sonné*."],
+          "examples": ["il-pleuvait-quand-je-suis-parti", "je-dormais-quand-le-telephone-a-sonne"] },
+        { "do": "sort", "ask": "Does it paint the picture, or is it an event?", "boxes": ["Picture", "Event"],
+          "items": { "il-faisait-froid": "Picture", "je-suis-tombe": "Event", "jetais-fatigue": "Picture", "jai-regarde-un-film": "Event" },
+          "why": { "il-faisait-froid": "It tells how the weather was. Nothing happens yet.", "je-suis-tombe": "It happened once, and then it was over. You see the helper *sui[s]*.", "jetais-fatigue": "It tells how you were. Nothing happens yet.", "jai-regarde-un-film": "It happened once, and then it was over. You see the helper *ai*." } },
+        { "do": "write", "phrase": "il-y-avait-beaucoup-de-monde" },
+        { "do": "gap", "ask": "Yesterday, you opened the door. It was wet outside, but you had to go.", "line": "il-pleuvait-quand-je-suis-parti", "hide": "pleuvai[t]", "options": ["pleuvoir", "pleu[t]", "pleuvai[t]"],
+          "why": { "pleuvoir": "That is the basic form, “to rain”. After *il*, you need an ending.", "pleu[t]": "That is about now. The sentence tells how it was yesterday." } },
+        { "do": "meet", "phrase": "avant-je-prenais-le-bus" },
+        { "do": "form", "line": "vous-etiez-la", "hide": "étie[z]", "hint": "Use *êtr[e]*, “to be”, in the past.", "because": "After *vou[s]*, the ending is “iez”. The z is silent." },
+        { "do": "write", "phrase": "avant-je-prenais-le-bus" },
+        { "do": "match", "phrases": ["ou-est-ce-que-tu-etais", "je-ne-savais-pas", "il-y-avait-beaucoup-de-monde", "avant-je-prenais-le-bus"] },
+        { "do": "talk", "scene": "On Saturday, your phone was off all night. On Sunday, Emma stands at your door, and she looks cross.", "lines": [
+          { "who": "Emma", "says": "ou-est-ce-que-tu-etais" },
+          { "then": "You were in your bed, and your eyes were closed." },
+          { "choices": ["je-dormais", "il-y-avait-beaucoup-de-monde"], "answer": "je-dormais", "why": { "il-y-avait-beaucoup-de-monde": "That is “There were a lot of people.” But you were alone in your bed." } },
+          { "who": "Emma", "says": "hier-il-y-avait-une-fete-chez-lea" },
+          { "then": "Nobody told you about it." },
+          { "choices": ["avant-je-prenais-le-bus", "je-ne-savais-pas"], "answer": "je-ne-savais-pas", "why": { "avant-je-prenais-le-bus": "That is “I used to take the bus.” Tell her that this is news to you." } },
+          { "who": "Emma", "says": "tu-prends-le-bus" },
+          { "then": "You want to go and see Léa together now. Last year, you got a bike." },
+          { "choices": ["avant-je-prenais-le-bus", "je-dormais"], "answer": "avant-je-prenais-le-bus", "why": { "je-dormais": "That is “I was asleep.” Emma asks how you want to get there." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "How it was, aloud",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "cetait-super" },
+      { "do": "aloud", "phrase": "il-pleuvait" },
+      { "do": "aloud", "phrase": "je-dormais" },
+      { "do": "aloud", "phrase": "jetais-fatigue" },
+      { "do": "aloud", "phrase": "je-ne-savais-pas" },
+      { "do": "aloud", "phrase": "il-faisait-beau" },
+      { "do": "aloud", "phrase": "jhabitais-chez-mes-parents" },
+      { "do": "aloud", "phrase": "jaimais-beaucoup-lecole" },
+      { "do": "aloud", "phrase": "on-regardait-la-tele" },
+      { "do": "aloud", "phrase": "avant-je-prenais-le-bus" },
+      { "do": "aloud", "line": "il-pleuvait-quand-je-suis-parti" },
+      { "do": "aloud", "phrase": "javais-dix-ans", "scene": "Léa holds an old photo of you. There are ten candles on your cake. Tell her your age.", "who": "Léa", "says": "tu-avais-quel-age" },
+      { "do": "aloud", "phrase": "il-y-avait-beaucoup-de-monde", "scene": "You were at the market, and you could hardly move. Tell Emma how it was.", "who": "Emma", "says": "cetait-comment" },
+      { "do": "aloud", "phrase": "cetait-comment", "scene": "Emma was at the cinema last night. Ask her how it was.", "who": "Emma", "says": "jai-regarde-un-film" }
+    ]
+  },
+
+  "verbs": {
+    "étais": ["être", "je tu", "I"], "était": ["être", "il", "I"], "étions": ["être", "nous", "I"], "étiez": ["être", "vous", "I"], "étaient": ["être", "ils", "I"],
+    "avais": ["avoir", "je tu", "I"], "avait": ["avoir", "il", "I"],
+    "aimais": ["aimer", "je tu", "I"], "aimait": ["aimer", "il", "I"], "aimions": ["aimer", "nous", "I"], "aimiez": ["aimer", "vous", "I"], "aimaient": ["aimer", "ils", "I"],
+    "faisait": ["faire", "il", "I"], "pleuvait": ["pleuvoir", "il", "I"], "habitais": ["habiter", "je tu", "I"], "regardait": ["regarder", "il", "I"], "dormais": ["dormir", "je tu", "I"], "savais": ["savoir", "je tu", "I"], "prenais": ["prendre", "je tu", "I"],
+    "fait": ["faire", "il"], "pleut": ["pleuvoir", "il"], "est": ["être", "il"], "suis": ["être", "je"], "sais": ["savoir", "je tu"], "prends": ["prendre", "je tu"], "va": ["aller", "il"], "ai": ["avoir", "je"], "a": ["avoir", "il"],
+    "pleuvoir": ["pleuvoir", "", "W"], "parti": ["partir", "", "K"], "tombé": ["tomber", "", "K"], "venu": ["venir", "", "K"], "né": ["naître", "", "K"], "sonné": ["sonner", "", "K"], "regardé": ["regarder", "", "K"]
+  },
+  "nouns": { "restaurant": "M", "plage": "F", "école": "F", "télé": "F", "jour": "M", "maison": "F", "âge": "M", "téléphone": "M", "bus": "M", "film": "M", "monde": "M", "fête": "F" },
+  "confirmed": ["ai", "de", "fatigué", "fête", "la", "le", "les", "là", "monde", "ne", "né", "où", "que", "regardé", "sais", "sonné", "tombé", "téléphone", "âge"],
+
+  "sources": [
+    { "for": "How to build this past", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/tap5.html" },
+    { "for": "The endings", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/imperfect-conjugations/" },
+    { "for": "The picture and the event", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-verb-conjugation/passe-compose-versus-imparfait/" },
+    { "for": "The sound of “ai” in faisait", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/e-instable/" }
+  ]
+}

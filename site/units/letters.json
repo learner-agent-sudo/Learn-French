@@ -72,6 +72,8 @@
   "oeu": { "unit": 9, "write": "œu", "ipa": "œ", "say": "eu-open", "like": "“uh” with round lips", "more": "It sounds just like the *eu* of *[h]eur[e]*.", "mix": ["ou", "eau", "u"] },
   "e-a": { "unit": 9, "write": "e", "ipa": "a", "say": "a", "like": "“ah”", "more": "Only in very few words, such as *femm[e]*.", "english": "the “e” of “hen”", "mix": ["i", "o", "u"] },
 
+  "ai-uh": { "unit": 14, "write": "ai", "ipa": "ə", "say": "uh", "like": "a very short “uh”", "more": "Only in some forms of *fair[e]*, such as *faisai[t]*.", "english": "the “ai” of “rain”", "mix": ["e-acute", "a", "i"] },
+
   "oui": { "write": "oui", "ipa": "wi", "like": "the English word “we”" },
 
   "b": { "write": "b", "ipa": "b" },
