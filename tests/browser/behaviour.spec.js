@@ -179,7 +179,8 @@ test.describe('typing a word that is missing', () => {
     await open(page, 'nous-sommes-de-nice');
     await expect(page.getByRole('heading', { level: 1, name: 'Type the missing word.' })).toBeVisible();
     await expect(page.getByText('We’re from Nice.')).toBeVisible();
-    await expect(page.getByRole('textbox')).toHaveAccessibleDescription(/We’re from Nice\. Nous gap .*de Nice\. Use être, “to be”\./);
+    // A word with a silent letter is on the page twice, whole for the ear and drawn for the eye: this leaves a space after it.
+    await expect(page.getByRole('textbox')).toHaveAccessibleDescription(/We’re from Nice\. Nous gap .*de Nice\. Use être ?, “to be”\./);
     await page.getByRole('textbox').fill('sommes');
     expect(await said(sentence(page))).toBe('Nous sommes de Nice.');
     expect(await heard(page), 'the recording would give the answer away').toEqual([]);
