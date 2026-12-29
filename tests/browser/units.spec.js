@@ -59,6 +59,21 @@ for (const { id, number, title } of ready.slice(1)) {
       });
     }
 
+    test('with the sound off, every listening question can be answered by reading', async ({ page }) => {
+      const steps = unit.lessons.flatMap((lesson) => lesson.steps).filter((step) => step.do === 'hear')
+        .map((step) => (step.line ? step : { ...step, options: [step.phrase] })); // for a phrase, the app draws other meanings by lot
+      await prepare(page, { quiet: true, session: { id: `${id}/check`, steps, began: 0, queue: steps.map((_, index) => index), tries: steps.map(() => 0), first: 0 } });
+      await openLesson(page, 'check');
+      for (const step of steps) {
+        expect(await currentStep(page)).toEqual(step);
+        await expect(page.getByRole('heading', { name: 'What does this mean?' })).toBeVisible();
+        await answer(page, { ...step, do: 'mean' });
+        await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', 'right');
+        await goOn(page);
+      }
+      await expect(page.getByRole('heading', { level: 1, name: 'Unit check is done' })).toBeVisible();
+    });
+
     // the unit check draws lots, and this is the exercise in which a long word needs the most room
     test('the letters of every phrase fit the screen', async ({ page }) => {
       const steps = Object.entries(unit.phrases).filter(([, { fr }]) => /\]/.test(fr)).map(([phrase]) => ({ do: 'silent', phrase }));

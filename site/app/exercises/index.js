@@ -32,6 +32,6 @@ export const changesWithSound = (step) => step.do === 'hear' || step.do === 'wri
 
 /** lesson: { unit, hears, returning, quiet, ready(yes), finish(), skip(), mute() }. quiet can change while the step is on the screen. */
 export function open(step, lesson) {
-  const task = step.do === 'hear' && lesson.quiet ? meaningOf(lesson.unit, step.phrase) : step;
+  const task = step.do === 'hear' && lesson.quiet ? meaningOf(lesson.unit, step) : step;
   return { as: task.do, ...KINDS[task.do](task, lesson) };
 }

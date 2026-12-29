@@ -60,8 +60,8 @@ const makers = {
   silent: (unit, id) => (/\]/.test(unit.phrases[id].fr) && !/\]\p{L}/u.test(unit.phrases[id].fr) ? { do: 'silent', phrase: id } : null),
 };
 
-/** The reading task that replaces a listening task while the learner cannot listen. */
-export const meaningOf = (unit, id, random = Math.random) => makers.mean(unit, id, random);
+/** The reading task that replaces a listening task while the learner cannot listen. A question about a sentence keeps its options: they differ in meaning. */
+export const meaningOf = (unit, { phrase, line, options }, random = Math.random) => (line ? { do: 'mean', line, options } : makers.mean(unit, phrase, random));
 
 /** The grammar exercises of the unit's lessons, the weakest first, and each sentence once. */
 function grammarOf(unit, log, random) {

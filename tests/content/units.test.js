@@ -9,6 +9,7 @@ import { tip } from '../../site/app/coach.js';
 import { placesOf } from '../../site/app/ear.js';
 import { phrases as pieces, plain, segments, typeset } from '../../site/app/french.js';
 import { boxesOf, elsewhere, join, whyNot } from '../../site/app/letters.js';
+import { meaningOf } from '../../site/app/practice.js';
 import { REMARKS, REWARD } from '../../site/app/remarks.js';
 import { checkSpelling } from '../../site/app/spelling.js';
 import { spells } from './sounds.js';
@@ -221,6 +222,16 @@ for (const unit of units) {
         assert.ok(phrase.mix.length >= 2 && phrase.near.length >= 1, id);
       }
       assert.equal(new Set(Object.values(unit.phrases).map((phrase) => phrase.en)).size, Object.keys(unit.phrases).length, 'no two phrases share a translation');
+    });
+
+    test('every listening question can become a reading question, for someone who cannot listen', () => {
+      for (const step of steps.filter(({ do: kind }) => kind === 'hear')) {
+        const { do: kind, phrase, line, options } = meaningOf(unit, step);
+        assert.equal(kind, 'mean');
+        assert.equal(phrase ?? line, step.phrase ?? step.line);
+        assert.ok(options.includes(phrase ?? line) && options.length > 1, `${step.phrase ?? step.line}: ${options}`);
+        assert.equal(new Set(options.map((id) => all[id].en)).size, options.length, `${options} mean different things`);
+      }
     });
 
     test('a video is described completely, and the app does not talk through it', { skip: !unit.watch && 'this unit has no video' }, () => {
