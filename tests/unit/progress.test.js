@@ -231,6 +231,18 @@ test('progress is still there after a restart', async () => {
   assert.deepEqual(second.progress().log, [[5, 'x/a', 'boxes', 1], [5, 'letters/ou', 'boxes', 0]], 'letters are the same for all units');
 });
 
+test('every answer changes the memory, and answers from before the app had one are caught up', async () => {
+  const answers = [[5, 'x/a', 'hear', 1], [6, 'x/a', 'aloud', 0], [7, 'letters/ou', 'says', 0]];
+  kept = { 'learn-french': JSON.stringify({ version: 1, lessons: {}, log: answers, session: null, quiet: false }) };
+  const { progress, record } = await store();
+  assert.deepEqual(Object.entries(progress().memory).map(([name, [, , last]]) => [name, last]), [['x/a', 5], ['letters/ou', 7]], 'reading aloud does not count');
+  record('x', 'write', { a: 0, b: 1 }, 8);
+  const { memory } = progress();
+  assert.deepEqual(Object.keys(memory), ['x/a', 'letters/ou', 'x/b']);
+  assert.ok(memory['x/a'][0] < memory['x/b'][0], 'the wrong answer counts');
+  assert.deepEqual((await store()).progress().memory, memory, 'and it counts once, also after a restart');
+});
+
 test('opening another part does not lose the place in a lesson', async () => {
   const session = (id, passed) => ({ id, steps: [{}, {}], queue: [0, 1].slice(passed), tries: [passed, 0], first: 0 });
   // as an earlier version of the app saved it, which knew one lesson in progress only
