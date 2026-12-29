@@ -1,9 +1,9 @@
 // Build a sentence from paper word labels.
 import { announce, h } from '../dom.js';
 import { entry, plain, typeset } from '../french.js';
-import { shuffle } from '../practice.js';
+import { shuffle, tested } from '../practice.js';
 import { french } from '../write.js';
-import { question, scores } from './parts.js';
+import { question } from './parts.js';
 
 /** "Au revoir, madam[e] !" -> the words "au", "revoir", "madam[e]", and the sign "!" */
 function labels(fr) {
@@ -21,7 +21,8 @@ function without(list, others) {
   });
 }
 
-export function build({ line, extra, also = [] }, lesson) {
+export function build(step, lesson) {
+  const { line, extra, also = [] } = step;
   const { unit } = lesson;
   const { fr, en } = entry(unit, line);
   const { words, sign } = labels(fr);
@@ -66,7 +67,7 @@ export function build({ line, extra, also = [] }, lesson) {
       for (const button of [...sentence.querySelectorAll('button'), ...pool.children]) button.disabled = true;
       sentence.dataset.mark = right ? 'right' : 'wrong';
       return {
-        verdict: right ? 'right' : 'wrong', answer: line, results: { [line]: Number(right), ...scores(unit, line, Number(right)) },
+        verdict: right ? 'right' : 'wrong', answer: line, results: Object.fromEntries(tested(unit, step).map((id) => [id, Number(right)])),
         notes: right || gaveUp ? [] : tooMany.length || missing.length
           ? [...missing.map((word) => `*${word}* is missing.`), ...tooMany.map((word) => `*${word}* does not belong here.`)].slice(0, 3)
           : ['The words are right, but not their order.'],

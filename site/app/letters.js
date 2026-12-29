@@ -99,9 +99,12 @@ export function boxesOf({ phrases, lines, letters: table }, id) {
   return words.filter((word) => word.length);
 }
 
-/** Can this phrase be dictated? Only if a phonics card of this unit or an earlier one has taught each of its letters, except those that sound as in English. */
-export const isTaught = ({ letters: table, number, ...unit }, id) => (
-  boxesOf({ ...unit, letters: table }, id)?.flat().every(({ key, silent }) => silent || !table[key].like || table[key].unit <= number) ?? false);
+/**
+ * Can this phrase be written? Only if a phonics card has taught each of its letters, except those that sound as in English.
+ * taught: the letters so far, as a Set of their names in the phonics table. Without it, those of this unit and of all earlier ones count.
+ */
+export const isTaught = ({ letters: table, number, taught, ...unit }, id) => (
+  boxesOf({ ...unit, letters: table }, id)?.flat().every(({ key, silent }) => silent || !table[key].like || (taught ? taught.has(key) : table[key].unit <= number)) ?? false);
 
 /** What the letters of a phrase or a line stand for, where a sound takes several letters: { on: '“oh” through your nose', … }. For notes on wrong letters. */
 export const groupsIn = (unit, id) => ({

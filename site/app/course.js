@@ -41,12 +41,14 @@ const MADE = { phonics: phonicsQuiz, check: (unit, { log }) => unitCheck(unit, l
 /** The steps of a part. progress: what store.js keeps. */
 export const stepsOf = (unit, part, progress) => MADE[part]?.(unit, progress) ?? written(unit, part);
 
-/** Is everything that a question is about still in the unit? A question about grammar has to be in one of its lessons as it was. */
-const fits = ({ phrases, letters, lessons }, step) => {
+/** Is a question that was made or taken earlier still part of its unit? One about a sentence has to be in a lesson as it was, and one about a phrase needs all its options. */
+export function fits({ phrases, letters, lessons }, { unit, ...step }) {
+  const asIs = JSON.stringify(step);
+  if (lessons.some(({ steps }) => steps.some((other) => JSON.stringify(other) === asIs))) return true;
   const { phrase, answer, options = [], key, extra = [] } = step;
-  if (step.line || step.items) return lessons.some(({ steps }) => steps.some((other) => JSON.stringify(other) === JSON.stringify(step)));
+  if (step.line || step.items) return false;
   return [phrase ?? answer, ...(key ? [] : options)].every((id) => phrases[id]) && [key, ...extra, ...(key ? options : [])].every((name) => !name || name === 'english' || letters[name]);
-};
+}
 
 /** The saved session of a part, to be continued, or null if the part has to start from the beginning. */
 export function resume(session, unit, part) {

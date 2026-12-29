@@ -1,8 +1,8 @@
 // Exercises with one right option: hear it, know what it means, choose what fits, understand a video, fill the gap, know letters and their sound.
 import { h } from '../dom.js';
-import { entry, phrasesIn, typeset } from '../french.js';
+import { entry, typeset } from '../french.js';
 import { aroundLetters, recordingOf, soundLike, whyNot, whyNotLike } from '../letters.js';
-import { shuffle } from '../practice.js';
+import { shuffle, tested } from '../practice.js';
 import { listen, listenSound, saySound } from '../sound.js';
 import { explain, french, spelled } from '../write.js';
 import { cannotListen, choices, mark, question, scores } from './parts.js';
@@ -100,7 +100,8 @@ function filling(lesson, before, after, options, look = (option) => option) {
   };
 }
 
-export function gap({ ask, line, hide, options, why }, lesson) {
+export function gap(step, lesson) {
+  const { ask, line, hide, options, why } = step;
   const { unit } = lesson;
   const { fr, en } = entry(unit, line);
   const [before, after] = typeset(fr).split(typeset(hide));
@@ -116,9 +117,7 @@ export function gap({ ask, line, hide, options, why }, lesson) {
     check() {
       const right = words.picked() === hide;
       words.reveal(hide);
-      // only the phrases that contain the missing word were tested
-      const tested = phrasesIn(unit, line).filter((id) => unit.phrases[id].fr.includes(hide));
-      return { verdict: right ? 'right' : 'wrong', answer: line, notes: right ? [] : [why[words.picked()]], results: Object.fromEntries([line, ...tested].map((id) => [id, Number(right)])) };
+      return { verdict: right ? 'right' : 'wrong', answer: line, notes: right ? [] : [why[words.picked()]], results: Object.fromEntries(tested(unit, step).map((id) => [id, Number(right)])) };
     },
   };
 }
