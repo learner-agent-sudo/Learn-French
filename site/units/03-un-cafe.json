@@ -1,0 +1,307 @@
+{
+  "id": "03-un-cafe",
+  "number": 3,
+  "title": "Un café, s'il vous plaît",
+  "goal": "Order something",
+
+  "phrases": {
+    "un-cafe": {
+      "fr": "Un café, s'il vou[s] plaî[t].", "en": "A coffee, please.", "ipa": "œ̃kafesilvuplɛ",
+      "note": "In a French café, *un café* is a small, strong, black coffee: an espresso.",
+      "how": "*un* is one sound: “uh” through your nose. The n itself is not said.",
+      "when": "You are in a café, and you want a coffee. What do you say to the waiter?",
+      "mix": ["voila", "laddition", "cest-combien"], "like": [], "near": ["un-croissant"]
+    },
+    "un-the": {
+      "fr": "Un thé", "en": "a tea", "ipa": "œ̃te",
+      "note": "It comes without milk. For a tea with milk, ask for *un thé au lai[t]*.",
+      "how": "*th* is a plain t. It is never the “th” of “think”.",
+      "when": "You want something hot to drink, but not coffee. What do you order?",
+      "mix": ["un-jus-dorange", "une-carafe-deau", "une-baguette"], "like": [], "near": ["un-cafe", "voila"]
+    },
+    "un-jus-dorange": {
+      "fr": "Un ju[s] d'orang[e]", "en": "an orange juice", "ipa": "œ̃ʒydɔʁɑ̃ʒ",
+      "note": "Word by word: “a juice of orange”. Before a vowel, *de* becomes *d'*.",
+      "how": "The s of *jus* is silent. The g of *orang[e]* sounds just like the j of *jus*.",
+      "when": "You want something cold and fruity with your breakfast. What do you order?",
+      "mix": ["un-the", "un-croissant", "une-table"], "like": [], "near": ["un-the"]
+    },
+    "une-table": {
+      "fr": "Un[e] tabl[e] pour deu[x]", "en": "a table for two", "ipa": "yntablpuʁdø",
+      "note": "Say it at the door of a restaurant, and add *s'il vou[s] plaî[t]*.",
+      "how": "In *un[e]*, you do hear the n. The u in front of it is the one of *Salu[t]*. The x is silent.",
+      "when": "You come into a restaurant with a friend. What do you ask for?",
+      "mix": ["une-baguette", "un-croissant", "cest-tout"], "like": [], "near": ["une-baguette", "une-carafe-deau"]
+    },
+    "voila": {
+      "fr": "Voilà !", "en": "Here you are!", "ipa": "vwala",
+      "note": "Say it when you give something to somebody. It can also mean “There it is!”",
+      "how": "*oi* is “wa”, as in *moi*. *à* sounds just like *a*.",
+      "when": "You hand the money to the baker. What do you say?",
+      "mix": ["cest-combien", "je-voudrais", "un-the"], "like": [], "near": ["je-voudrais"]
+    },
+    "une-carafe-deau": {
+      "fr": "Un[e] caraf[e] d'eau", "en": "a jug of tap water", "ipa": "ynkaʁafdo",
+      "note": "In a restaurant in France, tap water is free with your meal. This is how you ask for it.",
+      "how": "*eau*, “water”, has three letters, but only one sound: “oh”.",
+      "when": "You are having lunch in a restaurant. You want water, but you do not want to pay for it. What do you ask for?",
+      "mix": ["un-jus-dorange", "un-the", "laddition"], "like": [], "near": ["une-table", "une-baguette"]
+    },
+    "laddition": {
+      "fr": "L'addition, s'il vou[s] plaî[t].", "en": "The bill, please.", "ipa": "ladisjɔ̃silvuplɛ",
+      "note": "Say it when you want to pay in a café or a restaurant. It really is the same word as “addition”.",
+      "how": "*tion* is “syoh” through your nose. There is no “sh” in it, as there is in English.",
+      "when": "You have finished your meal, and you want to pay. What do you say?",
+      "mix": ["une-table", "voila", "un-cafe"], "like": [], "near": ["un-cafe"]
+    },
+    "je-voudrais": {
+      "fr": "Je voudrai[s]…", "en": "I’d like…", "ipa": "ʒəvudʁɛ",
+      "note": "The polite way to ask for something, in every shop and café. After it, name the thing.",
+      "how": "*ai* sounds like the “e” of “bed”. The s is silent, but it can link to a vowel, as a z.",
+      "when": "You are in a shop. How do you begin, before you name the thing that you want?",
+      "mix": ["et-avec-ceci", "voila", "cest-tout"], "like": [], "near": ["voila"]
+    },
+    "une-baguette": {
+      "fr": "Un[e] baguett[e]", "en": "a baguette", "ipa": "ynbaɡɛt",
+      "note": "The long, thin loaf. The word also means “stick”.",
+      "how": "*gu* is the hard g of “go”. You do hear the t, because an e comes after it.",
+      "when": "You want a long, thin loaf for dinner. What do you buy?",
+      "mix": ["une-carafe-deau", "un-jus-dorange", "une-table"], "like": [], "near": ["une-table"]
+    },
+    "un-croissant": {
+      "fr": "Un croissan[t], s'il vou[s] plaî[t].", "en": "A croissant, please.", "ipa": "œ̃kʁwasɑ̃silvuplɛ",
+      "note": "The word means “crescent”: it has the shape of a thin moon.",
+      "how": "*oi* is “wa”. *an* is “ah” through your nose, and the t after it is silent.",
+      "when": "It is breakfast time, and you want something buttery. What do you say to the baker?",
+      "mix": ["une-table", "cest-tout", "et-avec-ceci"], "like": [], "near": ["un-cafe"]
+    },
+    "et-avec-ceci": {
+      "fr": "E[t] avec ceci ?", "en": "Anything else?", "ipa": "eavɛksəsi",
+      "note": "You will hear it in shops when you have named something. Word by word: “And with this?”",
+      "how": "The c of *avec* is “k”. Both c’s of *ceci* are “s”, because e and i come after them.",
+      "when": "You work in a bakery. A customer has asked for a baguette. What do you ask next?",
+      "mix": ["cest-combien", "cest-tout", "je-voudrais"], "like": [], "near": ["cest-tout"]
+    },
+    "cest-tout": {
+      "fr": "C'e[st] tou[t].", "en": "That’s all.", "ipa": "sɛtu",
+      "note": "The answer when you want nothing else. With *merci* after it, it sounds friendlier.",
+      "how": "*tou[t]* rhymes with *vou[s]*. The last t is silent.",
+      "when": "The baker asks if you want anything else. You do not. What do you answer?",
+      "mix": ["et-avec-ceci", "voila", "cest-combien"], "like": [], "near": ["cest-combien"]
+    },
+    "cest-combien": {
+      "fr": "C'e[st] combien ?", "en": "How much is it?", "ipa": "sɛkɔ̃bjɛ̃",
+      "note": "For the price of anything, in a shop or at a market.",
+      "how": "*om* is the *on* of *Bonjour*, and *bien* is the word that you know from *Ça va bien*.",
+      "when": "You want to know the price of something. What do you ask?",
+      "mix": ["et-avec-ceci", "cest-tout", "laddition"], "like": [], "near": ["cest-tout"]
+    }
+  },
+
+  "lines": {
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+    "salut": { "fr": "Salu[t] !", "en": "Hi!", "ipa": "saly" },
+
+    "cafe": { "fr": "Café", "en": "coffee", "ipa": "kafe" },
+    "the": { "fr": "Thé", "en": "tea", "ipa": "te" },
+    "jus": { "fr": "Ju[s] d'orang[e]", "en": "orange juice", "ipa": "ʒydɔʁɑ̃ʒ" },
+    "croissant": { "fr": "Croissan[t]", "en": "croissant", "ipa": "kʁwasɑ̃" },
+    "table": { "fr": "Tabl[e]", "en": "table", "ipa": "tabl" },
+    "carafe": { "fr": "Caraf[e] d'eau", "en": "jug of water", "ipa": "kaʁafdo" },
+    "baguette": { "fr": "Baguett[e]", "en": "baguette", "ipa": "baɡɛt" },
+    "addition": { "fr": "Addition", "en": "bill", "ipa": "adisjɔ̃" },
+
+    "une-table-sil": { "fr": "Un[e] tabl[e] pour deu[x], s'il vou[s] plaî[t].", "en": "A table for two, please.", "ipa": "yntablpuʁdøsilvuplɛ" },
+    "je-voudrais-un-the": { "fr": "Je voudrais un thé.", "en": "I’d like a tea.", "ipa": "ʒəvudʁɛzœ̃te" },
+    "je-voudrais-une-carafe": { "fr": "Je voudrais un[e] caraf[e] d'eau.", "en": "I’d like a jug of tap water.", "ipa": "ʒəvudʁɛzynkaʁafdo" },
+    "je-voudrais-une-baguette": { "fr": "Je voudrais un[e] baguett[e], s'il vou[s] plaî[t].", "en": "I’d like a baguette, please.", "ipa": "ʒəvudʁɛzynbaɡɛtsilvuplɛ" },
+    "voila-et-avec-ceci": { "fr": "Voilà. E[t] avec ceci ?", "en": "Here you are. Anything else?", "ipa": "vwalaeavɛksəsi" },
+    "cest-tout-merci": { "fr": "C'e[st] tou[t], merci.", "en": "That’s all, thank you.", "ipa": "sɛtumɛʁsi" },
+    "deux-euros": { "fr": "Deux euro[s].", "en": "Two euros.", "ipa": "døzøʁo" },
+    "merci-au-revoir": { "fr": "Merci, au revoir !", "en": "Thank you, goodbye!", "ipa": "mɛʁsioʁəvwaʁ" },
+    "deux-cafes": { "fr": "Deu[x] café[s], s'il vou[s] plaî[t].", "en": "Two coffees, please.", "ipa": "døkafesilvuplɛ" },
+    "deux-croissants": { "fr": "Deu[x] croissan[ts], s'il vou[s] plaî[t].", "en": "Two croissants, please.", "ipa": "døkʁwasɑ̃silvuplɛ" },
+    "un-cafe-et-un-croissant": { "fr": "Un café e[t] un croissan[t], s'il vou[s] plaî[t].", "en": "A coffee and a croissant, please.", "ipa": "œ̃kafeeœ̃kʁwasɑ̃silvuplɛ" },
+    "une-baguette-et-deux-croissants": { "fr": "Un[e] baguett[e] e[t] deu[x] croissan[ts], s'il vou[s] plaî[t].", "en": "A baguette and two croissants, please.", "ipa": "ynbaɡɛtedøkʁwasɑ̃silvuplɛ" }
+  },
+
+  "groups": { "tion": "“syoh” through your nose", "ien": "“yeh” through your nose" },
+
+  "variants": {
+    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaît*, the traditional way." }
+  },
+
+  "lessons": [
+    {
+      "title": "At the café",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? It is morning, and you come into a café. What do you say to the waiter?", "options": ["salut", "bonjour"], "answer": "bonjour",
+          "why": { "salut": "*Salu[t]* is for friends. The waiter is a stranger, so say *Bonjour !*" } },
+        { "do": "meet", "phrase": "un-cafe" },
+        { "do": "sounds", "phrase": "un-cafe", "new": ["un"],
+          "text": ["*un* means “a”. It is also the number one.", "Many people say it like the *ien* of *bien*, without the “y”. That is fine, too."] },
+        { "do": "meet", "phrase": "un-the" },
+        { "do": "sounds", "phrase": "un-the", "new": ["th"],
+          "text": ["A French h is always silent. After a t, too."] },
+        { "do": "write", "phrase": "un-the" },
+        { "do": "meet", "phrase": "un-jus-dorange" },
+        { "do": "sounds", "phrase": "un-jus-dorange", "new": ["g-soft"],
+          "text": ["You hear the same sound twice here. The first time, it is written j, the second time g."] },
+        { "do": "boxes", "phrase": "un-jus-dorange", "extra": ["ou", "en"] },
+        { "do": "meet", "phrase": "une-table" },
+        { "do": "sounds", "phrase": "une-table", "new": ["eu"],
+          "text": ["*un* is one sound. In *un[e]*, the u and the n are two."] },
+        { "do": "rule", "title": "*un* or *un[e]*?",
+          "text": ["In French, every thing is a “he” or a “she”, even a table. *un* goes with a “he”, and *un[e]* with a “she”.", "You cannot see it from the thing itself. So learn each word together with its *un* or *un[e]*."],
+          "examples": ["un-the", "un-jus-dorange", "une-table"] },
+        { "do": "meet", "phrase": "une-carafe-deau" },
+        { "do": "sounds", "phrase": "une-carafe-deau", "new": ["eau"],
+          "text": ["*eau* sounds exactly like *au* in *Au revoir*."] },
+        { "do": "sort", "ask": "Does it take *un* or *un[e]*?", "boxes": ["*un*", "*un[e]*"],
+          "items": { "carafe": "*un[e]*", "cafe": "*un*", "table": "*un[e]*", "the": "*un*" },
+          "why": { "carafe": "*caraf[e]* is a “she”: *un[e] caraf[e]*.", "cafe": "*café* is a “he”: *un café*.", "table": "*tabl[e]* is a “she”: *un[e] tabl[e]*.", "the": "*thé* is a “he”: *un thé*." } },
+        { "do": "meet", "phrase": "laddition" },
+        { "do": "sounds", "phrase": "laddition", "new": ["tion"],
+          "text": ["Hundreds of words end like that, in French and in English. The French say them without “sh”."] },
+        { "do": "gap", "ask": "You stand at the door of a restaurant with a friend.", "line": "une-table-sil", "hide": "Un[e]", "options": ["Un", "Un[e]"],
+          "why": { "Un": "*tabl[e]* is a “she”, so it takes *un[e]*." } },
+        { "do": "write", "phrase": "une-table" },
+        { "do": "meet", "phrase": "voila" },
+        { "do": "match", "phrases": ["un-the", "voila", "une-carafe-deau", "laddition"] },
+        { "do": "talk", "scene": "You come into a café with a friend, and the waiter meets you at the door.", "lines": [
+          { "who": "Waiter", "says": "bonjour" },
+          { "choices": ["laddition", "une-table-sil"], "answer": "une-table-sil", "why": { "laddition": "That asks for the bill, but you have only just come in. First, you want to sit down." } },
+          { "who": "Waiter", "says": "voila" },
+          { "choices": ["un-cafe", "voila"], "answer": "un-cafe", "why": { "voila": "The waiter says that when giving you something. Now say what you want." } },
+          { "who": "Waiter", "says": "voila" },
+          { "then": "You drink your coffee, and then you want to pay." },
+          { "choices": ["une-carafe-deau", "laddition"], "answer": "laddition", "why": { "une-carafe-deau": "That asks for water. You want to pay, so ask for *l'addition*." } }
+        ] }
+      ]
+    },
+    {
+      "title": "At the bakery",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You have finished your meal, and you want to pay. What do you say?", "options": ["laddition", "une-table", "voila"], "answer": "laddition",
+          "why": { "une-table": "That asks for a table, when you come in.", "voila": "That is for handing over the money. First, ask for the bill." } },
+        { "do": "write", "phrase": "laddition" },
+        { "do": "meet", "phrase": "je-voudrais" },
+        { "do": "sounds", "phrase": "je-voudrais", "new": ["ai-eh"],
+          "text": ["The same sound as in *plaî[t]*, but without the roof."] },
+        { "do": "rule", "title": "Asking politely",
+          "text": ["*Je veu[x]* is “I want”. To a stranger, that is very direct. *Je voudrai[s]*, “I would like”, is softer, and always polite.", "The s of *voudrai[s]* is silent. Before a vowel it can wake up and link, as a z."],
+          "examples": ["je-voudrais", "je-voudrais-un-the"] },
+        { "do": "write", "phrase": "je-voudrais" },
+        { "do": "meet", "phrase": "une-baguette" },
+        { "do": "write", "phrase": "une-baguette" },
+        { "do": "build", "line": "je-voudrais-une-baguette", "extra": ["un"] },
+        { "do": "meet", "phrase": "un-croissant" },
+        { "do": "meet", "phrase": "et-avec-ceci" },
+        { "do": "hear", "phrase": "et-avec-ceci", "options": ["et-avec-ceci", "voila-et-avec-ceci", "laddition"] },
+        { "do": "meet", "phrase": "cest-tout" },
+        { "do": "choose", "ask": "The baker asks if you want anything else. You do not. What do you answer?", "options": ["et-avec-ceci", "cest-tout"], "answer": "cest-tout",
+          "why": { "et-avec-ceci": "That is the baker’s question. You are the one who answers it." } },
+        { "do": "write", "phrase": "cest-tout" },
+        { "do": "meet", "phrase": "cest-combien" },
+        { "do": "sounds", "phrase": "cest-combien", "new": ["om"],
+          "text": ["The sound of *on*. Before b and p, French writes it with an m."] },
+        { "do": "write", "phrase": "cest-combien" },
+        { "do": "sounds", "phrase": "voila", "new": ["a-grave"],
+          "text": ["You cannot hear this accent, but the word is always written with it."] },
+        { "do": "write", "phrase": "voila" },
+        { "do": "match", "phrases": ["je-voudrais", "et-avec-ceci", "cest-tout", "cest-combien"] },
+        { "do": "talk", "scene": "You are in a bakery. You want a baguette, and nothing else.", "lines": [
+          { "who": "Baker", "says": "bonjour" },
+          { "choices": ["cest-tout-merci", "je-voudrais-une-baguette"], "answer": "je-voudrais-une-baguette", "why": { "cest-tout-merci": "That is “That’s all.” First say what you would like." } },
+          { "who": "Baker", "says": "voila-et-avec-ceci" },
+          { "choices": ["laddition", "cest-tout-merci"], "answer": "cest-tout-merci", "why": { "laddition": "*L'addition* is for a café or a restaurant. Here, just say that you want nothing else." } },
+          { "then": "She puts the bread on the counter. You do not know the price." },
+          { "choices": ["cest-combien", "et-avec-ceci"], "answer": "cest-combien", "why": { "et-avec-ceci": "That is “Anything else?”. You want to know how much it is." } },
+          { "who": "Baker", "says": "deux-euros" },
+          { "choices": ["voila", "je-voudrais-un-the"], "answer": "voila", "why": { "je-voudrais-un-the": "That orders a tea. You are giving her two euros, so say “Here you are!”" } },
+          { "who": "Baker", "says": "merci-au-revoir" }
+        ] }
+      ]
+    },
+    {
+      "title": "One coffee, two coffees",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You like a cake in the window, but it has no price. What do you ask?", "options": ["cest-tout", "et-avec-ceci", "cest-combien"], "answer": "cest-combien",
+          "why": { "cest-tout": "That is “That’s all.” You want to know the price.", "et-avec-ceci": "That is what the baker asks: “Anything else?”" } },
+        { "do": "rule", "title": "Two endings that help",
+          "text": ["Words that end like *baguett[e]* or *addition* are nearly always “she” words: *un[e] baguett[e]*, *un[e] addition*.", "With many other words, you have to know. *café* and *thé* are both a “he”. *tabl[e]* and *caraf[e]* are both a “she”."],
+          "examples": ["une-baguette", "laddition"] },
+        { "do": "sort", "ask": "Does it take *un* or *un[e]*?", "boxes": ["*un*", "*un[e]*"],
+          "items": { "baguette": "*un[e]*", "jus": "*un*", "addition": "*un[e]*", "croissant": "*un*" },
+          "why": { "baguette": "*baguett[e]* is a “she”, like most words with this ending.", "jus": "*ju[s]* is a “he”: *un ju[s] d'orang[e]*.", "addition": "*addition* is a “she”, like nearly all words in *tion*.", "croissant": "*croissan[t]* is a “he”: *un croissan[t]*." } },
+        { "do": "write", "phrase": "un-cafe" },
+        { "do": "rule", "title": "More than one: a silent s",
+          "text": ["As in English, the word gets an s: *un café*, *deu[x] café[s]*. But in French, this s is silent.", "So listen to the little word in front. It tells you if there is one or more."],
+          "examples": ["un-cafe", "deux-cafes", "un-croissant", "deux-croissants"] },
+        { "do": "hear", "line": "deux-croissants", "options": ["un-croissant", "deux-croissants", "deux-cafes"] },
+        { "do": "form", "line": "deux-croissants", "hide": "croissan[ts]", "hint": "More than one *croissan[t]*.", "because": "*deu[x]* is more than one, so the word gets a silent s." },
+        { "do": "form", "line": "je-voudrais-une-carafe", "hide": "un[e]", "hint": "“a”: is it *un* or *un[e]*?", "because": "*caraf[e]* is a “she”, so it takes *un[e]*." },
+        { "do": "write", "phrase": "un-croissant" },
+        { "do": "mean", "line": "une-baguette-et-deux-croissants", "options": ["un-cafe-et-un-croissant", "deux-croissants", "une-baguette-et-deux-croissants"] },
+        { "do": "gap", "ask": "You order for yourself and a friend.", "line": "deux-cafes", "hide": "café[s]", "options": ["café", "café[s]"],
+          "why": { "café": "*deu[x]* is two, so *café* needs its silent s." } },
+        { "do": "silent", "phrase": "une-table" },
+        { "do": "build", "line": "un-cafe-et-un-croissant", "extra": ["un[e]"] },
+        { "do": "write", "phrase": "un-jus-dorange" },
+        { "do": "form", "line": "une-baguette-et-deux-croissants", "hide": "deu[x]", "hint": "The number 2.", "because": "*deu[x]* ends in an x that you do not hear before *croissan[ts]*." },
+        { "do": "write", "phrase": "une-carafe-deau" },
+        { "do": "match", "phrases": ["un-cafe", "un-croissant", "une-table", "un-jus-dorange"] },
+        { "do": "talk", "scene": "You and a friend have breakfast in a café. You both want coffee.", "lines": [
+          { "who": "Waiter", "says": "bonjour" },
+          { "choices": ["un-cafe", "deux-cafes"], "answer": "deux-cafes", "why": { "un-cafe": "That is only one coffee. You both want one, so order two." } },
+          { "who": "Waiter", "says": "voila-et-avec-ceci" },
+          { "choices": ["deux-croissants", "cest-combien"], "answer": "deux-croissants", "why": { "cest-combien": "That asks for the price. The waiter wants to know what else to bring." } },
+          { "who": "Waiter", "says": "voila" },
+          { "then": "Later, you are thirsty. You do not want to pay for another drink." },
+          { "choices": ["je-voudrais-un-the", "je-voudrais-une-carafe"], "answer": "je-voudrais-une-carafe", "why": { "je-voudrais-un-the": "You would have to pay for a tea. Ask for tap water." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Order for yourself",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "voila" },
+      { "do": "aloud", "phrase": "un-the" },
+      { "do": "aloud", "phrase": "cest-tout" },
+      { "do": "aloud", "phrase": "une-baguette" },
+      { "do": "aloud", "phrase": "je-voudrais" },
+      { "do": "aloud", "phrase": "cest-combien" },
+      { "do": "aloud", "phrase": "et-avec-ceci" },
+      { "do": "aloud", "phrase": "une-carafe-deau" },
+      { "do": "aloud", "phrase": "un-jus-dorange" },
+      { "do": "aloud", "phrase": "un-cafe" },
+      { "do": "aloud", "phrase": "laddition" },
+      { "do": "aloud", "line": "une-table-sil", "scene": "You come into a restaurant with a friend. Ask for a table.", "who": "Waiter", "says": "bonjour" },
+      { "do": "aloud", "phrase": "un-croissant", "scene": "You are in a bakery. Ask for a croissant.", "who": "Baker", "says": "bonjour" },
+      { "do": "aloud", "line": "cest-tout-merci", "scene": "The baker gives you your croissant. You want nothing else. Answer, and thank her.", "who": "Baker", "says": "voila-et-avec-ceci" }
+    ]
+  },
+
+  "verbs": { "est": ["être", "il"] },
+  "nouns": { "addition": "F", "baguette": "F", "café": "M", "carafe": "F", "croissant": "M", "eau": "F", "euro": "M", "jus": "M", "table": "F", "thé": "M" },
+  "confirmed": ["orange", "table", "voilà"],
+
+  "sources": [
+    { "for": "un and une, and words that are a “he” or a “she”", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/indefinite-article/" },
+    { "for": "Endings that show the gender of a word", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/no3.html" },
+    { "for": "Je voudrais, politer than je veux", "name": "Lawless French", "url": "https://progress.lawlessfrench.com/revision/grammar/je-voudrais-versus-je-veux" },
+    { "for": "Words for the restaurant, such as l’addition", "name": "Lawless French", "url": "https://www.lawlessfrench.com/vocabulary/restaurant/" },
+    { "for": "Free tap water with a meal", "name": "The French government’s site for consumers", "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/restaurants-droits-et-obligations-des-professionnels" },
+    { "for": "What you get when you ask for un café", "name": "Rick Steves", "url": "https://www.ricksteves.com/travel-tips/sleeping-eating/drink-like-a-european" },
+    { "for": "Et avec ceci ?", "name": "Larousse", "url": "https://www.larousse.fr/dictionnaires/francais-anglais/avec/6988" },
+    { "for": "How eau sounds", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/eau/" },
+    { "for": "How th sounds", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/th/" },
+    { "for": "How tion sounds", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/ti/" }
+  ]
+}

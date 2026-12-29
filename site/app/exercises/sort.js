@@ -13,7 +13,7 @@ export function sort({ ask, boxes, items, why }, lesson) {
     const labels = boxes.map((box) => ({ box, label: h('label', {}, h('input', { type: 'radio', name: `sort-${id}`, value: box, onchange: () => {
       chosen[id] = box;
       lesson.ready(Object.keys(chosen).length === rows.length);
-    } }), h('span', {}, box)) }));
+    } }), h('span', {}, explain(box))) }));
     const row = h('fieldset', { class: 'sort-row' },
       h('legend', {}, listenSmall(unit, id), french(entry(unit, id).fr)),
       h('div', { class: 'sort-boxes' }, labels.map(({ label }) => label)));

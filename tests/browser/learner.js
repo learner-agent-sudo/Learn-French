@@ -145,7 +145,7 @@ export function learnerOf(name) {
       }
       case 'sort':
         for (const [id, box] of Object.entries(step.items)) {
-          await page.getByRole('group', { name: french(id) }).getByRole('radio', { name: right ? box : other(step.boxes, box) }).check();
+          await page.getByRole('group', { name: french(id) }).getByRole('radio', exactly((right ? box : other(step.boxes, box)).replace(/\*([^*]+)\*/g, (_, marked) => shown(marked)))).check();
         }
         return check(page);
       case 'write': case 'form':

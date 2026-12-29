@@ -33,6 +33,16 @@
   "e-roof": { "unit": 2, "write": "ê", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "more": "The small roof sometimes stands where an s used to be.", "mix": ["e-acute", "e-short", "i"] },
   "c-hard": { "unit": 2, "write": "c", "ipa": "k", "say": "k", "like": "“k”", "more": "That is how a c sounds before a, o and u.", "english": "the “c” of “city”", "mix": ["c-soft", "ch", "qu"] },
 
+  "un": { "unit": 3, "write": "un", "ipa": "œ̃", "like": "“uh” through your nose", "more": "The n itself is not said.", "english": "the “un” of “fun”", "mix": ["on", "en", "u"] },
+  "th": { "unit": 3, "write": "th", "ipa": "t", "say": "t", "like": "a plain t", "more": "The h is silent.", "english": "the “th” of “think”", "mix": ["ch", "s-z", "c-soft"] },
+  "g-soft": { "unit": 3, "write": "g", "ipa": "ʒ", "say": "j", "like": "the “s” of “measure”", "more": "That is how a g sounds before e and i.", "english": "the “g” of “go”", "mix": ["gu", "ch", "s-z"] },
+  "eu": { "unit": 3, "write": "eu", "ipa": "ø", "like": "“ay” with round lips", "more": "English does not have this sound. Say a short “ay”, and round your lips.", "english": "the “eu” of “museum”", "mix": ["u", "ou", "e-short"] },
+  "eau": { "unit": 3, "write": "eau", "ipa": "o", "say": "oh", "like": "“oh”", "more": "Three letters, one sound.", "english": "the “eau” of “beauty”", "mix": ["eu", "a", "ou"] },
+  "tion": { "unit": 3, "write": "tion", "ipa": "sjɔ̃", "like": "“syoh” through your nose", "more": "The t is an “s” here.", "english": "the “tion” of “nation”", "mix": ["ien", "on", "un"] },
+  "ai-eh": { "unit": 3, "write": "ai", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "english": "the “ai” of “rain”", "mix": ["a", "i", "e-acute"] },
+  "om": { "unit": 3, "write": "om", "ipa": "ɔ̃", "say": "on", "like": "“oh” through your nose", "more": "The m itself is not said.", "english": "the “om” of “from”", "mix": ["o", "en", "un"] },
+  "a-grave": { "unit": 3, "write": "à", "ipa": "a", "say": "a", "like": "“ah”", "more": "The accent makes no difference to the sound.", "mix": ["e-acute", "e-roof", "o"] },
+
   "oui": { "write": "oui", "ipa": "wi", "like": "the English word “we”" },
 
   "b": { "write": "b", "ipa": "b" },

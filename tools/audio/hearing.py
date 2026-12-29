@@ -225,14 +225,17 @@ def judge_sound(listener: Listener, audio: np.ndarray, rate: int, ipa: str, all_
     scores = listener.scores(np.concatenate([lead, np.zeros(rate // 20), audio]), rate)
     heard = listener.heard(scores)
 
+    def written(sound: str) -> str:
+        return sound.replace("ə", "ø")  # the model writes a short "uh" as [ø] or [œ], so it cannot tell it from "eu"
+
     def fit(sound: str) -> float:
-        text = unicodedata.normalize("NFD", lead_ipa + sound.replace("ə", "ø"))  # the model writes a short "uh" as [ø] or [œ]
+        text = unicodedata.normalize("NFD", lead_ipa + written(sound))
         return listener.likelihood(scores, text) * len(text)  # the sum, so that long and short sounds can be compared
 
     def is_consonant(sound: str) -> bool:
         return sound.endswith("ə") and sound != "ə"
 
-    rivals = [other for other in all_sounds if other != ipa and (other == "ə" or is_consonant(other) == is_consonant(ipa))]
+    rivals = [other for other in all_sounds if written(other) != written(ipa) and (other == "ə" or is_consonant(other) == is_consonant(ipa))]
     margin = fit(ipa) - max(map(fit, rivals))
     return {"right": sounds(heard) == sounds(lead_ipa + ipa) and margin > 0, "heard": heard, "margin": margin}
 
