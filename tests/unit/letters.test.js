@@ -31,6 +31,15 @@ test('a letter sounds as the text says, not as it usually does', () => {
   assert.equal(show(join('alle[z]-vou[s]', 'alevu')), 'a=a|ll=l|e=e|(z)|-|v=v|ou=u|(s)');
 });
 
+test('a nasal vowel can link to the next word with its n', () => {
+  const link = (fr, ipa) => boxesOf({ phrases: { it: { fr, ipa } }, lines: {}, letters: unit.letters }, 'it').map((word) => word.map(({ letters, key, first, count }) => (key ? `${letters}: ${key} ${first}+${count}` : `(${letters})`)));
+  assert.equal(show(join('Un ami', 'œ̃nami')), 'U=œ̃|n=n| |a=a|m=m|i=i'.normalize('NFC'), 'the coach can say that the n was missing');
+  assert.equal(show(join('Mon ami[e]', 'mɔ̃nami')), 'M=m|o=ɔ̃|n=n| |a=a|m=m|i=i|(e)'.normalize('NFC'));
+  assert.equal(show(join('Un livr[e]', 'œ̃livʁ')), 'Un=œ̃| |l=l|i=i|v=v|r=ʁ|(e)'.normalize('NFC'), 'before a consonant, it is one sound');
+  assert.deepEqual(link('Un ami', 'œ̃nami'), [['un: un 0+2'], ['a: a 2+1', 'm: m 3+1', 'i: i 4+1']], 'in the boxes, *un* stays one piece');
+  assert.deepEqual(link('Un[e] ami[e]', 'ynami'), [['u: u 0+1', 'n: n 1+1', '(e)'], ['a: a 2+1', 'm: m 3+1', 'i: i 4+1', '(e)']], '*une* has two sounds');
+});
+
 test('letters that do not fit the sounds are noticed', () => {
   assert.equal(join('Salut', 'saly'), null, 'the t is not marked as silent');
   assert.equal(join('Salu[t]', 'salyt'), null, 'the t is heard');

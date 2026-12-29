@@ -1,0 +1,310 @@
+{
+  "id": "04-le-la-les",
+  "number": 4,
+  "title": "Le, la, les",
+  "goal": "Name things around you",
+
+  "phrases": {
+    "quest-ce-que-cest": {
+      "fr": "Qu'e[st]-c[e] que c'e[st] ?", "en": "What is it?", "ipa": "kɛskəsɛ",
+      "note": "Point at a thing, and ask. It looks long, but it is only three beats: “kess-kuh-seh”.",
+      "how": "Both times, the letters *st* are silent. So is the e of *c[e]*.",
+      "when": "Someone hands you a strange thing. What do you ask?",
+      "mix": ["cest-un-livre", "voila-la-cle", "il-y-a-un-probleme"], "like": [], "near": ["cest-le-telephone"]
+    },
+    "cest-un-livre": {
+      "fr": "C'e[s]t un livr[e].", "en": "It’s a book.", "ipa": "sɛtœ̃livʁ",
+      "note": "*C'e[st]* is “it is” or “this is”. After it, name the thing.",
+      "how": "The t of *C'est* links to *un*. The word *livr[e]* ends softly, in “vr”.",
+      "when": "A small child points at the thing that you are reading. What do you say it is?",
+      "mix": ["cest-le-telephone", "voila-la-cle", "cest-lecole"], "like": [], "near": ["cest-le-telephone", "quest-ce-que-cest"]
+    },
+    "voila-la-cle": {
+      "fr": "Voilà la clé.", "en": "Here’s the key.", "ipa": "vwalalakle",
+      "note": "*Voilà* is not only for giving. It also points at a thing: “here is” or “there is”.",
+      "how": "*clé* ends like *café*, in a short “ay”.",
+      "when": "Your friend is looking everywhere for the key. You see it on the table. What do you say?",
+      "mix": ["les-cles", "la-porte", "je-cherche-lhotel"], "like": [], "near": ["les-cles"]
+    },
+    "cest-le-telephone": {
+      "fr": "C'e[st] le téléphon[e].", "en": "It’s the phone.", "ipa": "sɛlətelefɔn",
+      "note": "For example, when you hear it ring.",
+      "how": "*ph* sounds like f, as in English. The last e is silent.",
+      "when": "Something rings in the next room. What is it?",
+      "mix": ["cest-un-livre", "la-porte", "cest-lecole"], "like": [], "near": ["quest-ce-que-cest", "cest-un-livre"]
+    },
+    "la-porte": {
+      "fr": "La port[e], s'il vou[s] plaî[t] !", "en": "The door, please!", "ipa": "lapɔʁtsilvuplɛ",
+      "note": "Short and polite: you want somebody to open the door for you, or to close it.",
+      "how": "You hear the t of *port[e]*, because an e comes after it. The e itself is silent.",
+      "when": "Your arms are full of bags, and somebody stands next to the door. What do you say?",
+      "mix": ["les-cles", "les-toilettes", "voila-la-cle"], "like": [], "near": ["les-cles", "les-toilettes"]
+    },
+    "cest-la-maison-de-lea": {
+      "fr": "C'e[st] la maison de Léa.", "en": "It’s Léa’s house.", "ipa": "sɛlamɛzɔ̃dəlea",
+      "note": "French has no ’s. You say “the house of Léa”: first the thing, then *de*, then the person.",
+      "how": "The s of *maison* stands between two vowels, so it sounds like a z.",
+      "when": "You walk past the house of your friend Léa with somebody. What do you tell them?",
+      "mix": ["cest-lecole", "cest-le-telephone", "je-cherche-lhotel"], "like": [], "near": ["cest-lecole"]
+    },
+    "je-cherche-lhotel": {
+      "fr": "Je cherch[e] l'[h]ôtel.", "en": "I’m looking for the hotel.", "ipa": "ʒəʃɛʁʃlotɛl",
+      "note": "With *Je cherch[e]*, you can ask for anything: a place, a thing or a person.",
+      "how": "Both times, *ch* is “sh”. The h of *[h]ôtel* is silent.",
+      "when": "You have just arrived in a town, with your suitcase. You ask somebody for help. What do you say?",
+      "mix": ["cest-lecole", "les-cles", "la-porte"], "like": [], "near": ["cest-lecole"]
+    },
+    "cest-lecole": {
+      "fr": "C'e[st] l'écol[e].", "en": "It’s the school.", "ipa": "sɛlekɔl",
+      "note": "*l'* stands for *la* here: *un[e] écol[e]*, *l'écol[e]*.",
+      "how": "To the ear, *l'écol[e]* is one word: “lay-kol”.",
+      "when": "There is a building full of children, with a big yard. What is it?",
+      "mix": ["cest-la-maison-de-lea", "cest-un-livre", "cest-le-telephone"], "like": [], "near": ["cest-la-maison-de-lea"]
+    },
+    "il-y-a-un-probleme": {
+      "fr": "Il y a un problèm[e].", "en": "There’s a problem.", "ipa": "iliaœ̃pʁɔblɛm",
+      "note": "It works everywhere: at the desk of a hotel, in a shop, on the phone.",
+      "how": "*Il y a* is three short words: “eel-ee-ah”. Said fast, they become “eel-ya”.",
+      "when": "The shower in your hotel room does not work. You go to the desk. What do you say first?",
+      "mix": ["les-toilettes", "salut-les-amis", "quest-ce-que-cest"], "like": [], "near": ["il-y-a-des-croissants"]
+    },
+    "les-cles": {
+      "fr": "Le[s] clé[s], s'il vou[s] plaî[t].", "en": "The keys, please.", "ipa": "leklesilvuplɛ",
+      "note": "At the desk of a hotel, or where you rent a car.",
+      "how": "*Le[s]* is “lay”, and *le* is “luh”. The s of *clé[s]* is silent.",
+      "when": "You come back to your hotel in the evening. Your keys are at the desk. What do you say?",
+      "mix": ["les-toilettes", "la-porte", "salut-les-amis"], "like": [], "near": ["la-porte", "voila-la-cle"]
+    },
+    "les-toilettes": {
+      "fr": "Le[s] toilett[es], s'il vou[s] plaî[t] ?", "en": "The toilets, please?", "ipa": "letwalɛtsilvuplɛ",
+      "note": "The French word is plural, even if there is only one toilet.",
+      "how": "*oi* is “wa”: “twa-let”. The letters *es* at the end are silent.",
+      "when": "You are in a café, and you need the toilet. What do you ask the waiter?",
+      "mix": ["les-cles", "la-porte", "quest-ce-que-cest"], "like": [], "near": ["les-cles", "la-porte"]
+    },
+    "salut-les-amis": {
+      "fr": "Salu[t] les ami[s] !", "en": "Hi, friends!", "ipa": "salylezami",
+      "note": "For a group of people whom you know well.",
+      "how": "The s of *les* links to *ami[s]* as a z: “lay-zamee”.",
+      "when": "You come to a party, and all your friends are there. What do you say?",
+      "mix": ["les-toilettes", "voila-la-cle", "il-y-a-un-probleme"], "like": [], "near": ["les-cles"]
+    },
+    "il-y-a-des-croissants": {
+      "fr": "Il y a de[s] croissan[ts] ?", "en": "Are there any croissants?", "ipa": "iliadekʁwasɑ̃",
+      "note": "In writing, only the question mark makes it a question. When you speak, your voice goes up.",
+      "how": "*de[s]* sounds like “day”. The letters *ts* at the end are silent.",
+      "when": "It is breakfast time in your hotel. You see only bread, and you want something better. What do you ask?",
+      "mix": ["les-toilettes", "quest-ce-que-cest", "cest-le-telephone"], "like": [], "near": ["il-y-a-un-probleme"]
+    }
+  },
+
+  "lines": {
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+    "merci": { "fr": "Merci !", "en": "Thank you!", "ipa": "mɛʁsi" },
+    "voila": { "fr": "Voilà !", "en": "Here you are!", "ipa": "vwala" },
+    "cest-combien": { "fr": "C'e[st] combien ?", "en": "How much is it?", "ipa": "sɛkɔ̃bjɛ̃" },
+    "cest-tout-merci": { "fr": "C'e[st] tou[t], merci.", "en": "That’s all, thank you.", "ipa": "sɛtumɛʁsi" },
+    "je-voudrais-une-baguette": { "fr": "Je voudrais un[e] baguett[e], s'il vou[s] plaî[t].", "en": "I’d like a baguette, please.", "ipa": "ʒəvudʁɛzynbaɡɛtsilvuplɛ" },
+    "cafe": { "fr": "Café", "en": "coffee", "ipa": "kafe" },
+    "the": { "fr": "Thé", "en": "tea", "ipa": "te" },
+    "table": { "fr": "Tabl[e]", "en": "table", "ipa": "tabl" },
+    "baguette": { "fr": "Baguett[e]", "en": "baguette", "ipa": "baɡɛt" },
+
+    "un-livre": { "fr": "Un livr[e]", "en": "a book", "ipa": "œ̃livʁ" },
+    "le-livre": { "fr": "Le livr[e]", "en": "the book", "ipa": "ləlivʁ" },
+    "un-telephone": { "fr": "Un téléphon[e]", "en": "a phone", "ipa": "œ̃telefɔn" },
+    "le-telephone": { "fr": "Le téléphon[e]", "en": "the phone", "ipa": "lətelefɔn" },
+    "une-cle": { "fr": "Un[e] clé", "en": "a key", "ipa": "ynkle" },
+    "la-cle": { "fr": "La clé", "en": "the key", "ipa": "lakle" },
+    "une-maison": { "fr": "Un[e] maison", "en": "a house", "ipa": "ynmɛzɔ̃" },
+    "la-maison": { "fr": "La maison", "en": "the house", "ipa": "lamɛzɔ̃" },
+
+    "un-hotel": { "fr": "Un [h]ôtel", "en": "a hotel", "ipa": "œ̃notɛl" },
+    "lhotel": { "fr": "L'[h]ôtel", "en": "the hotel", "ipa": "lotɛl" },
+    "une-ecole": { "fr": "Un[e] écol[e]", "en": "a school", "ipa": "ynekɔl" },
+    "lecole": { "fr": "L'écol[e]", "en": "the school", "ipa": "lekɔl" },
+
+    "les-livres": { "fr": "Le[s] livr[es]", "en": "the books", "ipa": "lelivʁ" },
+    "the-keys": { "fr": "Le[s] clé[s]", "en": "the keys", "ipa": "lekle" },
+    "les-hotels": { "fr": "Les [h]ôtel[s]", "en": "the hotels", "ipa": "lezotɛl" },
+    "les-amis": { "fr": "Les ami[s]", "en": "the friends", "ipa": "lezami" },
+    "des-livres": { "fr": "De[s] livr[es]", "en": "some books", "ipa": "delivʁ" },
+    "des-cles": { "fr": "De[s] clé[s]", "en": "some keys", "ipa": "dekle" },
+    "un-ami": { "fr": "Un ami", "en": "a friend", "ipa": "œ̃nami" },
+    "des-amis": { "fr": "Des ami[s]", "en": "some friends", "ipa": "dezami" },
+
+    "cest-une-cle": { "fr": "C'e[s]t un[e] clé.", "en": "It’s a key.", "ipa": "sɛtynkle" },
+    "cest-la-cle-de-lea": { "fr": "C'e[st] la clé de Léa.", "en": "It’s Léa’s key.", "ipa": "sɛlakledəlea" },
+    "voila-lhotel": { "fr": "Voilà l'[h]ôtel !", "en": "Here’s the hotel!", "ipa": "vwalalotɛl" },
+    "voila-les-cles": { "fr": "Voilà le[s] clé[s].", "en": "Here are the keys.", "ipa": "vwalalekle" },
+    "il-y-a-un-hotel": { "fr": "Il y a un [h]ôtel.", "en": "There’s a hotel.", "ipa": "iliaœ̃notɛl" },
+    "il-y-a-des-livres": { "fr": "Il y a de[s] livr[es].", "en": "There are some books.", "ipa": "iliadelivʁ" },
+    "je-cherche-les-cles": { "fr": "Je cherch[e] le[s] clé[s].", "en": "I’m looking for the keys.", "ipa": "ʒəʃɛʁʃlekle" }
+  },
+
+  "names": ["Léa"],
+
+  "variants": {
+    "plait": { "word": "plaît", "note": "*plait* without the accent is right too, since a reform in 1990. This course writes *plaît*, the traditional way." }
+  },
+
+  "lessons": [
+    {
+      "title": "The key, the phone",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You are in a bakery, and you want a baguette. What do you say?", "options": ["cest-combien", "je-voudrais-une-baguette", "cest-tout-merci"], "answer": "je-voudrais-une-baguette",
+          "why": { "cest-combien": "That asks for the price. First, say what you would like.", "cest-tout-merci": "That is “That’s all.” You have not asked for anything yet." } },
+        { "do": "meet", "phrase": "quest-ce-que-cest" },
+        { "do": "silent", "phrase": "quest-ce-que-cest" },
+        { "do": "meet", "phrase": "cest-un-livre" },
+        { "do": "boxes", "phrase": "cest-un-livre", "extra": ["e-acute", "on"] },
+        { "do": "meet", "phrase": "voila-la-cle" },
+        { "do": "rule", "title": "“The”: *le* or *la*?",
+          "text": ["A “he” word takes *le*, and a “she” word takes *la*.", "So if you know *un* or *un[e]*, you know *le* or *la*, too."],
+          "forms": { "un-livre": "Un", "le-livre": "Le", "un-telephone": "Un", "le-telephone": "Le", "une-cle": "Un[e]", "la-cle": "La", "une-maison": "Un[e]", "la-maison": "La" } },
+        { "do": "sort", "ask": "Does it take *le* or *la*?", "boxes": ["*le*", "*la*"],
+          "items": { "table": "*la*", "cafe": "*le*", "baguette": "*la*", "the": "*le*" },
+          "why": { "table": "It is *un[e] tabl[e]*, so “the table” is *la tabl[e]*.", "cafe": "It is *un café*, so “the coffee” is *le café*.", "baguette": "It is *un[e] baguett[e]*, so “the baguette” is *la baguett[e]*.", "the": "It is *un thé*, so “the tea” is *le thé*." } },
+        { "do": "meet", "phrase": "cest-le-telephone" },
+        { "do": "sounds", "phrase": "cest-le-telephone", "new": ["ph"],
+          "text": ["Many words with *ph* are nearly the same in English: *téléphon[e]*, *photo*, *éléphan[t]*."] },
+        { "do": "write", "phrase": "cest-le-telephone" },
+        { "do": "meet", "phrase": "la-porte" },
+        { "do": "gap", "ask": "Your arms are full, and somebody could open the door for you.", "line": "la-porte", "hide": "La", "options": ["Le", "La"],
+          "why": { "Le": "*port[e]* is a “she”, like *un[e] port[e]*. So it takes *la*." } },
+        { "do": "form", "line": "voila-la-cle", "hide": "la", "hint": "“the”: is it *le* or *la*?", "because": "*clé* is a “she” word: *un[e] clé*, *la clé*." },
+        { "do": "meet", "phrase": "cest-la-maison-de-lea" },
+        { "do": "build", "line": "cest-la-cle-de-lea", "extra": ["le"] },
+        { "do": "write", "phrase": "voila-la-cle" },
+        { "do": "match", "phrases": ["quest-ce-que-cest", "cest-un-livre", "voila-la-cle", "cest-le-telephone"] },
+        { "do": "talk", "scene": "Léa has moved to a new flat, and you help her to unpack. She takes something out of a box.", "lines": [
+          { "who": "Léa", "says": "quest-ce-que-cest" },
+          { "choices": ["cest-un-livre", "la-porte"], "answer": "cest-un-livre", "why": { "la-porte": "That is “The door, please!” Léa asks what the thing is, so name it." } },
+          { "then": "You hear a strange noise from another box." },
+          { "choices": ["quest-ce-que-cest", "cest-la-maison-de-lea"], "answer": "quest-ce-que-cest", "why": { "cest-la-maison-de-lea": "That is true, but you want to know what the noise is." } },
+          { "who": "Léa", "says": "cest-le-telephone" },
+          { "then": "Then Léa stops, and looks for something on the floor. You see it first." },
+          { "choices": ["voila", "voila-la-cle"], "answer": "voila-la-cle", "why": { "voila": "That fits when you put it into her hand. To say what you have found, name it." } }
+        ] }
+      ]
+    },
+    {
+      "title": "The hotel, the school",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Someone shows you a thing that you do not know. What do you ask?", "options": ["voila-la-cle", "quest-ce-que-cest", "cest-le-telephone"], "answer": "quest-ce-que-cest",
+          "why": { "voila-la-cle": "That is “Here’s the key.” You want to ask what the thing is.", "cest-le-telephone": "That is an answer: “It’s the phone.” You want to ask." } },
+        { "do": "write", "phrase": "cest-un-livre" },
+        { "do": "meet", "phrase": "je-cherche-lhotel" },
+        { "do": "sounds", "phrase": "je-cherche-lhotel", "new": ["o-roof"],
+          "text": ["The roof often stands where an s used to be. *[h]ôtel* and the English word “hostel” are cousins."] },
+        { "do": "write", "phrase": "je-cherche-lhotel" },
+        { "do": "meet", "phrase": "cest-lecole" },
+        { "do": "rule", "title": "Before a vowel: *l'*",
+          "text": ["Before a vowel, *le* and *la* both shrink to *l'*. It is the same before *[h]ôtel*, because nobody says the h.", "*l'* does not show whether the word is a “he” or a “she”. *un* and *un[e]* do."],
+          "forms": { "un-hotel": "Un", "lhotel": "L'", "une-ecole": "Un[e]", "lecole": "L'" } },
+        { "do": "form", "line": "voila-lhotel", "hide": "l'[h]ôtel", "hint": "“the hotel”, in one go.", "because": "To the ear, *[h]ôtel* begins with an o. So *le* loses its e." },
+        { "do": "write", "phrase": "cest-lecole" },
+        { "do": "hear", "line": "voila-lhotel", "options": ["voila-lhotel", "voila-la-cle", "cest-lecole"] },
+        { "do": "meet", "phrase": "il-y-a-un-probleme" },
+        { "do": "sounds", "phrase": "il-y-a-un-probleme", "new": ["y", "e-grave"],
+          "text": ["An e can wear three marks. *é* is a short “ay”. *è* and *ê* are the “e” of “bed”."] },
+        { "do": "rule", "title": "“There is” and “there are”",
+          "text": ["*Il y a* tells what there is. It is the same for one thing and for many.", "Word by word, it makes no sense in English: “it there has”. So learn it as one piece."],
+          "examples": ["il-y-a-un-probleme", "il-y-a-un-hotel", "il-y-a-des-livres"] },
+        { "do": "build", "line": "il-y-a-un-hotel", "extra": ["le"] },
+        { "do": "write", "phrase": "il-y-a-un-probleme" },
+        { "do": "form", "line": "cest-la-cle-de-lea", "hide": "de", "hint": "The little word between the thing and its owner.", "because": "French has no ’s. *la clé de Léa* is “the key of Léa”." },
+        { "do": "write", "phrase": "cest-la-maison-de-lea" },
+        { "do": "match", "phrases": ["je-cherche-lhotel", "cest-lecole", "il-y-a-un-probleme", "cest-la-maison-de-lea"] },
+        { "do": "talk", "scene": "You come out of the station with a heavy suitcase. A woman sees that you need help.", "lines": [
+          { "who": "Woman", "says": "bonjour" },
+          { "choices": ["je-cherche-lhotel", "cest-lecole"], "answer": "je-cherche-lhotel", "why": { "cest-lecole": "That is “It’s the school.” Tell her what you are looking for." } },
+          { "who": "Woman", "says": "voila-lhotel" },
+          { "choices": ["merci", "la-porte"], "answer": "merci", "why": { "la-porte": "That is “The door, please!” She has just helped you, so thank her." } },
+          { "then": "You go up to your room. There is no light. You go back down to the desk." },
+          { "choices": ["cest-tout-merci", "il-y-a-un-probleme"], "answer": "il-y-a-un-probleme", "why": { "cest-tout-merci": "That is “That’s all, thank you.” But you want them to repair the light." } }
+        ] }
+      ]
+    },
+    {
+      "title": "One key, two keys",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? There is no hot water in your hotel room. What do you say at the desk?", "options": ["je-cherche-lhotel", "voila-la-cle", "il-y-a-un-probleme"], "answer": "il-y-a-un-probleme",
+          "why": { "je-cherche-lhotel": "That is “I’m looking for the hotel.” You are already there.", "voila-la-cle": "That is for giving the key back. You want to stay, and have hot water." } },
+        { "do": "meet", "phrase": "les-cles" },
+        { "do": "rule", "title": "More than one: *le[s]*",
+          "text": ["For more than one, “the” is always *le[s]*. “He” or “she” makes no difference.", "Its s is silent, but before a vowel it wakes up as a z."],
+          "forms": { "les-livres": "Le[s]", "the-keys": "Le[s]", "les-amis": "Les", "les-hotels": "Les" } },
+        { "do": "hear", "line": "les-livres", "options": ["le-livre", "les-livres"] },
+        { "do": "hear", "line": "la-cle", "options": ["the-keys", "la-cle"] },
+        { "do": "write", "phrase": "les-cles" },
+        { "do": "meet", "phrase": "les-toilettes" },
+        { "do": "silent", "phrase": "les-toilettes" },
+        { "do": "meet", "phrase": "salut-les-amis" },
+        { "do": "write", "phrase": "salut-les-amis" },
+        { "do": "sort", "ask": "Is it one, or more than one?", "boxes": ["One", "More"],
+          "items": { "le-livre": "One", "les-amis": "More", "lhotel": "One", "the-keys": "More" },
+          "why": { "le-livre": "*le* is for one “he” word.", "les-amis": "*les* is always for more than one.", "lhotel": "*l'* is short for *le* or *la*, so it is one.", "the-keys": "*le[s]* is always for more than one." } },
+        { "do": "meet", "phrase": "il-y-a-des-croissants" },
+        { "do": "rule", "title": "“Some”: *de[s]*",
+          "text": ["*un* and *un[e]* are for one thing. For more than one, they both become *de[s]*.", "English often leaves out “some”. French keeps its *de[s]*."],
+          "forms": { "un-livre": "Un", "des-livres": "De[s]", "une-cle": "Un[e]", "des-cles": "De[s]", "un-ami": "Un", "des-amis": "Des" } },
+        { "do": "gap", "ask": "You look around in Léa’s room.", "line": "il-y-a-des-livres", "hide": "de[s]", "options": ["un", "de[s]"],
+          "why": { "un": "*livr[es]* has an s, so there is more than one book. *un* is only for one." } },
+        { "do": "form", "line": "je-cherche-les-cles", "hide": "le[s]", "hint": "“the”, but for more than one.", "because": "*clé[s]* has an s, so there is more than one. Then “the” is *le[s]*." },
+        { "do": "write", "phrase": "il-y-a-des-croissants" },
+        { "do": "build", "line": "voila-les-cles", "extra": ["la"] },
+        { "do": "write", "phrase": "quest-ce-que-cest" },
+        { "do": "match", "phrases": ["les-cles", "les-toilettes", "salut-les-amis", "il-y-a-des-croissants"] },
+        { "do": "talk", "scene": "It is your last morning at the hotel. You come down for breakfast. There is only bread.", "lines": [
+          { "who": "Waiter", "says": "bonjour" },
+          { "choices": ["les-cles", "il-y-a-des-croissants"], "answer": "il-y-a-des-croissants", "why": { "les-cles": "That asks for the keys. You are hungry, so ask for something to eat." } },
+          { "who": "Waiter", "says": "voila" },
+          { "then": "After your coffee, you need the toilet." },
+          { "choices": ["les-toilettes", "salut-les-amis"], "answer": "les-toilettes", "why": { "salut-les-amis": "That is how you greet your friends. Ask where the toilets are." } },
+          { "then": "The waiter points at a door. Later, you pay at the desk, and you give back the keys." },
+          { "choices": ["je-cherche-les-cles", "voila-les-cles"], "answer": "voila-les-cles", "why": { "je-cherche-les-cles": "That is “I’m looking for the keys.” But you have them in your hand." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Name what you see",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "voila-la-cle" },
+      { "do": "aloud", "phrase": "cest-un-livre" },
+      { "do": "aloud", "phrase": "cest-lecole" },
+      { "do": "aloud", "phrase": "quest-ce-que-cest" },
+      { "do": "aloud", "phrase": "cest-le-telephone" },
+      { "do": "aloud", "phrase": "je-cherche-lhotel" },
+      { "do": "aloud", "phrase": "cest-la-maison-de-lea" },
+      { "do": "aloud", "phrase": "la-porte" },
+      { "do": "aloud", "phrase": "les-cles" },
+      { "do": "aloud", "phrase": "les-toilettes" },
+      { "do": "aloud", "phrase": "salut-les-amis" },
+      { "do": "aloud", "line": "cest-une-cle", "scene": "A child has found something small and shiny. Say that it is a key.", "who": "A child", "says": "quest-ce-que-cest" },
+      { "do": "aloud", "phrase": "il-y-a-un-probleme", "scene": "You are at the desk of your hotel. Say that there is a problem.", "who": "At the desk", "says": "bonjour" },
+      { "do": "aloud", "phrase": "il-y-a-des-croissants", "scene": "It is breakfast time. Ask if there are any croissants.", "who": "Waiter", "says": "bonjour" }
+    ]
+  },
+
+  "verbs": { "est": ["être", "il"], "cherche": ["chercher", "je il"], "a": ["avoir", "il"] },
+  "nouns": { "ami": "M", "clé": "F", "école": "F", "hôtel": "M", "maison": "F", "porte": "F", "problème": "M", "toilette": "F", "téléphone": "M" },
+  "confirmed": ["cherche", "de", "des", "la", "le", "les", "livre", "livres", "porte", "que", "table", "toilettes", "téléphone", "voilà"],
+
+  "sources": [
+    { "for": "le, la, l' and les", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/definite-article/" },
+    { "for": "un, une and des", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/det4.html" },
+    { "for": "Il y a", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/il-y-a/" },
+    { "for": "La maison de Léa: no ’s in French", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/possessive-de/" },
+    { "for": "Qu’est-ce que c’est ?", "name": "Collins", "url": "https://www.collinsdictionary.com/us/dictionary/french-english/qu-est-ce-que-c-est" },
+    { "for": "Les toilettes, always plural for the room", "name": "Collins", "url": "https://www.collinsdictionary.com/dictionary/french-english/toilette" },
+    { "for": "How ph sounds", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/ph/" },
+    { "for": "How ê and ô sound, and where the roof comes from", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/circumflex/" }
+  ]
+}

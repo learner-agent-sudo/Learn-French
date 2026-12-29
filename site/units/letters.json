@@ -43,6 +43,11 @@
   "om": { "unit": 3, "write": "om", "ipa": "ɔ̃", "say": "on", "like": "“oh” through your nose", "more": "The m itself is not said.", "english": "the “om” of “from”", "mix": ["o", "en", "un"] },
   "a-grave": { "unit": 3, "write": "à", "ipa": "a", "say": "a", "like": "“ah”", "more": "The accent makes no difference to the sound.", "mix": ["e-acute", "e-roof", "o"] },
 
+  "ph": { "unit": 4, "write": "ph", "ipa": "f", "say": "f", "like": "“f”", "more": "The same as in English.", "mix": ["ch", "th", "s-z"] },
+  "o-roof": { "unit": 4, "write": "ô", "ipa": "o", "say": "oh", "like": "“oh”", "more": "With the roof, an o is long and round.", "mix": ["on", "ou", "eu"] },
+  "y": { "unit": 4, "write": "y", "ipa": "i", "say": "i", "like": "“ee”, as in “see”", "more": "It sounds just like *i*.", "english": "the “y” of “my”", "mix": ["u", "ui", "e-acute"] },
+  "e-grave": { "unit": 4, "write": "è", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "more": "The accent leans the other way than in *é*, and the sound is different, too.", "mix": ["e-acute", "e-short", "i"] },
+
   "oui": { "write": "oui", "ipa": "wi", "like": "the English word “we”" },
 
   "b": { "write": "b", "ipa": "b" },

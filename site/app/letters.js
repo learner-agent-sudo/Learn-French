@@ -5,8 +5,9 @@ import { entry, segments, typeset } from './french.js';
 export const soundsIn = (ipa) => ipa.normalize('NFD').match(/\p{L}\u0303?/gu) ?? [];
 
 // The sounds that each group of letters can write. A space separates the sounds of a group that writes two.
+// A single vowel goes through the nose where its n links to the next word: "un ami" is [œ̃] and then [n].
 const SPELLINGS = {
-  a: 'a|ɑ', à: 'a', â: 'a|ɑ', e: 'ə|e|ɛ|a', é: 'e', è: 'ɛ', ê: 'ɛ', ë: 'ɛ', i: 'i|j', î: 'i', ï: 'i|j', o: 'o|ɔ', ô: 'o', u: 'y|ɥ|ɔ', û: 'y', ù: 'y', y: 'i|j',
+  a: 'a|ɑ|ɑ̃', à: 'a', â: 'a|ɑ', e: 'ə|e|ɛ|a|ɑ̃|ɛ̃', é: 'e', è: 'ɛ', ê: 'ɛ', ë: 'ɛ', i: 'i|j', î: 'i', ï: 'i|j', o: 'o|ɔ|ɔ̃', ô: 'o', u: 'y|ɥ|ɔ|œ̃|ɛ̃', û: 'y', ù: 'y', y: 'i|j',
   ai: 'ɛ|e', aî: 'ɛ', ei: 'ɛ', ay: 'ɛ|ɛ j', au: 'o|ɔ', eau: 'o', eu: 'ø|œ|y', œu: 'ø|œ', œ: 'œ|e', ou: 'u|w', où: 'u', oû: 'u', oi: 'w a', oî: 'w a', oy: 'w a|w a j', ui: 'ɥ i',
   an: 'ɑ̃', am: 'ɑ̃', en: 'ɑ̃|ɛ̃', em: 'ɑ̃', in: 'ɛ̃', im: 'ɛ̃', yn: 'ɛ̃', ym: 'ɛ̃', ain: 'ɛ̃', aim: 'ɛ̃', ein: 'ɛ̃', oin: 'w ɛ̃', on: 'ɔ̃|ə', om: 'ɔ̃', un: 'œ̃|ɛ̃', um: 'œ̃|ɛ̃',
   il: 'j', ill: 'j|i j', b: 'b|p', bb: 'b', c: 'k|s|ɡ', cc: 'k|k s', ç: 's', ch: 'ʃ|k', d: 'd|t', dd: 'd', f: 'f|v', ff: 'f', g: 'ɡ|ʒ', gg: 'ɡ', ge: 'ʒ', gu: 'ɡ', gn: 'ɲ', h: '', j: 'ʒ',
@@ -85,7 +86,8 @@ export function boxesOf({ phrases, lines, letters: table }, id) {
       if (some.length < size || some.some((group) => !group.sounds)) continue;
       const written = some.map((group) => group.letters).join('');
       const heard = some.flatMap((group) => group.sounds);
-      const key = keys.get(`${written.replace(/(.)\1/, '$1')} ${heard.join('')}`); // a double letter sounds like a single one
+      const spelt = written.replace(/(.)\1/, '$1'); // a double letter sounds like a single one
+      const key = keys.get(`${spelt} ${heard.join('')}`) ?? (size === 2 && heard[1] === 'n' && keys.get(`${spelt} ${heard[0]}`)); // "un ami": *un*, and its n links
       if (key) box = { letters: written, key, first, count: heard.length, size };
     }
     if (!box) return null;
