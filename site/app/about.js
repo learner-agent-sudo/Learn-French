@@ -1,20 +1,8 @@
 // What the app does with your data, what it cannot do, and who made the parts it uses.
-import { announce, h } from './dom.js';
+import { deleting, h } from './dom.js';
 import { isHere, megabytes, remove } from './listener.js';
-import { forgetEverything } from './store.js';
 
 const link = (href, text) => h('a', { href }, text);
-
-/** A button that deletes something, after asking. */
-function deleting(name, question, act, done) {
-  const status = h('p', {});
-  return h('div', {}, h('button', { type: 'button', class: 'button quiet', onclick: async () => {
-    if (!confirm(question)) return;
-    await act();
-    status.textContent = done;
-    announce(done);
-  } }, name), status);
-}
 
 export async function about() {
   const hears = await isHere();
@@ -26,7 +14,7 @@ export async function about() {
       h('h2', {}, 'Your privacy'),
       h('ul', { class: 'points' },
         h('li', {}, 'There is no account. The app itself has no tracking and no advertising.'),
-        h('li', {}, 'Your answers and your progress are kept in this browser only. Another device or browser starts from the beginning.'),
+        h('li', {}, 'Your answers and your progress are kept in this browser only. On the page ', link('#/progress', 'Your progress'), ' you can take them to another phone or browser with a backup file, or delete them.'),
         h('li', {}, 'When you read aloud, the microphone is on only while you record. Your voice is judged on your own device. It is never saved or sent.'),
         h('li', {}, 'The page can only load its own files. Your browser blocks everything else, with one exception: YouTube’s player.'),
         h('li', {}, 'The app uses the YouTube API Services to show videos. YouTube belongs to Google. Nothing is loaded from there until you ask for a video. Google then receives your IP address, may store data in your browser and may show ads. ',
@@ -36,14 +24,14 @@ export async function about() {
         h('li', {}, 'The site is hosted by GitHub, which ',
           link('https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages', 'logs visitors’ IP addresses'),
           ' for security.')),
-      deleting('Delete my progress', 'Delete all your progress in this browser? This cannot be undone.', forgetEverything, 'Your progress is deleted.'),
       hears && deleting(`Delete the listener (${await megabytes()} MB)`, 'Delete the listener from this browser? To get feedback when you read aloud, you will have to download it again.', remove, 'The listener is deleted.'),
       h('h2', {}, 'Known limits'),
       h('ul', { class: 'points' },
         h('li', {}, 'The feedback on your pronunciation is guidance, not a verdict. In our tests the app missed about one mistake in four, and marked about one good sound in a hundred as wrong. Noise makes it worse, and it cannot judge the r.'),
         h('li', {}, 'Those tests used recordings of French speakers and synthetic voices. No learner’s voice has been measured.'),
         h('li', {}, 'Safari ', link('https://webkit.org/tracking-prevention/', 'deletes a site’s data'),
-          ' after seven days of use without a visit to that site. ', link('#/phone', 'Putting this app on your Home Screen'), ' avoids that. A backup file is being built.'),
+          ' after seven days of use without a visit to that site. ', link('#/phone', 'Putting this app on your Home Screen'), ' avoids that.'),
+        h('li', {}, 'The memory review forecasts when you are about to forget something. It goes by your answers, but its settings come from other people’s flash cards, so it is not always right. The app cannot send reminders: you see what is waiting when you open it.'),
         h('li', {}, 'No French speaker has checked the lessons. An AI wrote them, and automatic tests compare them with independent French reference data.'),
         h('li', {}, 'The voice is synthetic. A French sound-recognition model has checked that every recording says the right sounds.'),
         h('li', {}, 'The questions about a video rest on the transcript that its maker publishes. The maker can remove a video at any time.')),

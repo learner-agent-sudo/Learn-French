@@ -7,13 +7,16 @@ import { listenSmall } from './sound.js';
 import { canSave, progress } from './store.js';
 import { french } from './write.js';
 
+/** For a browser that keeps nothing. False for all others. */
+export const notKept = () => !canSave() && h('p', { class: 'warning' }, 'Your browser is not keeping your progress. This is normal in a private window.');
+
 /** A "bon point", how it went, and what comes next. name: what is done. sections: anything between the two. next: its buttons and links. */
 export const lastScreen = ({ name, score, sections = [], next }) => h('div', { class: 'finish' },
   h('div', { class: 'bon-point', 'aria-hidden': 'true' }, h('b', {}, REWARD.one), h('span', {}, name)),
   h('h1', {}, `${name} is done`),
   h('p', {}, score),
   sections,
-  !canSave() && h('p', { class: 'warning' }, 'Your browser is not keeping your progress. This is normal in a private window.'),
+  notKept(),
   h('div', { class: 'finish-next' }, next),
   h('p', { class: 'aside' }, 'French schools have long rewarded good work with small cards called ', h('b', { lang: 'fr' }, REWARD.many), '.'));
 

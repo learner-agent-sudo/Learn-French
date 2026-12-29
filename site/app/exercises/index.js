@@ -1,4 +1,4 @@
-// All kinds of steps a lesson can have. Each one is a function (step, lesson) that returns what the player in lesson.js needs:
+// All kinds of steps a lesson can have. Each one is a function (step, lesson) that returns what player.js needs:
 //   title      the heading, which asks the question
 //   body       everything under it
 //   label      a word above the heading (optional)

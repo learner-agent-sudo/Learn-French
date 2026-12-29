@@ -5,11 +5,12 @@ import { grammar } from './grammar.js';
 import { home } from './home.js';
 import { phone } from './phone.js';
 import { phonics } from './phonics.js';
+import { yourProgress } from './progress.js';
 import { review } from './review.js';
 import { unit } from './unit.js';
 
 const main = document.getElementById('main');
-const pages = { '': home, about, grammar, phone, phonics, review, unit };
+const pages = { '': home, about, grammar, phone, phonics, progress: yourProgress, review, unit };
 let visit = 0;
 
 async function show() {

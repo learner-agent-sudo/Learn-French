@@ -24,6 +24,7 @@ export async function home() {
     page: h('div', { class: 'home' },
       h('header', { class: 'home-top' },
         h('h1', {}, 'Learn French'),
+        h('a', { href: '#/progress' }, 'Your progress'),
         h('p', {}, 'A free course for complete beginners, in short lessons.')),
       h('div', { class: 'today' },
         reviewCard(),

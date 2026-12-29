@@ -107,7 +107,9 @@ button { cursor: pointer; }
 /* ---------- Home: the open notebook and the pile of all others ---------- */
 
 .home { max-width: 66rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; gap: 1.5rem; }
+.home-top { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 1rem; }
 .home-top h1 { font-size: 1.5rem; }
+.home-top p { grid-column: 1 / -1; }
 .home-top p { color: var(--ink-soft); max-width: 34rem; }
 
 .today { display: grid; align-content: start; gap: 1.25rem; }
@@ -194,6 +196,14 @@ a.spine:hover { filter: brightness(1.08); }
 .sheet .steps { list-style: decimal; padding-left: 1.5rem; margin-bottom: 0.6rem; }
 .sheet .steps b { white-space: nowrap; }
 .sheet .points + div { margin-top: 1rem; }
+
+/* a few numbers, each on its line */
+.counts { margin-top: 0.6rem; border-top: 1px solid var(--rule-strong); }
+.counts div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--rule-strong); }
+.counts dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.6rem 0.75rem; margin-top: 0.8rem; }
+.sheet .buttons + p, .sheet div + p, .sheet button + p { margin-top: 0.6rem; }
+.sheet p { scroll-margin-block: 2rem; } /* a message that comes into view does not stick to the edge */
 
 @media (min-width: 52rem) {
   .sheet { padding: 2rem 3.5rem 4rem 5.5rem; margin-block: 2rem; min-height: 0; border-radius: 0.3rem; box-shadow: var(--lift); background-image: linear-gradient(90deg, transparent 4rem, var(--margin-line) 4rem calc(4rem + 2px), transparent calc(4rem + 2px)); }

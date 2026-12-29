@@ -309,7 +309,7 @@ test.describe('the download', () => {
   test('the listener can be deleted on the page about the app', async ({ page }) => {
     await smallListener(page);
     await page.goto('./#/about');
-    await expect(page.getByRole('button', { name: 'Delete my progress' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Known limits' })).toBeVisible();
     await expect(page.getByRole('button', { name: /^Delete the listener/ })).toBeHidden();
     await openLesson(page, 'aloud');
     await button(page, 'Download (9 MB)').click();

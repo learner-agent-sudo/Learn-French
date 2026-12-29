@@ -1,6 +1,6 @@
 # Spec 0005: memory review and backup file
 
-**Status:** being built since 29 December 2026, at the learner's request. It is work item 4 of [spec 0001](0001-french-app.md).
+**Status:** built on 29 December 2026, at the learner's request. It is work item 4 of [spec 0001](0001-french-app.md).
 
 ## Problem
 
@@ -24,7 +24,7 @@ Each unit ends with a check. After that, nothing brings its phrases back, and wh
 | Known for a week or more | Work with it: write what you hear, build the sentence, put letters in boxes, mark silent letters, type the missing word |
 | Known for three weeks or more | Produce it: write the French for an English meaning, with only the first letter of each word as a help |
 
-**3. A page “Your progress”.** It shows how much comes back and when. There you save a backup file, bring one back, or delete everything.
+**3. A page “Your progress”.** It shows how much comes back and when. There you save a backup file, share it with another app if the browser allows that, bring one back, or delete everything.
 
 ## How it works
 
@@ -32,7 +32,7 @@ Each unit ends with a check. After that, nothing brings its phrases back, and wh
 - **Learners who have begun already** lose nothing. The app has kept their answers from the start and works out the timing from them.
 - **Never anything new.** The review only asks what finished lessons have taught. Even wrong options are phrases that you have met, and you only write words whose letters a card has explained.
 - **Short.** A review has at most 20 questions, which takes about 7 minutes. If more are waiting, it asks those first that you most likely still know, because they are the quickest to save, and offers the rest afterwards. A review that you leave can be continued on the same day.
-- **Backup.** The file is plain text. It holds your answers and their dates, and no name. Bringing it back adds to what is there: nothing is deleted, and of two results for the same phrase, the later one counts. So it also works for moving to another phone.
+- **Backup.** The file is plain text. It holds your answers and their dates, and no name. Bringing it back adds to what is there: nothing is deleted, and of two results for the same phrase, the later one counts. So it also works for moving to another phone. A lesson you were in the middle of is not in the file.
 
 ## Known limits
 
@@ -74,4 +74,4 @@ Pages marked * could not be opened while building. Search results with excerpts 
 | Testing yourself and spreading practice over time are the two study techniques rated highest | Dunlosky and others (2013), [doi.org/10.1177/1529100612453266](https://doi.org/10.1177/1529100612453266)*, summarised by the [American Federation of Teachers](https://www.aft.org/ae/fall2013/dunlosky)* |
 | The method FSRS-6 and its standard settings | The program code of [ts-fsrs](https://www.npmjs.com/package/ts-fsrs), versions 5.4.2 and 6.0.1 (MIT licence) |
 | What to ask first if too much is waiting | [Anki forum](https://forums.ankiweb.net/t/which-is-the-most-recommended-display-order-for-fsrs/65483)*. These are findings of users, not research. |
-| Which files a browser may share | [Web Share](https://www.w3.org/TR/web-share/)*, W3C |
+| Which files a browser may share | [Web Share](https://www.w3.org/TR/web-share/)*, W3C; [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share)* lists `.txt` among those that can usually be shared |

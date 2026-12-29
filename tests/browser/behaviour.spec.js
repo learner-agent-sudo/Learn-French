@@ -339,19 +339,6 @@ test.describe('progress', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Type what you hear.' })).toBeVisible();
   });
 
-  test('progress can be deleted, but only after a confirmation', async ({ page }) => {
-    await prepare(page, { session: sessionAt(2, 3), lessons: { [`${unit.id}/1`]: 1 } });
-    await page.goto('./#/about');
-    page.once('dialog', (dialog) => dialog.dismiss());
-    await page.getByRole('button', { name: 'Delete my progress' }).click();
-    expect((await saved(page)).lessons).toEqual({ [`${unit.id}/1`]: 1 });
-    page.once('dialog', (dialog) => dialog.accept());
-    await page.getByRole('button', { name: 'Delete my progress' }).click();
-    await expect(page.locator('main').getByText('Your progress is deleted.')).toBeVisible();
-    await page.getByRole('link', { name: 'Back to your units' }).click();
-    await expect(page.getByRole('link', { name: 'Start', exact: true })).toBeVisible();
-  });
-
   test('unreadable progress does not stop the app', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('learn-french', '{broken'));
     await page.goto('./');
