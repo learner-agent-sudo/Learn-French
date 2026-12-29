@@ -1,0 +1,319 @@
+{
+  "id": "11-je-vais-manger",
+  "number": 11,
+  "title": "Je vais manger",
+  "goal": "Say what you are going to do",
+
+  "phrases": {
+    "on-y-va": {
+      "fr": "On y va !", "en": "Let’s go!", "ipa": "ɔ̃niva",
+      "note": "As a question, *On y va ?* is “Shall we go?”.",
+      "how": "The n of *on* links to the *y*: “ohn-nee-vah”.",
+      "when": "The coats are on, the bags are packed, and everybody waits at the door for you. What do you say?",
+      "mix": ["a-demain", "ca-va-aller", "je-vais-dormir"], "like": [], "near": ["ca-va-aller"]
+    },
+    "ou-est-ce-que-tu-vas": {
+      "fr": "Où e[st]-c[e] que tu va[s] ?", "en": "Where are you going?", "ipa": "uɛskətyva",
+      "note": "Friends also say it in a short way: *Tu va[s] où ?*",
+      "how": "Say *Où e[st]-c[e] que* in one go: “oo-ess-kuh”.",
+      "when": "Emma puts on her coat and takes her keys. You would like to know the place. What do you ask?",
+      "mix": ["quest-ce-que-tu-vas-faire", "tu-vas-travailler-demain", "on-y-va"], "like": [], "near": ["quest-ce-que-tu-vas-faire"]
+    },
+    "je-vais-chez-moi": {
+      "fr": "Je vai[s] che[z] moi.", "en": "I’m going home.", "ipa": "ʒəvɛʃemwa",
+      "note": "*che[z] moi* is “at my home” and also “to my home”.",
+      "how": "Two different sounds: *vai[s]* is an open “veh”, and *che[z]* is “shay”.",
+      "when": "The party is over, and you leave. Somebody asks which way you go. What do you say?",
+      "mix": ["je-vais-manger", "ce-soir-je-vais-sortir", "nous-allons-visiter-paris"], "like": [], "near": ["je-vais-manger"]
+    },
+    "je-vais-manger": {
+      "fr": "Je vai[s] mange[r].", "en": "I’m going to eat.", "ipa": "ʒəvɛmɑ̃ʒe",
+      "note": "There is no extra word for “to”. *mange[r]* alone is “to eat”.",
+      "how": "The r at the end of *mange[r]* is silent: “mahn-zhay”.",
+      "when": "It is noon. You leave your desk with your lunch box, and a colleague looks at you. What do you say?",
+      "mix": ["je-vais-dormir", "je-vais-chez-moi", "il-va-pleuvoir"], "like": [], "near": ["je-vais-chez-moi"]
+    },
+    "a-demain": {
+      "fr": "À demain !", "en": "See you tomorrow!", "ipa": "adəmɛ̃",
+      "note": "It works with other times, too: *À ce soir !* is “See you tonight!”.",
+      "how": "The end goes through your nose, as in *vin[gt]*.",
+      "when": "You leave work, and you will see the same people again in the morning. What do you say?",
+      "mix": ["on-y-va", "ca-va-aller", "je-ne-vais-pas-travailler"], "like": [], "near": ["on-y-va"]
+    },
+    "quest-ce-que-tu-vas-faire": {
+      "fr": "Qu'e[st]-c[e] que tu va[s] fair[e] ?", "en": "What are you going to do?", "ipa": "kɛskətyvafɛʁ",
+      "note": "*fair[e]* is “to do”, and also “to make”.",
+      "how": "“kess-kuh-tü-vah-fair”. *fair[e]* sounds like the English “fair”, with the r in your throat.",
+      "when": "Emma has a free evening. You are curious about her plans. What do you ask?",
+      "mix": ["ou-est-ce-que-tu-vas", "je-vais-regarder-un-film", "a-demain"], "like": [], "near": ["ou-est-ce-que-tu-vas"]
+    },
+    "je-vais-regarder-un-film": {
+      "fr": "Je vai[s] regarde[r] un film.", "en": "I’m going to watch a film.", "ipa": "ʒəvɛʁəɡaʁdeœ̃film",
+      "note": "*regarde[r]* is “to watch” or “to look at”.",
+      "how": "The r of *regarde[r]* does not link: say *regarde[r]*, and then *un*.",
+      "when": "You make popcorn, and you switch on the TV. Léa calls and asks about your evening. What do you say?",
+      "mix": ["ce-soir-je-vais-sortir", "nous-allons-visiter-paris", "je-vais-prendre-un-cafe"], "like": [], "near": ["je-vais-prendre-un-cafe"]
+    },
+    "ce-soir-je-vais-sortir": {
+      "fr": "Ce soir, je vai[s] sortir.", "en": "I’m going out tonight.", "ipa": "səswaʁʒəvɛsɔʁtiʁ",
+      "note": "A time word can stand first, as here, or last: *Je vai[s] sortir ce soir*.",
+      "how": "In *sortir*, you hear both r’s: “sor-teer”.",
+      "when": "It is Saturday. You have put on your best shirt, and your friends wait for you in town. What do you tell your neighbour?",
+      "mix": ["je-vais-dormir", "je-ne-vais-pas-travailler", "je-vais-regarder-un-film"], "like": [], "near": ["je-vais-dormir"]
+    },
+    "je-vais-prendre-un-cafe": {
+      "fr": "Je vai[s] prendr[e] un café.", "en": "I’ll have a coffee.", "ipa": "ʒəvɛpʁɑ̃dʁœ̃kafe",
+      "note": "*prendr[e]* is “to take”. In a café, people order with it.",
+      "how": "The last r of *prendr[e]* goes straight into *un*: “prahn-drun”.",
+      "when": "You sit down in a café, and the waiter looks at you. You want something hot and black. What do you say?",
+      "mix": ["je-vais-regarder-un-film", "je-vais-manger", "on-y-va"], "like": [], "near": ["je-vais-regarder-un-film"]
+    },
+    "je-vais-dormir": {
+      "fr": "Je vai[s] dormir.", "en": "I’m going to sleep.", "ipa": "ʒəvɛdɔʁmiʁ",
+      "note": "Then people say *Bonn[e] nui[t] !*, “Good night!”.",
+      "how": "In *dormir*, you hear the last r: “dor-meer”.",
+      "when": "It is late, and your eyes are closing. Your friends still talk. What do you say when you get up?",
+      "mix": ["ce-soir-je-vais-sortir", "je-vais-manger", "il-va-pleuvoir"], "like": [], "near": ["ce-soir-je-vais-sortir"]
+    },
+    "tu-vas-travailler-demain": {
+      "fr": "Tu va[s] travaille[r] demain ?", "en": "Are you going to work tomorrow?", "ipa": "tyvatʁavajedəmɛ̃",
+      "note": "To a stranger, say *Vou[s] alle[z]* in place of *Tu va[s]*.",
+      "how": "The voice goes up at the end. The ending of *travaille[r]* is “ay”: “tra-va-yay”.",
+      "when": "It is Friday evening. You would like to know if Emma has to be at her desk on Saturday, too. What do you ask?",
+      "mix": ["je-ne-vais-pas-travailler", "ou-est-ce-que-tu-vas", "nous-allons-visiter-paris"], "like": [], "near": ["je-ne-vais-pas-travailler"]
+    },
+    "il-va-pleuvoir": {
+      "fr": "Il va pleuvoir.", "en": "It’s going to rain.", "ipa": "ilvapløvwaʁ",
+      "note": "This *il* is nobody. Rain always has *il*, as English has “it”.",
+      "how": "The letters *eu* need round lips, and the end is “vwahr”.",
+      "when": "You look out of the window. The sky is black, and people open their umbrellas. What do you say?",
+      "mix": ["ca-va-aller", "je-vais-dormir", "a-demain"], "like": [], "near": ["ca-va-aller"]
+    },
+    "je-ne-vais-pas-travailler": {
+      "fr": "Je ne vai[s] pa[s] travaille[r].", "en": "I’m not going to work.", "ipa": "ʒənəvɛpatʁavaje",
+      "note": "In everyday speech, *ne* often drops out: *Je vai[s] pa[s] travaille[r]*.",
+      "how": "The ending of *travaille[r]* is “ay”. The r is silent.",
+      "when": "Tomorrow is Sunday, and your office is closed. A friend asks about your day. What do you say?",
+      "mix": ["tu-vas-travailler-demain", "ce-soir-je-vais-sortir", "il-va-pleuvoir"], "like": [], "near": ["tu-vas-travailler-demain"]
+    },
+    "nous-allons-visiter-paris": {
+      "fr": "Nous allon[s] visite[r] Pari[s].", "en": "We’re going to visit Paris.", "ipa": "nuzalɔ̃vizitepaʁi",
+      "note": "*visite[r]* is for places. For a person, say *alle[r] voir*, “go and see”.",
+      "how": "The s of *nous* links with a z: “noo-za-lohn”. The s of *visite[r]* is a z, too.",
+      "when": "You and Léa have two train tickets and a map of a very big city. A friend asks about your plans. What do you say?",
+      "mix": ["je-vais-chez-moi", "je-vais-regarder-un-film", "tu-vas-travailler-demain"], "like": [], "near": ["tu-vas-travailler-demain"]
+    },
+    "ca-va-aller": {
+      "fr": "Ça va alle[r].", "en": "It’s going to be fine.", "ipa": "savaale",
+      "note": "It is the future of *Ça va*: “it is going to go”.",
+      "how": "Two a’s meet. Say both, without a stop: “sa-va-a-lay”.",
+      "when": "A friend has an exam tomorrow, and is afraid. You are sure that all will go well. What do you say?",
+      "mix": ["il-va-pleuvoir", "je-vais-dormir", "a-demain"], "like": [], "near": ["on-y-va"]
+    }
+  },
+
+  "lines": {
+    "cest-trop-cher": { "fr": "C'e[st] tro[p] cher.", "en": "It’s too expensive.", "ipa": "sɛtʁoʃɛʁ" },
+    "cest-parfait": { "fr": "C'e[st] parfai[t] !", "en": "It’s perfect!", "ipa": "sɛpaʁfɛ" },
+    "cest-beau": { "fr": "C'e[st] beau !", "en": "It’s beautiful!", "ipa": "sɛbo" },
+    "cest-une-bonne-idee": { "fr": "C'e[s]t un[e] bonn[e] idé[e].", "en": "That’s a good idea.", "ipa": "sɛtynbɔnide" },
+    "cest-a-gauche": { "fr": "C'e[s]t à gauch[e].", "en": "It’s on the left.", "ipa": "sɛtaɡoʃ" },
+    "jhabite-a-paris": { "fr": "J'[h]abit[e] à Pari[s].", "en": "I live in Paris.", "ipa": "ʒabitapaʁi" },
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+    "ca-va": { "fr": "Ça va ?", "en": "How are you?", "ipa": "sava" },
+
+    "je-vais-chez-lea": { "fr": "Je vai[s] che[z] Léa.", "en": "I’m going to Léa’s place.", "ipa": "ʒəvɛʃelea" },
+    "tu-vas-manger": { "fr": "Tu va[s] mange[r].", "en": "You’re going to eat. (to a friend)", "ipa": "tyvamɑ̃ʒe" },
+    "il-va-manger": { "fr": "Il va mange[r].", "en": "He’s going to eat.", "ipa": "ilvamɑ̃ʒe" },
+    "elle-va-manger": { "fr": "Ell[e] va mange[r].", "en": "She’s going to eat.", "ipa": "ɛlvamɑ̃ʒe" },
+    "nous-allons-manger": { "fr": "Nous allon[s] mange[r].", "en": "We’re going to eat.", "ipa": "nuzalɔ̃mɑ̃ʒe" },
+    "vous-allez-manger": { "fr": "Vous alle[z] mange[r].", "en": "You’re going to eat. (polite, or several people)", "ipa": "vuzalemɑ̃ʒe" },
+    "ils-vont-manger": { "fr": "Il[s] von[t] mange[r].", "en": "They’re going to eat.", "ipa": "ilvɔ̃mɑ̃ʒe" },
+    "elles-vont-manger": { "fr": "Ell[es] von[t] mange[r].", "en": "They’re going to eat. (only women)", "ipa": "ɛlvɔ̃mɑ̃ʒe" },
+    "on-va-manger": { "fr": "On va mange[r] ?", "en": "Shall we go and eat?", "ipa": "ɔ̃vamɑ̃ʒe" },
+
+    "regarder": { "fr": "regarde[r]", "en": "to watch, to look at", "ipa": "ʁəɡaʁde" },
+    "sortir": { "fr": "sortir", "en": "to go out", "ipa": "sɔʁtiʁ" },
+    "faire": { "fr": "fair[e]", "en": "to do, to make", "ipa": "fɛʁ" },
+    "prendre": { "fr": "prendr[e]", "en": "to take", "ipa": "pʁɑ̃dʁ" },
+    "je-vais-prendre-un-the": { "fr": "Je vai[s] prendr[e] un t[h]é.", "en": "I’ll have a tea.", "ipa": "ʒəvɛpʁɑ̃dʁœ̃te" },
+    "ce-matin": { "fr": "ce matin", "en": "this morning", "ipa": "səmatɛ̃" },
+    "ce-soir": { "fr": "ce soir", "en": "this evening, tonight", "ipa": "səswaʁ" },
+    "demain": { "fr": "demain", "en": "tomorrow", "ipa": "dəmɛ̃" },
+    "je-travaille": { "fr": "Je travaill[e].", "en": "I’m working.", "ipa": "ʒətʁavaj" },
+    "on-mange": { "fr": "On mang[e].", "en": "We’re eating.", "ipa": "ɔ̃mɑ̃ʒ" },
+
+    "il-ne-va-pas-pleuvoir": { "fr": "Il ne va pa[s] pleuvoir.", "en": "It’s not going to rain.", "ipa": "ilnəvapapløvwaʁ" },
+    "lundi": { "fr": "lundi", "en": "Monday", "ipa": "lœ̃di" },
+    "mardi": { "fr": "mardi", "en": "Tuesday", "ipa": "maʁdi" },
+    "mercredi": { "fr": "mercredi", "en": "Wednesday", "ipa": "mɛʁkʁədi" },
+    "jeudi": { "fr": "jeudi", "en": "Thursday", "ipa": "ʒødi" },
+    "vendredi": { "fr": "vendredi", "en": "Friday", "ipa": "vɑ̃dʁədi" },
+    "samedi": { "fr": "sam[e]di", "en": "Saturday", "ipa": "samdi" },
+    "dimanche": { "fr": "dimanch[e]", "en": "Sunday", "ipa": "dimɑ̃ʃ" },
+    "vous-allez-visiter-paris": { "fr": "Vous alle[z] visite[r] Pari[s] ?", "en": "Are you going to visit Paris? (polite, or several people)", "ipa": "vuzalevizitepaʁi" },
+    "on-va-visiter-paris": { "fr": "On va visite[r] Pari[s] ?", "en": "Shall we visit Paris?", "ipa": "ɔ̃vavizitepaʁi" }
+  },
+
+  "names": ["Emma", "Léa", "Paris"],
+
+  "lessons": [
+    {
+      "title": "Where are you going?",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You love this lamp, but it costs more than you have. What do you say?", "options": ["cest-parfait", "cest-beau", "cest-trop-cher"], "answer": "cest-trop-cher",
+          "why": { "cest-parfait": "That is “It’s perfect!” But you cannot pay for it.", "cest-beau": "That is “It’s beautiful!” It is, but the price is the problem." } },
+        { "do": "meet", "phrase": "on-y-va" },
+        { "do": "write", "phrase": "on-y-va" },
+        { "do": "meet", "phrase": "ou-est-ce-que-tu-vas" },
+        { "do": "write", "phrase": "ou-est-ce-que-tu-vas" },
+        { "do": "meet", "phrase": "je-vais-chez-moi" },
+        { "do": "rule", "title": "At somebody’s home: *che[z]*",
+          "text": ["*che[z]* needs a person: *che[z] moi*, *che[z] Léa*. It is “at” and also “to”.", "For a town, use *à*, as in *J'[h]abit[e] à Pari[s]*."],
+          "examples": ["je-vais-chez-lea", "jhabite-a-paris"] },
+        { "do": "gap", "ask": "Emma asks where you are going so late. You are on your way to Léa.", "line": "je-vais-chez-lea", "hide": "che[z]", "options": ["à", "che[z]"],
+          "why": { "à": "*à* is for a town or another place. Léa is a person, so use *che[z]*." } },
+        { "do": "write", "phrase": "je-vais-chez-moi" },
+        { "do": "meet", "phrase": "je-vais-manger" },
+        { "do": "rule", "title": "“Going to”: *alle[r]* and a second verb",
+          "text": ["*alle[r]* is “to go”. With a second verb, it makes a future, as in English: “I am going to eat”.", "Only *alle[r]* changes. The second verb keeps its basic form."],
+          "forms": { "je-vais-manger": "vai[s]", "tu-vas-manger": "va[s]", "il-va-manger": "va", "elle-va-manger": "va", "nous-allons-manger": "allon[s]", "vous-allez-manger": "alle[z]", "ils-vont-manger": "von[t]", "elles-vont-manger": "von[t]" } },
+        { "do": "form", "line": "ils-vont-manger", "hide": "von[t]", "hint": "Use *alle[r]*, “to go”.", "because": "With *il[s]* and *ell[es]*, the form is *von[t]*. It is like *il[s] son[t]* and *ils on[t]*." },
+        { "do": "write", "phrase": "je-vais-manger" },
+        { "do": "gap", "ask": "Emma opens the fridge. She has not had lunch yet.", "line": "elle-va-manger", "hide": "mange[r]", "options": ["mang[e]", "mange[r]"],
+          "why": { "mang[e]": "After *alle[r]*, the second verb keeps its basic form. It ends in an r." } },
+        { "do": "build", "line": "nous-allons-manger", "extra": ["mang[e]", "vai[s]"] },
+        { "do": "meet", "phrase": "a-demain" },
+        { "do": "write", "phrase": "a-demain" },
+        { "do": "match", "phrases": ["on-y-va", "ou-est-ce-que-tu-vas", "je-vais-chez-moi", "a-demain"] },
+        { "do": "talk", "scene": "It is six in the evening. You leave work, and you are hungry. In the street, you meet Emma.", "lines": [
+          { "who": "Emma", "says": "ou-est-ce-que-tu-vas" },
+          { "choices": ["cest-a-gauche", "je-vais-chez-moi"], "answer": "je-vais-chez-moi", "why": { "cest-a-gauche": "That is “It’s on the left.” Emma asks where you are going." } },
+          { "who": "Emma", "says": "on-va-manger" },
+          { "choices": ["on-y-va", "a-demain"], "answer": "on-y-va", "why": { "a-demain": "That is “See you tomorrow!” But you are hungry, so go with her." } },
+          { "then": "You eat together, and you talk for a long time. Then you say goodbye. You will meet again in the morning." },
+          { "choices": ["bonjour", "a-demain"], "answer": "a-demain", "why": { "bonjour": "That is “Hello!” You are leaving now." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Plans for tonight",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You leave a party, and somebody asks where you are going. Your bed is waiting. What do you say?", "options": ["je-vais-chez-moi", "on-y-va", "je-vais-manger"], "answer": "je-vais-chez-moi",
+          "why": { "on-y-va": "That is “Let’s go!” It does not say where you are going.", "je-vais-manger": "That is “I’m going to eat.” Your bed is waiting, not your dinner." } },
+        { "do": "meet", "phrase": "quest-ce-que-tu-vas-faire" },
+        { "do": "build", "line": "quest-ce-que-tu-vas-faire", "extra": ["où", "vai[s]"] },
+        { "do": "meet", "phrase": "je-vais-regarder-un-film" },
+        { "do": "write", "phrase": "je-vais-regarder-un-film" },
+        { "do": "meet", "phrase": "ce-soir-je-vais-sortir" },
+        { "do": "rule", "title": "The basic form of a verb",
+          "text": ["This is the form in a dictionary. Most verbs end in “er”, and there the r is silent.", "Others end in “ir” or “re”. There, you hear the r."],
+          "forms": { "regarder": "e[r]", "sortir": "ir", "faire": "r[e]", "prendre": "r[e]" } },
+        { "do": "write", "phrase": "ce-soir-je-vais-sortir" },
+        { "do": "meet", "phrase": "je-vais-prendre-un-cafe" },
+        { "do": "form", "line": "je-vais-prendre-un-the", "hide": "vai[s]", "hint": "Use *alle[r]*, “to go”.", "because": "With *je*, the form is *vai[s]*. It has an s at the end, and you do not hear it." },
+        { "do": "write", "phrase": "je-vais-prendre-un-cafe" },
+        { "do": "rule", "title": "This morning, tonight, tomorrow",
+          "text": ["*ce* is “this”. With *soir*, it is “this evening” or “tonight”.", "These words can stand at the beginning or at the end of a sentence."],
+          "examples": ["ce-matin", "ce-soir", "demain"] },
+        { "do": "hear", "line": "ce-matin", "options": ["ce-soir", "demain", "ce-matin"] },
+        { "do": "meet", "phrase": "je-vais-dormir" },
+        { "do": "write", "phrase": "je-vais-dormir" },
+        { "do": "sort", "ask": "Is it happening now, or is it a plan for later?", "boxes": ["Now", "Later"],
+          "items": { "je-travaille": "Now", "elle-va-manger": "Later", "on-mange": "Now", "je-vais-dormir": "Later" },
+          "why": { "je-travaille": "There is only one verb, *travaill[e]*. So it is now.", "elle-va-manger": "*va* comes first, and then the basic form. So it is a plan.", "on-mange": "There is only one verb, *mang[e]*. So it is now.", "je-vais-dormir": "*vai[s]* comes first, and then the basic form. So it is a plan." } },
+        { "do": "match", "phrases": ["quest-ce-que-tu-vas-faire", "je-vais-regarder-un-film", "je-vais-prendre-un-cafe", "je-vais-dormir"] },
+        { "do": "talk", "scene": "It was a long day, and you would like to stay at home tonight. Léa calls you.", "lines": [
+          { "who": "Léa", "says": "quest-ce-que-tu-vas-faire" },
+          { "choices": ["je-vais-regarder-un-film", "ce-soir-je-vais-sortir"], "answer": "je-vais-regarder-un-film", "why": { "ce-soir-je-vais-sortir": "That is “I’m going out tonight.” But you would like to stay at home." } },
+          { "then": "The film is good, but it is long. At eleven, your eyes are closing. Léa calls again." },
+          { "who": "Léa", "says": "ca-va" },
+          { "choices": ["je-vais-prendre-un-cafe", "je-vais-dormir"], "answer": "je-vais-dormir", "why": { "je-vais-prendre-un-cafe": "That is “I’ll have a coffee.” But your eyes are closing: go to bed." } },
+          { "who": "Léa", "says": "a-demain" },
+          { "choices": ["a-demain", "on-y-va"], "answer": "a-demain", "why": { "on-y-va": "That is “Let’s go!” Just say goodbye in the same way as Léa." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Tomorrow",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Emma has a free evening, and you are curious. What do you ask?", "options": ["ou-est-ce-que-tu-vas", "ce-soir-je-vais-sortir", "quest-ce-que-tu-vas-faire"], "answer": "quest-ce-que-tu-vas-faire",
+          "why": { "ou-est-ce-que-tu-vas": "That asks for the place. Ask what she is going to do.", "ce-soir-je-vais-sortir": "That is about your own evening. Ask about hers." } },
+        { "do": "meet", "phrase": "tu-vas-travailler-demain" },
+        { "do": "write", "phrase": "tu-vas-travailler-demain" },
+        { "do": "meet", "phrase": "il-va-pleuvoir" },
+        { "do": "write", "phrase": "il-va-pleuvoir" },
+        { "do": "meet", "phrase": "je-ne-vais-pas-travailler" },
+        { "do": "rule", "title": "“Not going to”",
+          "text": ["*ne* and *pa[s]* go around the form of *alle[r]*. The second verb comes after them."],
+          "examples": ["je-ne-vais-pas-travailler", "il-ne-va-pas-pleuvoir"] },
+        { "do": "build", "line": "il-ne-va-pas-pleuvoir", "extra": ["vai[s]", "de"] },
+        { "do": "write", "phrase": "je-ne-vais-pas-travailler" },
+        { "do": "rule", "title": "The days of the week",
+          "text": ["Six days end in “di”. The week begins with *lundi*, and no day needs a capital letter.", "“On Monday” is just *lundi*, without a word for “on”."],
+          "examples": ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"] },
+        { "do": "hear", "line": "samedi", "options": ["samedi", "lundi", "mardi"] },
+        { "do": "mean", "line": "jeudi", "options": ["mardi", "jeudi", "vendredi"] },
+        { "do": "meet", "phrase": "nous-allons-visiter-paris" },
+        { "do": "form", "line": "vous-allez-visiter-paris", "hide": "alle[z]", "hint": "Use *alle[r]*, “to go”.", "because": "With *vous*, the form is *alle[z]*. It sounds just like *alle[r]*." },
+        { "do": "write", "phrase": "nous-allons-visiter-paris" },
+        { "do": "meet", "phrase": "ca-va-aller" },
+        { "do": "write", "phrase": "ca-va-aller" },
+        { "do": "match", "phrases": ["tu-vas-travailler-demain", "il-va-pleuvoir", "je-ne-vais-pas-travailler", "ca-va-aller"] },
+        { "do": "talk", "scene": "It is Friday evening, and your weekend is free. Emma has an idea for Saturday.", "lines": [
+          { "who": "Emma", "says": "tu-vas-travailler-demain" },
+          { "choices": ["je-ne-vais-pas-travailler", "ce-soir-je-vais-sortir"], "answer": "je-ne-vais-pas-travailler", "why": { "ce-soir-je-vais-sortir": "That is about tonight. Emma asks if you have to work tomorrow." } },
+          { "who": "Emma", "says": "on-va-visiter-paris" },
+          { "choices": ["cest-a-gauche", "cest-une-bonne-idee"], "answer": "cest-une-bonne-idee", "why": { "cest-a-gauche": "That is “It’s on the left.” Tell Emma that you like her idea." } },
+          { "then": "On Saturday morning, you meet at the station. The sky is black, and the wind blows." },
+          { "choices": ["il-va-pleuvoir", "cest-parfait"], "answer": "il-va-pleuvoir", "why": { "cest-parfait": "That is “It’s perfect!” But look at the sky." } },
+          { "who": "Emma", "says": "ca-va-aller" },
+          { "then": "Emma has two umbrellas in her bag. The train comes in, and the doors open." },
+          { "choices": ["a-demain", "on-y-va"], "answer": "on-y-va", "why": { "a-demain": "That is “See you tomorrow!” But you are going to Paris together, now." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Your plans, aloud",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "on-y-va" },
+      { "do": "aloud", "phrase": "a-demain" },
+      { "do": "aloud", "phrase": "je-vais-manger" },
+      { "do": "aloud", "phrase": "je-vais-dormir" },
+      { "do": "aloud", "phrase": "ca-va-aller" },
+      { "do": "aloud", "phrase": "je-vais-chez-moi" },
+      { "do": "aloud", "phrase": "il-va-pleuvoir" },
+      { "do": "aloud", "phrase": "je-ne-vais-pas-travailler" },
+      { "do": "aloud", "phrase": "nous-allons-visiter-paris" },
+      { "do": "aloud", "phrase": "je-vais-regarder-un-film" },
+      { "do": "aloud", "phrase": "je-vais-prendre-un-cafe", "scene": "You sit down in a café, and the waiter comes. You would like a coffee. Order it.", "who": "Waiter", "says": "bonjour" },
+      { "do": "aloud", "phrase": "ce-soir-je-vais-sortir", "scene": "Léa asks about your plans. You are going out tonight. Tell her.", "who": "Léa", "says": "quest-ce-que-tu-vas-faire" },
+      { "do": "aloud", "phrase": "quest-ce-que-tu-vas-faire", "scene": "Emma has a day off tomorrow. Ask her about her plans.", "who": "Emma", "says": "je-ne-vais-pas-travailler" },
+      { "do": "aloud", "phrase": "tu-vas-travailler-demain", "scene": "It is Friday, but Emma says “See you tomorrow!”. Ask her if she is going to work tomorrow.", "who": "Emma", "says": "a-demain" }
+    ]
+  },
+
+  "verbs": {
+    "vais": ["aller", "je"], "vas": ["aller", "tu"], "va": ["aller", "il"], "allons": ["aller", "nous"], "allez": ["aller", "vous"], "vont": ["aller", "ils"],
+    "aller": ["aller", "", "W"], "manger": ["manger", "", "W"], "regarder": ["regarder", "", "W"], "sortir": ["sortir", "", "W"], "faire": ["faire", "", "W"], "prendre": ["prendre", "", "W"],
+    "dormir": ["dormir", "", "W"], "travailler": ["travailler", "", "W"], "pleuvoir": ["pleuvoir", "", "W"], "visiter": ["visiter", "", "W"], "voir": ["voir", "", "W"],
+    "est": ["être", "il"], "sont": ["être", "ils"], "ont": ["avoir", "ils"], "habite": ["habiter", "je il"], "travaille": ["travailler", "je il"], "mange": ["manger", "je il"]
+  },
+  "nouns": { "film": "M", "café": "M", "thé": "M", "matin": "M", "soir": "M", "idée": "F" },
+  "confirmed": ["habite", "mange", "matin", "ne", "où", "que", "travaille", "ça"],
+
+  "sources": [
+    { "for": "aller and a second verb, also with ne … pas", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/taf1.html" },
+    { "for": "The forms of aller", "name": "Kwiziq French (Lawless French)", "url": "https://progress.lawlessfrench.com/revision/grammar/verbs/aller" },
+    { "for": "When people use this future", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-verb-conjugation/2-french-future-tenses-futur-proche-simple/" },
+    { "for": "chez: at or to somebody’s home", "name": "Kwiziq French (Lawless French)", "url": "https://progress.lawlessfrench.com/revision/grammar/how-to-say-at-someones-place-chez-prepositions" },
+    { "for": "The days of the week, without a capital letter", "name": "Lawless French", "url": "https://www.lawlessfrench.com/vocabulary/calendar/" },
+    { "for": "“On Monday” is just lundi", "name": "Kwiziq French (Lawless French)", "url": "https://progress.lawlessfrench.com/revision/grammar/when-to-use-le-with-days-of-the-week-weekend" }
+  ]
+}
