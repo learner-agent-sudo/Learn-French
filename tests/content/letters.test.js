@@ -24,7 +24,7 @@ test('the table knows in which unit a card teaches each letter', () => {
 });
 
 test('only letters that sound about as in English have no clue', () => {
-  assert.deepEqual(entries.filter(([, { like }]) => !like).map(([, { write }]) => write).sort(), [...'bdlmnpstv']);
+  assert.deepEqual(entries.filter(([, { like }]) => !like).map(([, { write }]) => write).sort(), [...'bdflmnpstv']);
 });
 
 test('clues are short, and their French is spelled correctly', () => {

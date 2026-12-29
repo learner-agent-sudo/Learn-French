@@ -29,6 +29,21 @@ for (const colorScheme of ['light', 'dark']) {
 }
 
 for (const colorScheme of ['light', 'dark']) {
+  test(`the grammar page has every rule and verb table, and is accessible in ${colorScheme} colours`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('./');
+    await page.getByRole('link', { name: 'Grammar', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Grammar' })).toBeFocused();
+    const notebooks = page.locator('details.by-unit');
+    await expect(notebooks).toHaveCount(units.filter(({ ready }) => ready).length);
+    await expect(notebooks.first(), 'the unit in use is open').toHaveAttribute('open', '');
+    await page.getByText('Unit 2: Je m’appelle…').click();
+    await expect(notebooks.nth(1).getByRole('button', { name: 'Listen to “Nous sommes”' })).toBeVisible();
+    await expectAccessible(page);
+  });
+}
+
+for (const colorScheme of ['light', 'dark']) {
   test(`the page about phones is accessible in ${colorScheme} colours`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto('./');
@@ -59,7 +74,7 @@ test('the browser accepts the description of the app', async ({ page, browserNam
 
 test('the pages fit a very small screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  for (const address of ['./', './#/about', './#/phone']) {
+  for (const address of ['./', './#/about', './#/phone', './#/grammar', './#/unit/02-je-mappelle']) {
     await page.goto(address);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expectAccessible(page);

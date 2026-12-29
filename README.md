@@ -6,15 +6,16 @@ A free web app that teaches French to complete beginners: grammar, spelling, lis
 
 ## What works today
 
-- **Unit 1, *Bonjour !*:** 17 phrases in three lessons, then a mixed check that asks the weakest phrases first
+- **2 of 15 units:** *Bonjour !* and *Je m'appelle…*. Each has 13 to 17 phrases in three lessons, then a mixed check that asks the weakest ones first. The later units teach the tenses: see [the plan](specs/0004-units-and-tenses.md).
+- **Grammar:** short cards with the rules, tables with all forms of a verb, and exercises in which you type the missing word. If you type a form that belongs to another person, the app says so. The Grammar page keeps every rule and table for looking up.
 - **Phonics:** before you write a word by ear, a card shows which letters write which sound, and you can hear each one. The same help is one tap away while you write. The Phonics page lists all letters with their sounds, and its quiz asks the weakest ones first. See [how it works](specs/0003-phonics.md).
-- **Fourteen kinds of exercises:** listen, choose, pair, sort, build sentences, put letters in boxes, find missing letters, say how letters sound, mark silent letters, and write with letter-by-letter corrections
-- **Reading aloud, with feedback:** you read 16 phrases into your phone. The app marks each sound, and says what was off and how to fix it. Your voice is judged on the phone itself and is never saved or sent. It needs one download of about 110 MB. It is guidance, not a verdict: see [how accurate it is](specs/0002-read-aloud.md#measured-accuracy).
+- **Fifteen kinds of exercises:** listen, choose, pair, sort, build sentences, put letters in boxes, find missing letters, say how letters sound, mark silent letters, type a missing word, and write with letter-by-letter corrections
+- **Reading aloud, with feedback:** in each unit, you read about 15 phrases into your phone. The app marks each sound, and says what was off and how to fix it. Your voice is judged on the phone itself and is never saved or sent. It needs one download of about 110 MB. It is guidance, not a verdict: see [how accurate it is](specs/0002-read-aloud.md#measured-accuracy).
 - **A normal and a slow recording** of every phrase
-- **A listening part with a YouTube video:** two neighbours meet in a lift, and you answer six questions about what they say. The video is only loaded when you ask for it.
+- **A listening part with a YouTube video, in Unit 1:** two neighbours meet in a lift, and you answer six questions about what they say. The video is only loaded when you ask for it.
 - **Progress** that stays in your browser, so every lesson can be left and continued
 
-Still to come: reviews timed so that you remember, a backup file, and units 2 to 10. The plan and the known limits are in [the approved specification](specs/0001-french-app.md).
+Still to come: units 3 to 15, reviews timed so that you remember, and a backup file. The plan and the known limits are in [the approved specification](specs/0001-french-app.md).
 
 It needs a browser from 2023 or later.
 

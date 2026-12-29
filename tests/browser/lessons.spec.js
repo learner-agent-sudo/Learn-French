@@ -25,7 +25,7 @@ for (const [part, name] of [[1, 'Lesson 1'], [2, 'Lesson 2'], [3, 'Lesson 3'], [
     expect(Object.keys(lessons)).toEqual([`${unit.id}/${part}`]);
     expect(session).toBeNull();
     expect(log.length).toBeGreaterThan(part === 'watch' ? 3 : 10);
-    const known = ([where, name]) => (where === 'letters' ? unit.letters : unit.phrases)[name];
+    const known = ([where, name]) => (where === 'letters' ? unit.letters : { ...unit.phrases, ...unit.lines })[name];
     expect(log.every(([, name, , result]) => result === 1 && known(name.split('/')))).toBe(true);
   });
 
@@ -121,7 +121,8 @@ test('the whole unit can be done by following what the app suggests, from the fi
   await page.goto('./');
   await page.getByRole('link', { name: 'Start', exact: true }).click();
   const done = [];
-  for (let next; ;) {
+  const next = page.locator('.finish-next a.button');
+  for (;;) {
     const without = page.getByRole('button', { name: 'Practise without it' }); // a learner on a train cannot read aloud
     await verdict(page).or(without).waitFor(); // the next lesson is open, and no longer the last screen of the one before
     if (await without.isVisible()) await without.click();
@@ -139,12 +140,12 @@ test('the whole unit can be done by following what the app suggests, from the fi
       await goOn(page);
     }
     done.push(await page.getByRole('heading', { level: 1, name: / is done$/ }).innerText());
-    next = page.locator('.finish-next a.button');
-    if (await next.count() === 0) break;
+    if (!(await next.getAttribute('href')).startsWith(`#/unit/${unit.id}/`)) break; // it leads out of this unit
     await next.click();
   }
   expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Phonics quiz is done', 'Read aloud is done', 'Listening is done', 'Unit check is done']);
+  await expect(next).toHaveText('Unit 2: Je m’appelle…');
   await expect(page.getByRole('button', { name: 'Practise again' })).toBeVisible();
   await page.goto('./');
-  await expect(page.getByRole('region', { name: 'Bonjour !' })).toContainText('Unit check, 4 minutes');
+  await expect(page.getByRole('region', { name: 'Je m’appelle…' }), 'the next notebook lies open').toContainText('Lesson 1, 7 minutes');
 });

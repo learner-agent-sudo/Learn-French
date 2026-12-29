@@ -6,6 +6,9 @@ import { expect } from './watch.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
 
+/** The units that are written. */
+export const ready = read('index').filter((unit) => unit.ready);
+
 /** Questions such as those of the phonics quiz, which the app makes afresh each time. */
 const QUIZ = [
   { do: 'missing', phrase: 'bonjour', key: 'on', options: ['o', 'on', 'en'] },
@@ -43,6 +46,13 @@ export const listenIn = (page) => page.addInitScript(() => {
   };
 });
 export const heard = (page) => page.evaluate(() => window.heard);
+
+/** What a screen reader says. French with silent letters is on the page twice, once for the ear and once for the eye. */
+export const said = (locator) => locator.evaluate((element) => {
+  const copy = element.cloneNode(true);
+  for (const drawing of copy.querySelectorAll('[aria-hidden="true"]')) drawing.remove();
+  return copy.textContent.replace(/\s+/g, ' ').trim();
+});
 
 const button = (page, name) => page.getByRole('button', exactly(name));
 export const check = (page) => button(page, 'Check').click();
@@ -85,13 +95,15 @@ export function learnerOf(name) {
   async function answer(page, step, right = true) {
     switch (step.do) {
       case 'hear': case 'choose': {
-        const answerId = step.answer ?? step.phrase;
+        const answerId = step.answer ?? step.phrase ?? step.line;
         await pick(page, french(right ? answerId : other(step.options, answerId)));
         return check(page);
       }
-      case 'mean':
-        await pick(page, unit.phrases[right ? step.phrase : other(step.options, step.phrase)].en);
+      case 'mean': {
+        const id = step.phrase ?? step.line;
+        await pick(page, entry(unit, right ? id : other(step.options, id)).en);
         return check(page);
+      }
       case 'grasp':
         await pick(page, right ? step.answer : other(step.options, step.answer));
         return check(page);
@@ -106,16 +118,17 @@ export function learnerOf(name) {
         return check(page);
       case 'match': {
         const tile = (list, name) => page.getByRole('list', { name: list }).getByRole('button', exactly(name));
-        const pair = async (one, two) => { await tile('French', french(one)).click(); await tile('Meanings', unit.phrases[two].en).click(); };
+        const pair = async (one, two) => { await tile('French', french(one)).click(); await tile('Meanings', entry(unit, two).en).click(); };
         if (!right) await pair(step.phrases[0], step.phrases[1]);
         for (const id of step.phrases) await pair(id, id);
         return undefined;
       }
       case 'silent': {
         if (!right) await page.locator('.letter').first().click();
-        for (const word of unit.phrases[step.phrase].fr.split(/[\s-]+/)) {
-          const [letter] = segments(word).filter((piece) => piece.silent);
-          if (letter && right) await page.getByRole('group', { name: shown(word).replace(/[.!?]/g, '') }).getByRole('button', exactly(letter.text)).last().click();
+        const inOrder = unit.phrases[step.phrase].fr.split(/[\s-]+/).filter((word) => /\p{L}/u.test(word));
+        for (const [place, word] of inOrder.entries()) {
+          const ending = segments(word).filter((piece) => piece.silent).flatMap((piece) => [...piece.text]);
+          for (const letter of right ? ending : []) await page.locator('.word').nth(place).getByRole('button', exactly(letter)).last().click();
         }
         return check(page);
       }
@@ -135,8 +148,8 @@ export function learnerOf(name) {
           await page.getByRole('group', { name: french(id) }).getByRole('radio', { name: right ? box : other(step.boxes, box) }).check();
         }
         return check(page);
-      case 'write':
-        await page.getByRole('textbox').fill(right ? french(step.phrase) : 'xyz');
+      case 'write': case 'form':
+        await page.getByRole('textbox').fill(right ? (step.hide ? shown(step.hide) : french(step.phrase)) : 'xyz');
         return page.keyboard.press('Enter');
       case 'talk': {
         const replies = step.lines.filter((line) => line.choices);

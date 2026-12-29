@@ -1,7 +1,8 @@
 // Can everyone use it? Every kind of screen is checked for accessibility before and after an answer,
 // and whole lessons are done with the keyboard alone.
 import { boxesOf } from '../../site/app/letters.js';
-import { answer, currentStep, isCard, openLesson, prepare, saved, sessionAt, stepAt as at, stepsOf, unit, verdict } from './learner.js';
+import * as learner from './learner.js';
+import { currentStep, isCard, learnerOf, openLesson, prepare, saved, sessionAt, stepAt as at, unit, verdict } from './learner.js';
 import { expect, expectAccessible, test } from './watch.js';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -14,10 +15,12 @@ const SCREENS = [
   ['watch', 'watch'], ['watch', 'choose'], ['watch', 'sort'], ['watch', 'grasp'],
 ];
 
-async function look(page, [part, kind, phrase]) {
-  const index = at(part, kind, phrase);
-  await prepare(page, { session: sessionAt(part, index) });
-  await openLesson(page, part);
+/** What Unit 1 does not have: verb tables, verb forms to type, and questions about a sentence that is not a phrase of the unit. */
+const GRAMMAR = [[1, 'form'], [1, 'rule'], [1, 'gap'], [2, 'rule'], [3, 'hear'], [3, 'rule'], [3, 'mean'], [3, 'silent'], [3, 'sort']];
+
+async function look(page, [part, kind, phrase], { startAt, stepAt, stepsOf, answer } = learner) {
+  const index = stepAt(part, kind, phrase);
+  await startAt(page, part, index);
   await expectAccessible(page);
   const step = stepsOf(part)[index];
   if (isCard(step)) return;
@@ -30,6 +33,7 @@ for (const colorScheme of ['light', 'dark']) {
   test.describe(`${colorScheme} colours`, () => {
     test.use({ colorScheme });
     for (const screen of SCREENS) test(screen.join(' '), ({ page }) => look(page, screen));
+    for (const screen of GRAMMAR) test(`unit 2: ${screen.join(' ')}`, ({ page }) => look(page, screen, learnerOf('02-je-mappelle')));
 
     test('almost right, sound off, the last screen and the unit page', async ({ page }) => {
       await prepare(page, { quiet: true, session: sessionAt(3, at(3, 'write', 'ca-va')) });
@@ -55,6 +59,7 @@ test.describe('a very small screen', () => {
   test.use({ viewport: { width: 320, height: 568 } });
   test.skip(({ isMobile }) => !isMobile, 'phones only');
   for (const screen of SCREENS) test(screen.join(' '), ({ page }) => look(page, screen));
+  for (const screen of GRAMMAR) test(`unit 2: ${screen.join(' ')}`, ({ page }) => look(page, screen, learnerOf('02-je-mappelle')));
 });
 
 test.describe('with the keyboard alone', () => {

@@ -1,6 +1,6 @@
 // Phonics: the boxes that show which letters write which sound, on their card, in their exercise and as help for a dictation.
 import { boxesOf, recordingOf } from '../../site/app/letters.js';
-import { check, heard, listenIn, saved, startAt, stepAt, unit, verdict } from './learner.js';
+import { check, heard, learnerOf, listenIn, ready, saved, startAt, stepAt, unit, verdict } from './learner.js';
 import { expect, expectAccessible, test } from './watch.js';
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
@@ -220,12 +220,13 @@ test.describe('the page with all letters', () => {
     });
   }
 
-  test('it has all letters of the unit, and each one can be heard alone and in a word', async ({ page }) => {
+  test('it has all letters of all units, and each one can be heard alone and in a word', async ({ page }) => {
     await listenIn(page);
     await page.goto('./#/phonics');
-    const inUnit = new Set(Object.keys(unit.phrases).flatMap((id) => boxesOf(unit, id)?.flat() ?? []).map((item) => item.key).filter(Boolean));
-    const lines = page.locator('.letter-lines > li, .plain-letters > li');
-    await expect(lines).toHaveCount(inUnit.size);
+    const keysOf = (one) => Object.keys(one.phrases).flatMap((id) => boxesOf(one, id)?.flat() ?? []).map((item) => item.key).filter(Boolean);
+    await expect(page.locator('.letter-lines > li, .plain-letters > li')).toHaveCount(new Set(ready.flatMap(({ id }) => keysOf(learnerOf(id).unit))).size);
+    const inUnit = new Set(keysOf(unit).filter((key) => (unit.letters[key].unit ?? 1) === 1)); // the others are in the notebooks of later units, which are closed
+    const lines = page.locator('.letter-lines > li, .plain-letters > li').filter({ visible: true });
     await expect(page.getByRole('list').filter({ has: page.locator('.in-word') }).first().getByRole('listitem').first()).toHaveText(/^onLike “oh” through your nose\. The n itself is not said\./);
     const files = [];
     for (const line of await lines.all()) {

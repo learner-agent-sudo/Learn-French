@@ -1,0 +1,318 @@
+{
+  "id": "02-je-mappelle",
+  "number": 2,
+  "title": "Je m'appelle…",
+  "goal": "Say who you are",
+
+  "phrases": {
+    "je-mappelle": {
+      "fr": "Je m'appell[e]…", "en": "My name is…", "ipa": "ʒəmapɛl",
+      "note": "Say it, and then your name. Word by word: “I call myself…”.",
+      "how": "The last e is silent. You write two p’s and two l’s, but you say each of them once.",
+      "when": "Someone asks for your name. How do you begin your answer?",
+      "mix": ["enchante", "cest-qui", "comment-tu-tappelles"], "like": [], "near": ["comment-tu-tappelles"]
+    },
+    "comment-tu-tappelles": {
+      "fr": "Commen[t] tu t'appell[es] ?", "en": "What’s your name? (to a friend)", "ipa": "kɔmɑ̃tytapɛl",
+      "note": "For a child, or for someone your own age at a party. Word by word: “How do you call yourself?”",
+      "how": "The ending *es* is silent: *appell[e]* and *appell[es]* sound the same.",
+      "when": "You meet a child at a friend’s house. How do you ask for the child’s name?",
+      "mix": ["comment-vous-appelez-vous", "cest-qui", "tu-es-dou"], "like": [], "near": ["je-mappelle", "comment-vous-appelez-vous"]
+    },
+    "enchante": {
+      "fr": "Enchanté !", "en": "Nice to meet you!", "ipa": "ɑ̃ʃɑ̃te",
+      "note": "Say it when someone has told you their name. A woman writes *Enchanté[e]*. It sounds the same.",
+      "how": "*en* and *an* are the same nasal sound. The last letter, *é*, is a short “ay”.",
+      "when": "Someone you have just met tells you their name. What do you answer?",
+      "mix": ["cest-moi", "cest-qui", "comment-tu-tappelles"], "like": [], "near": ["en-vacances"]
+    },
+    "comment-vous-appelez-vous": {
+      "fr": "Commen[t] vous app[e]le[z]-vou[s] ?", "en": "What’s your name? (polite)", "ipa": "kɔmɑ̃vuzaplevu",
+      "note": "The same question for a stranger, or for several people.",
+      "how": "The first *vous* links to the next word with a z. The e in the middle of *app[e]le[z]* is silent.",
+      "when": "A new colleague, older than you, sits down beside you. How do you politely ask for their name?",
+      "mix": ["comment-tu-tappelles", "cest-qui", "vous-etes-dou"], "like": [], "near": ["comment-tu-tappelles"]
+    },
+    "je-suis-de-paris": {
+      "fr": "Je sui[s] de Pari[s].", "en": "I’m from Paris.", "ipa": "ʒəsɥidəpaʁi",
+      "note": "Put your own city after *de*. Before a vowel, *de* becomes *d'*: *Je sui[s] d'Oslo.*",
+      "how": "*ui* is one quick sound: the *u* of *Salu[t]*, and then “ee”.",
+      "when": "You are from Paris. Someone asks where you are from. What do you say?",
+      "mix": ["en-vacances", "cest-moi", "tu-es-dou"], "like": [], "near": ["en-vacances"]
+    },
+    "tu-es-dou": {
+      "fr": "Tu e[s] d'où ?", "en": "Where are you from? (to a friend)", "ipa": "tyɛdu",
+      "note": "*où* is “where”, and *d'où* is “from where”.",
+      "how": "*où* sounds like *ou*. The accent only sets it apart from the word *ou*, “or”.",
+      "when": "You get talking with another student. How do you ask where they are from?",
+      "mix": ["vous-etes-dou", "comment-tu-tappelles", "cest-qui"], "like": ["vous-etes-dou"], "near": ["vous-etes-dou"]
+    },
+    "vous-etes-dou": {
+      "fr": "Vous êt[es] d'où ?", "en": "Where are you from? (polite)", "ipa": "vuzɛtdu",
+      "note": "The same question for a stranger, or for several people.",
+      "how": "The s of *vous* links as a z. *ê* sounds like the “e” of “bed”.",
+      "when": "You talk to an older lady on the train. How do you ask where she is from?",
+      "mix": ["tu-es-dou", "comment-vous-appelez-vous", "cest-qui"], "like": ["tu-es-dou"], "near": ["tu-es-dou"]
+    },
+    "cest-qui": {
+      "fr": "C'e[st] qui ?", "en": "Who is it?", "ipa": "sɛki",
+      "note": "People say it at the door, or about a photo. In writing, you will also see *Qui e[st]-c[e] ?*",
+      "how": "*qu* sounds like “k”. The u is not said. Your voice goes up at the end.",
+      "when": "Someone knocks at your door. What do you ask before you open?",
+      "mix": ["cest-moi", "moi-aussi", "tu-es-dou"], "like": [], "near": ["cest-moi"]
+    },
+    "cest-moi": {
+      "fr": "C'e[st] moi.", "en": "It’s me.", "ipa": "sɛmwa",
+      "note": "*C'e[st]* is “it is” or “this is”. A name can follow it, too: *C'e[st] Paul.*",
+      "how": "*C'e[st]* sounds like the start of “set”. The s and the t at the end are silent.",
+      "when": "You ring at a friend’s door. A voice asks who it is. What do you answer?",
+      "mix": ["cest-qui", "moi-aussi", "enchante"], "like": [], "near": ["moi-aussi", "cest-qui"]
+    },
+    "il-est-fatigue": {
+      "fr": "Il e[st] fatigué.", "en": "He’s tired.", "ipa": "ilɛfatiɡe",
+      "note": "*il* is “he”. The next card says the same of a woman.",
+      "how": "In *gué*, the u is silent. It keeps the g hard, as in the English word “guest”.",
+      "when": "Your friend Paul is yawning. How do you tell the others that he is tired?",
+      "mix": ["elle-est-fatiguee", "en-vacances", "cest-moi"], "like": [], "near": ["elle-est-fatiguee"]
+    },
+    "elle-est-fatiguee": {
+      "fr": "Ell[e] e[st] fatigué[e].", "en": "She’s tired.", "ipa": "ɛlɛfatiɡe",
+      "note": "*ell[e]* is “she”. The word for “tired” gets an extra e. You see it, but you do not hear it.",
+      "how": "Listen to the first sound: *ell[e]* starts like “bed” without the b, and *il* like “eel”.",
+      "when": "Your friend Emma is yawning. How do you tell the others that she is tired?",
+      "mix": ["il-est-fatigue", "en-vacances", "moi-aussi"], "like": [], "near": ["il-est-fatigue"]
+    },
+    "moi-aussi": {
+      "fr": "Moi aussi !", "en": "Me too!", "ipa": "mwaosi",
+      "note": "The quickest way to say that the same is true for you.",
+      "how": "*au* sounds like “oh”. Two s’s together sound like the s of “see”.",
+      "when": "A friend says that she loves music. You love it as well. What do you say?",
+      "mix": ["cest-moi", "enchante", "cest-qui"], "like": [], "near": ["cest-moi"]
+    },
+    "en-vacances": {
+      "fr": "Je suis en vacanc[es].", "en": "I’m on holiday.", "ipa": "ʒəsɥizɑ̃vakɑ̃s",
+      "note": "For “a holiday”, French always uses the plural *vacanc[es]*, even for a short one.",
+      "how": "The s of *suis* can link to *en*, as a z. In *vacanc[es]*, the first c is “k”, and the second one, before an e, is “s”.",
+      "when": "Someone asks if you are here to work. You are on holiday. What do you say?",
+      "mix": ["je-suis-de-paris", "elle-est-fatiguee", "enchante"], "like": [], "near": ["je-suis-de-paris"]
+    }
+  },
+
+  "lines": {
+    "je-suis": { "fr": "Je sui[s]", "en": "I am", "ipa": "ʒəsɥi" },
+    "tu-es": { "fr": "Tu e[s]", "en": "you are (a friend)", "ipa": "tyɛ" },
+    "il-est": { "fr": "Il e[st]", "en": "he is", "ipa": "ilɛ" },
+    "elle-est": { "fr": "Ell[e] e[st]", "en": "she is", "ipa": "ɛlɛ" },
+    "nous-sommes": { "fr": "Nou[s] somm[es]", "en": "we are", "ipa": "nusɔm" },
+    "vous-etes": { "fr": "Vous êt[es]", "en": "you are (polite)", "ipa": "vuzɛt" },
+    "ils-sont": { "fr": "Il[s] son[t]", "en": "they are", "ipa": "ilsɔ̃" },
+    "elles-sont": { "fr": "Ell[es] son[t]", "en": "they are (women)", "ipa": "ɛlsɔ̃" },
+
+    "bonjour-comment": { "fr": "Bonjour ! Comment alle[z]-vou[s] ?", "en": "Hello! How are you?", "ipa": "bɔ̃ʒuʁkɔmɑ̃talevu" },
+    "salut-ca-va": { "fr": "Salu[t] ! Ça va ?", "en": "Hi! How’s it going?", "ipa": "salysava" },
+    "je-mappelle-emma": { "fr": "Je m'appell[e] Emma.", "en": "My name is Emma.", "ipa": "ʒəmapɛlɛma" },
+    "je-mappelle-alex": { "fr": "Je m'appell[e] Alex.", "en": "My name is Alex.", "ipa": "ʒəmapɛlalɛks" },
+    "salut-je-mappelle-emma": { "fr": "Salu[t] ! Je m'appell[e] Emma. E[t] toi ?", "en": "Hi! My name is Emma. And you?", "ipa": "salyʒəmapɛlɛmaetwa" },
+    "enchantee-tu-es-dou": { "fr": "Enchanté[e] ! Tu e[s] d'où ?", "en": "Nice to meet you! Where are you from?", "ipa": "ɑ̃ʃɑ̃tetyɛdu" },
+    "je-suis-de-nice": { "fr": "Je sui[s] de Nic[e].", "en": "I’m from Nice.", "ipa": "ʒəsɥidənis" },
+    "cest-paul": { "fr": "C'e[st] Paul.", "en": "It’s Paul.", "ipa": "sɛpɔl" },
+    "cest-emma": { "fr": "C'e[s]t Emma.", "en": "It’s Emma.", "ipa": "sɛtɛma" },
+    "il-est-dou": { "fr": "Il e[st] d'où ?", "en": "Where is he from?", "ipa": "ilɛdu" },
+    "elle-est-dou": { "fr": "Ell[e] e[st] d'où ?", "en": "Where is she from?", "ipa": "ɛlɛdu" },
+    "il-est-de-nice": { "fr": "Il e[st] de Nic[e].", "en": "He’s from Nice.", "ipa": "ilɛdənis" },
+    "elle-est-de-nice": { "fr": "Ell[e] e[st] de Nic[e].", "en": "She’s from Nice.", "ipa": "ɛlɛdənis" },
+    "nous-sommes-de-nice": { "fr": "Nou[s] somm[es] de Nic[e].", "en": "We’re from Nice.", "ipa": "nusɔmdənis" },
+    "elles-sont-fatiguees": { "fr": "Ell[es] son[t] fatigué[es].", "en": "They’re tired. (women)", "ipa": "ɛlsɔ̃fatiɡe" },
+    "ils-sont-en-vacances": { "fr": "Il[s] sont en vacanc[es].", "en": "They’re on holiday.", "ipa": "ilsɔ̃tɑ̃vakɑ̃s" },
+    "vous-etes-fatigues": { "fr": "Vous êt[es] fatigué[s] ?", "en": "Are you tired? (to several people)", "ipa": "vuzɛtfatiɡe" },
+    "oui-nous-sommes-fatigues": { "fr": "Oui, nou[s] somm[es] fatigué[s].", "en": "Yes, we’re tired.", "ipa": "winusɔmfatiɡe" },
+    "bonjour-vous-etes-dou": { "fr": "Bonjour ! Vous êt[es] d'où ?", "en": "Hello! Where are you from?", "ipa": "bɔ̃ʒuʁvuzɛtdu" },
+    "je-mappelle-paul": { "fr": "Je m'appell[e] Paul. Enchanté !", "en": "My name is Paul. Nice to meet you!", "ipa": "ʒəmapɛlpɔlɑ̃ʃɑ̃te" }
+  },
+
+  "variants": {
+    "enchantée": { "word": "enchanté", "note": "*Enchanté[e]* is right too: that is how a woman writes it. It sounds the same." }
+  },
+
+  "lessons": [
+    {
+      "title": "What’s your name?",
+      "minutes": 7,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You meet your older neighbour in the morning. What do you say?", "options": ["bonjour-comment", "salut-ca-va"], "answer": "bonjour-comment",
+          "why": { "salut-ca-va": "*Salu[t]* is for friends and family. This neighbour is not a close friend." } },
+        { "do": "meet", "phrase": "je-mappelle" },
+        { "do": "build", "line": "je-mappelle-emma", "extra": ["toi"] },
+        { "do": "write", "phrase": "je-mappelle" },
+        { "do": "meet", "phrase": "comment-tu-tappelles" },
+        { "do": "silent", "phrase": "comment-tu-tappelles" },
+        { "do": "sounds", "phrase": "comment-tu-tappelles", "new": ["c-hard", "o", "en"],
+          "text": ["Two m’s, two p’s or two l’s sound like one."] },
+        { "do": "meet", "phrase": "enchante" },
+        { "do": "sounds", "phrase": "enchante", "new": ["ch", "an", "e-acute"],
+          "text": ["*en* and *an* write the same sound. This one word has them both."] },
+        { "do": "boxes", "phrase": "enchante", "extra": ["on", "s"] },
+        { "do": "meet", "phrase": "comment-vous-appelez-vous" },
+        { "do": "choose", "ask": "A new colleague, older than you, sits down beside you. How do you politely ask for their name?", "options": ["comment-tu-tappelles", "comment-vous-appelez-vous"], "answer": "comment-vous-appelez-vous",
+          "why": { "comment-tu-tappelles": "*tu* is for someone you know well, or for a child. Here, *vou[s]* is the polite choice." } },
+        { "do": "meet", "phrase": "je-suis-de-paris" },
+        { "do": "sounds", "phrase": "je-suis-de-paris", "new": ["ui"],
+          "text": ["Two letters, one quick movement: do not say “soo-ee”."] },
+        { "do": "meet", "phrase": "tu-es-dou" },
+        { "do": "meet", "phrase": "vous-etes-dou" },
+        { "do": "rule", "title": "*être* is “to be”",
+          "text": ["Its forms are all different. Learn each one together with the little word in front of it.", "English does the same: I am, you are."],
+          "forms": { "je-suis": "sui[s]", "tu-es": "e[s]", "vous-etes": "êt[es]" } },
+        { "do": "gap", "ask": "You tell someone where you are from.", "line": "je-suis-de-nice", "hide": "sui[s]", "options": ["sui[s]", "e[s]"],
+          "why": { "e[s]": "*e[s]* goes with *tu*. After *je*, say *sui[s]*." } },
+        { "do": "form", "line": "tu-es-dou", "hide": "e[s]", "hint": "Use *être*, “to be”.", "because": "With *tu*, the form is *e[s]*: two letters, and only the first one is said." },
+        { "do": "sort", "ask": "Who would you ask this?", "boxes": ["A friend", "A stranger"],
+          "items": { "comment-vous-appelez-vous": "A stranger", "tu-es-dou": "A friend", "vous-etes-dou": "A stranger", "comment-tu-tappelles": "A friend" },
+          "why": { "comment-vous-appelez-vous": "It has *vou[s]*, the polite “you”.", "tu-es-dou": "*tu* is the friendly “you”.", "vous-etes-dou": "It has *vous*, the polite “you”.", "comment-tu-tappelles": "*tu* is the friendly “you”." } },
+        { "do": "write", "phrase": "enchante" },
+        { "do": "write", "phrase": "je-suis-de-paris" },
+        { "do": "talk", "scene": "You are at a party. A woman your age smiles at you. Your name is Alex, and you are from Paris.", "lines": [
+          { "who": "Emma", "says": "salut-je-mappelle-emma" },
+          { "choices": ["je-mappelle-alex", "comment-tu-tappelles"], "answer": "je-mappelle-alex", "why": { "comment-tu-tappelles": "That asks for her name, but she has just told you: Emma. Now tell her yours." } },
+          { "who": "Emma", "says": "enchantee-tu-es-dou" },
+          { "choices": ["je-suis-de-paris", "enchante"], "answer": "je-suis-de-paris", "why": { "enchante": "*Enchanté* fits her first words. But she also asks *d'où*, “from where”, so name your city." } },
+          { "who": "Emma", "says": "moi-aussi" }
+        ] }
+      ]
+    },
+    {
+      "title": "Who is it?",
+      "minutes": 7,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Someone you have just met tells you their name. What do you answer?", "options": ["enchante", "tu-es-dou", "je-mappelle"], "answer": "enchante",
+          "why": { "tu-es-dou": "That asks where they are from. Greet them first.", "je-mappelle": "That starts with your own name. It can come next, after *Enchanté !*" } },
+        { "do": "sounds", "phrase": "tu-es-dou", "new": ["ou-where"],
+          "text": ["This accent makes no difference to the sound, but the word *où* always has it."] },
+        { "do": "write", "phrase": "tu-es-dou" },
+        { "do": "meet", "phrase": "cest-qui" },
+        { "do": "meet", "phrase": "cest-moi" },
+        { "do": "choose", "ask": "You ring at a friend’s door. A voice asks who it is. What do you answer?", "options": ["cest-qui", "cest-moi"], "answer": "cest-moi",
+          "why": { "cest-qui": "That is the question of the person behind the door." } },
+        { "do": "sounds", "phrase": "cest-qui", "new": ["qu"],
+          "text": ["*C'e[st]* is two words in one: *c[e]* and *e[st]*. The little sign ' stands where an e was."] },
+        { "do": "write", "phrase": "cest-moi" },
+        { "do": "meet", "phrase": "il-est-fatigue" },
+        { "do": "meet", "phrase": "elle-est-fatiguee" },
+        { "do": "hear", "phrase": "elle-est-fatiguee", "options": ["il-est-fatigue", "elle-est-fatiguee"] },
+        { "do": "rule", "title": "*il*, *ell[e]* and *c'e[st]*",
+          "text": ["*il* is “he” and *ell[e]* is “she”. Both go with *e[st]*.", "Before a name, use *C'e[st]*: “It’s…” or “This is…”. Before a vowel, its t wakes up: *C'e[s]t Emma.*"],
+          "forms": { "il-est": "Il", "elle-est": "Ell[e]" }, "examples": ["cest-paul", "cest-emma"] },
+        { "do": "gap", "ask": "A friend points at Paul in a photo and asks who he is.", "line": "cest-paul", "hide": "C'e[st]", "options": ["C'e[st]", "Il e[st]"],
+          "why": { "Il e[st]": "Before a name, French says *C'e[st]*, not *Il e[st]*." } },
+        { "do": "form", "line": "il-est-de-nice", "hide": "e[st]", "hint": "Use *être*, “to be”.", "because": "*il* and *ell[e]* go with *e[st]*. The s and the t are silent." },
+        { "do": "rule", "title": "One more e for a woman",
+          "text": ["A word that describes a woman usually gets an extra e: *fatigué*, *fatigué[e]*.", "After *é*, you see this e, but you do not hear it. That is also why a woman writes *Enchanté[e] !*"],
+          "examples": ["il-est-fatigue", "elle-est-fatiguee"] },
+        { "do": "gap", "ask": "Emma has worked all day.", "line": "elle-est-fatiguee", "hide": "fatigué[e]", "options": ["fatigué", "fatigué[e]"],
+          "why": { "fatigué": "Emma is a woman, so the word gets an extra e: *fatigué[e]*." } },
+        { "do": "sounds", "phrase": "il-est-fatigue", "new": ["gu"],
+          "text": ["Before é, a g without the u would sound like the *j* of *Bonjour*."] },
+        { "do": "write", "phrase": "il-est-fatigue" },
+        { "do": "meet", "phrase": "moi-aussi" },
+        { "do": "sounds", "phrase": "moi-aussi", "new": ["au"],
+          "text": ["You know *au* from *Au revoir*. One s between two vowels would sound like z, so this word has two."] },
+        { "do": "build", "line": "elle-est-de-nice", "extra": ["il", "sui[s]"] },
+        { "do": "write", "phrase": "moi-aussi" },
+        { "do": "match", "phrases": ["cest-moi", "moi-aussi", "cest-qui", "elle-est-fatiguee"] },
+        { "do": "talk", "scene": "Your friend Paul shows you a photo of a woman. You are from Nice, in the south of France.", "lines": [
+          { "choices": ["cest-qui", "comment-tu-tappelles"], "answer": "cest-qui", "why": { "comment-tu-tappelles": "That asks Paul for his own name. You want to know who she is." } },
+          { "who": "Paul", "says": "cest-emma" },
+          { "choices": ["elle-est-dou", "il-est-dou"], "answer": "elle-est-dou", "why": { "il-est-dou": "*il* is “he”. For a woman, say *ell[e]*." } },
+          { "who": "Paul", "says": "elle-est-de-nice" },
+          { "choices": ["moi-aussi", "enchante"], "answer": "moi-aussi", "why": { "enchante": "That is for people you meet. You are from Nice as well, so say “Me too!”" } }
+        ] }
+      ]
+    },
+    {
+      "title": "We and they",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Someone knocks at your door. What do you ask before you open?", "options": ["cest-qui", "cest-moi", "tu-es-dou"], "answer": "cest-qui",
+          "why": { "cest-moi": "That is what the visitor answers.", "tu-es-dou": "That asks where a person is from. First ask who it is." } },
+        { "do": "meet", "phrase": "en-vacances" },
+        { "do": "sounds", "phrase": "vous-etes-dou", "new": ["s-z", "e-roof"],
+          "text": ["Alone, *vou[s]* has a silent s. Before a vowel, it links to the next word."] },
+        { "do": "write", "phrase": "vous-etes-dou" },
+        { "do": "rule", "title": "All forms of *être*",
+          "text": ["*nou[s]* is “we”. *il[s]* is “they” for men, for things, and for every mixed group. *ell[es]* is only for women.", "*il[s]* sounds just like *il*. The verb tells you how many: *Il e[st]*, but *Il[s] son[t]*."],
+          "forms": { "je-suis": "sui[s]", "tu-es": "e[s]", "il-est": "e[st]", "elle-est": "e[st]", "nous-sommes": "somm[es]", "vous-etes": "êt[es]", "ils-sont": "son[t]", "elles-sont": "son[t]" } },
+        { "do": "hear", "line": "ils-sont", "options": ["il-est", "ils-sont", "elles-sont"] },
+        { "do": "rule", "title": "Several people: one more s",
+          "text": ["A word that describes several people gets an s, which nobody says: *fatigué[s]*.", "For several women, it gets both letters, the e and the s: *fatigué[es]*."],
+          "examples": ["vous-etes-fatigues", "elles-sont-fatiguees"] },
+        { "do": "mean", "line": "elles-sont-fatiguees", "options": ["elle-est-fatiguee", "elles-sont-fatiguees", "il-est-fatigue"] },
+        { "do": "gap", "ask": "Emma and Paul are at the beach this week.", "line": "ils-sont-en-vacances", "hide": "Il[s]", "options": ["Il[s]", "Ell[es]"],
+          "why": { "Ell[es]": "*Ell[es]* is only for women. With Paul in the group, say *Il[s]*." } },
+        { "do": "form", "line": "nous-sommes-de-nice", "hide": "somm[es]", "hint": "Use *être*, “to be”.", "because": "With *nou[s]*, the form is *somm[es]*, with two m’s." },
+        { "do": "boxes", "phrase": "en-vacances", "extra": ["qu", "on"] },
+        { "do": "sort", "ask": "One person, or several?", "boxes": ["One", "Several"],
+          "items": { "elles-sont-fatiguees": "Several", "il-est-de-nice": "One", "ils-sont-en-vacances": "Several", "elle-est-fatiguee": "One" },
+          "why": { "elles-sont-fatiguees": "*son[t]* is “are”: several women are tired.", "il-est-de-nice": "*e[st]* is “is”: one man.", "ils-sont-en-vacances": "*sont* is “are”: several people are on holiday.", "elle-est-fatiguee": "*e[st]* is “is”: one woman." } },
+        { "do": "form", "line": "vous-etes-fatigues", "hide": "êt[es]", "hint": "Use *être*, “to be”.", "because": "With *vous*, the form is *êt[es]*, with a small roof on the first e." },
+        { "do": "write", "phrase": "en-vacances" },
+        { "do": "silent", "phrase": "elle-est-fatiguee" },
+        { "do": "form", "line": "elles-sont-fatiguees", "hide": "son[t]", "hint": "Use *être*, “to be”.", "because": "*il[s]* and *ell[es]* go with *son[t]*. The t is silent here." },
+        { "do": "build", "line": "oui-nous-sommes-fatigues", "extra": ["il[s]", "son[t]"] },
+        { "do": "write", "phrase": "comment-tu-tappelles" },
+        { "do": "match", "phrases": ["en-vacances", "je-suis-de-paris", "vous-etes-dou", "comment-vous-appelez-vous"] },
+        { "do": "talk", "scene": "You and a friend reach your hotel after a night on the train. A man in the lift speaks to you. You are both from Nice.", "lines": [
+          { "who": "Man", "says": "bonjour-vous-etes-dou" },
+          { "choices": ["nous-sommes-de-nice", "elle-est-de-nice"], "answer": "nous-sommes-de-nice", "why": { "elle-est-de-nice": "*ell[e]* is “she”. Answer for both of you: *nou[s]*, “we”." } },
+          { "who": "Man", "says": "vous-etes-fatigues" },
+          { "choices": ["oui-nous-sommes-fatigues", "ils-sont-en-vacances"], "answer": "oui-nous-sommes-fatigues", "why": { "ils-sont-en-vacances": "*il[s]* is “they”. You are talking about yourselves: *nou[s]*." } },
+          { "who": "Man", "says": "moi-aussi" },
+          { "choices": ["comment-tu-tappelles", "comment-vous-appelez-vous"], "answer": "comment-vous-appelez-vous", "why": { "comment-tu-tappelles": "He is a stranger, so ask him with *vou[s]*." } },
+          { "who": "Man", "says": "je-mappelle-paul" },
+          { "choices": ["enchante", "cest-moi"], "answer": "enchante", "why": { "cest-moi": "That is “It’s me.” He has told you his name, so say “Nice to meet you!”" } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Say who you are",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "cest-moi" },
+      { "do": "aloud", "phrase": "moi-aussi" },
+      { "do": "aloud", "phrase": "enchante" },
+      { "do": "aloud", "phrase": "je-mappelle" },
+      { "do": "aloud", "phrase": "cest-qui" },
+      { "do": "aloud", "phrase": "je-suis-de-paris" },
+      { "do": "aloud", "phrase": "il-est-fatigue" },
+      { "do": "aloud", "phrase": "elle-est-fatiguee" },
+      { "do": "aloud", "phrase": "tu-es-dou" },
+      { "do": "aloud", "phrase": "comment-tu-tappelles" },
+      { "do": "aloud", "phrase": "comment-vous-appelez-vous" },
+      { "do": "aloud", "line": "je-mappelle-alex", "scene": "You meet Emma at a party. Your name is Alex. Answer her.", "who": "Emma", "says": "salut-je-mappelle-emma" },
+      { "do": "aloud", "line": "je-suis-de-nice", "scene": "You are from Nice. Answer Emma.", "who": "Emma", "says": "enchantee-tu-es-dou" },
+      { "do": "aloud", "line": "nous-sommes-de-nice", "scene": "You and your friend are from Nice. Answer for both of you.", "who": "Man", "says": "bonjour-vous-etes-dou" },
+      { "do": "aloud", "phrase": "enchante", "scene": "The man tells you his name. What do you answer?", "who": "Man", "says": "je-mappelle-paul" }
+    ]
+  },
+
+  "verbs": {
+    "suis": ["être", "je"], "es": ["être", "tu"], "est": ["être", "il"], "sommes": ["être", "nous"], "êtes": ["être", "vous"], "sont": ["être", "ils"],
+    "appelle": ["appeler", "je il"], "appelles": ["appeler", "tu"], "appelez": ["appeler", "vous"]
+  },
+  "nouns": {},
+  "names": ["Alex", "Emma", "Nice", "Oslo", "Paul"],
+  "confirmed": ["de", "enchanté", "es", "fatigué", "fatigués", "oui", "où", "sommes", "ça", "êtes"],
+
+  "sources": [
+    { "for": "The forms of être", "name": "Lawless French", "url": "https://www.lawlessfrench.com/verb-conjugations/etre/" },
+    { "for": "Asking for a name, giving one, and Enchanté or Enchantée", "name": "Lawless French", "url": "https://www.lawlessfrench.com/vocabulary/introductions/" },
+    { "for": "il and elle, ils and elles, and ils for a mixed group", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/subject-pronouns/" },
+    { "for": "C’est before a name", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/cest-vs-il-est/" },
+    { "for": "de and d’ before the name of a city", "name": "Lawless French", "url": "https://progress.lawlessfrench.com/revision/grammar/how-to-use-a-to-in-and-de-from-of-with-cities-prepositions" },
+    { "for": "The extra e of a word that describes a woman", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/adjectives/" },
+    { "for": "How é sounds", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/acute-accent/" },
+    { "for": "How ê sounds, and where its roof comes from", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/circumflex/" },
+    { "for": "Links such as vous êtes, and sounds that link", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/liaisons/" }
+  ]
+}

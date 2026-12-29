@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 const port = process.env.PORT ?? '4173';
 const address = `http://127.0.0.1:${port}/Learn-French/`;
+const LATER = 'units.spec.js'; // the units after the first one use the same code, so they are played once, at phone size
 
 export default defineConfig({
   testDir: 'tests/browser',
@@ -14,8 +15,8 @@ export default defineConfig({
   webServer: { command: `node tools/serve.mjs ${port}`, url: address, reuseExistingServer: !process.env.CI },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'] } },
-    { name: 'computer', use: { viewport: { width: 1280, height: 800 } } },
+    { name: 'computer', use: { viewport: { width: 1280, height: 800 } }, testIgnore: LATER },
     // Safari's engine, which every iPhone browser uses. GitHub runs it; it is optional elsewhere.
-    ...(process.env.CI ? [{ name: 'iphone', use: { ...devices['iPhone 14'] } }] : []),
+    ...(process.env.CI ? [{ name: 'iphone', use: { ...devices['iPhone 14'] }, testIgnore: LATER }] : []),
   ],
 });

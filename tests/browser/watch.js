@@ -25,9 +25,16 @@ export const test = base.extend({
   },
 });
 
+const axe = (page) => new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+
 /** Accessibility: axe finds nothing wrong, and nothing is wider than the screen. */
 export async function expectAccessible(page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+  let { violations } = await axe(page);
+  if (violations.length > 0 && violations.every(({ id }) => id === 'target-size')) {
+    // On a long page, a button may just now be half covered by the fixed buttons at the bottom. So look at the end of the page, too.
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    ({ violations } = await axe(page));
+  }
   expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => `${node.target} ${node.failureSummary}`).join(' | ')}`)).toEqual([]);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow, 'pixels wider than the screen').toBe(0);

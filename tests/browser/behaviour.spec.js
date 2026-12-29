@@ -1,5 +1,5 @@
 // What happens around the exercises: sound, going back later, small slips, and browsers that do not cooperate.
-import { answer, check, currentStep, goOn, heard, isCard, listenIn, openLesson, prepare, saved, sessionAt, startAt as start, stepAt as at, stepsOf, unit, verdict } from './learner.js';
+import { answer, check, currentStep, goOn, heard, isCard, learnerOf, listenIn, openLesson, prepare, said, saved, sessionAt, startAt as start, stepAt as at, stepsOf, unit, verdict } from './learner.js';
 import { expect, test } from './watch.js';
 
 test.describe('sound', () => {
@@ -161,6 +161,67 @@ test.describe('writing', () => {
     await page.keyboard.down('Enter'); // the keyboard repeats a key that is held
     await page.keyboard.up('Enter');
     await expect(page.locator('.notes')).toHaveText('You cannot hear the t in salut, but it is written.');
+  });
+});
+
+test.describe('typing a word that is missing', () => {
+  const second = learnerOf('02-je-mappelle');
+  const sentence = (page) => page.locator('#sentence');
+
+  /** The exercise about one sentence. */
+  async function open(page, line) {
+    const part = second.unit.lessons.findIndex(({ steps }) => steps.some((step) => step.do === 'form' && step.line === line)) + 1;
+    await second.startAt(page, part, second.stepsOf(part).findIndex((step) => step.do === 'form' && step.line === line));
+  }
+
+  test('it appears in the sentence as it is typed, and the whole sentence is said afterwards', async ({ page }) => {
+    await listenIn(page);
+    await open(page, 'nous-sommes-de-nice');
+    await expect(page.getByRole('heading', { level: 1, name: 'Type the missing word.' })).toBeVisible();
+    await expect(page.getByText('We’re from Nice.')).toBeVisible();
+    await expect(page.getByRole('textbox')).toHaveAccessibleDescription(/We’re from Nice\. Nous gap .*de Nice\. Use être, “to be”\./);
+    await page.getByRole('textbox').fill('sommes');
+    expect(await said(sentence(page))).toBe('Nous sommes de Nice.');
+    expect(await heard(page), 'the recording would give the answer away').toEqual([]);
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
+    await expect.poll(() => heard(page)).toEqual(['nous-sommes-de-nice.mp3']);
+    expect((await saved(page)).log.map((entry) => entry.slice(1))).toEqual([[`${second.unit.id}/nous-sommes-de-nice`, 'form', 1]]);
+  });
+
+  test('another form of the same verb is explained, and the right one takes its place', async ({ page }) => {
+    await open(page, 'nous-sommes-de-nice');
+    await page.getByRole('textbox').fill('êtes');
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'wrong');
+    expect(await said(page.locator('.notes li').first())).toBe('êtes goes with vous.');
+    expect(await said(page.locator('.notes li').last())).toBe('With nous, the form is sommes, with two m’s.');
+    expect(await said(sentence(page))).toBe('Nous sommes de Nice.');
+    await expect(page.getByText('You wrote: êtes')).toBeVisible();
+  });
+
+  test('a missing accent can be corrected at once', async ({ page }) => {
+    await open(page, 'vous-etes-fatigues');
+    await page.getByRole('textbox').fill('etes');
+    await check(page);
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'nearly');
+    await page.getByRole('textbox').evaluate((input) => input.setSelectionRange(0, 1));
+    await page.getByRole('button', { name: 'ê', exact: true }).click();
+    expect(await said(sentence(page))).toBe('Vous êtes fatigués ?');
+    await page.keyboard.press('Enter');
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
+    expect((await saved(page)).log.at(-1).at(-1)).toBe(0.5);
+  });
+
+  test('above the keyboard of a phone, everything that is needed is in view', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phones only');
+    await page.setViewportSize({ width: 360, height: 471 });
+    await open(page, 'nous-sommes-de-nice');
+    for (const part of [page.locator('#meaning'), sentence(page), page.locator('#hint'), page.getByRole('textbox'), page.getByRole('button', { name: 'I don’t know' }), page.getByRole('button', { name: 'Check' })]) {
+      await expect(part).toBeInViewport({ ratio: 1 });
+    }
+    const [field, foot] = await Promise.all([page.getByRole('textbox').boundingBox(), page.locator('.lesson-foot').boundingBox()]);
+    expect(field.y + field.height, 'the buttons do not cover the field').toBeLessThanOrEqual(foot.y);
   });
 });
 
@@ -344,7 +405,7 @@ test.describe('when a part of the app cannot be loaded', () => {
 });
 
 test('addresses that do not exist lead to a useful page', async ({ page }) => {
-  await page.goto('./#/unit/02-je-mappelle');
+  await page.goto('./#/unit/99-nothing');
   await expect(page.getByRole('heading', { level: 1, name: 'Learn French' })).toBeVisible();
   await page.goto('./#/unit/01-bonjour/99');
   await expect(page.getByRole('heading', { level: 1, name: 'Bonjour !' })).toBeVisible();

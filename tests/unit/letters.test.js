@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { typeset } from '../../site/app/french.js';
-import { aroundLetters, boxesOf, clue, elsewhere, isTaught, join, phrasesWith, recordingOf, soundLike, soundsIn, whyNot, whyNotLike } from '../../site/app/letters.js';
+import { aroundLetters, boxesOf, clue, elsewhere, groupsIn, isTaught, join, phrasesWith, recordingOf, soundLike, soundsIn, whyNot, whyNotLike } from '../../site/app/letters.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
 const unit = { ...read('01-bonjour'), letters: read('letters') };
@@ -106,6 +106,14 @@ test('a wrong letter is explained by its sound, and by the rule for the right on
   assert.equal(whyNot(table, box('s'), box('c-soft')), '*s* has the right sound, but here it is written *c*. That is how a c sounds before e, i and y.');
   assert.equal(whyNot(table, box('a'), { letters: 't', silent: true }), 'The dashed box is for a letter that nobody says. Here it is *t*.');
   assert.equal(whyNot(table, { letters: 'z', key: undefined }, box('a')), 'Here you hear “ah”: *a*.');
+});
+
+test('letters that write one sound together are known by what they sound like, for the notes on wrong letters', () => {
+  const second = { ...read('02-je-mappelle'), letters: read('letters') };
+  assert.deepEqual(groupsIn(second, 'cest-qui'), { qu: '“k”' });
+  assert.deepEqual(groupsIn(second, 'je-suis-de-paris'), { ui: '“wee”, with tight, round lips' });
+  assert.deepEqual(groupsIn(second, 'je-mappelle'), {}, 'one letter for each sound');
+  assert.deepEqual(groupsIn({ ...second, groups: { ss: 'the s of “see”' } }, 'moi-aussi'), { oi: '“wa”', au: '“oh”', ss: 'the s of “see”' }, 'a unit can add its own');
 });
 
 test('a wrong sound is explained', () => {
