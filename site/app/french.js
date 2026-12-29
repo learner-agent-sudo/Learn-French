@@ -23,6 +23,9 @@ export function phrases(explanation) {
 /** French typography: curly apostrophes, and a space that never breaks before ! ? : and ; */
 export const typeset = (text) => text.replace(/'/g, '’').replace(/ ([!?:;])/g, '\u00a0$1');
 
+/** A phrase with the first letter of each word, and a line for every other one: "J'ai fai[m]." -> "J’a_ f___." */
+export const firstLetters = (marked) => typeset(plain(marked)).replace(/(\p{L})(\p{L}*)/gu, (_, first, rest) => first + '_'.repeat(rest.length));
+
 const wordsOf = (marked) => plain(marked).toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
 
 /** A phrase or a line of a unit, by its name. */

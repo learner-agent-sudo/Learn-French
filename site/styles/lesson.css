@@ -268,6 +268,8 @@ summary { padding: 0.5rem 0; min-height: 2.75rem; color: var(--french); cursor: 
 
 /* ---------- Writing ---------- */
 
+.begins { color: var(--ink-soft); }
+.begins [aria-hidden] { font-size: 1.25rem; letter-spacing: 0.14em; } /* one line for each missing letter, so that they can be counted */
 .typed { display: grid; gap: 0.35rem; }
 .typed input { scroll-margin-block: 1rem 6rem; } /* clear of the buttons at the bottom */
 input.written { --line: var(--french); width: calc(100% + 0.6em); height: 2.032em; border: 0; border-radius: 0.1em; background-color: transparent; color: var(--french); caret-color: var(--french); }

@@ -148,7 +148,7 @@ export function learnerOf(name) {
           await page.getByRole('group', { name: french(id) }).getByRole('radio', exactly((right ? box : other(step.boxes, box)).replace(/\*([^*]+)\*/g, (_, marked) => shown(marked)))).check();
         }
         return check(page);
-      case 'write': case 'form':
+      case 'write': case 'recall': case 'form':
         await page.getByRole('textbox').fill(right ? (step.hide ? shown(step.hide) : french(step.phrase)) : 'xyz');
         return page.keyboard.press('Enter');
       case 'talk': {
