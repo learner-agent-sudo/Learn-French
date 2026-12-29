@@ -28,7 +28,7 @@ async function start(page, id, { listener = true, ...state } = {}) {
 
 test.describe('with the listener', () => {
   test.slow(); // each test downloads the listener, and the recordings take their time
-  test.describe.configure({ mode: 'default' }); // one after another: on a busy computer the pretend microphone would stutter
+  test.describe.configure({ mode: 'default' }); // one after another: the listener alone keeps a computer busy
 
   test('the first visit: the app explains, downloads the listener once, and hears the first phrases', async ({ page, browserName }) => {
     await pretendMicrophone(page);
@@ -179,6 +179,7 @@ test.describe('without the listener', () => {
   test('learners compare their voice with the app’s by ear, and nothing is marked', async ({ page }) => {
     await start(page, 'oui', { listener: false, lessons: Object.fromEntries([1, 2, 3, 'phonics'].map((part) => [`${unit.id}/${part}`, 1])) });
     await expect(page.getByRole('heading', { level: 1, name: 'Read this aloud.' })).toBeFocused();
+    await set(page, { travels: true });
     await read(page, 'oui');
     await expect(page.locator('.notes')).toHaveText('Now compare: tap “Listen”, then “You”.', { timeout: 15_000 });
     await expect(verdict(page)).not.toHaveAttribute('data-verdict');
