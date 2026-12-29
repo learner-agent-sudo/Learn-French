@@ -1,4 +1,5 @@
 // The learner's progress. It is kept in this browser only.
+import { together } from './backup.js';
 import { remember } from './memory.js';
 
 const KEY = 'learn-french';
@@ -13,6 +14,7 @@ const empty = () => ({
   aside: {}, // other lessons that were begun and not finished, by their id
   review: null, // the memory review in progress
   quiet: false, // true while the learner cannot listen
+  backup: null, // when a backup file was made last
 });
 
 let state = load();
@@ -61,6 +63,17 @@ export function turnTo(session) {
   const aside = { ...state.aside, ...(last?.tries.some(Boolean) && { [last.id]: last }) };
   delete aside[session.id];
   save({ session, aside });
+}
+
+/** Add what a backup file holds. Nothing here is deleted. Returns how many lessons and answers are new here. */
+export function add(found) {
+  const { lessons, log } = state;
+  const known = new Set(log.map((entry) => JSON.stringify(entry)));
+  save(together(state, found, LONGEST_LOG));
+  return {
+    lessons: Object.keys(state.lessons).filter((name) => !(name in lessons)).length,
+    answers: state.log.filter((entry) => !known.has(JSON.stringify(entry))).length,
+  };
 }
 
 /** False when the browser refuses to keep anything, as some private windows do. */

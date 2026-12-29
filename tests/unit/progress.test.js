@@ -263,6 +263,21 @@ test('opening another part does not lose the place in a lesson', async () => {
   assert.deepEqual(progress().aside, {});
 });
 
+test('what a backup file holds is added, and stays after a restart', async () => {
+  const { add, progress, record, save } = await store();
+  save({ lessons: { 'x/1': 5 }, session: { id: 'x/3', tries: [1] }, quiet: true });
+  record('x', 'hear', { a: 1 }, 5);
+  const found = { lessons: { 'x/1': 4, 'x/2': 6 }, log: [[5, 'x/a', 'hear', 1], [6, 'x/b', 'hear', 0]], memory: {} };
+  assert.deepEqual(add(found), { lessons: 1, answers: 1 }, 'what is new here');
+  assert.deepEqual(add(found), { lessons: 0, answers: 0 }, 'nothing is added twice');
+  const later = (await store()).progress();
+  assert.deepEqual(later, progress());
+  assert.deepEqual(later.lessons, { 'x/1': 5, 'x/2': 6 });
+  assert.deepEqual(later.log.map(([, name]) => name), ['x/a', 'x/b']);
+  assert.deepEqual(Object.keys(later.memory), ['x/a', 'x/b'], 'the memory learns from it');
+  assert.deepEqual([later.session.id, later.quiet], ['x/3', true]);
+});
+
 test('progress that cannot be read is set aside, not lost', async () => {
   for (const unreadable of ['{broken', '{"version":2,"lessons":{}}']) {
     kept = { 'learn-french': unreadable };
