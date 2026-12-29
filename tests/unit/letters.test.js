@@ -80,7 +80,7 @@ test('every sound has a clue and a recording, and two spellings of one sound sha
   assert.equal(recordingOf(table, 'on'), 'on');
   assert.equal(elsewhere(table, 't'), 't');
   assert.equal(elsewhere(table, 'e'), 'e-short');
-  assert.equal(elsewhere(table, 'z'), undefined, 'not every letter is in the table');
+  assert.equal(elsewhere(table, 'w'), undefined, 'not every letter is in the table');
   assert.equal(clue(table, 'c-soft'), clue(table, 'c-tail'));
 });
 

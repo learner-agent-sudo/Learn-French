@@ -1,0 +1,323 @@
+{
+  "id": "05-jai-vingt-ans",
+  "number": 5,
+  "title": "J'ai vingt ans",
+  "goal": "Give your age, count to 20",
+
+  "phrases": {
+    "un-deux-trois": {
+      "fr": "Un, deu[x], troi[s].", "en": "One, two, three.", "ipa": "œ̃døtʁwa",
+      "note": "You know *un* and *deu[x]* from the bakery. To count, just say them one after another.",
+      "how": "The x of *deu[x]* and the s of *troi[s]* are silent.",
+      "when": "You and two friends want to lift a heavy table at the same moment. How do you count?",
+      "mix": ["quatre-cinq-six", "sept-huit-neuf-dix", "onze-douze-treize"], "like": [], "near": ["quatre-cinq-six"]
+    },
+    "quatre-cinq-six": {
+      "fr": "Quatr[e], cinq, six.", "en": "Four, five, six.", "ipa": "katʁsɛ̃ksis",
+      "note": "In *six*, the x is an “s”: “seess”.",
+      "how": "Here you hear every last consonant: “katr, sank, seess”.",
+      "when": "You are counting, and you have just said *troi[s]*. What comes next?",
+      "mix": ["un-deux-trois", "sept-huit-neuf-dix", "onze-douze-treize"], "like": [], "near": ["un-deux-trois"]
+    },
+    "jai-vingt-ans": {
+      "fr": "J'ai vin[g]t an[s].", "en": "I’m twenty.", "ipa": "ʒevɛ̃tɑ̃",
+      "note": "Word by word: “I have twenty years.” The word *an[s]* has to be there. *J'ai vin[gt]* alone does not give your age.",
+      "how": "Three beats: “zhay-van-tahn”. The g is silent, and the t links to *an[s]*.",
+      "when": "Imagine that you are twenty, and somebody asks how old you are. What do you say?",
+      "mix": ["tu-as-quel-age", "elle-a-trois-ans", "un-deux-trois"], "like": [], "near": ["elle-a-trois-ans"]
+    },
+    "tu-as-quel-age": {
+      "fr": "Tu a[s] quel âg[e] ?", "en": "How old are you? (to a friend)", "ipa": "tyakɛlaʒ",
+      "note": "For a child, or for somebody whom you call *tu*. Word by word: “You have which age?”",
+      "how": "The s of *a[s]* is silent. *âg[e]* ends like “massage”.",
+      "when": "At a party for children, you want to know how old a small boy is. What do you ask him?",
+      "mix": ["vous-avez-quel-age", "jai-vingt-ans", "quatre-cinq-six"], "like": ["vous-avez-quel-age"], "near": ["vous-avez-quel-age"]
+    },
+    "vous-avez-quel-age": {
+      "fr": "Vous ave[z] quel âg[e] ?", "en": "How old are you? (polite)", "ipa": "vuzavekɛlaʒ",
+      "note": "As in English, not everybody likes this question. Doctors and offices ask it.",
+      "how": "The s of *vous* links as a z: “voo-zavay”.",
+      "when": "A doctor sees you for the first time, and wants to know your age. What do they ask?",
+      "mix": ["tu-as-quel-age", "jai-vingt-ans", "elle-a-trois-ans"], "like": ["tu-as-quel-age"], "near": ["tu-as-quel-age"]
+    },
+    "jai-faim": {
+      "fr": "J'ai faim.", "en": "I’m hungry.", "ipa": "ʒefɛ̃",
+      "note": "In French, hunger is something that you have: “I have hunger.”",
+      "how": "*faim* rhymes with *vin[gt]*: “fan”, through your nose, without an n or an m.",
+      "when": "It is two o’clock, and you have not had lunch. How do you feel?",
+      "mix": ["jai-soif", "jai-froid", "jai-une-idee"], "like": [], "near": ["jai-soif", "jai-vingt-ans"]
+    },
+    "jai-soif": {
+      "fr": "J'ai soif.", "en": "I’m thirsty.", "ipa": "ʒeswaf",
+      "note": "Again with “have”: “I have thirst.”",
+      "how": "*oi* is “wa”, as in *toi*. You hear the f: “swaf”.",
+      "when": "You have been running in the sun, and your bottle is empty. What do you say?",
+      "mix": ["jai-faim", "jai-froid", "jai-une-idee"], "like": [], "near": ["jai-froid"]
+    },
+    "jai-froid": {
+      "fr": "J'ai froi[d].", "en": "I’m cold.", "ipa": "ʒefʁwa",
+      "note": "“I have cold.” It says how you feel, not that you have caught a cold.",
+      "how": "The d is silent: “zhay-frwa”.",
+      "when": "It is snowing, and you have left your coat at home. How do you feel?",
+      "mix": ["jai-chaud", "jai-soif", "jai-faim"], "like": [], "near": ["jai-soif", "jai-chaud"]
+    },
+    "jai-chaud": {
+      "fr": "J'ai chau[d].", "en": "I’m hot.", "ipa": "ʒeʃo",
+      "note": "“I have hot.” The opposite of *J'ai froi[d]*.",
+      "how": "*chau[d]* sounds like the English “show”, but with one clean “oh”. The d is silent.",
+      "when": "The heating is on, the window is closed, and you are wearing two pullovers. How do you feel?",
+      "mix": ["jai-froid", "jai-faim", "jai-une-idee"], "like": [], "near": ["jai-froid"]
+    },
+    "sept-huit-neuf-dix": {
+      "fr": "Se[p]t, [h]uit, neuf, dix.", "en": "Seven, eight, nine, ten.", "ipa": "sɛtɥitnœfdis",
+      "note": "*dix* rhymes with *six*.",
+      "how": "“set, weet, nuff, deess”. The p of *se[p]t* and the h of *[h]uit* are silent.",
+      "when": "You are counting, and you have just said *six*. What comes next?",
+      "mix": ["quatre-cinq-six", "onze-douze-treize", "un-deux-trois"], "like": [], "near": ["quatre-cinq-six", "dix-sept-a-vingt"]
+    },
+    "jai-une-idee": {
+      "fr": "J'ai un[e] idé[e] !", "en": "I have an idea!", "ipa": "ʒeynide",
+      "note": "Here English says “have”, too.",
+      "how": "The n of *un[e]* links to *idé[e]*: “zhay-ü-nee-day”.",
+      "when": "Nobody knows what to do this evening. Then you think of something. What do you say?",
+      "mix": ["jai-faim", "jai-chaud", "jai-vingt-ans"], "like": [], "near": ["jai-faim"]
+    },
+    "onze-douze-treize": {
+      "fr": "Onz[e], douz[e], treiz[e].", "en": "Eleven, twelve, thirteen.", "ipa": "ɔ̃zduztʁɛz",
+      "note": "*douz[e]* looks a little like *deu[x]*, and *treiz[e]* like *troi[s]*.",
+      "how": "They all end in a z: “onz, dooz, trez”.",
+      "when": "You are counting, and you have just said *dix*. What comes next?",
+      "mix": ["quatorze-quinze-seize", "sept-huit-neuf-dix", "dix-sept-a-vingt"], "like": [], "near": ["quatorze-quinze-seize"]
+    },
+    "quatorze-quinze-seize": {
+      "fr": "Quatorz[e], quinz[e], seiz[e].", "en": "Fourteen, fifteen, sixteen.", "ipa": "katɔʁzkɛ̃zsɛz",
+      "note": "*quatorz[e]* begins like *quatr[e]*, and *seiz[e]* like *six*.",
+      "how": "Again, they all end in a z: “ka-torz, kanz, sez”.",
+      "when": "You are counting, and you have just said *treiz[e]*. What comes next?",
+      "mix": ["onze-douze-treize", "dix-sept-a-vingt", "quatre-cinq-six"], "like": [], "near": ["onze-douze-treize"]
+    },
+    "dix-sept-a-vingt": {
+      "fr": "Di[x]-se[p]t, dix-[h]uit, dix-neuf, vin[gt].", "en": "Seventeen, eighteen, nineteen, twenty.", "ipa": "disɛtdizɥitdiznœfvɛ̃",
+      "note": "French makes these with *dix*: “ten-seven”, “ten-eight”, “ten-nine”.",
+      "how": "The x of *dix* becomes a z in *dix-[h]uit* and *dix-neuf*. Alone, *vin[gt]* ends in the vowel.",
+      "when": "You are counting, and you have just said *seiz[e]*. What comes next?",
+      "mix": ["quatorze-quinze-seize", "sept-huit-neuf-dix", "onze-douze-treize"], "like": [], "near": ["sept-huit-neuf-dix"]
+    },
+    "elle-a-trois-ans": {
+      "fr": "Ell[e] a trois an[s].", "en": "She’s three.", "ipa": "ɛlatʁwazɑ̃",
+      "note": "You can use it for people, animals and things.",
+      "how": "The s of *trois* wakes up and links as a z: “trwa-zahn”.",
+      "when": "Somebody asks how old your little niece is. She was born three years ago. What do you say?",
+      "mix": ["jai-vingt-ans", "tu-as-quel-age", "jai-une-idee"], "like": [], "near": ["jai-vingt-ans"]
+    }
+  },
+
+  "lines": {
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+    "voila": { "fr": "Voilà !", "en": "Here you are!", "ipa": "vwala" },
+    "cest-combien": { "fr": "C'e[st] combien ?", "en": "How much is it?", "ipa": "sɛkɔ̃bjɛ̃" },
+    "il-y-a-un-probleme": { "fr": "Il y a un problèm[e].", "en": "There’s a problem.", "ipa": "iliaœ̃pʁɔblɛm" },
+    "voila-les-cles": { "fr": "Voilà le[s] clé[s].", "en": "Here are the keys.", "ipa": "vwalalekle" },
+    "je-voudrais-une-carafe": { "fr": "Je voudrais un[e] caraf[e] d'eau.", "en": "I’d like a carafe of water.", "ipa": "ʒəvudʁɛzynkaʁafdo" },
+    "je-suis-fatigue": { "fr": "Je sui[s] fatigué.", "en": "I’m tired.", "ipa": "ʒəsɥifatiɡe" },
+
+    "jai": { "fr": "J'ai", "en": "I have", "ipa": "ʒe" },
+    "tu-as": { "fr": "Tu a[s]", "en": "you have (to a friend)", "ipa": "tya" },
+    "il-a": { "fr": "Il a", "en": "he has", "ipa": "ila" },
+    "elle-a": { "fr": "Ell[e] a", "en": "she has", "ipa": "ɛla" },
+    "nous-avons": { "fr": "Nous avon[s]", "en": "we have", "ipa": "nuzavɔ̃" },
+    "vous-avez": { "fr": "Vous ave[z]", "en": "you have (polite, or several people)", "ipa": "vuzave" },
+    "ils-ont": { "fr": "Ils on[t]", "en": "they have", "ipa": "ilzɔ̃" },
+    "elles-ont": { "fr": "Ell[e]s on[t]", "en": "they have (only women)", "ipa": "ɛlzɔ̃" },
+
+    "six": { "fr": "Six", "en": "six", "ipa": "sis" },
+    "dix": { "fr": "Dix", "en": "ten", "ipa": "dis" },
+    "douze": { "fr": "Douz[e]", "en": "twelve", "ipa": "duz" },
+    "treize": { "fr": "Treiz[e]", "en": "thirteen", "ipa": "tʁɛz" },
+    "seize": { "fr": "Seiz[e]", "en": "sixteen", "ipa": "sɛz" },
+    "dix-livres": { "fr": "Di[x] livr[es]", "en": "ten books", "ipa": "dilivʁ" },
+    "dix-ans": { "fr": "Dix an[s]", "en": "ten years", "ipa": "dizɑ̃" },
+    "neuf-euros": { "fr": "Neuf euro[s].", "en": "Nine euros.", "ipa": "nœføʁo" },
+    "neuf-ans": { "fr": "Neuf an[s]", "en": "nine years", "ipa": "nœvɑ̃" },
+
+    "jai-trente-ans": { "fr": "J'ai trent[e] an[s].", "en": "I’m 30.", "ipa": "ʒetʁɑ̃tɑ̃" },
+    "jai-quarante-ans": { "fr": "J'ai quarant[e] an[s].", "en": "I’m 40.", "ipa": "ʒekaʁɑ̃tɑ̃" },
+    "jai-cinquante-ans": { "fr": "J'ai cinquant[e] an[s].", "en": "I’m 50.", "ipa": "ʒesɛ̃kɑ̃tɑ̃" },
+    "jai-soixante-ans": { "fr": "J'ai soixant[e] an[s].", "en": "I’m 60.", "ipa": "ʒeswasɑ̃tɑ̃" },
+    "jai-trente-deux-ans": { "fr": "J'ai trent[e]-deux an[s].", "en": "I’m 32.", "ipa": "ʒetʁɑ̃tdøzɑ̃" },
+
+    "il-a-dix-ans": { "fr": "Il a dix an[s].", "en": "He’s ten.", "ipa": "iladizɑ̃" },
+    "jai-six-ans-et-toi": { "fr": "J'ai six an[s]. E[t] toi ?", "en": "I’m six. And you?", "ipa": "ʒesizɑ̃etwa" },
+    "nous-avons-faim": { "fr": "Nous avon[s] faim.", "en": "We’re hungry.", "ipa": "nuzavɔ̃fɛ̃" },
+    "vous-avez-soif": { "fr": "Vous ave[z] soif ?", "en": "Are you thirsty?", "ipa": "vuzaveswaf" },
+    "ils-ont-froid": { "fr": "Ils on[t] froi[d].", "en": "They’re cold.", "ipa": "ilzɔ̃fʁwa" },
+    "il-a-froid": { "fr": "Il a froi[d].", "en": "He’s cold.", "ipa": "ilafʁwa" },
+    "tu-as-froid": { "fr": "Tu a[s] froi[d] ?", "en": "Are you cold? (to a friend)", "ipa": "tyafʁwa" },
+    "douze-euros": { "fr": "Douz[e] euro[s].", "en": "Twelve euros.", "ipa": "duzøʁo" }
+  },
+
+  "lessons": [
+    {
+      "title": "How old are you?",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You want to pay for your coffee, but you do not know the price. What do you ask?", "options": ["voila-les-cles", "cest-combien", "il-y-a-un-probleme"], "answer": "cest-combien",
+          "why": { "voila-les-cles": "That gives keys back. You want to know the price.", "il-y-a-un-probleme": "There is no problem yet. Just ask how much it is." } },
+        { "do": "meet", "phrase": "un-deux-trois" },
+        { "do": "meet", "phrase": "quatre-cinq-six" },
+        { "do": "sounds", "phrase": "quatre-cinq-six", "new": ["q", "in", "x-s"],
+          "text": ["A c before i is soft, as in *merci*. So *cinq* begins with an “s” and ends with a “k”."] },
+        { "do": "write", "phrase": "un-deux-trois" },
+        { "do": "boxes", "phrase": "quatre-cinq-six", "extra": ["on", "en"] },
+        { "do": "meet", "phrase": "jai-vingt-ans" },
+        { "do": "rule", "title": "French “has” its years",
+          "text": ["English says “I am twenty”. French says “I have twenty years”.", "“To have” is *avoir*. *J'ai* is short for *je* and *ai*: before a vowel, *je* loses its e."],
+          "forms": { "jai": "ai", "tu-as": "a[s]", "il-a": "a", "elle-a": "a", "vous-avez": "ave[z]" } },
+        { "do": "sounds", "phrase": "jai-vingt-ans", "new": ["ai-ay"],
+          "text": ["*vin[g]t* has the same vowel as *cinq*. When you say the number alone, its t is silent, too: *vin[gt]*."] },
+        { "do": "gap", "ask": "Emma asks how old you are.", "line": "jai-vingt-ans", "hide": "J'ai", "options": ["J'ai", "Je sui[s]"],
+          "why": { "Je sui[s]": "That is “I am”, as in English. In French, you have your years: *J'ai*." } },
+        { "do": "meet", "phrase": "tu-as-quel-age" },
+        { "do": "sounds", "phrase": "tu-as-quel-age", "new": ["a-roof"],
+          "text": ["Before e, the g is soft: the “s” of “measure”."] },
+        { "do": "write", "phrase": "jai-vingt-ans" },
+        { "do": "meet", "phrase": "vous-avez-quel-age" },
+        { "do": "form", "line": "tu-as-quel-age", "hide": "a[s]", "hint": "Use *avoir*, “to have”.", "because": "With *tu*, the form is *a[s]*. You do not hear its s." },
+        { "do": "write", "phrase": "tu-as-quel-age" },
+        { "do": "build", "line": "vous-avez-quel-age", "extra": ["êt[es]"] },
+        { "do": "write", "phrase": "quatre-cinq-six" },
+        { "do": "match", "phrases": ["un-deux-trois", "quatre-cinq-six", "jai-vingt-ans", "vous-avez-quel-age"] },
+        { "do": "talk", "scene": "You are at a birthday party for a child. For today, you are twenty. A small girl comes up to you.", "lines": [
+          { "who": "Girl", "says": "bonjour" },
+          { "choices": ["tu-as-quel-age", "vous-avez-quel-age"], "answer": "tu-as-quel-age", "why": { "vous-avez-quel-age": "That is very polite for a small child. Say *tu* to her." } },
+          { "who": "Girl", "says": "jai-six-ans-et-toi" },
+          { "choices": ["quatre-cinq-six", "jai-vingt-ans"], "answer": "jai-vingt-ans", "why": { "quatre-cinq-six": "Those are only numbers. To give your age, begin with *J'ai*." } },
+          { "who": "Girl", "says": "un-deux-trois" },
+          { "then": "She has begun to count the candles on her cake, and she looks at you. You go on." },
+          { "choices": ["quatre-cinq-six", "cest-combien"], "answer": "quatre-cinq-six", "why": { "cest-combien": "That asks for a price. She has counted to three, so go on from there." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Hungry, thirsty, cold",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You want to know how old your friend’s little son is, and you ask him. What do you say?", "options": ["jai-vingt-ans", "tu-as-quel-age", "vous-avez-quel-age"], "answer": "tu-as-quel-age",
+          "why": { "jai-vingt-ans": "That gives your own age. You want to ask for his.", "vous-avez-quel-age": "That is the polite question. Say *tu* to a child." } },
+        { "do": "meet", "phrase": "jai-faim" },
+        { "do": "sounds", "phrase": "jai-faim", "new": ["aim"],
+          "text": ["*faim*, *cinq* and *vin[gt]* have the same vowel. It is only written in different ways."] },
+        { "do": "write", "phrase": "jai-faim" },
+        { "do": "meet", "phrase": "jai-soif" },
+        { "do": "meet", "phrase": "jai-froid" },
+        { "do": "meet", "phrase": "jai-chaud" },
+        { "do": "rule", "title": "You have it, or you are it?",
+          "text": ["Hunger, thirst, cold and heat are things that you have. So they go with *J'ai*.", "But you are tired. That goes with *Je sui[s]*, as in English."],
+          "examples": ["jai-faim", "jai-froid", "je-suis-fatigue"] },
+        { "do": "gap", "ask": "You have forgotten your coat, and it is snowing.", "line": "jai-froid", "hide": "J'ai", "options": ["Je sui[s]", "J'ai"],
+          "why": { "Je sui[s]": "In French, cold is something that you have, not something that you are." } },
+        { "do": "write", "phrase": "jai-soif" },
+        { "do": "meet", "phrase": "sept-huit-neuf-dix" },
+        { "do": "sounds", "phrase": "sept-huit-neuf-dix", "new": ["eu-open"],
+          "text": ["Two silent letters hide in the middle of these words: the p of *se[p]t* and the h of *[h]uit*."] },
+        { "do": "rule", "title": "All forms of *avoir*",
+          "text": ["*nous*, *vous*, *ils* and *elles* link to the verb with a z, because it begins with a vowel.", "So the z makes the difference: *ils on[t]* is “they have”, and *il[s] son[t]* is “they are”."],
+          "forms": { "jai": "ai", "tu-as": "a[s]", "il-a": "a", "elle-a": "a", "nous-avons": "avon[s]", "vous-avez": "ave[z]", "ils-ont": "on[t]", "elles-ont": "on[t]" } },
+        { "do": "hear", "line": "ils-ont-froid", "options": ["il-a-froid", "ils-ont-froid", "jai-froid"] },
+        { "do": "form", "line": "nous-avons-faim", "hide": "avon[s]", "hint": "Use *avoir*, “to have”.", "because": "With *nous*, the form is *avon[s]*. Many verbs have this ending with *nous*." },
+        { "do": "gap", "ask": "Two children are playing in the snow, without gloves.", "line": "ils-ont-froid", "hide": "on[t]", "options": ["on[t]", "son[t]"],
+          "why": { "son[t]": "*son[t]* is “are”. In French, they have cold: *on[t]*." } },
+        { "do": "build", "line": "vous-avez-soif", "extra": ["êt[es]"] },
+        { "do": "write", "phrase": "jai-chaud" },
+        { "do": "match", "phrases": ["jai-faim", "jai-soif", "jai-froid", "jai-chaud"] },
+        { "do": "talk", "scene": "You are walking in the mountains with Léa. It is a hot day, and you have been on your feet since seven in the morning.", "lines": [
+          { "who": "Léa", "says": "jai-chaud" },
+          { "then": "You are hot, too, and your bottle is empty." },
+          { "choices": ["jai-soif", "jai-froid"], "answer": "jai-soif", "why": { "jai-froid": "In this heat? You need something to drink." } },
+          { "then": "You reach a small restaurant. The waiter comes to your table." },
+          { "choices": ["je-voudrais-une-carafe", "voila-les-cles"], "answer": "je-voudrais-une-carafe", "why": { "voila-les-cles": "You are not in a hotel. Order something to drink." } },
+          { "who": "Waiter", "says": "voila" },
+          { "then": "The water is wonderful. But now, Léa looks at the plates on the other tables, and so do you." },
+          { "choices": ["nous-avons-faim", "ils-ont-froid"], "answer": "nous-avons-faim", "why": { "ils-ont-froid": "That is “They’re cold.” Tell him that you and Léa want to eat." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Count to twenty",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You have been waiting for the bus in the snow. How do you feel?", "options": ["jai-chaud", "jai-froid", "jai-soif"], "answer": "jai-froid",
+          "why": { "jai-chaud": "That is “I’m hot.” In the snow?", "jai-soif": "That is “I’m thirsty.” Think of the snow." } },
+        { "do": "meet", "phrase": "jai-une-idee" },
+        { "do": "write", "phrase": "jai-une-idee" },
+        { "do": "meet", "phrase": "onze-douze-treize" },
+        { "do": "sounds", "phrase": "onze-douze-treize", "new": ["z", "ei"],
+          "text": ["The numbers from 11 to 16 all end in a z and an e. You hear the z, but not the e."] },
+        { "do": "meet", "phrase": "quatorze-quinze-seize" },
+        { "do": "hear", "line": "treize", "options": ["treize", "seize", "douze"] },
+        { "do": "write", "phrase": "onze-douze-treize" },
+        { "do": "meet", "phrase": "dix-sept-a-vingt" },
+        { "do": "boxes", "phrase": "quatorze-quinze-seize", "extra": ["ch", "ou"] },
+        { "do": "sort", "ask": "Is it more than ten?", "boxes": ["Up to ten", "More than ten"],
+          "items": { "seize": "More than ten", "six": "Up to ten", "dix": "Up to ten", "treize": "More than ten" },
+          "why": { "seize": "*seiz[e]* is 16. Its end, z, is typical for the numbers from 11 to 16.", "six": "*six* is 6. It ends in an “s”.", "dix": "*dix* is 10. It ends in an “s”.", "treize": "*treiz[e]* is 13. Its end, z, is typical for the numbers from 11 to 16." } },
+        { "do": "meet", "phrase": "elle-a-trois-ans" },
+        { "do": "rule", "title": "Numbers change their last sound",
+          "text": ["*six* and *dix* end in an “s” when they stand alone. Before a consonant, the x is silent. Before a vowel, it is a z.", "The f of *neuf* becomes a v before *an[s]*."],
+          "forms": { "dix": "Dix", "dix-livres": "Di[x]", "dix-ans": "Dix", "neuf-euros": "Neuf", "neuf-ans": "Neuf" } },
+        { "do": "build", "line": "il-a-dix-ans", "extra": ["e[st]"] },
+        { "do": "write", "phrase": "elle-a-trois-ans" },
+        { "do": "rule", "title": "Your own age",
+          "text": ["Learn the tens. Then add the small number, with a hyphen: *trent[e]-deu[x]* is 32.", "With *un*, French adds *e[t]*: *trent[e] e[t] un* is 31."],
+          "forms": { "jai-trente-ans": "trent[e]", "jai-quarante-ans": "quarant[e]", "jai-cinquante-ans": "cinquant[e]", "jai-soixante-ans": "soixant[e]", "jai-trente-deux-ans": "trent[e]-deux" } },
+        { "do": "gap", "ask": "Somebody was born 40 years ago. What do they say?", "line": "jai-quarante-ans", "hide": "quarant[e]", "options": ["cinquant[e]", "quarant[e]"],
+          "why": { "cinquant[e]": "*cinquant[e]* begins like *cinq*, so it is 50. *quarant[e]* begins like *quatr[e]*." } },
+        { "do": "form", "line": "il-a-froid", "hide": "a", "hint": "Use *avoir*, “to have”.", "because": "*il* and *ell[e]* go with *a*. It is just one letter." },
+        { "do": "match", "phrases": ["sept-huit-neuf-dix", "onze-douze-treize", "quatorze-quinze-seize", "dix-sept-a-vingt"] },
+        { "do": "talk", "scene": "You and Emma are looking for a present for her little niece. In a shop, you find a nice book.", "lines": [
+          { "who": "Emma", "says": "elle-a-trois-ans" },
+          { "then": "You see a book with big pictures, just right for a small child." },
+          { "choices": ["jai-une-idee", "jai-faim"], "answer": "jai-une-idee", "why": { "jai-faim": "Lunch can wait. You have just found something for her niece." } },
+          { "then": "You take the book to the woman at the till." },
+          { "choices": ["vous-avez-quel-age", "cest-combien"], "answer": "cest-combien", "why": { "vous-avez-quel-age": "That asks how old she is! Ask for the price." } },
+          { "who": "At the till", "says": "douze-euros" },
+          { "then": "You give her the money." },
+          { "choices": ["voila", "il-y-a-un-probleme"], "answer": "voila", "why": { "il-y-a-un-probleme": "Everything is fine. Just say “Here you are!”" } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "Your age, and how you feel",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "un-deux-trois" },
+      { "do": "aloud", "phrase": "quatre-cinq-six" },
+      { "do": "aloud", "phrase": "jai-faim" },
+      { "do": "aloud", "phrase": "jai-soif" },
+      { "do": "aloud", "phrase": "jai-chaud" },
+      { "do": "aloud", "phrase": "jai-vingt-ans" },
+      { "do": "aloud", "phrase": "tu-as-quel-age" },
+      { "do": "aloud", "phrase": "vous-avez-quel-age" },
+      { "do": "aloud", "phrase": "sept-huit-neuf-dix" },
+      { "do": "aloud", "phrase": "onze-douze-treize" },
+      { "do": "aloud", "phrase": "elle-a-trois-ans" },
+      { "do": "aloud", "phrase": "jai-froid", "scene": "You are waiting at the station, and it is snowing. Answer Léa: say that you are cold.", "who": "Léa", "says": "tu-as-froid" },
+      { "do": "aloud", "line": "nous-avons-faim", "scene": "The waiter comes to your table. Say that you and your friend are hungry.", "who": "Waiter", "says": "bonjour" },
+      { "do": "aloud", "phrase": "jai-une-idee", "scene": "There is nothing to eat in the house. Then you think of the restaurant next door. Say that you have an idea.", "who": "Emma", "says": "jai-faim" }
+    ]
+  },
+
+  "verbs": { "ai": ["avoir", "je"], "as": ["avoir", "tu"], "a": ["avoir", "il"], "avons": ["avoir", "nous"], "avez": ["avoir", "vous"], "ont": ["avoir", "ils"] },
+  "nouns": { "âge": "M", "idée": "F" },
+  "confirmed": ["ai", "fatigué", "les", "livres", "voilà", "âge"],
+
+  "sources": [
+    { "for": "The numbers, and how they change before other words", "name": "Lawless French", "url": "https://www.lawlessfrench.com/vocabulary/numbers-and-counting/" },
+    { "for": "How the x of six and dix sounds", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/x/" },
+    { "for": "Neuf ans, with a v", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-pronunciation/audio-guide/" },
+    { "for": "J’ai faim, soif, chaud, froid", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/virr3.html" },
+    { "for": "The forms of avoir", "name": "Lawless French", "url": "https://progress.lawlessfrench.com/revision/grammar/verbs/avoir" }
+  ]
+}

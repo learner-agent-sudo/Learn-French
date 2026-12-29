@@ -26,9 +26,10 @@ SPEEDS = {"": 1.15, "-slow": 1.7}  # how much longer than the voice's own pace
 PAUSE = {"": 0.3, "-slow": 0.5}  # seconds between two sentences
 TAKES, ROUNDS = 8, 6
 NATURAL_RISE = 6  # semitones, in the last syllable of a question
-# Where the voice misses a link, it is given the sounds directly.
+# How the voice has to read a text: with these sounds where it misses a link, and with pauses where one word would swallow the end of another.
 SAY = {
     "Comment allez-vous ?": "[[kɔmɑ̃ talˈevˈu?]]",
+    "Sept, huit, neuf, dix.": "Sept. Huit. Neuf. Dix.",
 }
 
 
@@ -72,7 +73,7 @@ def record(job):
 
     def take():
         pieces = []
-        for sentence in sentences(text):
+        for sentence in sentences(SAY.get(text, text)):
             varied = 1.0 if must_rise(sentence) else 0.667  # more variation gives more takes that rise
             style = SynthesisConfig(length_scale=SPEEDS[speed], noise_scale=varied)
             pieces += [chunk.audio_float_array for chunk in voice.synthesize(SAY.get(sentence, sentence), style)]

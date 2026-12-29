@@ -48,6 +48,16 @@
   "y": { "unit": 4, "write": "y", "ipa": "i", "say": "i", "like": "“ee”, as in “see”", "more": "It sounds just like *i*.", "english": "the “y” of “my”", "mix": ["u", "ui", "e-acute"] },
   "e-grave": { "unit": 4, "write": "è", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "more": "The accent leans the other way than in *é*, and the sound is different, too.", "mix": ["e-acute", "e-short", "i"] },
 
+  "q": { "unit": 5, "write": "q", "ipa": "k", "say": "k", "like": "“k”", "more": "A q without its u is rare: it ends *cinq*.", "mix": ["c-soft", "ch", "gu"] },
+  "in": { "unit": 5, "write": "in", "ipa": "ɛ̃", "like": "the “a” of “bad” through your nose", "more": "The n itself is not said.", "english": "the “in” of “pin”", "mix": ["en", "on", "i"] },
+  "x-s": { "unit": 5, "write": "x", "ipa": "s", "say": "s", "like": "“s”", "more": "That is how the x of *six* and *dix* sounds at the end.", "english": "the “x” of “box”", "mix": ["s-z", "ch", "j"] },
+  "ai-ay": { "unit": 5, "write": "ai", "ipa": "e", "say": "ay", "like": "a short “ay”", "more": "That is how *ai* sounds at the end of a verb. Elsewhere, it is the “e” of “bed”.", "english": "the “ai” of “aisle”", "mix": ["e-bed", "a", "i"] },
+  "a-roof": { "unit": 5, "write": "â", "ipa": "a", "say": "a", "like": "“ah”", "more": "The roof hardly changes the sound.", "mix": ["e-roof", "e-acute", "o"] },
+  "aim": { "unit": 5, "write": "aim", "ipa": "ɛ̃", "say": "in", "like": "the “a” of “bad” through your nose", "more": "The same sound as *in*, written another way.", "english": "the “aim” of “claim”", "mix": ["an", "ai-eh", "i"] },
+  "eu-open": { "unit": 5, "write": "eu", "ipa": "œ", "like": "“uh” with round lips", "more": "Your mouth is more open than for the *eu* of *deu[x]*.", "english": "the “eu” of “museum”", "mix": ["u", "ou", "o"] },
+  "z": { "unit": 5, "write": "z", "ipa": "z", "say": "z", "like": "“z”", "more": "The same as in English.", "mix": ["ch", "c-soft", "j"] },
+  "ei": { "unit": 5, "write": "ei", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "english": "the “ei” of “ceiling”", "mix": ["i", "e-acute", "a"] },
+
   "oui": { "write": "oui", "ipa": "wi", "like": "the English word “we”" },
 
   "b": { "write": "b", "ipa": "b" },

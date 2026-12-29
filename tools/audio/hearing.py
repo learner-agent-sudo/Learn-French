@@ -27,6 +27,9 @@ SYMBOL = {number: symbol for symbol, number in VOCAB.items()}
 BLANK = VOCAB["[PAD]"]
 # Differences between French speakers, not mistakes: open and closed vowels, and the two nasal vowels of "un" and "vin".
 SAME = {"ɑ": "a", "ɛ": "e", "ɔ": "o", "œ": "ø", "ə": "ø", "ɥ": "y", "œ̃": "ɛ̃"}
+# What the model writes wrongly, however well it is said. Measured in the sound itself: after the k of "quatorze" there is
+# no more of a [w] than in "quatre", and the z of "dix-huit" is as voiced as any other z of this voice.
+MISHEARD = {"katɔʁz": "kwatɔʁz", "dizɥ": "disɥ"}
 VOWELS = set("aeiouyøœəɛɔɑ")
 QUESTION_WORDS = {"comment", "où", "qui", "que", "quoi", "quand", "combien", "pourquoi", "quel", "quelle"}
 
@@ -47,15 +50,23 @@ def fetch(url: str, sha256: str) -> Path:
 
 
 def sounds(ipa: str) -> list[str]:
-    """[bɔ̃ʒuʁ] -> b, ɔ̃, ʒ, u, ʁ, with the differences between speakers removed."""
+    """[bɔ̃ʒuʁ] -> b, ɔ̃, ʒ, u, ʁ, with the differences between speakers removed. A long vowel, as in "âge", counts as a short one."""
     found = []
     for character in unicodedata.normalize("NFD", ipa):
         if character == "\u0303" and found:
             found[-1] += character
-        elif character.isalpha():
+        elif character.isalpha() and character != "ː":
             found.append(character)
     same = {unicodedata.normalize("NFD", a): unicodedata.normalize("NFD", b) for a, b in SAME.items()}
     return [same.get(sound, sound) for sound in found]
+
+
+def is_heard(heard: str, ipa: str) -> bool:
+    """Are these the expected sounds? What the model cannot write correctly may be written its way."""
+    known = ipa
+    for right, wrong in MISHEARD.items():
+        known = known.replace(right, wrong)
+    return sounds(heard) in (sounds(ipa), sounds(known))
 
 
 def plain(marked: str) -> str:
@@ -198,7 +209,7 @@ def judge(listener: Listener, audio: np.ndarray, rate: int, text: str, ipa: str)
     scores = listener.scores(audio, rate)
     heard = listener.heard(scores)
     climb = rise(audio, rate) if must_rise(text) else None
-    return {"right": sounds(heard) == sounds(ipa) and (climb is None or climb >= 3), "heard": heard, "rise": climb,
+    return {"right": is_heard(heard, ipa) and (climb is None or climb >= 3), "heard": heard, "rise": climb,
             "likelihood": listener.likelihood(scores, ipa)}
 
 
@@ -225,12 +236,15 @@ def judge_sound(listener: Listener, audio: np.ndarray, rate: int, ipa: str, all_
     scores = listener.scores(np.concatenate([lead, np.zeros(rate // 20), audio]), rate)
     heard = listener.heard(scores)
 
-    def written(sound: str) -> str:
-        return sound.replace("ə", "ø")  # the model writes a short "uh" as [ø] or [œ], so it cannot tell it from "eu"
+    def written(sound: str) -> tuple[str, ...]:
+        """How the model may write this sound."""
+        if sound in ("ɛ̃", "œ̃"):
+            return "ɛ̃", "œ̃"  # this voice says "in" and "un" alike when they stand alone, as many people do
+        return (sound.replace("ə", "ø"),)  # the model writes a short "uh" as [ø] or [œ], so it cannot tell it from "eu"
 
     def fit(sound: str) -> float:
-        text = unicodedata.normalize("NFD", lead_ipa + written(sound))
-        return listener.likelihood(scores, text) * len(text)  # the sum, so that long and short sounds can be compared
+        texts = [unicodedata.normalize("NFD", lead_ipa + way) for way in written(sound)]
+        return max(listener.likelihood(scores, text) * len(text) for text in texts)  # the sum, so that long and short sounds can be compared
 
     def is_consonant(sound: str) -> bool:
         return sound.endswith("ə") and sound != "ə"
