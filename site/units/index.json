@@ -10,7 +10,7 @@
   { "id": "09-ma-famille", "number": 9, "title": "Ma famille", "goal": "Talk about your family", "ready": true },
   { "id": "10-petit-petite", "number": 10, "title": "Petit, petite", "goal": "Describe people and things", "ready": true },
   { "id": "11-je-vais-manger", "number": 11, "title": "Je vais manger", "goal": "Say what you are going to do", "ready": true },
-  { "id": "12-jai-mange", "number": 12, "title": "J'ai mangé", "goal": "Say what you did", "ready": false },
+  { "id": "12-jai-mange", "number": 12, "title": "J'ai mangé", "goal": "Say what you did", "ready": true },
   { "id": "13-je-suis-alle", "number": 13, "title": "Je suis allé au marché", "goal": "Say where you went", "ready": false },
   { "id": "14-quand-jetais-petit", "number": 14, "title": "Quand j'étais petit", "goal": "Say how things used to be", "ready": false },
   { "id": "15-demain", "number": 15, "title": "Demain, il fera beau", "goal": "Talk about the future", "ready": false }

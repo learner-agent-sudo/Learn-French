@@ -1,0 +1,327 @@
+{
+  "id": "12-jai-mange",
+  "number": 12,
+  "title": "J'ai mangé",
+  "goal": "Say what you did",
+
+  "phrases": {
+    "jai-mange": {
+      "fr": "J'ai mangé.", "en": "I’ve eaten.", "ipa": "ʒemɑ̃ʒe",
+      "note": "It is also “I ate”. French has one form for both.",
+      "how": "“zhay mahn-zhay”. The first and the last vowel are the same.",
+      "when": "It is two o’clock. A friend wants to go for lunch with you, but your empty plate is still on the table. What do you say?",
+      "mix": ["hier-jai-travaille", "jai-oublie", "jai-bien-dormi"], "like": [], "near": ["jai-fini"]
+    },
+    "tu-as-bien-mange": {
+      "fr": "Tu a[s] bien mangé ?", "en": "Did you enjoy your meal?", "ipa": "tyabjɛ̃mɑ̃ʒe",
+      "note": "Word for word: “Have you eaten well?” *bien* stands before *mangé*.",
+      "how": "The voice goes up at the end. *bien* is a quick “byan” through your nose.",
+      "when": "Your guest puts down the fork and smiles. The plate is empty. What do you ask?",
+      "mix": ["quest-ce-que-tu-as-fait-hier", "jai-bien-dormi", "je-nai-pas-compris"], "like": [], "near": ["jai-bien-dormi"]
+    },
+    "hier-jai-travaille": {
+      "fr": "[H]ier, j'ai travaillé.", "en": "I worked yesterday.", "ipa": "jɛʁʒetʁavaje",
+      "note": "The time word can also stand last: *J'ai travaillé [h]ier*.",
+      "how": "*[h]ier* is one quick word: “yair”. The h is silent.",
+      "when": "A friend says: “I called you all day yesterday!” You were at your desk, with your phone in a drawer. What do you say?",
+      "mix": ["nous-avons-visite-paris", "jai-bien-dormi", "jai-regarde-un-film"], "like": [], "near": ["jai-regarde-un-film"]
+    },
+    "jai-regarde-un-film": {
+      "fr": "J'ai regardé un film.", "en": "I watched a film.", "ipa": "ʒeʁəɡaʁdeœ̃film",
+      "note": "*J'ai vu un film* is “I saw a film”. It is just as common.",
+      "how": "“zhay ruh-gar-day”, and then *un film*. The two words do not link.",
+      "when": "Somebody asks about last night. You sat on your sofa for two hours, with popcorn and the TV. What do you say?",
+      "mix": ["jai-bien-dormi", "nous-avons-visite-paris", "jai-pris-le-train"], "like": [], "near": ["nous-avons-visite-paris"]
+    },
+    "nous-avons-visite-paris": {
+      "fr": "Nous avon[s] visité Pari[s].", "en": "We visited Paris.", "ipa": "nuzavɔ̃vizitepaʁi",
+      "note": "Among friends, people say *On a visité Pari[s]*.",
+      "how": "The s of *nous* links with a z: “noo-za-vohn”.",
+      "when": "You and Léa spent the weekend in the city with the tall iron tower. Somebody asks about it. What do you say?",
+      "mix": ["jai-pris-le-train", "hier-jai-travaille", "jai-vu-ta-soeur"], "like": [], "near": ["jai-regarde-un-film"]
+    },
+    "quest-ce-que-tu-as-fait-hier": {
+      "fr": "Qu'e[st]-c[e] que tu a[s] fai[t] [h]ier ?", "en": "What did you do yesterday?", "ipa": "kɛskətyafɛjɛʁ",
+      "note": "*fai[t]* belongs to *fair[e]*, “to do”.",
+      "how": "*fai[t]* is “feh”, with a silent t. *[h]ier* is “yair”.",
+      "when": "It is Monday, and you are curious about Emma’s Sunday. What do you ask?",
+      "mix": ["tu-as-bien-mange", "je-nai-pas-compris", "hier-jai-travaille"], "like": [], "near": ["tu-as-bien-mange"]
+    },
+    "jai-bien-dormi": {
+      "fr": "J'ai bien dormi.", "en": "I slept well.", "ipa": "ʒebjɛ̃dɔʁmi",
+      "note": "*bien* stands between the two parts of the verb.",
+      "how": "The r of *dormi* is said: “dor-mee”.",
+      "when": "You are in a hotel, and the night was quiet. At breakfast, somebody asks how it was. What do you say?",
+      "mix": ["hier-jai-travaille", "jai-perdu-mon-sac", "tu-as-bien-mange"], "like": [], "near": ["tu-as-bien-mange"]
+    },
+    "jai-pris-le-train": {
+      "fr": "J'ai pri[s] le train.", "en": "I took the train.", "ipa": "ʒepʁilətʁɛ̃",
+      "note": "*pri[s]* belongs to *prendr[e]*, “to take”.",
+      "how": "The s of *pri[s]* is silent. *train* ends through your nose.",
+      "when": "You arrive at a party in another town, and you have no car. Somebody asks how you came. What do you say?",
+      "mix": ["jai-bu-un-cafe", "jai-trouve-la-cle", "jai-vu-ta-soeur"], "like": [], "near": ["jai-bu-un-cafe"]
+    },
+    "jai-bu-un-cafe": {
+      "fr": "J'ai bu un café.", "en": "I had a coffee.", "ipa": "ʒebyœ̃kafe",
+      "note": "*bu* belongs to *boir[e]*, “to drink”.",
+      "how": "For *bu*, say “ee”, and round your lips.",
+      "when": "It is midnight, and you are wide awake. Somebody asks why. There was something hot and black in your cup. What do you say?",
+      "mix": ["jai-bien-dormi", "jai-pris-le-train", "jai-fini"], "like": [], "near": ["jai-pris-le-train"]
+    },
+    "jai-vu-ta-soeur": {
+      "fr": "J'ai vu ta sœur.", "en": "I saw your sister.", "ipa": "ʒevytasœʁ",
+      "note": "*vu* belongs to *voir*, “to see”.",
+      "how": "*vu* has the same vowel as *bu*: “ee” with round lips.",
+      "when": "Camille was at the bakery this morning, and she waved at you. She is Emma’s sister. What do you tell Emma?",
+      "mix": ["jai-perdu-mon-sac", "nous-avons-visite-paris", "jai-bu-un-cafe"], "like": [], "near": ["jai-bu-un-cafe"]
+    },
+    "je-nai-pas-compris": {
+      "fr": "Je n'ai pa[s] compri[s].", "en": "I didn’t understand.", "ipa": "ʒənepakɔ̃pʁi",
+      "note": "With *Pardon.* before it, it sounds friendly.",
+      "how": "*compri[s]* begins through your nose, and its s is silent: “kohn-pree”.",
+      "when": "The loudspeaker at the station said something very fast. A man beside you looks at you, and you shake your head. What do you say?",
+      "mix": ["jai-oublie", "jai-fini", "jai-perdu-mon-sac"], "like": [], "near": ["jai-pris-le-train"]
+    },
+    "jai-perdu-mon-sac": {
+      "fr": "J'ai perdu mon sac.", "en": "I’ve lost my bag.", "ipa": "ʒepɛʁdymɔ̃sak",
+      "note": "It works with everything: *J'ai perdu ma clé*.",
+      "how": "“pair-dü”: for the u, say “ee” with round lips. The c of *sac* is said.",
+      "when": "You get off the bus, and your hands are empty. What do you tell the driver?",
+      "mix": ["jai-trouve-la-cle", "je-nai-pas-compris", "jai-bien-dormi"], "like": [], "near": ["jai-vu-ta-soeur"]
+    },
+    "jai-oublie": {
+      "fr": "J'ai oublié.", "en": "I forgot.", "ipa": "ʒeublie",
+      "note": "With a thing, it is “I left it behind”: *J'ai oublié mon sac*.",
+      "how": "Say every vowel: “zhay-oo-blee-ay”.",
+      "when": "A friend asks for the book that you wanted to bring. It is still at your home. What do you say?",
+      "mix": ["jai-fini", "jai-trouve-la-cle", "jai-mange"], "like": [], "near": ["jai-mange"]
+    },
+    "jai-trouve-la-cle": {
+      "fr": "J'ai trouvé la clé.", "en": "I’ve found the key.", "ipa": "ʒetʁuvelakle",
+      "note": "*J'ai trouvé !* alone is “I’ve got it!”.",
+      "how": "“troo-vay la klay”: the two ends rhyme.",
+      "when": "Everybody looks under the chairs and behind the door. Then you see it, small and shiny, in a shoe. What do you say?",
+      "mix": ["jai-perdu-mon-sac", "jai-oublie", "jai-bu-un-cafe"], "like": [], "near": ["jai-oublie"]
+    },
+    "jai-fini": {
+      "fr": "J'ai fini !", "en": "I’ve finished!", "ipa": "ʒefini",
+      "note": "*fini* belongs to *finir*, “to finish”.",
+      "how": "“fee-nee”: the same vowel twice.",
+      "when": "You type the last word of a long letter, and you close your computer. What do you say?",
+      "mix": ["jai-oublie", "je-nai-pas-compris", "jai-pris-le-train"], "like": [], "near": ["jai-mange"]
+    }
+  },
+
+  "lines": {
+    "je-ne-vais-pas-travailler": { "fr": "Je ne vai[s] pa[s] travaille[r].", "en": "I’m not going to work.", "ipa": "ʒənəvɛpatʁavaje" },
+    "tu-vas-travailler-demain": { "fr": "Tu va[s] travaille[r] demain ?", "en": "Are you going to work tomorrow?", "ipa": "tyvatʁavajedəmɛ̃" },
+    "il-va-pleuvoir": { "fr": "Il va pleuvoir.", "en": "It’s going to rain.", "ipa": "ilvapløvwaʁ" },
+    "je-vais-manger": { "fr": "Je vai[s] mange[r].", "en": "I’m going to eat.", "ipa": "ʒəvɛmɑ̃ʒe" },
+    "je-vais-regarder-un-film": { "fr": "Je vai[s] regarde[r] un film.", "en": "I’m going to watch a film.", "ipa": "ʒəvɛʁəɡaʁdeœ̃film" },
+    "je-vais-dormir": { "fr": "Je vai[s] dormir.", "en": "I’m going to sleep.", "ipa": "ʒəvɛdɔʁmiʁ" },
+    "je-vais-prendre-un-the": { "fr": "Je vai[s] prendr[e] un t[h]é.", "en": "I’ll have a tea.", "ipa": "ʒəvɛpʁɑ̃dʁœ̃te" },
+    "on-y-va": { "fr": "On y va !", "en": "Let’s go!", "ipa": "ɔ̃niva" },
+    "jai-faim": { "fr": "J'ai faim.", "en": "I’m hungry.", "ipa": "ʒefɛ̃" },
+    "cest-une-belle-ville": { "fr": "C'e[s]t un[e] bell[e] vill[e].", "en": "It’s a beautiful town.", "ipa": "sɛtynbɛlvil" },
+    "il-est-comment": { "fr": "Il e[st] commen[t] ?", "en": "What is it like?", "ipa": "ilɛkɔmɑ̃" },
+    "voila-un-sac-noir": { "fr": "Voilà un sac noir.", "en": "Here’s a black bag.", "ipa": "vwalaœ̃saknwaʁ" },
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+
+    "tu-as-mange": { "fr": "Tu a[s] mangé.", "en": "You’ve eaten. (to a friend)", "ipa": "tyamɑ̃ʒe" },
+    "il-a-mange": { "fr": "Il a mangé.", "en": "He’s eaten.", "ipa": "ilamɑ̃ʒe" },
+    "elle-a-mange": { "fr": "Ell[e] a mangé.", "en": "She’s eaten.", "ipa": "ɛlamɑ̃ʒe" },
+    "nous-avons-mange": { "fr": "Nous avon[s] mangé.", "en": "We’ve eaten.", "ipa": "nuzavɔ̃mɑ̃ʒe" },
+    "vous-avez-mange": { "fr": "Vous ave[z] mangé.", "en": "You’ve eaten. (polite, or several people)", "ipa": "vuzavemɑ̃ʒe" },
+    "ils-ont-mange": { "fr": "Ils on[t] mangé.", "en": "They’ve eaten.", "ipa": "ilzɔ̃mɑ̃ʒe" },
+    "elles-ont-mange": { "fr": "Ell[e]s on[t] mangé.", "en": "They’ve eaten. (only women)", "ipa": "ɛlzɔ̃mɑ̃ʒe" },
+    "je-mange": { "fr": "Je mang[e].", "en": "I’m eating.", "ipa": "ʒəmɑ̃ʒ" },
+    "vous-mangez": { "fr": "Vou[s] mange[z].", "en": "You’re eating. (polite, or several people)", "ipa": "vumɑ̃ʒe" },
+    "jai-travaille": { "fr": "J'ai travaillé.", "en": "I worked.", "ipa": "ʒetʁavaje" },
+    "oui-jai-bien-mange": { "fr": "Oui, merci. J'ai bien mangé.", "en": "Yes, thank you. I ate well.", "ipa": "wimɛʁsiʒebjɛ̃mɑ̃ʒe" },
+    "hier-tu-as-travaille": { "fr": "[H]ier, tu a[s] travaillé ?", "en": "Did you work yesterday?", "ipa": "jɛʁtyatʁavaje" },
+
+    "jai-fait": { "fr": "J'ai fai[t]", "en": "I did, I made", "ipa": "ʒefɛ" },
+    "jai-pris": { "fr": "J'ai pri[s]", "en": "I took", "ipa": "ʒepʁi" },
+    "jai-bu": { "fr": "J'ai bu", "en": "I drank", "ipa": "ʒeby" },
+    "jai-vu": { "fr": "J'ai vu", "en": "I saw", "ipa": "ʒevy" },
+    "jai-dormi": { "fr": "J'ai dormi", "en": "I slept", "ipa": "ʒedɔʁmi" },
+    "jai-pris-un-the": { "fr": "J'ai pri[s] un t[h]é.", "en": "I had a tea.", "ipa": "ʒepʁiœ̃te" },
+    "hier": { "fr": "[h]ier", "en": "yesterday", "ipa": "jɛʁ" },
+    "hier-soir": { "fr": "[h]ier soir", "en": "last night, yesterday evening", "ipa": "jɛʁswaʁ" },
+    "ce-matin": { "fr": "ce matin", "en": "this morning", "ipa": "səmatɛ̃" },
+    "tu-as-bien-dormi": { "fr": "Tu a[s] bien dormi ?", "en": "Did you sleep well?", "ipa": "tyabjɛ̃dɔʁmi" },
+    "on-va-prendre-un-cafe": { "fr": "On va prendr[e] un café ?", "en": "Shall we go for a coffee?", "ipa": "ɔ̃vapʁɑ̃dʁœ̃kafe" },
+
+    "je-nai-pas-mange": { "fr": "Je n'ai pa[s] mangé.", "en": "I haven’t eaten.", "ipa": "ʒənepamɑ̃ʒe" },
+    "je-nai-pas-dormi": { "fr": "Je n'ai pa[s] dormi.", "en": "I didn’t sleep.", "ipa": "ʒənepadɔʁmi" },
+    "jai-trouve": { "fr": "J'ai trouvé !", "en": "I’ve got it! (I’ve found it!)", "ipa": "ʒetʁuve" },
+    "jai-perdu": { "fr": "J'ai perdu.", "en": "I’ve lost.", "ipa": "ʒepɛʁdy" },
+    "ils-ont-trouve-la-cle": { "fr": "Ils on[t] trouvé la clé.", "en": "They’ve found the key.", "ipa": "ilzɔ̃tʁuvelakle" },
+    "il-est-noir": { "fr": "Il e[st] noir.", "en": "It’s black.", "ipa": "ilɛnwaʁ" },
+    "vous-avez-pris-le-train-a-quelle-heure": { "fr": "Vous ave[z] pri[s] le train à quell[e] [h]eur[e] ?", "en": "At what time did you take the train?", "ipa": "vuzavepʁilətʁɛ̃akɛlœʁ" },
+    "oui-merci": { "fr": "Oui ! Merci !", "en": "Yes! Thank you!", "ipa": "wimɛʁsi" }
+  },
+
+  "names": ["Emma", "Léa", "Camille", "Paris"],
+
+  "lessons": [
+    {
+      "title": "Yesterday",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Tomorrow is Sunday, and your office is closed. A friend asks about your day. What do you say?", "options": ["il-va-pleuvoir", "je-ne-vais-pas-travailler", "tu-vas-travailler-demain"], "answer": "je-ne-vais-pas-travailler",
+          "why": { "il-va-pleuvoir": "That is about the weather. Your friend asks what you are going to do.", "tu-vas-travailler-demain": "That asks your friend about tomorrow. Talk about your own day." } },
+        { "do": "meet", "phrase": "jai-mange" },
+        { "do": "rule", "title": "The past: *avoir* and “é”",
+          "text": ["Take *avoir*, “to have”, and then the second verb, with “é” in place of “er”: *mange[r]*, *mangé*.", "Only *avoir* changes. *mangé* stays the same for all of them."],
+          "forms": { "jai-mange": "é", "tu-as-mange": "é", "il-a-mange": "é", "elle-a-mange": "é", "nous-avons-mange": "é", "vous-avez-mange": "é", "ils-ont-mange": "é", "elles-ont-mange": "é" } },
+        { "do": "hear", "phrase": "jai-mange", "options": ["je-mange", "jai-mange", "je-vais-manger"] },
+        { "do": "write", "phrase": "jai-mange" },
+        { "do": "meet", "phrase": "tu-as-bien-mange" },
+        { "do": "write", "phrase": "tu-as-bien-mange" },
+        { "do": "meet", "phrase": "hier-jai-travaille" },
+        { "do": "write", "phrase": "hier-jai-travaille" },
+        { "do": "rule", "title": "One sound, three spellings",
+          "text": ["*mangé*, *mange[r]* and *mange[z]* all sound the same. The word before it tells you how to write it.", "After *avoir*, it is “é”. After *alle[r]*, it is “er”. After *vou[s]*, it is “ez”."],
+          "forms": { "jai-mange": "é", "je-vais-manger": "e[r]", "vous-mangez": "e[z]" } },
+        { "do": "gap", "ask": "Yesterday, you sat at your desk from nine to six.", "line": "jai-travaille", "hide": "travaillé", "options": ["travaille[r]", "travaillé"],
+          "why": { "travaille[r]": "It sounds the same, but after *J'ai*, you write “é”. “er” is for after *alle[r]*." } },
+        { "do": "meet", "phrase": "jai-regarde-un-film" },
+        { "do": "form", "line": "jai-regarde-un-film", "hide": "regardé", "hint": "Use *regarde[r]*, “to watch”.", "because": "After *J'ai*, “er” becomes “é”. You hear no difference, so you have to think of it." },
+        { "do": "write", "phrase": "jai-regarde-un-film" },
+        { "do": "meet", "phrase": "nous-avons-visite-paris" },
+        { "do": "build", "line": "nous-avons-visite-paris", "extra": ["visite[r]", "allon[s]"] },
+        { "do": "write", "phrase": "nous-avons-visite-paris" },
+        { "do": "match", "phrases": ["jai-mange", "hier-jai-travaille", "jai-regarde-un-film", "nous-avons-visite-paris"] },
+        { "do": "talk", "scene": "Léa has cooked for you. It was very good, and now your plate is empty.", "lines": [
+          { "who": "Léa", "says": "tu-as-bien-mange" },
+          { "choices": ["jai-faim", "oui-jai-bien-mange"], "answer": "oui-jai-bien-mange", "why": { "jai-faim": "That is “I’m hungry.” But you have just eaten." } },
+          { "who": "Léa", "says": "hier-tu-as-travaille" },
+          { "then": "Yesterday was Sunday. You and Emma walked through the big city, from the morning to the evening." },
+          { "choices": ["nous-avons-visite-paris", "hier-jai-travaille"], "answer": "nous-avons-visite-paris", "why": { "hier-jai-travaille": "That is “I worked yesterday.” But you were in the city with Emma." } },
+          { "who": "Léa", "says": "cest-une-belle-ville" },
+          { "then": "In the evening, you came home with tired feet. You sat down on your sofa, and you switched on the TV." },
+          { "choices": ["je-vais-regarder-un-film", "jai-regarde-un-film"], "answer": "jai-regarde-un-film", "why": { "je-vais-regarder-un-film": "That is a plan. But this evening is over, so you need *J'ai*." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Slept, took, drank, saw",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? Somebody asks about last night. You sat in front of the TV for two hours. What do you say?", "options": ["jai-regarde-un-film", "je-vais-regarder-un-film", "hier-jai-travaille"], "answer": "jai-regarde-un-film",
+          "why": { "je-vais-regarder-un-film": "That is a plan for later. Last night is over.", "hier-jai-travaille": "That is “I worked yesterday.” You sat in front of the TV." } },
+        { "do": "meet", "phrase": "quest-ce-que-tu-as-fait-hier" },
+        { "do": "build", "line": "quest-ce-que-tu-as-fait-hier", "extra": ["fair[e]", "va[s]"] },
+        { "do": "meet", "phrase": "jai-bien-dormi" },
+        { "do": "write", "phrase": "jai-bien-dormi" },
+        { "do": "meet", "phrase": "jai-pris-le-train" },
+        { "do": "write", "phrase": "jai-pris-le-train" },
+        { "do": "meet", "phrase": "jai-bu-un-cafe" },
+        { "do": "rule", "title": "Short forms to learn by heart",
+          "text": ["Some common verbs have a short form for the past. You cannot guess it from the basic form.", "They are *fair[e]*, *prendr[e]*, *boir[e]* and *voir*. *dormir* is regular: it only loses the r."],
+          "forms": { "jai-fait": "fai[t]", "jai-pris": "pri[s]", "jai-bu": "bu", "jai-vu": "vu", "jai-dormi": "dormi" } },
+        { "do": "write", "phrase": "jai-bu-un-cafe" },
+        { "do": "form", "line": "jai-pris-un-the", "hide": "pri[s]", "hint": "Use *prendr[e]*, “to take”.", "because": "The short form is *pri[s]*, with a silent s." },
+        { "do": "meet", "phrase": "jai-vu-ta-soeur" },
+        { "do": "write", "phrase": "jai-vu-ta-soeur" },
+        { "do": "rule", "title": "Yesterday, last night, this morning",
+          "text": ["*[h]ier soir* is “yesterday evening”. English mostly says “last night”.", "*ce matin* can be over or still to come. The verb tells you which."],
+          "examples": ["hier", "hier-soir", "ce-matin"] },
+        { "do": "sort", "ask": "Is it over, or is it still a plan?", "boxes": ["Over", "A plan"],
+          "items": { "jai-travaille": "Over", "je-vais-dormir": "A plan", "jai-dormi": "Over", "je-vais-prendre-un-the": "A plan" },
+          "why": { "jai-travaille": "*J'ai* and then “é”: it is over.", "je-vais-dormir": "*Je vai[s]* and then the basic form: it is a plan.", "jai-dormi": "*J'ai* comes first, so it is over. *dormi* has no r.", "je-vais-prendre-un-the": "*Je vai[s]* and then the basic form: it is a plan." } },
+        { "do": "match", "phrases": ["quest-ce-que-tu-as-fait-hier", "jai-bien-dormi", "jai-bu-un-cafe", "jai-vu-ta-soeur"] },
+        { "do": "talk", "scene": "It is Monday morning. You meet Emma at work, and you feel fresh.", "lines": [
+          { "who": "Emma", "says": "tu-as-bien-dormi" },
+          { "choices": ["jai-bien-dormi", "je-vais-dormir"], "answer": "jai-bien-dormi", "why": { "je-vais-dormir": "That is “I’m going to sleep.” But the night is over, and you are at work." } },
+          { "who": "Emma", "says": "quest-ce-que-tu-as-fait-hier" },
+          { "then": "On Sunday, you went for a walk, and you met Camille. She is Emma’s sister." },
+          { "choices": ["hier-jai-travaille", "jai-vu-ta-soeur"], "answer": "jai-vu-ta-soeur", "why": { "hier-jai-travaille": "That is “I worked yesterday.” But you went for a walk, and you met Camille." } },
+          { "who": "Emma", "says": "on-va-prendre-un-cafe" },
+          { "then": "You have had three cups since you got up, and your hand is shaking." },
+          { "choices": ["on-y-va", "jai-bu-un-cafe"], "answer": "jai-bu-un-cafe", "why": { "on-y-va": "That is “Let’s go!” But three cups are enough. Say that you had one already." } }
+        ] }
+      ]
+    },
+    {
+      "title": "Lost and found",
+      "minutes": 8,
+      "steps": [
+        { "do": "choose", "ask": "First, what do you remember? You came to the party without a car. Somebody asks how. What do you say?", "options": ["jai-vu-ta-soeur", "jai-bien-dormi", "jai-pris-le-train"], "answer": "jai-pris-le-train",
+          "why": { "jai-vu-ta-soeur": "That is “I saw your sister.” Say how you came.", "jai-bien-dormi": "That is “I slept well.” Say how you came." } },
+        { "do": "meet", "phrase": "je-nai-pas-compris" },
+        { "do": "rule", "title": "“I didn’t”",
+          "text": ["*n'* and *pa[s]* go around *avoir*. The second word comes after them.", "So it is like *Je ne vai[s] pa[s] mange[r]*: only the first verb is inside."],
+          "examples": ["je-nai-pas-compris", "je-nai-pas-mange"] },
+        { "do": "write", "phrase": "je-nai-pas-compris" },
+        { "do": "build", "line": "je-nai-pas-mange", "extra": ["ne", "mange[r]"] },
+        { "do": "meet", "phrase": "jai-perdu-mon-sac" },
+        { "do": "write", "phrase": "jai-perdu-mon-sac" },
+        { "do": "gap", "ask": "You lay awake until the morning. A friend asks about your night.", "line": "je-nai-pas-dormi", "hide": "dormi", "options": ["dormir", "dormi"],
+          "why": { "dormir": "That is the basic form, for after *alle[r]*. After *avoir*, it loses the r." } },
+        { "do": "meet", "phrase": "jai-oublie" },
+        { "do": "write", "phrase": "jai-oublie" },
+        { "do": "meet", "phrase": "jai-trouve-la-cle" },
+        { "do": "write", "phrase": "jai-trouve-la-cle" },
+        { "do": "form", "line": "ils-ont-trouve-la-cle", "hide": "trouvé", "hint": "Use *trouve[r]*, “to find”.", "because": "After *avoir*, “er” becomes “é”. It is the same for one person and for several." },
+        { "do": "meet", "phrase": "jai-fini" },
+        { "do": "rule", "title": "Three regular endings",
+          "text": ["Verbs in “er” take “é”: *trouve[r]*, *trouvé*. Most verbs in “ir” take “i”: *finir*, *fini*.", "Many verbs in “re” take “u”: *perdr[e]*, *perdu*."],
+          "forms": { "jai-trouve": "é", "jai-fini": "i", "jai-perdu": "u" } },
+        { "do": "write", "phrase": "jai-fini" },
+        { "do": "match", "phrases": ["je-nai-pas-compris", "jai-perdu-mon-sac", "jai-oublie", "jai-trouve-la-cle"] },
+        { "do": "talk", "scene": "You are at a big station. You got off the train without your bag, and now you stand at the desk for lost things.", "lines": [
+          { "who": "Woman at the desk", "says": "bonjour" },
+          { "choices": ["jai-perdu-mon-sac", "jai-trouve-la-cle"], "answer": "jai-perdu-mon-sac", "why": { "jai-trouve-la-cle": "That is “I’ve found the key.” Say what you have lost." } },
+          { "who": "Woman at the desk", "says": "il-est-comment" },
+          { "choices": ["jai-fini", "il-est-noir"], "answer": "il-est-noir", "why": { "jai-fini": "That is “I’ve finished!” She wants to know what your bag looks like." } },
+          { "who": "Woman at the desk", "says": "vous-avez-pris-le-train-a-quelle-heure" },
+          { "then": "She speaks very fast, and for you, it was only noise." },
+          { "choices": ["je-nai-pas-compris", "jai-bien-dormi"], "answer": "je-nai-pas-compris", "why": { "jai-bien-dormi": "That is “I slept well.” Tell her that you did not understand." } },
+          { "who": "Woman at the desk", "says": "voila-un-sac-noir" },
+          { "then": "It is yours, and everything is still in it!" },
+          { "choices": ["jai-oublie", "oui-merci"], "answer": "oui-merci", "why": { "jai-oublie": "That is “I forgot.” Say yes, and thank her." } }
+        ] }
+      ]
+    }
+  ],
+
+  "aloud": {
+    "title": "What you did, aloud",
+    "minutes": 6,
+    "steps": [
+      { "do": "aloud", "phrase": "jai-mange" },
+      { "do": "aloud", "phrase": "jai-fini" },
+      { "do": "aloud", "phrase": "jai-oublie" },
+      { "do": "aloud", "phrase": "jai-bien-dormi" },
+      { "do": "aloud", "phrase": "jai-pris-le-train" },
+      { "do": "aloud", "phrase": "jai-bu-un-cafe" },
+      { "do": "aloud", "phrase": "je-nai-pas-compris" },
+      { "do": "aloud", "phrase": "jai-trouve-la-cle" },
+      { "do": "aloud", "phrase": "jai-regarde-un-film" },
+      { "do": "aloud", "phrase": "nous-avons-visite-paris" },
+      { "do": "aloud", "phrase": "hier-jai-travaille", "scene": "Emma asks about yesterday. You were at your desk all day. Tell her.", "who": "Emma", "says": "quest-ce-que-tu-as-fait-hier" },
+      { "do": "aloud", "phrase": "jai-perdu-mon-sac", "scene": "You are at the desk for lost things, and your bag is gone. Say what happened.", "who": "Woman at the desk", "says": "bonjour" },
+      { "do": "aloud", "phrase": "tu-as-bien-mange", "scene": "Léa has eaten at your place. Ask her if she enjoyed it.", "who": "Léa", "says": "jai-fini" },
+      { "do": "aloud", "phrase": "quest-ce-que-tu-as-fait-hier", "scene": "It is Monday, and Emma looks fresh. Ask her about yesterday.", "who": "Emma", "says": "jai-bien-dormi" }
+    ]
+  },
+
+  "verbs": {
+    "ai": ["avoir", "je"], "as": ["avoir", "tu"], "a": ["avoir", "il"], "avons": ["avoir", "nous"], "avez": ["avoir", "vous"], "ont": ["avoir", "ils"],
+    "mangé": ["manger", "", "K"], "travaillé": ["travailler", "", "K"], "regardé": ["regarder", "", "K"], "visité": ["visiter", "", "K"], "oublié": ["oublier", "", "K"], "trouvé": ["trouver", "", "K"],
+    "fait": ["faire", "", "K"], "pris": ["prendre", "", "K"], "bu": ["boire", "", "K"], "vu": ["voir", "", "K"], "dormi": ["dormir", "", "K"], "compris": ["comprendre", "", "K"], "perdu": ["perdre", "", "K"], "fini": ["finir", "", "K"],
+    "manger": ["manger", "", "W"], "travailler": ["travailler", "", "W"], "regarder": ["regarder", "", "W"], "dormir": ["dormir", "", "W"], "prendre": ["prendre", "", "W"], "pleuvoir": ["pleuvoir", "", "W"],
+    "mange": ["manger", "je il"], "mangez": ["manger", "vous"], "vais": ["aller", "je"], "vas": ["aller", "tu"], "va": ["aller", "il"], "est": ["être", "il"]
+  },
+  "nouns": { "film": "M", "train": "M", "café": "M", "thé": "M", "sac": "M", "clé": "F", "matin": "M", "soir": "M", "ville": "F", "faim": "F", "heure": "F" },
+  "confirmed": ["ai", "la", "le", "mange", "mangé", "matin", "ne", "oublié", "oui", "que", "regardé", "travaillé", "trouvé", "visité", "voilà"],
+
+  "sources": [
+    { "for": "The past with avoir", "name": "The University of Texas at Austin", "url": "https://laits.utexas.edu/tex/gr/tap2.html" },
+    { "for": "When people use it, and how it works", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-verb-conjugation/passe-compose/" },
+    { "for": "fait, pris, bu, vu, and the regular endings", "name": "Kwiziq French (Lawless French)", "url": "https://progress.lawlessfrench.com/revision/glossary/verbal/le-participe-passe-past-participle" },
+    { "for": "ne … pas around avoir", "name": "The University of Texas at Austin (PDF)", "url": "https://www.laits.utexas.edu/fi/sites/default/files/Fi_chapter_6_ed4.pdf" }
+  ]
+}
