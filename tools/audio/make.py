@@ -10,6 +10,7 @@ Recordings that the unit no longer uses are removed.
 The voice is Piper's "siwis", a synthetic French voice (CC BY 4.0). Each take is a little different, so several are made,
 the recognition model listens to all of them, and the clearest right one is kept.
 """
+import io
 import multiprocessing
 import shutil
 import sys
@@ -26,6 +27,7 @@ SPEEDS = {"": 1.15, "-slow": 1.7}  # how much longer than the voice's own pace
 PAUSE = {"": 0.3, "-slow": 0.5}  # seconds between two sentences
 TAKES, ROUNDS = 8, 6
 NATURAL_RISE = 6  # semitones, in the last syllable of a question
+QUALITY = 0.6  # of the MP3 files
 # How the voice has to read a text: with these sounds where it misses a link, and with pauses where one word would swallow the end of another.
 SAY = {
     "Comment allez-vous ?": "[[kɔmɑ̃ talˈevˈu?]]",
@@ -58,6 +60,13 @@ def tidy(audio: np.ndarray, rate: int) -> np.ndarray:
     return np.concatenate([np.zeros(int(0.12 * rate)), audio, np.zeros(int(0.2 * rate))])
 
 
+def as_file(audio: np.ndarray, rate: int) -> bytes:
+    """The take as it will be in the app. What is judged is this, because making it small changes the sound a little."""
+    file = io.BytesIO()
+    soundfile.write(file, audio, rate, format="MP3", subtype="MPEG_LAYER_III", bitrate_mode="CONSTANT", compression_level=QUALITY)
+    return file.getvalue()
+
+
 def start():
     global voice, listener
     from piper_tts import PiperVoice
@@ -86,20 +95,17 @@ def record(job):
         if must_rise(text):  # listening is slow, so listen only to the takes that rise most naturally
             takes = sorted(takes, key=lambda audio: abs(np.nan_to_num(rise(audio, rate), nan=-99) - NATURAL_RISE))[:TAKES]
         for audio in takes:
-            verdict = judge(listener, audio, rate, text, ipa)
+            file = as_file(audio, rate)
+            verdict = judge(listener, *soundfile.read(io.BytesIO(file), dtype="float64"), text, ipa)
             if best is None or (verdict["right"], verdict["likelihood"]) > (best[1]["right"], best[1]["likelihood"]):
-                best = audio, verdict
+                best = file, verdict, len(audio) / rate
         if best[1]["right"]:
             break
-    audio, verdict = best
+    file, verdict, seconds = best
     folder = SITE / "audio" / unit
     folder.mkdir(parents=True, exist_ok=True)
-    soundfile.write(folder / f"{name}{speed}.mp3", audio, rate, format="MP3", subtype="MPEG_LAYER_III",
-                    bitrate_mode="CONSTANT", compression_level=QUALITY)
-    return name + speed, text, ipa, verdict, len(audio) / rate
-
-
-QUALITY = 0.6
+    (folder / f"{name}{speed}.mp3").write_bytes(file)
+    return name + speed, text, ipa, verdict, seconds
 
 
 def copied(unit: str, name: str, text: str, ipa: str) -> bool:

@@ -41,13 +41,6 @@ def after_the_pause(audio: np.ndarray, rate: int) -> np.ndarray | None:
     return audio[loud[pauses[-1] + 1] - rate // 50 :] if len(pauses) else None
 
 
-def as_file(audio: np.ndarray, rate: int) -> bytes:
-    """The take as it will be in the app. What is judged is this, because making it small changes the sound a little."""
-    file = io.BytesIO()
-    soundfile.write(file, audio, rate, format="MP3", subtype="MPEG_LAYER_III", bitrate_mode="CONSTANT", compression_level=make.QUALITY)
-    return file.getvalue()
-
-
 def record(job):
     from piper_tts import SynthesisConfig
 
@@ -59,7 +52,7 @@ def record(job):
             audio = after_the_pause(np.concatenate([chunk.audio_float_array for chunk in chunks]).astype(np.float64), rate)
             if audio is None:
                 continue
-            file = as_file(make.tidy(audio, rate), rate)
+            file = make.as_file(make.tidy(audio, rate), rate)
             audio, _ = soundfile.read(io.BytesIO(file), dtype="float64")
             seconds = len(audio) / rate - 0.32  # without the silence that tidy() leaves at both ends
             verdict = judge_sound(make.listener, audio, rate, ipa, ALL)
