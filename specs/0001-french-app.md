@@ -20,7 +20,7 @@ A web app on GitHub Pages for phone and computer browsers. A session takes 10 to
 | Listening | Watch a short YouTube video of French speakers, then answer questions about it | Tells you what was said, and who said it |
 | Memory | Mixed review of older material | Brings each item back when you are likely to forget it |
 
-The first ten units follow A1, the first level of the [Common European Framework](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale):
+The first ten units (five more, for the tenses, are in [spec 0004](0004-units-and-tenses.md)) follow A1, the first level of the [Common European Framework](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale):
 
 | Unit | You learn to | Grammar | Sound and spelling |
 |---|---|---|---|
