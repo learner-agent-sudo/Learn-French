@@ -91,7 +91,7 @@
     },
     "en-vacances": {
       "fr": "Je suis en vacanc[es].", "en": "I’m on holiday.", "ipa": "ʒəsɥizɑ̃vakɑ̃s",
-      "note": "For “a holiday”, French always uses the plural *vacanc[es]*, even for a short one.",
+      "note": "For a holiday from work or school, French uses the plural *vacanc[es]*, even for a short one.",
       "how": "The s of *suis* can link to *en*, as a z. In *vacanc[es]*, the first c is “k”, and the second one, before an e, is “s”.",
       "when": "Someone asks if you are here to work. You are on holiday. What do you say?",
       "mix": ["je-suis-de-paris", "elle-est-fatiguee", "enchante"], "like": [], "near": ["je-suis-de-paris"]
@@ -239,7 +239,7 @@
           "text": ["Alone, *vou[s]* has a silent s. Before a vowel, it links to the next word."] },
         { "do": "write", "phrase": "vous-etes-dou" },
         { "do": "rule", "title": "All forms of *êtr[e]*",
-          "text": ["*nou[s]* is “we”. *il[s]* is “they” for men, and for every mixed group. *ell[es]* is for women only.", "*il[s]* sounds just like *il*. The verb tells you how many: *Il e[st]*, but *Il[s] son[t]*."],
+          "text": ["*nou[s]* is “we”. For people, “they” is *il[s]* if there is a man among them, and *ell[es]* if there are only women.", "*il[s]* sounds just like *il*. The verb tells you how many: *Il e[st]*, but *Il[s] son[t]*."],
           "forms": { "je-suis": "sui[s]", "tu-es": "e[s]", "il-est": "e[st]", "elle-est": "e[st]", "nous-sommes": "somm[es]", "vous-etes": "êt[es]", "ils-sont": "son[t]", "elles-sont": "son[t]" } },
         { "do": "hear", "line": "ils-sont", "options": ["il-est", "ils-sont", "elles-sont"] },
         { "do": "rule", "title": "Several people: one more s",

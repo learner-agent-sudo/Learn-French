@@ -198,7 +198,7 @@
         { "do": "write", "phrase": "nous-sommes-partis-ce-matin" },
         { "do": "meet", "phrase": "elle-est-allee-a-la-plage" },
         { "do": "rule", "title": "One sound, four endings",
-          "text": ["After *êtr[e]*, add an e for a woman, and an s for several people. For several women, add both.", "You hear no difference. After *avoir*, you add nothing."],
+          "text": ["After *êtr[e]*, add an e for a woman, and an s for several people. For several women, add both.", "You hear no difference. After *avoir*, you add nothing in sentences like *Ell[e] a mangé.*"],
           "forms": { "il-est-parti": "i", "elle-est-partie": "i[e]", "ils-sont-partis": "i[s]", "elles-sont-parties": "i[es]" } },
         { "do": "form", "line": "elle-est-partie", "hide": "parti[e]", "hint": "Use *partir*, “to leave”. It is about one woman.", "because": "After *êtr[e]*, the form for a woman takes an e. You cannot hear it." },
         { "do": "write", "phrase": "elle-est-allee-a-la-plage" },

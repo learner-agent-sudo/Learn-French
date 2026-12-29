@@ -23,7 +23,7 @@
   "en": { "unit": 2, "write": "en", "ipa": "ɑ̃", "like": "“ah” through your nose", "more": "The n itself is not said.", "english": "the “en” of “pen”", "mix": ["on", "ien", "e-bed"] },
   "an": { "unit": 2, "write": "an", "ipa": "ɑ̃", "say": "en", "like": "“ah” through your nose", "more": "The same sound as *en*, written another way.", "english": "the “an” of “man”", "mix": ["en", "on", "a"] },
   "ch": { "unit": 2, "write": "ch", "ipa": "ʃ", "like": "“sh”", "english": "the “ch” of “cheese”", "mix": ["s", "j", "c-hard"] },
-  "e-acute": { "unit": 2, "write": "é", "ipa": "e", "say": "ay", "like": "a short “ay”", "more": "With this accent, an e always sounds like that.", "mix": ["e-bed", "e-short", "i"] },
+  "e-acute": { "unit": 2, "write": "é", "ipa": "e", "say": "ay", "like": "a short “ay”", "more": "With this accent, an e almost always sounds like that.", "mix": ["e-bed", "e-short", "i"] },
   "ui": { "unit": 2, "write": "ui", "ipa": "ɥi", "like": "“wee”, with tight, round lips", "more": "Start with the *u* of *salu[t]*, and go straight on to “ee”.", "english": "the “ui” of “fruit”", "mix": ["u", "oui", "ou"] },
   "ou-where": { "unit": 2, "write": "où", "ipa": "u", "say": "ou", "like": "“oo”, as in “soup”", "more": "The accent makes no difference to the sound.", "english": "the “ou” of “house”", "mix": ["u", "o", "oi"] },
   "qu": { "unit": 2, "write": "qu", "ipa": "k", "say": "k", "like": "“k”", "more": "The u is not said.", "english": "the “qu” of “queen”", "mix": ["c-soft", "ch", "gu"] },
@@ -31,7 +31,7 @@
   "au": { "unit": 2, "write": "au", "ipa": "o", "say": "oh", "like": "“oh”", "english": "the “au” of “sauce”", "mix": ["ou", "a", "o"] },
   "s-z": { "unit": 2, "write": "s", "ipa": "z", "say": "z", "like": "“z”", "more": "One s between two vowels sounds like that, also when it links two words.", "english": "the “s” of “see”", "mix": ["c-soft", "j", "ch"] },
   "e-roof": { "unit": 2, "write": "ê", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "more": "The small roof sometimes stands where an s used to be.", "mix": ["e-acute", "e-short", "i"] },
-  "c-hard": { "unit": 2, "write": "c", "ipa": "k", "say": "k", "like": "“k”", "more": "That is how a c sounds before a, o and u.", "english": "the “c” of “city”", "mix": ["c-soft", "ch", "qu"] },
+  "c-hard": { "unit": 2, "write": "c", "ipa": "k", "say": "k", "like": "“k”", "more": "That is how a c sounds before a, o, u and most consonants.", "english": "the “c” of “city”", "mix": ["c-soft", "ch", "qu"] },
 
   "un": { "unit": 3, "write": "un", "ipa": "œ̃", "like": "“uh” through your nose", "more": "The n itself is not said.", "english": "the “un” of “fun”", "mix": ["on", "en", "u"] },
   "th": { "unit": 3, "write": "th", "ipa": "t", "say": "t", "like": "a plain t", "more": "The h is silent.", "english": "the “th” of “think”", "mix": ["ch", "s-z", "c-soft"] },
@@ -44,21 +44,21 @@
   "a-grave": { "unit": 3, "write": "à", "ipa": "a", "say": "a", "like": "“ah”", "more": "The accent makes no difference to the sound.", "mix": ["e-acute", "e-roof", "o"] },
 
   "ph": { "unit": 4, "write": "ph", "ipa": "f", "say": "f", "like": "“f”", "more": "The same as in English.", "mix": ["ch", "th", "s-z"] },
-  "o-roof": { "unit": 4, "write": "ô", "ipa": "o", "say": "oh", "like": "“oh”", "more": "With the roof, an o is long and round.", "mix": ["on", "ou", "eu"] },
+  "o-roof": { "unit": 4, "write": "ô", "ipa": "o", "say": "oh", "like": "“oh”", "more": "The same sound as *eau*, written another way.", "mix": ["on", "ou", "eu"] },
   "y": { "unit": 4, "write": "y", "ipa": "i", "say": "i", "like": "“ee”, as in “see”", "more": "It sounds just like *i*.", "english": "the “y” of “my”", "mix": ["u", "ui", "e-acute"] },
   "e-grave": { "unit": 4, "write": "è", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "more": "The accent leans the other way than in *é*, and the sound is different, too.", "mix": ["e-acute", "e-short", "i"] },
 
   "q": { "unit": 5, "write": "q", "ipa": "k", "say": "k", "like": "“k”", "more": "A q without its u is rare: it ends *cinq*.", "mix": ["c-soft", "ch", "gu"] },
   "in": { "unit": 5, "write": "in", "ipa": "ɛ̃", "like": "the “a” of “bad” through your nose", "more": "The n itself is not said. Many people say *un* in the same way.", "english": "the “in” of “pin”", "mix": ["en", "on", "i"] },
   "x-s": { "unit": 5, "write": "x", "ipa": "s", "say": "s", "like": "“s”", "more": "That is how the x of *six* and *dix* sounds at the end.", "english": "the “x” of “box”", "mix": ["s-z", "ch", "j"] },
-  "ai-ay": { "unit": 5, "write": "ai", "ipa": "e", "say": "ay", "like": "a short “ay”", "more": "That is how *ai* sounds at the end of a verb. Elsewhere, it is the “e” of “bed”.", "english": "the “ai” of “aisle”", "mix": ["e-bed", "a", "i"] },
+  "ai-ay": { "unit": 5, "write": "ai", "ipa": "e", "say": "ay", "like": "a short “ay”", "more": "At the end of a verb, *ai* sounds like that. Usually, it is the “e” of “bed”.", "english": "the “ai” of “aisle”", "mix": ["e-bed", "a", "i"] },
   "a-roof": { "unit": 5, "write": "â", "ipa": "a", "say": "a", "like": "“ah”", "more": "The roof hardly changes the sound.", "mix": ["e-roof", "e-acute", "o"] },
   "aim": { "unit": 5, "write": "aim", "ipa": "ɛ̃", "say": "in", "like": "the “a” of “bad” through your nose", "more": "The same sound as *in*, written another way.", "english": "the “aim” of “claim”", "mix": ["an", "ai-eh", "i"] },
   "eu-open": { "unit": 5, "write": "eu", "ipa": "œ", "like": "“uh” with round lips", "more": "Your mouth is more open than for the *eu* of *deu[x]*.", "english": "the “eu” of “museum”", "mix": ["u", "ou", "o"] },
   "z": { "unit": 5, "write": "z", "ipa": "z", "say": "z", "like": "“z”", "more": "The same as in English.", "mix": ["ch", "c-soft", "j"] },
   "ei": { "unit": 5, "write": "ei", "ipa": "ɛ", "say": "eh", "like": "the “e” of “bed”", "english": "the “ei” of “ceiling”", "mix": ["i", "e-acute", "a"] },
 
-  "g-hard": { "unit": 6, "write": "g", "ipa": "ɡ", "say": "g", "like": "the “g” of “go”", "more": "That is how a g sounds before a, o, u and consonants.", "mix": ["j", "ch", "c-hard"] },
+  "g-hard": { "unit": 6, "write": "g", "ipa": "ɡ", "say": "g", "like": "the “g” of “go”", "more": "That is how a g sounds before a, o, u and most consonants.", "mix": ["j", "ch", "c-hard"] },
   "aill": { "unit": 6, "write": "aill", "ipa": "aj", "like": "the English word “eye”", "more": "The two l’s are not said: they make a quick “y”.", "mix": ["ai-eh", "oi", "a"] },
   "i-y": { "unit": 6, "write": "i", "ipa": "j", "like": "the “y” of “yes”", "more": "Before another vowel, an i is quick.", "english": "the “i” of “time”", "mix": ["j", "ui", "e-acute"] },
   "o-end": { "unit": 6, "write": "o", "ipa": "o", "say": "oh", "like": "“oh”", "more": "That is how an o sounds at the end of a word.", "mix": ["ou", "on", "a"] },
@@ -66,13 +66,13 @@
   "ex": { "unit": 8, "write": "ex", "ipa": "ɛks", "like": "the “ex” of “expert”", "more": "That is how it sounds before a consonant.", "mix": ["e-acute", "qu", "s-z"] },
   "oin": { "unit": 8, "write": "oin", "ipa": "wɛ̃", "like": "“w”, and then the sound of *in*", "more": "It goes through your nose, and the n itself is not said.", "english": "the “oin” of “coin”", "mix": ["on", "oi", "ien"] },
   "ain": { "unit": 8, "write": "ain", "ipa": "ɛ̃", "say": "in", "like": "the “a” of “bad” through your nose", "more": "It sounds just like *in*.", "english": "the “ain” of “rain”", "mix": ["ai-eh", "an", "on"] },
-  "x-z": { "unit": 8, "write": "x", "ipa": "z", "say": "z", "like": "the “z” of “zoo”", "more": "Only where the x links to a vowel, as before *[h]eur[es]*.", "english": "the “x” of “taxi”", "mix": ["ch", "j", "v"] },
+  "x-z": { "unit": 8, "write": "x", "ipa": "z", "say": "z", "like": "the “z” of “zoo”", "more": "That is how an x sounds when it links to a vowel, as before *[h]eur[es]*.", "english": "the “x” of “taxi”", "mix": ["ch", "j", "v"] },
 
-  "ill": { "unit": 9, "write": "ill", "ipa": "ij", "like": "“ee”, and then a quick “y”", "more": "That is how it sounds after a consonant. The l’s are not said.", "english": "the “ill” of “hill”", "mix": ["aill", "i", "ai-eh"] },
+  "ill": { "unit": 9, "write": "ill", "ipa": "ij", "like": "“ee”, and then a quick “y”", "more": "That is usual after a consonant. The l’s are not said.", "english": "the “ill” of “hill”", "mix": ["aill", "i", "ai-eh"] },
   "oeu": { "unit": 9, "write": "œu", "ipa": "œ", "say": "eu-open", "like": "“uh” with round lips", "more": "It sounds just like the *eu* of *[h]eur[e]*.", "mix": ["ou", "eau", "u"] },
-  "e-a": { "unit": 9, "write": "e", "ipa": "a", "say": "a", "like": "“ah”", "more": "Only in very few words, such as *femm[e]*.", "english": "the “e” of “hen”", "mix": ["i", "o", "u"] },
+  "e-a": { "unit": 9, "write": "e", "ipa": "a", "say": "a", "like": "“ah”", "more": "Only in some words, such as *femm[e]*.", "english": "the “e” of “hen”", "mix": ["i", "o", "u"] },
 
-  "ai-uh": { "unit": 14, "write": "ai", "ipa": "ə", "say": "uh", "like": "a very short “uh”", "more": "Only in some forms of *fair[e]*, such as *faisai[t]*.", "english": "the “ai” of “rain”", "mix": ["e-acute", "a", "i"] },
+  "ai-uh": { "unit": 14, "write": "ai", "ipa": "ə", "say": "uh", "like": "a very short “uh”", "more": "That is how *ai* sounds in some forms of *fair[e]*, such as *faisai[t]*.", "english": "the “ai” of “rain”", "mix": ["e-acute", "a", "i"] },
 
   "em": { "unit": 15, "write": "em", "ipa": "ɑ̃", "say": "en", "like": "“ah” through your nose", "more": "Before p, b and m, French writes m in place of n. It sounds just like *en*.", "english": "the “em” of “them”", "mix": ["on", "in", "e-bed"] },
 
