@@ -1,5 +1,5 @@
 // Plays the lessons from beginning to end.
-import { answer, currentStep, exercisesIn, goOn, isCard, openLesson, prepare, saved, stepsOf, trainee, unit, verdict, without } from './learner.js';
+import { answer, currentStep, exercisesIn, goOn, hurryFilms, isCard, openLesson, prepare, saved, stepsOf, trainee, unit, verdict, without } from './learner.js';
 import { expect, test } from './watch.js';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } }); // long tests need not wait for animations
@@ -117,7 +117,8 @@ test('the unit check asks 12 mixed questions, and new ones the next time', async
 });
 
 test('the whole unit can be done by following what the app suggests, from the first tap to the last', async ({ page }) => {
-  test.slow(); // three lessons, phonics, a vowel, reading aloud, the conversation, the video and the check in one go
+  test.setTimeout(180_000); // three lessons, phonics, a vowel, reading aloud, the conversation, the video and the check in one go: more than a minute on a slow computer
+  await hurryFilms(page);
   await page.goto('./');
   await page.getByRole('link', { name: 'Start', exact: true }).click();
   const done = [];

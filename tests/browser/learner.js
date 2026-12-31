@@ -185,5 +185,11 @@ export const trainee = learnerOf('vowels');
 /** Most tests use Unit 1: it has every kind of part. */
 export const { unit, stepsOf, openLesson, sessionAt, stepAt, startAt, answer } = learnerOf('01-bonjour');
 
+/** For tests that walk through a whole conversation: its films play four times as fast. That they are right at their own speed is tested in conversation.spec.js. */
+export const hurryFilms = (page) => page.addInitScript(() => {
+  const { get, set } = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'playbackRate');
+  Object.defineProperty(HTMLMediaElement.prototype, 'playbackRate', { get, set(rate) { set.call(this, this.localName === 'video' ? 4 * rate : rate); } });
+});
+
 export const isCard = (step) => ['meet', 'rule', 'sounds', 'watch', 'follow', 'mouth', 'trap'].includes(step.do);
 export const exercisesIn = (steps) => steps.filter((step) => !isCard(step)).length;
