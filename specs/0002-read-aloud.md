@@ -34,6 +34,9 @@ The recording stays in the phone's memory and is dropped when you leave the scre
 | The app's own 68 recordings | No sound reported as wrong |
 | 990 single words by French speakers | 1.2% of sounds reported as wrong, often rightly |
 | 61 short phrases by speakers from Cameroon, Chad, Congo and Gabon | 1.3% of sounds |
+| 494 sentences by 462 French speakers on their own devices | 1.2% of sounds |
+| Vowels in 945 single words by 25 French speakers | 1.0% of right vowels reported as wrong. Of other vowels in their place, 94% noticed |
+| 178 recordings of four British university students of French | 5.0% of sounds |
 | 295 deliberate mistakes by synthetic voices | 75% noticed |
 | 50 silent letters said aloud, by synthetic voices | 96% noticed |
 | The app's own recordings with street noise added | 1 phrase in 8 wrongly corrected |
@@ -43,7 +46,9 @@ The recording stays in the phone's memory and is dropped when you leave the scre
 - **It is guidance, not a verdict.** It misses about one mistake in four, and sometimes corrects a sound that was right.
 - **It does not judge the *r*.** French speakers often swallow it, and the model cannot tell an English *r* from a French one.
 - **It often misses *on* said as *an*,** and *v* said as *w*.
-- **No real learner was recorded for these tests,** and no phone was at hand. On a phone, an answer should take one to four seconds, depending on the phone and the length of the phrase; this is an estimate.
+- **One sound that is off gives “Almost”.** With the numbers above, that happens to French speakers in about 1 of 15 phrases with 8 sounds.
+- **Real learners were first measured on 31 December 2026,** and only four of them. Nobody has marked their mistakes by hand. So we know how often the app corrects them, not how often it is right to. [Spec 0006](0006-vowels.md) has the details.
+- **No phone was at hand for these tests.** On a phone, an answer should take one to four seconds, depending on the phone and the length of the phrase; this is an estimate.
 - **Noise makes it worse.** The app says so when it hears noise.
 - **A phone with very little free memory may not be able to start the listener.** The app says so, and lets you compare by ear.
 
