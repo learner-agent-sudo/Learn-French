@@ -14,7 +14,7 @@ const table = (rows) => h('dl', { class: 'counts' }, rows.map(([name, number]) =
 const dateOf = (time) => new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const lastSaved = () => (progress().backup ? `Last saved: ${dateOf(progress().backup)}.` : 'You have not saved one yet.');
-const isEmpty = () => progress().log.length + Object.keys(progress().lessons).length === 0;
+const isEmpty = () => [progress().log, progress().lessons, progress().vowels].every((part) => Object.keys(part).length === 0);
 
 /** The numbers: what has been learned, and when it comes back. */
 async function numbers() {

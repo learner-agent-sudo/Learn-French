@@ -264,10 +264,11 @@ test('opening another part does not lose the place in a lesson', async () => {
 });
 
 test('what a backup file holds is added, and stays after a restart', async () => {
-  const { add, progress, record, save } = await store();
+  const { add, hearVowels, progress, record, save } = await store();
   save({ lessons: { 'x/1': 5 }, session: { id: 'x/3', tries: [1] }, quiet: true });
+  hearVowels([['a', 'ø'], ['a', 1]]);
   record('x', 'hear', { a: 1 }, 5);
-  const found = { lessons: { 'x/1': 4, 'x/2': 6 }, log: [[5, 'x/a', 'hear', 1], [6, 'x/b', 'hear', 0]], memory: {} };
+  const found = { lessons: { 'x/1': 4, 'x/2': 6 }, log: [[5, 'x/a', 'hear', 1], [6, 'x/b', 'hear', 0]], memory: {}, vowels: { a: [6, [1]], ou: [6, ['y', 1]] } };
   assert.deepEqual(add(found), { lessons: 1, answers: 1 }, 'what is new here');
   assert.deepEqual(add(found), { lessons: 0, answers: 0 }, 'nothing is added twice');
   const later = (await store()).progress();
@@ -276,6 +277,7 @@ test('what a backup file holds is added, and stays after a restart', async () =>
   assert.deepEqual(later.log.map(([, name]) => name), ['x/a', 'x/b']);
   assert.deepEqual(Object.keys(later.memory), ['x/a', 'x/b'], 'the memory learns from it');
   assert.deepEqual([later.session.id, later.quiet], ['x/3', true]);
+  assert.deepEqual([later.vowels.a[1], later.vowels.ou], [['ø', 1], [6, ['y', 1]]], 'of each vowel, the later tries');
 });
 
 test('progress that cannot be read is set aside, not lost', async () => {
