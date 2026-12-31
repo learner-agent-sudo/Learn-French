@@ -6,12 +6,13 @@ import { entry, plain, typeset } from './french.js';
 import { icon } from './icons.js';
 
 const audio = new Audio();
-let tell = () => {}; // informs the buttons that started the current recording
-let voice = null; // plays the learner's own voice
+let tell = () => {}; // informs whoever started the current sound
+let player; // for the learner's own voice, which is not a file
+let voice = null; // the learner's voice that is being played
 
 addEventListener('click', () => { if (audio.paused) audio.load(); }, { once: true, capture: true });
 addEventListener('hashchange', stop);
-audio.addEventListener('ended', () => tell('ready'));
+audio.addEventListener('ended', () => tell('ready', true));
 audio.addEventListener('error', () => tell('failed'));
 
 /** Where the recordings are: of a phrase or a line, and of a single sound. */
@@ -19,10 +20,15 @@ export const recording = (unit, id, slow = false) => `audio/${unit.id}/${id}${sl
 export const singleSound = (name) => `audio/sounds/${name}.mp3`;
 
 export function stop() {
+  silence(false);
+}
+
+function silence(over) {
   audio.pause();
-  voice?.close();
+  voice?.stop();
   voice = null;
-  tell('ready');
+  player?.suspend();
+  tell('ready', over);
   tell = () => {};
 }
 
@@ -33,7 +39,7 @@ export function takeOver(report) {
 }
 
 /**
- * Play a recording. report is told what happens: 'playing', 'ready' (it is over),
+ * Play a recording. report is told what happens: 'playing', 'ready' (it was played to its end if the second word is true, or else it was stopped),
  * 'blocked' (the browser wants a tap first) or 'failed' (it could not be loaded).
  * follow is told, many times a second, how many seconds have been played, and null at the end.
  */
@@ -63,21 +69,30 @@ export const say = (unit, id, { slow = false, ...options } = {}) => play(recordi
 /** Say one single sound, by the name of its recording. */
 export const saySound = (name, options) => play(singleSound(name), options);
 
-/** Play the learner's own voice: samples that microphone.js recorded. It is not a file, so the shared player cannot do it. */
+/** Get the player for the learner's voice ready. An iPhone only allows this during a tap. After that, it may play later as well. */
+export function prepareVoice() {
+  player ??= new AudioContext();
+  player.resume();
+}
+
+/** Play the learner's own voice: samples that microphone.js recorded. */
 export function replay({ sound, rate }, report) {
   stop();
   tell = report;
-  const player = new AudioContext();
-  voice = player;
+  prepareVoice();
   const buffer = player.createBuffer(1, sound.length, rate);
   buffer.copyToChannel(sound, 0);
   const source = player.createBufferSource();
+  voice = source;
   source.buffer = buffer;
   source.connect(player.destination);
-  source.addEventListener('ended', () => { if (voice === player) stop(); });
+  source.addEventListener('ended', () => { if (voice === source) silence(true); });
   source.start();
   report('playing');
 }
+
+/** Start a sound, with start(report), and wait. -> was it played to its end, without being interrupted? */
+export const toItsEnd = (start) => new Promise((resolve) => { start((state, over = false) => { if (state !== 'playing') resolve(over); }); });
 
 /** Load recordings that will be needed soon, so that they start without a pause. */
 const loaded = new Set();

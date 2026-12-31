@@ -1,6 +1,6 @@
 // The page before the first reading aloud: what it does, what it needs, and the download of the listener.
 import { h, toTop } from './dom.js';
-import { legend } from './exercises/aloud.js';
+import { legend } from './exercises/speaking.js';
 import { icon } from './icons.js';
 import { download, isDownloading, megabytes, stopDownload } from './listener.js';
 
