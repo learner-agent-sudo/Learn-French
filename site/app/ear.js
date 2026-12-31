@@ -251,18 +251,23 @@ const HIGHER = {
   'ɔ̃→ɑ̃': 10, 'ɑ̃→ɔ̃': 10, 'ɑ̃→ɛ̃': 10, 'ɑ̃→ɑ̃n': 8, 'e→i': 25, 'ɛ→a': 8, 'ɔ→a': 8, 'ɔ→ø': 8, 'u→o': 8, 'u→ø': 8, 'y→ø': 8, 'ɲ→n': 14, 'ɲ→nj': 40, '()→z': 10,
 };
 const bar = (sound, heard) => HIGHER[`${sound?.normalize('NFC') ?? '()'}→${heard}`.normalize('NFC')] ?? BAR;
+// In a vowel training, the right vowel has to fit best, and a weak "uh" must not even come close. The listener knows common words, and
+// forgives a weak vowel in them: of 96 recordings of "muh-dam", half of BAR finds 27%, and this finds 99%. The price: of 2,025 right
+// vowels in single words by French speakers, the app then doubts 4% instead of 2%.
+const CLOSE = { ø: -2 };
 
 /**
- * Judges a recording of a phrase. groups: its letters and sounds, from letters.js.
+ * Judges a recording of a phrase. groups: its letters and sounds, from letters.js. strict: doubt a vowel sooner, as in a vowel training.
  * -> for every sound, and every silent letter: its group, and a mark.
  *    'right'   'off': something else was said, see heard ('' is nothing)   'unsure': perhaps   'free': an r, which cannot be judged
  */
-export function judge(tables, groups) {
+export function judge(tables, groups, strict = false) {
   const places = placesOf(groups);
   return compare(tables, places).map((others, i) => {
     const { group, letters, sound } = places[i];
-    const [most] = others.map(({ heard, gain }) => ({ heard, proof: gain / bar(sound, heard) })).sort((a, b) => b.proof - a.proof);
-    if (most?.proof >= 0.5) return { group, letters, sound, mark: most.proof >= 1 ? 'off' : 'unsure', heard: most.heard, proof: most.proof };
+    const enough = (heard) => (strict ? CLOSE[heard] ?? 0 : bar(sound, heard) / 2);
+    const [most] = others.filter(({ heard, gain }) => gain >= enough(heard)).map(({ heard, gain }) => ({ heard, proof: gain / bar(sound, heard) })).sort((a, b) => b.proof - a.proof);
+    if (most) return { group, letters, sound, mark: most.proof >= 1 ? 'off' : 'unsure', heard: most.heard, proof: most.proof };
     return { group, letters, sound, mark: sound === 'ʁ' ? 'free' : 'right' };
   });
 }

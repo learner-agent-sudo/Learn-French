@@ -41,14 +41,14 @@ async function wake({ files }) {
 }
 
 /** What was said? -> marks: one for every sound and silent letter, see ear.js. fit: how well it all fits. other: the phrase that was said instead. */
-async function hear({ samples, groups, sounds, others }) {
+async function hear({ samples, groups, sounds, strict, others }) {
   const mean = samples.reduce((sum, value) => sum + value, 0) / (samples.length + 2 * MARGIN);
   const input = new Float32Array(samples.length + 2 * MARGIN).fill(-mean);
   samples.forEach((value, i) => { input[MARGIN + i] = value - mean; });
   const spread = Math.sqrt(input.reduce((sum, value) => sum + value ** 2, 0) / input.length + 1e-7);
   const { logits, early } = await session.run({ input_values: new runtime.Tensor('float32', input.map((value) => value / spread), [1, input.length]) });
   const tables = { late: prepare(logits.data, 'late'), early: prepare(early.data, 'early') };
-  return { marks: judge(tables, groups), fit: fit(tables, sounds), other: mistaken(tables, sounds, others) };
+  return { marks: judge(tables, groups, strict), fit: fit(tables, sounds), other: mistaken(tables, sounds, others) };
 }
 
 const tasks = { wake, hear };

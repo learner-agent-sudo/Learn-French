@@ -130,7 +130,7 @@ export function wake() {
   return mine.ready;
 }
 
-/** Judge a recording: 16,000 samples per second. phrase: { groups, sounds }, others: [id, sounds] of phrases that might be said instead. */
+/** Judge a recording: 16,000 samples per second. phrase: { groups, sounds, strict }, see ear.js. others: [id, sounds] of phrases that might be said instead. */
 export async function hear(samples, phrase, others) {
   await wake();
   if (!worker) throw new DOMException('The listener was stopped', 'AbortError'); // the learner left meanwhile

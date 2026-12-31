@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
-import { correct, inShort, tip } from '../../site/app/coach.js';
+import { correct, correctVowel, inShort, tip } from '../../site/app/coach.js';
 import { placesOf } from '../../site/app/ear.js';
 import { join } from '../../site/app/letters.js';
 
@@ -101,7 +101,7 @@ test('the end of a lesson names the sounds that were off more than once', () => 
   const faults = ['y', 'ɔ̃', 'y', '[t]', 'e', '[s]', '[e]', 'w'];
   assert.deepEqual(inShort(unit, faults), [
     { example: 'salut', advice: 'Letters in grey pencil are silent, as at the end of *Salu[t]*.' },
-    { example: 'salut', advice: '*u*, as in *Salu[t]*. Say “ee”, keep your tongue there, and round your lips as if to blow out a candle.' },
+    { sound: 'y', example: 'salut', advice: '*u*, as in *Salu[t]*. Say “ee”, keep your tongue there, and round your lips as if to blow out a candle.' },
   ]);
   assert.deepEqual(inShort(unit, []), []);
   assert.deepEqual(inShort(unit, ['y', 'e']), [], 'once is no pattern');
@@ -112,6 +112,25 @@ test('the end of a lesson names the sounds that were off more than once', () => 
       assert.doesNotMatch(advice, /undefined/, advice);
     }
   }
+});
+
+test('in a vowel training only the vowel counts, and a doubt is not good enough', () => {
+  /** "madame" in the training of a. first, second: what the two vowels sounded like, with "?" if the app is not sure. others: what else was off */
+  const say = (first, second, { fit = -0.5, ...others } = {}) => {
+    const all = marks('madame', others);
+    const asked = all.filter(({ sound }) => sound === 'a');
+    [first, second].forEach((heard, i) => heard && Object.assign(asked[i], { mark: heard.startsWith('?') ? 'unsure' : 'off', heard: heard.replace('?', ''), proof: heard.startsWith('?') ? 0.3 : 2 }));
+    return correctVowel(groupsOf('madame'), { marks: all, fit }, asked);
+  };
+  assert.deepEqual(say(), { verdict: 'right', notes: [], faults: [] });
+  assert.equal(say('', '', { d: 't', m: 'n' }).verdict, 'right', 'the other sounds are not what is practised');
+  assert.deepEqual(say('?ø'), { verdict: 'nearly', faults: [], notes: ['I am not sure about the first *a*. It was close to “uh”. English weakens vowels like this, French does not. Drop your jaw and say a full “ah”.'] });
+  assert.deepEqual(say('ø'), { verdict: 'nearly', faults: ['a'], notes: ['The first *a* sounded like “uh”. English weakens vowels like this, French does not. Drop your jaw and say a full “ah”.'] });
+  assert.equal(say('ø', '?e').verdict, 'nearly');
+  assert.equal(say('ø', '?ø').notes.length, 2, 'a doubt and a mistake are two things');
+  assert.deepEqual(say('ø', 'ø'), { verdict: 'wrong', faults: ['a', 'a'], notes: ['*a* sounded like “uh”. English weakens vowels like this, French does not. Drop your jaw and say a full “ah”.'] }, 'the same mistake is named once');
+  assert.equal(say('i', 'i', { M: 'b', d: 'k', m: 'p', fit: -7 }).verdict, 'unclear', 'something else was said');
+  assert.equal(say('i', 'i', { fit: -7 }).verdict, 'wrong', 'all consonants were right, so it was this word');
 });
 
 test('another phrase, and something that fits nothing, are not judged sound by sound', () => {

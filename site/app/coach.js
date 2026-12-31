@@ -132,15 +132,17 @@ export function tip(groups, { group, letters, sound, mark, heard, all = false })
 
   const links = /^[tdszxnp]$/i.test(letters) && groups[group + 1] && isMark(groups[group + 1]) && groups[group + 2];
   const how = !heard && links ? 'You say it here because it links the two words.' : find(HOW, sound);
-  if (!sure) return `I am not sure about ${name}. ${how}`;
+  const like = find(HEARD, heard ?? '');
+  const cure = find(find(cures, sound) ?? [], heard ?? '');
+  if (!sure) return cure ? `I am not sure about ${name}. It was close to ${like}. ${cure}` : `I am not sure about ${name}. ${how}`;
   if (!heard) return `I did not hear ${name}. ${how}`;
   const nasal = sound.normalize('NFD').length > 1;
   if (nasal && /[nm]$/.test(heard)) return `I heard an ${heard.at(-1)} after ${name}. ${how}`;
   if (nasal && heard.normalize('NFD').length === 1) return `${Name} did not go through your nose. ${how.split(/(?<=\.) /)[0]}`; // there was no n either, so nothing is said about it
-  return `${Name} sounded like ${find(HEARD, heard)}. ${find(find(cures, sound) ?? [], heard) ?? how}`;
+  return `${Name} sounded like ${like}. ${cure ?? how}`;
 }
 
-/** The sounds that were off more than once in a lesson: at most two, each with advice and a phrase to hear it in. faults: from correct(), of all recordings. */
+/** The sounds that were off more than once in a lesson: at most two, each with its name (not for silent letters), advice and a phrase to hear it in. faults: from correct(), of all recordings. */
 export function inShort(unit, faults) {
   const times = {};
   for (const sound of faults.map((fault) => (fault.startsWith('[') ? '[]' : fault))) times[sound] = (times[sound] ?? 0) + 1;
@@ -150,7 +152,7 @@ export function inShort(unit, faults) {
     const [example, fr, groups] = joined.find(([, , list]) => list.some(wanted)) ?? [];
     if (!example) return [];
     if (sound === '[]') return [{ example, advice: `Letters in grey pencil are silent, as at the end of *${fr}*.` }];
-    return [{ example, advice: `*${groups.find(wanted).letters.toLowerCase()}*, as in *${fr}*. ${find(HOW, sound)}` }];
+    return [{ sound, example, advice: `*${groups.find(wanted).letters.toLowerCase()}*, as in *${fr}*. ${find(HOW, sound)}` }];
   });
 }
 
@@ -168,12 +170,29 @@ export function correct(groups, { marks, fit, other }) {
   if (fit < -4.5 && off.length >= judged / 2) return { verdict: 'unclear', notes: [], faults: [] };
   const verdict = !off.length ? 'right' : off.length > Math.max(2, judged / 4) ? 'wrong' : 'nearly';
   const unsure = marks.filter(({ mark }) => mark === 'unsure').sort((a, b) => b.proof - a.proof);
-  const alike = (one) => (other) => one.sound === other.sound && one.heard === other.heard;
-  const named = (off.length ? off : unsure.slice(0, 1)).filter((one, i, list) => list.findIndex(alike(one)) === i);
   return {
     verdict,
     ...(off.length && good && { tally: good === judged ? 'All the sounds were right.' : `${good} of ${judged} sounds ${good === 1 ? 'was' : 'were'} right.` }),
-    notes: named.slice(0, 2).map((one) => tip(groups, { ...one, all: off.filter(alike(one)).length > 1 })),
+    notes: notesOn(groups, off.length ? off : unsure.slice(0, 1)),
     faults: off.map(({ sound, letters }) => sound ?? `[${letters}]`),
   };
+}
+
+/** At most two of these marks as sentences. What went wrong in the same way is said once. */
+function notesOn(groups, marks) {
+  const alike = (one) => (other) => one.sound === other.sound && one.heard === other.heard && one.mark === other.mark;
+  const named = marks.filter((one, i) => marks.findIndex(alike(one)) === i);
+  return named.slice(0, 2).map((one) => tip(groups, { ...one, all: marks.filter(alike(one)).length > 1 }));
+}
+
+/**
+ * The answer in a vowel training, where only one vowel counts. asked: its marks. "unsure" is not good enough there: the vowel may be
+ * half way to another one. The learner can say it again as often as they like, so a doubt too many costs little.
+ */
+export function correctVowel(groups, { marks, fit }, asked) {
+  const others = marks.filter((one) => one.sound && one.mark !== 'free' && !asked.includes(one));
+  if (fit < -4.5 && others.filter(({ mark }) => mark === 'off').length > others.length / 2) return { verdict: 'unclear', notes: [], faults: [] }; // something else was said
+  const weak = asked.filter(({ mark }) => mark !== 'right').sort((a, b) => b.proof - a.proof);
+  const off = weak.filter(({ mark }) => mark === 'off');
+  return { verdict: !weak.length ? 'right' : off.length === asked.length ? 'wrong' : 'nearly', notes: notesOn(groups, weak), faults: off.map(({ sound }) => sound) };
 }

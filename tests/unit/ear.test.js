@@ -88,6 +88,18 @@ test('the app says which sound was off, and what it heard instead', () => {
   assert.equal(say('comment-allez-vous', 'kɔmɑ̃alevu'), 't off nothing');
 });
 
+test('in a vowel training, a vowel that is half way to another one is doubted, and a weak "uh" even sooner', () => {
+  const { fr, ipa } = phrases.madame;
+  const first = (other, share, strict) => {
+    const { mark, heard: instead } = judge(between(ipa, other, share), join(fr, ipa), strict).find(({ sound }) => sound === 'a');
+    return `${mark} ${instead ?? ''}`.trim();
+  };
+  assert.deepEqual([0.4, 0.5, 0.6].map((share) => first('mədam', share, false)), ['right', 'right', 'off ø']);
+  assert.deepEqual([0.4, 0.48, 0.6].map((share) => first('mədam', share, true)), ['right', 'unsure ø', 'off ø']);
+  assert.deepEqual([0.48, 0.52].map((share) => first('medam', share, true)), ['right', 'unsure e'], 'any other vowel must fit better than the right one');
+  assert.ok(judge(heard(ipa), join(fr, ipa), true).every(({ mark }) => mark === 'right'), 'what is clearly right stays right');
+});
+
 test('an r is only judged when it is clearly another sound', () => {
   assert.equal(marks(phrases.bonjour, heard('bɔ̃ʒu')), 'r free', 'no r at all: French speakers swallow it, too');
   assert.equal(marks(phrases.bonjour, heard('bɔ̃ʒuɹ')), 'r free', 'an English r');
