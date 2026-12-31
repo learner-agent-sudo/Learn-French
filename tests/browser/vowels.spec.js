@@ -2,7 +2,7 @@
 import { plain } from '../../site/app/french.js';
 import { howBothSound, trainingOf } from '../../site/app/training.js';
 import { currentStep, goOn, heard, isCard, listenIn, openLesson, prepare, said, saved, sessionAt, stepsOf, trainee, unit, verdict } from './learner.js';
-import { pretendMicrophone, read, set } from './microphone.js';
+import { pretendMicrophone, read, recording, set } from './microphone.js';
 import { expect, expectAccessible, test } from './watch.js';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -367,13 +367,26 @@ test.describe('with the listener', () => {
     expect((await saved(page)).session.id).toBe(`${unit.id}/aloud`);
   });
 
-  /** What the app says to recordings that are said in a training: [vowel, the word on the screen, the word that is said] -> { "a: madame <- muh-dam": 'nearly' } */
+  test('a weak a in “Read aloud” is no mistake, but a doubt, and that leads to the training, too', async ({ page }) => {
+    await start(page, `unit/${unit.id}/aloud`, { session: sessionAt('aloud', stepsOf('aloud').findIndex(({ line }) => line === 'bonjour-madame')) });
+    await read(page, 'bonjour-muh-dam');
+    await judged(page, 'right');
+    await expect(marked(page, 'unsure')).toHaveText(['a']);
+    await expect(page.locator('.notes')).toContainText('I am not sure about the first a in madame');
+    await expect(page.locator('.notes')).toContainText('It was close to “uh”. English weakens vowels like this, French does not. Drop your jaw and say a full “ah”.');
+    expect((await saved(page)).vowels.a[1], 'a doubt counts neither as right nor as wrong').toEqual([1]);
+    await expectAccessible(page);
+    await page.getByRole('link', { name: 'Practise a' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'How to say a' })).toBeFocused();
+  });
+
+  /** What the app says to recordings that are said in a training: [vowel, the word on the screen, the recording] -> { "a: madame <- muh-dam": 'nearly' } */
   const answers = (page, list) => page.evaluate(async ([content, all]) => {
     const [{ hear }, { correctVowel }, { join, soundsIn }, { evenOut, resample }, { vowelOf: belongs }] = await Promise.all(['listener', 'coach', 'letters', 'speech', 'training'].map((name) => import(`./app/${name}.js`)));
     const context = new AudioContext();
     const found = {};
     for (const [id, phrase, name] of all) {
-      const sound = await context.decodeAudioData(await (await fetch(`audio/vowels/${name}.mp3`)).arrayBuffer());
+      const sound = await context.decodeAudioData(await (await fetch(name.includes('/') ? name : `audio/vowels/${name}.mp3`)).arrayBuffer());
       const samples = resample(evenOut(sound.getChannelData(0)), context.sampleRate, 16_000);
       const { fr, ipa } = content.phrases[phrase];
       const groups = join(fr, ipa);
@@ -398,7 +411,7 @@ test.describe('with the listener', () => {
 
     test('every usual mistake is noticed', async ({ page }) => {
       await start(page, 'vowels/a', {});
-      const list = vowels.flatMap(({ id, trap: { right, wrong } }) => ['', '-slow'].map((speed) => [id, right, wrong + speed]));
+      const list = [...vowels.flatMap(({ id, trap: { right, wrong } }) => ['', '-slow'].map((speed) => [id, right, wrong + speed])), ['a', 'bonjour-madame', recording('bonjour-muh-dam')]];
       const missed = Object.entries(await answers(page, list)).filter(([, verdictNow]) => verdictNow === 'right');
       expect(Object.fromEntries(missed)).toEqual({});
     });

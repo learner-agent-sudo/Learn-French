@@ -113,7 +113,7 @@ export function aloud({ phrase, line, scene, who, says, vowel }, lesson) {
       const others = trained ? [] : Object.entries({ ...unit.phrases, ...unit.lines }).map(([other, { ipa: sounds }]) => [other, soundsIn(sounds)]);
       const heard = await hear(samples, { groups, sounds: soundsIn(ipa), strict: Boolean(trained) }, others);
       const marks = trained ? heard.marks.filter(({ sound }) => sound && vowelOf(unit.vowels, sound) === trained) : heard.marks; // those that count
-      const { verdict, tally, notes, faults } = trained ? correctVowel(groups, heard, marks) : correct(groups, heard);
+      const { verdict, tally, notes, faults, doubt } = trained ? correctVowel(groups, heard, marks) : correct(groups, heard);
       const cut = early && verdict !== 'right' && 'You may have begun before I was listening. Wait for “Speak now”.';
       if (['other', 'unclear'].includes(verdict)) {
         text.mark([]);
@@ -127,7 +127,7 @@ export function aloud({ phrase, line, scene, who, says, vowel }, lesson) {
       best = Math.max(best ?? 0, { right: tries > 1 ? 0.5 : 1, nearly: 0.5, wrong: 0 }[verdict]);
       return {
         ...outcome(), verdict, tally, faults, notes: [cut, ...notes, clear < NOISY && 'It is noisy around you, so I may be wrong.'].filter(Boolean),
-        vowels: heardIn(unit.vowels, trained ? marks : marks.filter(({ mark }) => mark !== 'unsure')), train: trained ? [] : trainingsFor(unit.vowels, faults),
+        vowels: heardIn(unit.vowels, trained ? marks : marks.filter(({ mark }) => mark !== 'unsure')), train: trained ? [] : trainingsFor(unit.vowels, doubt ? [doubt] : faults),
       };
     } catch (error) {
       if (error.name === 'AbortError') return null; // the learner left

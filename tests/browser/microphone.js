@@ -62,7 +62,8 @@ export async function pretendMicrophone(page, state = {}) {
 
 /**
  * Who reads aloud next: a phrase by its name ("salut", or "salut-slow"), in the app's own voice, or a file from "mistakes".
- * Those were made with the same voice from these sounds: bɔnʒuʁ (bonjour-n), salu (salut-oo) and kɔmɑ̃talevus (vous-s).
+ * Those were made with the same voice from these sounds: bɔnʒuʁ (bonjour-n), salu (salut-oo), kɔmɑ̃talevus (vous-s) and
+ * bɔ̃ʒuʁ mədam (bonjour-muh-dam).
  */
 export const recording = (name) => (`${name.replace(/-slow$/, '')}` in { ...unit.phrases, ...unit.lines } ? `audio/${unit.id}/${name}.mp3` : `mistakes/${name}.mp3`);
 export const set = (page, state) => page.evaluate((changes) => { Object.assign(window.microphone, changes); }, state);

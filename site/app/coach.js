@@ -160,6 +160,7 @@ export function inShort(unit, faults) {
  * The answer to a recording. judged: { marks, fit, other } from the listener.
  * -> verdict: 'right', 'nearly', 'wrong', 'other' (another phrase was said) or 'unclear' (nothing fits)
  *    tally: how many sounds were right, if not all is well    notes: at most two, the surest first    faults: the sounds that were off
+ *    doubt: the sound that the app is not sure about, if nothing was off
  */
 export function correct(groups, { marks, fit, other }) {
   if (other) return { verdict: 'other', notes: [], faults: [] };
@@ -169,12 +170,13 @@ export function correct(groups, { marks, fit, other }) {
   const good = sounds.filter(({ mark }) => mark === 'right').length;
   if (fit < -4.5 && off.length >= judged / 2) return { verdict: 'unclear', notes: [], faults: [] };
   const verdict = !off.length ? 'right' : off.length > Math.max(2, judged / 4) ? 'wrong' : 'nearly';
-  const unsure = marks.filter(({ mark }) => mark === 'unsure').sort((a, b) => b.proof - a.proof);
+  const [doubt] = off.length ? [] : marks.filter(({ mark }) => mark === 'unsure').sort((a, b) => b.proof - a.proof);
   return {
     verdict,
     ...(off.length && good && { tally: good === judged ? 'All the sounds were right.' : `${good} of ${judged} sounds ${good === 1 ? 'was' : 'were'} right.` }),
-    notes: notesOn(groups, off.length ? off : unsure.slice(0, 1)),
+    notes: notesOn(groups, doubt ? [doubt] : off),
     faults: off.map(({ sound, letters }) => sound ?? `[${letters}]`),
+    ...(doubt?.sound && { doubt: doubt.sound }),
   };
 }
 

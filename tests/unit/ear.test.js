@@ -88,16 +88,20 @@ test('the app says which sound was off, and what it heard instead', () => {
   assert.equal(say('comment-allez-vous', 'kɔmɑ̃alevu'), 't off nothing');
 });
 
-test('in a vowel training, a vowel that is half way to another one is doubted, and a weak "uh" even sooner', () => {
-  const { fr, ipa } = phrases.madame;
-  const first = (other, share, strict) => {
-    const { mark, heard: instead } = judge(between(ipa, other, share), join(fr, ipa), strict).find(({ sound }) => sound === 'a');
+test('a vowel training doubts sooner than “Read aloud”, but both doubt an *a* as soon as it comes close to “uh”', () => {
+  /** What is said about one letter when it lies between the right sound and another one: ["Read aloud", training] */
+  const half = (id, letter, other, share) => [false, true].map((strict) => {
+    const { fr, ipa } = phrases[id];
+    const { mark, heard: instead } = judge(between(ipa, other, share), join(fr, ipa), strict).find(({ letters }) => letters === letter);
     return `${mark} ${instead ?? ''}`.trim();
-  };
-  assert.deepEqual([0.4, 0.5, 0.6].map((share) => first('mədam', share, false)), ['right', 'right', 'off ø']);
-  assert.deepEqual([0.4, 0.48, 0.6].map((share) => first('mədam', share, true)), ['right', 'unsure ø', 'off ø']);
-  assert.deepEqual([0.48, 0.52].map((share) => first('medam', share, true)), ['right', 'unsure e'], 'any other vowel must fit better than the right one');
-  assert.ok(judge(heard(ipa), join(fr, ipa), true).every(({ mark }) => mark === 'right'), 'what is clearly right stays right');
+  });
+  assert.deepEqual(half('madame', 'a', 'mədam', 0.42), ['right', 'right']);
+  assert.deepEqual(half('madame', 'a', 'mədam', 0.48), ['unsure ø', 'unsure ø'], 'the usual mistake of English speakers');
+  assert.deepEqual(half('madame', 'a', 'mədam', 0.6), ['off ø', 'off ø']);
+  assert.deepEqual(half('madame', 'a', 'medam', 0.48), ['right', 'right']);
+  assert.deepEqual(half('madame', 'a', 'medam', 0.52), ['right', 'unsure e'], 'in a training, the right vowel must fit best');
+  assert.deepEqual(half('merci', 'i', 'mɛʁsə', 0.48), ['right', 'unsure ø'], 'and an “uh” must not come close to any vowel');
+  assert.ok(judge(heard(phrases.madame.ipa), join(phrases.madame.fr, phrases.madame.ipa), true).every(({ mark }) => mark === 'right'), 'what is clearly right stays right');
 });
 
 test('an r is only judged when it is clearly another sound', () => {

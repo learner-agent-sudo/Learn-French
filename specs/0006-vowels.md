@@ -36,12 +36,13 @@ The app can say that a vowel is off, but it does not teach how to make it. That 
 3. **Tell them apart.** Three questions with words that differ only in this vowel, such as *la* and *le*.
 4. **Say it.** A short word, a longer one, then a whole phrase. Only this vowel is judged, so there is one thing to think about.
 
-**2. Straight from a correction to its training.** When a vowel is off in “Read aloud”, the answer has a link “Practise *a*”. Afterwards you go on where you were.
+**2. Straight from a correction to its training.** When a vowel is off in “Read aloud”, or the app is not sure about it, the answer has a link “Practise *a*”. Afterwards you go on where you were.
 
 **3. Clearer answers in “Read aloud”.**
 - “Almost” says how many sounds were right: “8 of 9 sounds were right.”
 - The advice fits the mistake. An *a* that became “uh” gets another answer than one that became “eh”.
 - If you begin to speak before the microphone is on, the app says so.
+- A weak *a* gets a hint. Before, “Read aloud” praised “Bonjour, muh-dam”. Now it adds: “I am not sure about the first *a* in *madame*. It was close to “uh”.” That is a hint, not an “Almost”.
 
 **4. A page “Vowels”,** one tap from the first screen. It remembers how often each vowel was right lately, and suggests the weakest.
 
@@ -50,13 +51,16 @@ The app can say that a vowel is off, but it does not teach how to make it. That 
 ## How it works
 
 - **Judging one vowel** uses the same listener as “Read aloud”, on the phone itself. It can judge a single short word, too: in the test with single words by French speakers, it corrected 1.4% of the right vowels in words of one or two sounds, and 1.5% in long words. Of clearly wrong vowels, it noticed 93% and 88%.
-- **A training is stricter than “Read aloud”.** The listener knows common words, and forgives a weak vowel in them. So here, the right vowel has to fit better than every other one, and an “uh” must not even come close. Otherwise the answer is “Almost”:
+- **A weak *a* is doubted sooner than before,** in “Read aloud” and in a training. The listener knows common words, and forgives a weak vowel in them. So now, an “uh” in the place of *a* must not even come close:
 
-  | | Limit of “Read aloud” | Limit of a training |
+  | What was said | Doubted before | Doubted now |
   |---|---|---|
-  | “muh-dam” for *madame*, 96 synthetic recordings: noticed | 27% | 99% |
-  | 2,025 right vowels in single words by French speakers: doubted | 2% | 4% |
-  | 6,985 wrong vowels in single words: noticed | 94% | 96% |
+  | “muh-dam”, 96 synthetic recordings | 27% | 100% |
+  | “Bonjour, muh-dam”, 60 synthetic recordings | 0% | 100% |
+  | 1,199 right *a* in sentences by French speakers | 1.8% | 2.7% |
+  | 461 *a* in sentences by the four British students | 11% | 23% |
+
+- **A training is stricter than “Read aloud”.** Here, the right vowel has to fit better than every other one, no vowel may come close to “uh”, and a doubt already means “Almost”. The price: of 2,025 right vowels in single words by French speakers, a training doubts 4%, and “Read aloud” 2%.
 
 - **The drawings** are made by the app from five numbers per vowel: how open the jaw is, how round the lips are, how far forward and how high the tongue is, and whether air goes through the nose. The numbers follow the usual description of French vowels.
 - **What is remembered:** for each vowel, what was heard the last 20 times. It stays in the browser with the rest of your progress, and is part of the backup file.

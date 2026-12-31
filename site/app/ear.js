@@ -250,9 +250,13 @@ const HIGHER = {
   'p→b': 9, 'b→p': 9, 't→d': 9, 'd→t': 9, 'k→ɡ': 9, 'ɡ→k': 9, 's→z': 9, 'z→s': 9, 'v→f': 9,
   'ɔ̃→ɑ̃': 10, 'ɑ̃→ɔ̃': 10, 'ɑ̃→ɛ̃': 10, 'ɑ̃→ɑ̃n': 8, 'e→i': 25, 'ɛ→a': 8, 'ɔ→a': 8, 'ɔ→ø': 8, 'u→o': 8, 'u→ø': 8, 'y→ø': 8, 'ɲ→n': 14, 'ɲ→nj': 40, '()→z': 10,
 };
-const bar = (sound, heard) => HIGHER[`${sound?.normalize('NFC') ?? '()'}→${heard}`.normalize('NFC')] ?? BAR;
-// In a vowel training, the right vowel has to fit best, and a weak "uh" must not even come close. The listener knows common words, and
-// forgives a weak vowel in them: of 96 recordings of "muh-dam", half of BAR finds 27%, and this finds 99%. The price: of 2,025 right
+const pair = (sound, heard) => `${sound?.normalize('NFC') ?? '()'}→${heard}`.normalize('NFC');
+const bar = (sound, heard) => HIGHER[pair(sound, heard)] ?? BAR;
+// An *a* is doubted as soon as "uh" comes close. The listener knows common words, and forgives a weak vowel in them: with half of BAR, it
+// noticed 26 of 96 recordings of "muh-dam", and none of 60 of "Bonjour, muh-dam". This finds all of them. The price: of 1,199 right ones
+// in sentences by French speakers, the app then doubts 2.7% instead of 1.8%.
+const DOUBT = { 'a→ø': -3.5 };
+// In a vowel training, the right vowel has to fit best, and an "uh" must not even come close to any of them. The price: of 2,025 right
 // vowels in single words by French speakers, the app then doubts 4% instead of 2%.
 const CLOSE = { ø: -2 };
 
@@ -265,7 +269,7 @@ export function judge(tables, groups, strict = false) {
   const places = placesOf(groups);
   return compare(tables, places).map((others, i) => {
     const { group, letters, sound } = places[i];
-    const enough = (heard) => (strict ? CLOSE[heard] ?? 0 : bar(sound, heard) / 2);
+    const enough = (heard) => DOUBT[pair(sound, heard)] ?? (strict ? CLOSE[heard] ?? 0 : bar(sound, heard) / 2);
     const [most] = others.filter(({ heard, gain }) => gain >= enough(heard)).map(({ heard, gain }) => ({ heard, proof: gain / bar(sound, heard) })).sort((a, b) => b.proof - a.proof);
     if (most) return { group, letters, sound, mark: most.proof >= 1 ? 'off' : 'unsure', heard: most.heard, proof: most.proof };
     return { group, letters, sound, mark: sound === 'ʁ' ? 'free' : 'right' };

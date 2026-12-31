@@ -89,11 +89,14 @@ test('the verdict depends on how much was off', () => {
 });
 
 test('a doubt is a hint, not a fault', () => {
-  const { verdict, notes, faults } = answer('salut', { u: '?u' });
+  const { verdict, notes, faults, doubt } = answer('salut', { u: '?u' });
   assert.equal(verdict, 'right');
   assert.deepEqual(faults, []);
+  assert.equal(doubt, 'y', 'so that the answer can lead to its training');
   assert.match(notes[0], /^I am not sure about \*u\*\. Say “ee”/);
   assert.equal(answer('bonjour', { on: 'ɔn', ou: '?y' }).notes.length, 1, 'doubts wait until the clear faults are gone');
+  assert.equal(answer('bonjour', { on: 'ɔn', ou: '?y' }).doubt, undefined);
+  assert.equal(answer('salut', { t: '?t' }).doubt, undefined, 'a silent letter has no training');
 });
 
 test('the end of a lesson names the sounds that were off more than once', () => {
