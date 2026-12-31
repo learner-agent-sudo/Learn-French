@@ -7,8 +7,8 @@ import { boxesOf, recordingOf } from './letters.js';
 import { REMARKS } from './remarks.js';
 import { advance, current, isReturning, passed } from './session.js';
 import { listenSmall, recording, singleSound, stop, warm } from './sound.js';
-import { progress, record, save } from './store.js';
-import { explain, french } from './write.js';
+import { hearVowels, progress, record, save } from './store.js';
+import { explain, french, toTraining } from './write.js';
 
 /** "Say *Salu[t]*." -> "Say Salut." */
 const spokenText = (text) => pieces(text).map((piece) => piece.text ?? plain(piece.french)).join('');
@@ -16,6 +16,10 @@ const spokenText = (text) => pieces(text).map((piece) => piece.text ?? plain(pie
 /** The recordings a step will need: phrases and lines, and the single sounds of a word that is written. A phonics card starts with the slow one. */
 function recordingsOf(unit, step) {
   if (step.do === 'grasp') return [];
+  if (['mouth', 'trap'].includes(step.do)) {
+    const { sound, example, trap } = unit.vowels.find(({ id }) => id === step.vowel);
+    return step.do === 'trap' ? [recording(unit, trap.right), recording(unit, trap.wrong)] : [singleSound(recordingOf(unit.letters, sound)), recording(unit, example)];
+  }
   const spoken = [step.phrase, step.line, step.answer, ...(step.examples ?? []), ...Object.keys(step.forms ?? {}), ...(step.lines ?? []).map((line) => line.says)].filter(Boolean);
   const boxes = ['sounds', 'boxes', 'write', 'recall'].includes(step.do) ? boxesOf(unit, step.phrase)?.flat() ?? [] : [];
   const keys = [...boxes.map((box) => box.key), ...(step.do === 'boxes' ? step.extra : []), step.do === 'says' && step.key].filter(Boolean);
@@ -24,7 +28,7 @@ function recordingsOf(unit, step) {
 
 /**
  * session            where to begin. See session.js
- * name, back         what it is, 'lesson' or 'review', and the address to which its closing button leads
+ * name, back         what it is, 'lesson', 'training' or 'review', and the address to which its closing button leads
  * unitOf(step)       the unit that a step is about, with its content
  * keep(session)      runs after every step: saves how far the learner is
  * finish(session)    runs after the last step, and makes the last screen
@@ -85,9 +89,9 @@ export function player({ session, name, back, unitOf, keep, finish, above, hears
   /** Put the current step on the screen, or the last screen if there is none left. */
   function show() {
     const step = current(session);
+    stop(); // what the last step was saying
     drawTop();
     if (!step) {
-      stop();
       page.replaceChildren(finish(session));
       if (page.isConnected) toTop(page);
       return;
@@ -153,7 +157,8 @@ export function player({ session, name, back, unitOf, keep, finish, above, hears
   }
 
   /** Show how the answer was, remember it, and prepare what comes next. */
-  function answer({ verdict, tally, notes, results, answer: id, helped, retry, again: mayRepeat = false, faults = [], more = false, done: allRight = verdict === 'right' }) {
+  function answer({ verdict, tally, notes, results, answer: id, helped, retry, again: mayRepeat = false, faults = [], more = false, done: allRight = verdict === 'right', vowels = [], train = [] }) {
+    if (vowels.length) hearVowels(vowels);
     if (faults.length) goTo({ ...session, faults: [...(session.faults ?? []), ...faults] }); // for the last screen
     const [remark, meaning] = REMARKS[verdict]?.[answered % REMARKS[verdict].length] ?? [];
     const [index] = session.queue;
@@ -174,6 +179,7 @@ export function player({ session, name, back, unitOf, keep, finish, above, hears
       remark && h('p', { class: 'remark' }, h('b', { lang: 'fr' }, typeset(remark)), ' ', h('span', {}, [meaning, retry ? 'Correct it and check again.' : tally].filter(Boolean).join(' '))),
       id && h('div', { class: 'right-answer' }, listenSmall(unit, id), h('p', {}, french(entry(unit, id).fr, 'b'), ' ', h('span', { class: 'meaning' }, entry(unit, id).en))),
       notes.length > 0 && h('ul', { class: 'notes' }, notes.map((note) => h('li', {}, explain(note)))),
+      train.length > 0 && h('p', { class: 'train' }, train.map((vowel) => toTraining(unit, vowel))),
       comesBack && h('p', { class: 'comes-back' }, verdict === 'right' ? 'This conversation comes back before the end, because of an earlier reply.' : 'This one comes back before the end.'),
     ].filter(Boolean));
     announce([{ right: 'Right.', nearly: 'Almost.', wrong: 'Not right.' }[verdict], tally, id && verdict !== 'right' ? `The answer is ${plain(entry(unit, id).fr)}` : '', ...notes.map(spokenText)].filter(Boolean).join(' '));

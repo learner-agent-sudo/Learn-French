@@ -6,6 +6,7 @@ import { allUnits, unitInUse } from './library.js';
 import { installed } from './phone.js';
 import { reviewCard } from './review.js';
 import { progress } from './store.js';
+import { explain } from './write.js';
 
 export async function home() {
   const [units, { unit: open, list, next }] = await Promise.all([allUnits(), unitInUse()]);
@@ -34,12 +35,13 @@ export async function home() {
             h('p', { class: 'book-goal' }, `Unit ${open.number}. ${open.goal}`)),
           h('div', { class: 'book-next' },
             h('p', {}, `${next.name}, ${next.minutes} minutes`),
-            h('strong', {}, next.title),
+            h('strong', {}, explain(next.title)),
             h('div', { class: 'book-buttons' },
               h('a', { class: 'button', href: next.address }, next.open ? 'Continue' : next.done ? 'Practise' : 'Start'),
               h('a', { class: 'button quiet', href: '#/phonics' }, icon('sound'), 'Phonics'),
               h('a', { class: 'button quiet', href: '#/grammar' }, icon('table'), 'Grammar'),
-              aloud && h('a', { class: 'button quiet', href: aloud.address }, icon('microphone'), aloud.name)),
+              aloud && h('a', { class: 'button quiet', href: aloud.address }, icon('microphone'), aloud.name),
+              h('a', { class: 'button quiet', href: '#/vowels' }, icon('mouth'), 'Vowels')),
             h('a', { href: `#/unit/${open.id}` }, 'All lessons and phrases')))),
       h('div', { class: 'piles' },
         written.length > 0 && h('section', { class: 'pile', 'aria-labelledby': 'more-units' },

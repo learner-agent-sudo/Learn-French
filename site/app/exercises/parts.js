@@ -12,8 +12,8 @@ export const question = (...children) => h('h1', { id: 'question' }, ...children
 /** The same score for every phrase that a line contains. */
 export const scores = (unit, id, score) => Object.fromEntries(phrasesIn(unit, id).map((phrase) => [phrase, score]));
 
-/** The way out of a listening task for someone without headphones on a train. */
-export const cannotListen = (lesson) => h('button', { type: 'button', class: 'link', onclick: lesson.mute }, 'I can’t listen now');
+/** The way out of a listening task for someone without headphones on a train. Usually, the app then stays silent and asks something else. */
+export const cannotListen = (lesson, act = lesson.mute) => h('button', { type: 'button', class: 'link', onclick: act }, 'I can’t listen now');
 
 /** Mark something as right or wrong, with a sign for the eye and words for a screen reader. Never by colour alone. */
 export function mark(element, right, words) {

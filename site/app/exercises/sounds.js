@@ -21,7 +21,7 @@ export function sounds({ phrase, text = [], new: fresh, last }, { unit, quiet })
       h('ul', { class: 'letter-lines', 'aria-label': 'New letters' }, fresh.map((key) => letterLine(unit.letters, key))),
       last && h('p', { class: 'aside' }, explain(last)),
     ],
-    start: () => { if (!quiet) sound.play(true); }, // slowly, so that the boxes light up one by one
+    start: () => { if (!quiet) sound.play(1); }, // slowly, so that the boxes light up one by one
   };
 }
 

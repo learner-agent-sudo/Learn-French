@@ -8,13 +8,20 @@ export const allUnits = () => read('units/index.json');
 
 /** All that the app knows about a unit. */
 export async function contentOf(id) {
-  const [written, units, letters, times] = await Promise.all([
+  const [written, units, letters, vowels, times] = await Promise.all([
     read(`units/${id}.json`),
     allUnits(),
     read('units/letters.json'), // the phonics table, the same for all units
+    read('units/vowels.json'),
     read(`audio/${id}.json`).catch(() => ({})), // when each sound begins in the slow recordings. Without it, only the lights are missing.
   ]);
-  return { ...written, letters, times, next: units.find(({ number, ready }) => ready && number === written.number + 1) };
+  return { ...written, letters, vowels: vowels.vowels, times, next: units.find(({ number, ready }) => ready && number === written.number + 1) };
+}
+
+/** The vowel trainings: like a unit, with words and recordings of their own. */
+export async function trainings() {
+  const [written, letters] = await Promise.all([read('units/vowels.json'), read('units/letters.json')]);
+  return { ...written, letters, times: {} };
 }
 
 /** Every unit that can be opened, with its content. */

@@ -4,22 +4,27 @@ import { entry, typeset } from '../french.js';
 import { aroundLetters, recordingOf, soundLike, whyNot, whyNotLike } from '../letters.js';
 import { shuffle, tested } from '../practice.js';
 import { listen, listenSound, saySound } from '../sound.js';
+import { howBothSound } from '../training.js';
 import { explain, french, spelled } from '../write.js';
 import { cannotListen, choices, mark, question, scores } from './parts.js';
 
-export function hear({ phrase, line, options }, lesson) {
+/** vowel: in a vowel training, the options differ in this vowel only. Then the ear is what counts, so nothing is remembered about the words. */
+export function hear({ phrase, line, options, vowel }, lesson) {
   const { unit } = lesson;
   const id = phrase ?? line;
   const sound = listen(unit, id);
   const list = choices(lesson, options);
   return {
     title: question('Which one do you hear?'),
-    body: [sound.element, list.element, cannotListen(lesson)],
-    start: () => sound.play(),
+    body: [sound.element, list.element, cannotListen(lesson, vowel ? lesson.skip : lesson.mute)],
+    start: () => { if (!lesson.quiet) sound.play(); },
     check() {
       const right = list.picked() === id;
       list.reveal(id);
-      return { verdict: right ? 'right' : 'wrong', answer: id, notes: right ? [] : ['Listen to both, one after the other.'], results: { [id]: Number(right) } };
+      return {
+        verdict: right ? 'right' : 'wrong', answer: id, results: vowel ? {} : { [id]: Number(right) },
+        notes: right ? [] : [`${vowel ? `${howBothSound(unit, options)} ` : ''}Listen to both, one after the other.`],
+      };
     },
   };
 }

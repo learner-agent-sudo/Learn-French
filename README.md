@@ -12,6 +12,7 @@ A free web app that teaches French to complete beginners: grammar, spelling, lis
 - **Memory review:** what you learned in earlier lessons comes back when you are about to forget it. A card on the first screen says how many questions wait today. The better you know something, the later it comes back, and the harder the question. See [how it works](specs/0005-memory-review.md).
 - **Sixteen kinds of exercises:** listen, choose, pair, sort, build sentences, put letters in boxes, find missing letters, say how letters sound, mark silent letters, type a missing word, and write by ear or from memory, with letter-by-letter corrections
 - **Reading aloud, with feedback:** in each unit, you read about 15 phrases into your phone. The app marks each sound, and says what was off and how to fix it. Your voice is judged on the phone itself and is never saved or sent. It needs one download of about 110 MB. It is guidance, not a verdict: see [how accurate it is](specs/0002-read-aloud.md#measured-accuracy).
+- **Vowel trainings:** eleven short trainings, one for each French vowel. A drawing shows what your lips, tongue and jaw do. You hear the usual mistake, tell similar words apart, and say the vowel until it is right. When a vowel is off in “Read aloud”, one tap takes you to its training. See [how it works](specs/0006-vowels.md).
 - **A normal and a slow recording** of every phrase
 - **A listening part with a YouTube video, in Unit 1:** two neighbours meet in a lift, and you answer six questions about what they say. The video is only loaded when you ask for it.
 - **Progress** that stays in your browser, so every lesson can be left and continued. A backup file protects it, and takes it to another phone.
@@ -25,9 +26,9 @@ It needs a browser from 2023 or later.
 | Folder | What it holds |
 |---|---|
 | `site/` | The app itself. This is the only folder that is published. |
-| `site/units/` | The lessons, as plain text files |
+| `site/units/` | The lessons and the vowel trainings, as plain text files |
 | `site/app/` | The code. `player.js` plays lessons and reviews; each kind of exercise is one file in `exercises/`. |
-| `site/audio/` | A normal and a slow recording of every phrase, and one of each single sound |
+| `site/audio/` | A normal and a slow recording of every phrase and of every word in the vowel trainings, and one of each single sound |
 | `site/listener/` | The listener, which hears French sounds: a model in eight parts, and the program that runs it |
 | `tests/` | Automatic checks of the lessons, the code and the app |
 | `tools/` | A preview server, a check that the videos still exist, and the programs that make the icons, the recordings and the listener |

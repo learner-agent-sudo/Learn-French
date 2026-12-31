@@ -83,27 +83,43 @@ export function warm(files) {
 }
 
 const HINTS = {
-  blocked: 'Tap “Listen” to hear it.',
-  failed: 'The recording could not be loaded. Check your connection, then tap “Listen”.',
+  blocked: (name) => `Tap “${name}” to hear it.`,
+  failed: (name) => `The recording could not be loaded. Check your connection, then tap “${name}”.`,
 };
 
-/**
- * The "Listen" and "Slowly" buttons of a phrase. play() starts the recording without a tap.
- * follow: is told how far the slow recording is. more: another button for the same row.
- */
-export function listen(unit, id, { follow, more } = {}) {
+/** A row of buttons, each for one recording: [{ name, file, follow }]. play(index) starts one without a tap. more: another button for the same row. */
+export function players(list, more) {
   const hint = h('p', { class: 'listen-hint', role: 'status' });
-  const buttons = [
-    h('button', { type: 'button', class: 'button quiet', onclick: () => start() }, icon('sound'), 'Listen'),
-    h('button', { type: 'button', class: 'button quiet', onclick: () => start(true) }, 'Slowly'),
-  ];
-  function start(slow = false) {
-    say(unit, id, { slow, follow: slow ? follow : undefined, report: (state) => {
-      buttons[Number(slow)].dataset.state = state;
-      hint.textContent = HINTS[state] ?? '';
+  const buttons = list.map(({ name }, index) => h('button', { type: 'button', class: 'button quiet', onclick: () => start(index) }, index === 0 && icon('sound'), name));
+  function start(index = 0) {
+    const { name, file, follow } = list[index];
+    play(file, { follow, report: (state) => {
+      buttons[index].dataset.state = state;
+      hint.textContent = HINTS[state]?.(name) ?? '';
     } });
   }
   return { element: h('div', { class: 'listen' }, buttons, more, hint), play: start };
+}
+
+/** The "Listen" and "Slowly" buttons of a phrase. follow: is told how far the slow recording is. */
+export const listen = (unit, id, { follow, more } = {}) => players([{ name: 'Listen', file: recording(unit, id) }, { name: 'Slowly', file: recording(unit, id, true), follow }], more);
+
+const PAUSE = 450; // thousandths of a second between two recordings that are compared
+
+/** Play recordings one after the other. lit(index) is told which one is playing, and lit(-1) that none is. -> 'ready', or what went wrong, as for play() */
+export async function inTurn(files, lit) {
+  for (const [index, file] of files.entries()) {
+    let report;
+    const state = await new Promise((over) => {
+      report = (now) => { if (now === 'playing') lit(index); else over(now); };
+      play(file, { report });
+    });
+    lit(-1);
+    if (state !== 'ready') return state;
+    await new Promise((go) => { setTimeout(go, PAUSE); });
+    if (tell !== report) break; // meanwhile, something else was played, or stopped this
+  }
+  return 'ready';
 }
 
 /** A button that is only a speaker. tapped() runs as well. */

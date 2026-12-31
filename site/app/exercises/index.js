@@ -11,7 +11,7 @@
 //   next()     goes on with a conversation after a reply
 //   retry()    returns to the answer after a small slip
 //   as         the name under which the answers are logged, when it is not the step's own
-// check() returns { verdict: 'right' | 'nearly' | 'wrong' | 'again' | null, tally, notes, results: { phrase or 'letters/ou': 0 | 0.5 | 1 }, answer, helped, retry, again, faults, more, done }.
+// check() returns { verdict: 'right' | 'nearly' | 'wrong' | 'again' | null, tally, notes, results: { phrase or 'letters/ou': 0 | 0.5 | 1 }, answer, helped, retry, again, faults, more, done, vowels, train }.
 import { meaningOf } from '../practice.js';
 import { aloud } from './aloud.js';
 import { build } from './build.js';
@@ -23,15 +23,16 @@ import { silent } from './silent.js';
 import { sort } from './sort.js';
 import { fill, sounds } from './sounds.js';
 import { talk } from './talk.js';
+import { mouth, trap } from './vowel.js';
 import { recall, write } from './write.js';
 
-const KINDS = { meet, rule, sounds, watch, hear, mean, choose, gap, form, grasp, match, silent, boxes: fill, missing, says, build, sort, write, recall, talk, aloud };
+const KINDS = { meet, rule, sounds, watch, hear, mean, choose, gap, form, grasp, match, silent, boxes: fill, missing, says, build, sort, write, recall, talk, aloud, mouth, trap };
 
-/** Steps that become another task while sound is off: listening becomes reading, and dictation becomes translation. */
-export const changesWithSound = (step) => step.do === 'hear' || step.do === 'write';
+/** Steps that become another task while sound is off: listening becomes reading, and dictation becomes translation. In a vowel training, only the ear can answer. */
+export const changesWithSound = (step) => (step.do === 'hear' && !step.vowel) || step.do === 'write';
 
 /** lesson: { unit, hears, returning, quiet, ready(yes), finish(), skip(), mute() }. quiet can change while the step is on the screen. */
 export function open(step, lesson) {
-  const task = step.do === 'hear' && lesson.quiet ? meaningOf(lesson.unit, step) : step;
+  const task = step.do === 'hear' && !step.vowel && lesson.quiet ? meaningOf(lesson.unit, step) : step;
   return { as: task.do, ...KINDS[task.do](task, lesson) };
 }

@@ -19,6 +19,9 @@ export const unitName = ({ number, title }) => h('span', {}, `Unit ${number}: `,
 /** An English explanation with its French examples. */
 export const explain = (text) => phrases(text).map((piece) => piece.text ?? french(piece.french, 'b'));
 
+/** The way to the training of a vowel: "Practise *a*" */
+export const toTraining = ({ letters }, { id, sound }) => h('a', { class: 'to-training', href: `#/vowels/${id}` }, explain(`Practise *${letters[sound].write}*`));
+
 /** Marked French in three pieces, of which the middle one stands out. */
 function standingOut([before, these, after], tag, props) {
   const pencil = (marked) => segments(marked).map((piece) => (piece.silent ? h('span', { class: 'silent' }, piece.text) : piece.text));

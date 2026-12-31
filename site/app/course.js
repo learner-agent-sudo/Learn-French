@@ -28,10 +28,10 @@ export function nextPart(list) {
     ?? list.find((item) => !item.done && !(['aloud', 'watch'].includes(item.part) && check.done)) ?? check;
 }
 
-/** The unit in which the learner did something last: that of the latest session, or else of the part that was finished last. */
+/** The unit in which the learner did something last: that of the latest session, or else of the part that was finished last. A vowel training belongs to no unit. */
 export function lastUsed({ session, lessons }) {
-  const [latest] = Object.entries(lessons).sort(([, a], [, b]) => b - a)[0] ?? [];
-  return (session?.id ?? latest)?.split('/')[0];
+  const finished = Object.entries(lessons).sort(([, a], [, b]) => b - a).map(([id]) => id);
+  return [session?.id, ...finished].find((id) => id && !id.startsWith('vowels/'))?.split('/')[0];
 }
 
 const written = (unit, part) => (unit[part] ?? unit.lessons[part - 1]).steps; // part: 'aloud', 'watch' or the number of a lesson

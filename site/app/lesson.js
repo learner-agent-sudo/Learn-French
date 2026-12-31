@@ -7,8 +7,9 @@ import { player } from './player.js';
 import { begin, score } from './session.js';
 import { listenSmall } from './sound.js';
 import { progress, save, turnTo, unfinished } from './store.js';
+import { trainingsFor } from './training.js';
 import { video } from './video.js';
-import { explain, unitName } from './write.js';
+import { explain, toTraining, unitName } from './write.js';
 
 /** hears: can the app hear the learner? See listener.js. */
 export function lesson(unit, part, { hears = false } = {}) {
@@ -35,11 +36,12 @@ export function lesson(unit, part, { hears = false } = {}) {
       sections: [
         sounds.length > 0 && h('section', { 'aria-labelledby': 'sounds' },
           h('h2', { id: 'sounds' }, 'Your sounds to practise'),
-          h('ul', { class: 'sounds-left' }, sounds.map(({ advice, example }) => h('li', {}, listenSmall(unit, example), h('p', {}, explain(advice)))))),
+          h('ul', { class: 'sounds-left' }, sounds.map(({ sound = '', advice, example }) => h('li', {}, listenSmall(unit, example),
+            h('div', {}, h('p', {}, explain(advice)), trainingsFor(unit.vowels, [sound]).map((vowel) => toTraining(unit, vowel))))))),
         anotherLook([unit], began),
       ],
       next: [
-        next.part !== part ? h('a', { class: 'button', href: next.address }, `${next.name}: ${next.part === 'check' ? '12 mixed questions' : next.title}`)
+        next.part !== part ? h('a', { class: 'button', href: next.address }, h('span', {}, `${next.name}: `, next.part === 'check' ? '12 mixed questions' : explain(next.title)))
           : unit.next && h('a', { class: 'button', href: `#/unit/${unit.next.id}` }, unitName(unit.next)),
         next.part === part && h('button', { type: 'button', class: unit.next ? 'button quiet' : 'button', onclick: restart }, 'Practise again'),
         h('a', { href: `#/unit/${unit.id}` }, 'Back to the unit'),

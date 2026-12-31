@@ -8,9 +8,10 @@ import { phonics } from './phonics.js';
 import { yourProgress } from './progress.js';
 import { review } from './review.js';
 import { unit } from './unit.js';
+import { vowels } from './vowels.js';
 
 const main = document.getElementById('main');
-const pages = { '': home, about, grammar, phone, phonics, progress: yourProgress, review, unit };
+const pages = { '': home, about, grammar, phone, phonics, progress: yourProgress, review, unit, vowels };
 let visit = 0;
 
 async function show() {

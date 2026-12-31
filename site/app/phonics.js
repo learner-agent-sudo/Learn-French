@@ -28,6 +28,7 @@ export async function phonics() {
       h('h1', {}, 'Phonics'),
       h('p', {}, 'Which letters write which sound. Tap a speaker to hear the sound alone, or in a word.'),
       h('p', {}, h('a', { class: 'button', href: quiz.address }, quiz.open ? 'Continue the quiz' : 'Quiz: 10 questions')),
+      h('p', {}, 'How to make a vowel with your mouth is on the page ', h('a', { href: '#/vowels' }, 'Vowels'), '.'),
       units.map((unit) => {
         const cards = unit.lessons.flatMap(({ steps }) => steps).filter((step) => step.do === 'sounds' && step.new.length > 0);
         return cards.length > 0 && h('details', { class: 'by-unit', open: unit.id === current.id },

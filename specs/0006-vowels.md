@@ -1,6 +1,6 @@
 # Spec 0006: train each vowel
 
-**Status:** approved by request on 31 December 2026 (“Can u improve the course to teach me that?”), in progress.
+**Status:** built on 31 December 2026, at the learner's request (“Can u improve the course to teach me that?”).
 
 ## Problem
 
@@ -50,9 +50,17 @@ The app can say that a vowel is off, but it does not teach how to make it. That 
 ## How it works
 
 - **Judging one vowel** uses the same listener as “Read aloud”, on the phone itself. It can judge a single short word, too: in the test with single words by French speakers, it corrected 1.4% of the right vowels in words of one or two sounds, and 1.5% in long words. Of clearly wrong vowels, it noticed 93% and 88%.
+- **A training is stricter than “Read aloud”.** The listener knows common words, and forgives a weak vowel in them. So here, the right vowel has to fit better than every other one, and an “uh” must not even come close. Otherwise the answer is “Almost”:
+
+  | | Limit of “Read aloud” | Limit of a training |
+  |---|---|---|
+  | “muh-dam” for *madame*, 96 synthetic recordings: noticed | 27% | 99% |
+  | 2,025 right vowels in single words by French speakers: doubted | 2% | 4% |
+  | 6,985 wrong vowels in single words: noticed | 94% | 96% |
+
 - **The drawings** are made by the app from five numbers per vowel: how open the jaw is, how round the lips are, how far forward and how high the tongue is, and whether air goes through the nose. The numbers follow the usual description of French vowels.
 - **What is remembered:** for each vowel, what was heard the last 20 times. It stays in the browser with the rest of your progress, and is part of the backup file.
-- **Recordings** are made with the same voice as before, and checked by measurement: each vowel has to be heard as itself, and each mistake as the mistake.
+- **Recordings** are made with the same voice as before, and checked by measurement: each vowel has to be heard as itself, and each mistake as the mistake. This voice seldom says a short word like *tu* clearly, so hundreds of takes were made of some words, and the clearest were kept. Words that it never says clearly, such as *du*, were replaced. Judged as strictly as a learner, the app now accepts 193 of the 194 recordings.
 
 ## Known limits
 
@@ -85,7 +93,7 @@ Each piece is tested and committed separately.
 
 - Every word is checked against the dictionary, and its letters against its sounds, as in the units.
 - The words of a listening question differ in one vowel only.
-- The listener accepts every recording, and reports the mistake in every deliberate mistake.
+- The app accepts its own recording of everything that the learner has to say, judged as strictly as the learner. It notices every deliberate mistake.
 - A training is played through in Chrome's and Safari's engines with a simulated microphone: right, wrong, silent and refused.
 - Progress saved before this change is kept, and older backup files can still be brought back.
 

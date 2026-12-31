@@ -13,8 +13,11 @@ const problem = (error, size) => {
   return 'The download stopped. Check your connection, then go on. What is already here is kept.';
 };
 
-/** open(hears): shows the lesson, in which the app can or cannot hear the learner. */
-export async function offer(unit, open) {
+/**
+ * title, about, back, start: the name of what is offered and what it does, the address of the closing button, and the word on the button that begins.
+ * marks: explain the marks that sounds get.   open(hears): shows the lesson, in which the app can or cannot hear the learner.
+ */
+export async function offer({ title, about, back, start: begin, marks = false }, open) {
   const size = await megabytes();
   const bar = h('progress', { max: 1, value: 0, 'aria-label': 'Download of the listener' });
   const count = h('p', {});
@@ -44,7 +47,7 @@ export async function offer(unit, open) {
         count.textContent = `${Math.floor(share * size)} of ${size} MB`;
       });
       act = () => start(true);
-      main.textContent = 'Start reading';
+      main.textContent = begin;
       status.textContent = 'The listener is ready.';
       without.hidden = true;
     } catch (error) {
@@ -57,20 +60,20 @@ export async function offer(unit, open) {
   }
 
   const page = h('div', { class: 'lesson offer' },
-    h('header', { class: 'lesson-top' }, h('a', { class: 'plain-button', href: `#/unit/${unit.id}`, 'aria-label': 'Close' }, icon('close'))),
+    h('header', { class: 'lesson-top' }, h('a', { class: 'plain-button', href: back, 'aria-label': 'Close' }, icon('close'))),
     h('div', { class: 'lesson-form' },
       h('div', { class: 'stage' },
-        h('h1', {}, 'Read aloud'),
-        h('p', {}, 'You read French into your phone. The app marks each sound, and tells you how to fix what was off.'),
-        legend(),
+        h('h1', {}, title),
+        h('p', {}, about),
+        marks && legend(),
         h('h2', {}, 'What it needs'),
         h('ul', { class: 'points' },
           h('li', {}, h('b', {}, 'The listener.'), ` It hears which sounds you said. It is one download of ${size}\u00a0MB, kept on your phone, so use ${WIFI} if you can.`,
             navigator.connection?.type === 'cellular' && h('b', {}, ` You are not on ${WIFI} now.`)),
-          h('li', {}, h('b', {}, 'The microphone.'), ' When your browser asks, choose “Allow while visiting the site”. If your phone asks too, allow it there as well. It is on only while you read.')),
+          h('li', {}, h('b', {}, 'The microphone.'), ' When your browser asks, choose “Allow while visiting the site”. If your phone asks too, allow it there as well. It is on only while you speak.')),
         h('p', {}, 'Your voice stays on your phone. It is never saved or sent.'),
         h('p', { class: 'aside' }, 'It is guidance, not a verdict. In our tests it missed about one mistake in four, and marked about one good sound in a hundred as wrong.')),
       h('div', { class: 'lesson-foot' }, progress, status, h('div', { class: 'actions' }, without, main))));
   if (isDownloading()) get(); // it was started on an earlier visit to this page
-  return { title: 'Read aloud', page };
+  return { title, page };
 }
