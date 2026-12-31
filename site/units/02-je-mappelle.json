@@ -323,8 +323,8 @@
         ],
         "turns": [
           { "play": ["asks-hello"], "cue": "Say hello.", "say": ["bonjour"] },
-          { "play": ["asks-name"], "cue": "Say your name.", "say": ["je-mappelle-alex"], "own": { "fr": "Alex", "en": "Alex", "is": "name" } },
-          { "play": ["asks-town"], "cue": "Say where you are from.", "say": ["je-suis-de-paris"], "own": { "fr": "Pari[s]", "en": "Paris", "is": "town" } }
+          { "play": ["asks-name"], "cue": "Say your name.", "say": ["je-mappelle-alex"], "own": { "fr": "Alex", "en": "Alex", "is": "your own name" } },
+          { "play": ["asks-town"], "cue": "Say where you are from.", "say": ["je-suis-de-paris"], "own": { "fr": "Pari[s]", "en": "Paris", "is": "your own town" } }
         ]
       },
       "ask": {

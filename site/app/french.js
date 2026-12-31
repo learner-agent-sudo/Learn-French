@@ -26,6 +26,9 @@ export const typeset = (text) => text.replace(/'/g, '’').replace(/ ([!?:;])/g,
 /** The words of a caption, each with the signs that belong to it: "E[t] vous êt[es] d'où ?" -> ["E[t]", "vous", "êt[es]", "d’où\u00a0?"] */
 export const tokens = (marked) => typeset(marked).split(' ');
 
+/** The first letter as a capital: "[h]ier" -> "[H]ier" */
+export const capital = (text) => text.replace(/\p{L}/u, (letter) => letter.toUpperCase());
+
 /** A phrase with the first letter of each word, and a line for every other one: "J'ai fai[m]." -> "J’a_ f___." */
 export const firstLetters = (marked) => typeset(plain(marked)).replace(/(\p{L})(\p{L}*)/gu, (_, first, rest) => first + '_'.repeat(rest.length));
 

@@ -7,17 +7,19 @@ import { progress } from './store.js';
 import { explain } from './write.js';
 
 const list = new Intl.ListFormat('en-GB');
+const NAMELESS = { Baker: 'a baker', Greengrocer: 'a greengrocer', Guide: 'a guide' }; // people who do not say who they are
 
-/** A conversation as a line of the list: a picture from its film, its title, the people in it, and how far it is. */
+/** A conversation as a line of the list: a picture from its last film, its title, the people in its films, and how far it is. */
 function entry(unit) {
   const { address, title, minutes, open, done } = parts(unit, progress()).find(({ part }) => part === 'conversation');
-  const [[film, { lines }]] = Object.entries(unit.conversation.films).filter(([, { sound }]) => !sound);
-  const people = new Set(Object.values(lines).map(({ who }) => who).filter((who) => who !== 'Interviewer'));
+  const films = Object.entries(unit.conversation.films).filter(([, { sound }]) => !sound);
+  const people = new Set(films.flatMap(([, { lines }]) => Object.values(lines).map(({ who }) => who)).filter((who) => who !== 'Interviewer'));
+  const names = [...people].map((who) => NAMELESS[who] ?? who);
   return h('li', {}, h('a', { href: address },
-    h('img', { src: `films/${unit.id}/${film}.webp`, alt: '', loading: 'lazy' }),
+    h('img', { src: `films/${unit.id}/${films.at(-1)[0]}.webp`, alt: '', loading: 'lazy' }),
     h('span', {},
       h('b', {}, explain(title)),
-      h('span', {}, `Unit ${unit.number}, with ${list.format(people)}`),
+      h('span', {}, `Unit ${unit.number}, with ${list.format(names)}`),
       h('small', {}, open ? 'Continue' : done ? [icon('tick'), 'Done'] : `${minutes} minutes`))));
 }
 

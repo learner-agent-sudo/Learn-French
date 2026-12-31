@@ -73,7 +73,7 @@ export function grasp({ ask, options, answer, because }, lesson) {
     check() {
       const right = list.picked() === answer;
       list.reveal(answer);
-      return { verdict: right ? 'right' : 'wrong', notes: right ? [because] : [`The answer is “${answer}”.`, because], results: {} };
+      return { verdict: right ? 'right' : 'wrong', notes: right ? [because] : [`The answer is “${answer}”${/[.!?]$/.test(answer) ? '' : '.'}`, because], results: {} };
     },
   };
 }

@@ -20,6 +20,7 @@ test('there are films, and none that no conversation uses', () => {
 for (const { id, number, conversation } of units) {
   test(`unit ${number}: every film is complete, small, and says where it comes from`, () => {
     assert.deepEqual(Object.keys(origins[id]), Object.keys(conversation.films));
+    assert.ok(Object.values(conversation.films).some(({ sound }) => !sound), 'one film has a picture, for the page with all conversations');
     const files = Object.keys(conversation.films).flatMap((name) => ['webm', 'mp4', ...(origins[id][name].still === undefined ? [] : ['webp'])].map((kind) => `${name}.${kind}`));
     assert.deepEqual(readdirSync(new URL(`site/films/${id}/`, root)).sort(), files.sort());
     const known = read(`site/films/${id}.json`);

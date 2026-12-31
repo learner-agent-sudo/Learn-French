@@ -1,7 +1,7 @@
 // Talk with the people in a film. They say something, the film stops, and the learner answers aloud. Or the learner speaks first, and they answer.
 // By heart, there are no words on the screen, the microphone opens by itself, and the conversation goes on without a tap.
 import { bringIntoView, h } from '../dom.js';
-import { entry } from '../french.js';
+import { capital, entry } from '../french.js';
 import { icon } from '../icons.js';
 import { join, OWN, withOwn } from '../letters.js';
 import { wake } from '../listener.js';
@@ -20,7 +20,7 @@ const PROBLEMS = {
   failed: 'The film could not be loaded. Check your connection, then tap “Go on”.',
 };
 
-/** talk: the name of the talk in the unit. It has turns: { play: what is said in the film, cue: what the learner should say, in English, say: the replies that are right, own: a word that is the learner's own }. */
+/** talk: the name of the talk in the unit. It has turns: { play: what is said in the film, slow: because the learner asked for it, cue: what the learner should say, in English, say: the replies that are right, own: a word that is the learner's own }. */
 export function reply({ talk, heart = false }, lesson) {
   const { unit, film, hears } = lesson;
   const { title, text = [], turns } = unit.conversation.talks[talk];
@@ -60,22 +60,25 @@ export function reply({ talk, heart = false }, lesson) {
 
   // ---------- The people in the film ----------
 
-  const heard = turns.map(({ play = [] }) => play.map((id) => ({ id, ...caption(says[id], () => play([id])) })));
-  /** Play lines of the film, and light up their words. -> how it ended */
-  const play = (ids) => film.play(ids, { follow: (id, word) => { for (const one of heard.flat()) one.light(one.id === id ? word : undefined); } });
+  /** A line of the film. The first one of a turn begins with a capital, even if the film has more before it. */
+  const line = (id, place) => ({ ...says[id], ...(!place && { fr: capital(says[id].fr), en: capital(says[id].en) }) });
+  const heard = turns.map(({ play: lines = [] }, turn) => lines.map((id, place) => ({ id, ...caption(line(id, place), () => play(turn, [id])) })));
+  /** Play what is said in a turn, or some of it, and light up the words. -> how it ended */
+  const play = (turn, ids = turns[turn].play) => film.play(ids, { slow: turns[turn].slow, follow: (id, word) => { for (const one of heard[turn]) one.light(one.id === id ? word : undefined); } });
 
   /** They speak, and then it is the learner's turn. */
   async function goOn() {
-    const { play: lines = [], say } = turns[at];
+    const { play: lines, say } = turns[at];
+    const turn = at;
     mic.hint.textContent = '';
     go.textContent = 'Go on'; // from now on, if the film is stopped
     film.tapped(goOn);
     script.append(...heard[at].map(({ element }) => element));
     buttons({ going: true });
-    if (lines.length) {
+    if (lines) {
       if (!heart) show(heard[at][0].element, heard[at].at(-1).element);
-      last = () => play(lines);
-      const how = await play(lines);
+      last = () => play(turn);
+      const how = await play(turn);
       if (how !== 'over') {
         mic.hint.textContent = PROBLEMS[how] ?? '';
         return buttons({});
@@ -115,7 +118,7 @@ export function reply({ talk, heart = false }, lesson) {
       h('h2', { tabindex: '-1' }, 'Your turn'),
       h('p', {}, explain(cue)),
       !words && h('button', { type: 'button', class: 'link', onclick: showWords }, 'Show me the words'),
-      words && h('p', {}, explain(`Tap “Reply”, and say ${several ? 'one of these' : 'this'}${own ? `, with your own ${own.is} in place of *${own.fr}*` : ''}:`)),
+      words && h('p', {}, explain(`Tap “Reply”, and say ${several ? 'one of these' : 'this'}${own ? `, with ${own.is} in place of *${own.fr}*` : ''}:`)),
       words && several && h('ul', { class: 'answers' }, answers.map(({ id, en, text: { element } }) => h('li', {}, listenSmall(unit, id), h('div', {}, element, h('p', { class: 'meaning' }, en))))),
       words && several && h('div', { class: 'listen' }, mine),
       words && !several && [answers[0].text.element, h('p', { class: 'meaning' }, answers[0].en), listen(unit, answers[0].id, { more: mine }).element],
@@ -154,7 +157,7 @@ export function reply({ talk, heart = false }, lesson) {
     const answer = await judged(unit, recording, {
       phrases: answers.map(({ groups }) => groups), others: Object.keys({ ...unit.phrases, ...unit.lines }).filter((id) => !accepted.includes(id)),
       misheard: (instead) => `That sounded like *${instead}* Say ${answers.length > 1 ? 'one of the replies' : 'the reply'} on the screen.`,
-      unclear: (said) => (own ? `I did not hear *${answers[said].fr.replace(own.fr, '…')}* Say the whole sentence, with your own ${own.is} in it.`
+      unclear: (said) => (own ? `I did not hear *${answers[said].fr.replace(own.fr, '…')}* Say the whole sentence, with ${own.is} in it.`
         : `I could not match this with the ${answers.length > 1 ? 'replies' : 'reply'} on the screen. Listen first, then say it a little more slowly.`),
     });
     if (!answer) return null;
@@ -205,9 +208,9 @@ export function reply({ talk, heart = false }, lesson) {
   /** On to the next turn. What was said in this one joins the conversation. */
   async function next() {
     buttons({ going: true });
-    const { play: lines } = turns[at];
-    const captions = heard[at].map(({ element }) => element);
-    if (lines) conversation.push(async () => { show(...captions); return await play(lines) === 'over'; });
+    const turn = at;
+    const captions = heard[turn].map(({ element }) => element);
+    if (captions.length) conversation.push(async () => { show(...captions); return await play(turn) === 'over'; });
     if (now) {
       if (now.best === 1 && !now.helped) first += 1;
       const { element, hear } = spoken();
@@ -239,7 +242,7 @@ export function reply({ talk, heart = false }, lesson) {
       listenAll.dataset.state = 'ready';
       return listenAll.replaceChildren(icon('play'), h('span', {}, 'Hear it all, with your voice'));
     }
-    block.replaceChildren(h('h2', {}, 'The whole conversation'), ...(hears ? [h('p', {}, `${first} of ${total} replies ${first === 1 ? 'was' : 'were'} right at once.`)] : []), h('div', { class: 'listen' }, listenAll));
+    block.replaceChildren(h('h2', {}, 'The whole conversation'), ...(hears ? [h('p', {}, `${total === 1 ? `Your reply was${first ? '' : ' not'}` : `${first} of ${total} replies ${first === 1 ? 'was' : 'were'}`} right at once.`)] : []), h('div', { class: 'listen' }, listenAll));
     script.before(block);
     script.hidden = false;
     film.tapped(hearAll);

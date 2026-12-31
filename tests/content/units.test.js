@@ -93,7 +93,8 @@ for (const unit of units) {
       const checked = new Set(french.flatMap(words).filter((word) => word.length > 1 && !names.includes(word))); // a single letter is the s of "s'il"
       assert.ok(checked.size > 20, 'the search for French words works');
       const reformed = Object.keys(unit.variants ?? {}); // accepted spellings that the reference dictionary does not have
-      assert.deepEqual([...checked].filter((word) => !spelling.correct(word) && !reformed.includes(word)), []);
+      const joined = french.flatMap((text) => plain(text).toLowerCase().match(/\p{L}+(-\p{L}+)+/gu) ?? []).filter((word) => spelling.correct(word)).flatMap(words); // "week-end" is one word there
+      assert.deepEqual([...checked].filter((word) => !spelling.correct(word) && !reformed.includes(word) && !joined.includes(word)), []);
       // A dictionary cannot tell which of two real words was meant, so these are confirmed by hand.
       const used = new Set(Object.values({ ...all, ...captions }).flatMap((item) => words(item.fr)));
       assert.deepEqual([...used].filter((word) => word.length > 1 && !names.includes(word) && twins(word).length).sort(), [...unit.confirmed].sort());
@@ -171,6 +172,7 @@ for (const unit of units) {
             for (const line of step.play ?? []) assert.ok(captions[`${step.film}/${line}`], `${step.film}/${line}`);
             assert.ok(step.ask && step.because && step.options.length > 1 && step.options.includes(step.answer), step.ask);
             assert.equal(new Set(step.options).size, step.options.length, 'no option appears twice');
+            for (const option of step.options) assert.doesNotMatch(option, /[*[\]]/, 'the options are plain English');
             break;
           case 'sounds': {
             const inIt = boxesOf(unit, step.phrase).flat().map((box) => box.key);
