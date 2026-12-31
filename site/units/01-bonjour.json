@@ -313,6 +313,7 @@
     }
   ],
 
+  "vowel": "a",
   "aloud": {
     "title": "Say it, and hear how you did",
     "minutes": 6,

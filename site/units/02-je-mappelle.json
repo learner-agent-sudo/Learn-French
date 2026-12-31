@@ -274,6 +274,7 @@
     }
   ],
 
+  "vowel": "ou",
   "aloud": {
     "title": "Say who you are",
     "minutes": 6,

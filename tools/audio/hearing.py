@@ -34,6 +34,7 @@ STRICT = {one: other for one, other in SAME.items() if one not in "ɛɔ"}
 # "dit-on" the voice stops for 50 ms, and between the s and the k of "est-ce que" there is nothing but silence.
 MISHEARD = {"katɔʁz": "kwatɔʁz", "dizɥ": "disɥ", "ditɔ̃": "diɔ̃", "ɛskə": "ɛsəkə", "ɛski": "ɛsəki"}
 VOWELS = set("aeiouyøœəɛɔɑ")
+DISTINCT = ["a", "e", "i", "o", "u", "y", "ø", "ɔ̃", "ɑ̃", "ɛ̃"]  # the vowels that the model tells apart
 QUESTION_WORDS = {"comment", "où", "qui", "que", "quoi", "quand", "combien", "pourquoi", "quel", "quelle"}
 
 
@@ -212,7 +213,7 @@ def rivals(unit: str) -> dict[str, list[str]]:
     content = json.loads((SITE / "units" / f"{unit}.json").read_text(encoding="utf-8"))
     ipa = {name: item["ipa"] for kind in ("phrases", "mistakes") for name, item in content.get(kind, {}).items()}
     found = {}
-    for vowel in content.get("list", []):
+    for vowel in content.get("vowels", []):
         for one, other in [*vowel["pairs"], (vowel["trap"]["right"], vowel["trap"]["wrong"])]:
             found.setdefault(one, []).append(ipa[other])
             found.setdefault(other, []).append(ipa[one])
@@ -284,6 +285,24 @@ def judge_word(listener: Listener, audio: np.ndarray, rate: int, ipa: str, other
 
     margin = fit(ipa) - max(map(fit, others))
     return {"right": sounds(heard, STRICT) == sounds(lead_ipa + ipa, STRICT) and margin > 0, "heard": heard, "margin": margin}
+
+
+def clearness(listener: Listener, audio: np.ndarray, rate: int, ipa: str) -> float:
+    """How clear are the vowels of a word that nothing stands before? The app hears learners like this in a vowel training.
+
+    -> how much better the word fits than the same word with any other vowel. Below zero, the app could reject its own recording:
+    it took most takes of "tu" for "ti". The app also uses a second opinion, so a browser test asks it about every word that learners say.
+    """
+    scores = listener.scores(audio, rate)
+    word = sounds(ipa, {})
+
+    def fit(parts: list[str]) -> float:
+        text = "".join(parts)
+        return listener.likelihood(scores, text) * len(text)
+
+    others = [word[:i] + [unicodedata.normalize("NFD", other)] + word[i + 1 :] for i, sound in enumerate(word) if sound[0] in VOWELS
+              for other in DISTINCT if sounds(other) != sounds(sound)]
+    return fit(word) - max(map(fit, others))
 
 
 def load(path: Path) -> tuple[np.ndarray, int]:

@@ -19,7 +19,7 @@ import sys
 import numpy as np
 import soundfile
 
-from hearing import SITE, Listener, fetch, judge, judge_word, must_rise, recordings, rise, rivals
+from hearing import SITE, Listener, clearness, fetch, judge, judge_word, must_rise, recordings, rise, rivals
 
 VOICE = "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx"
 VOICE_SHA256 = "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef"
@@ -44,7 +44,8 @@ SAY = {
 }
 # The voice was trained on sentences. A word that stands alone comes out better after another one, which is cut away again.
 LEADS = ["Écoute ; ", "Écoutez bien, ", "Répète ; ", "Écoute : "]
-ENOUGH = 8  # right takes of a single word, to choose the clearest from
+ENOUGH = 8  # clear takes of a single word, to choose the clearest from
+PATIENCE = 24  # rounds for a single word, because this voice seldom says "tu" or "peur" clearly
 
 
 def sentences(text: str) -> list[str]:
@@ -102,13 +103,16 @@ def save(unit: str, name: str, file: bytes):
 
 
 def record_word(job):
-    """A single word: of many right takes, keep the one that is hardest to mistake for the words that learners have to tell it from."""
+    """A single word: of many right takes, keep the one whose vowels are clearest when nothing stands before it.
+
+    That is how learners hear it, and how the app hears those who copy it.
+    """
     from piper_tts import SynthesisConfig
 
     unit, name, text, ipa, speed = job
     rate, right, heard = voice.config.sample_rate, [], []
     others = rivals(unit)[name]
-    for _ in range(ROUNDS):
+    for _ in range(PATIENCE):
         for lead in LEADS * 2:
             chunks = voice.synthesize(f"{lead}{SAY.get(text, text)}".rstrip(".") + "." * (text[-1] not in "!?"), SynthesisConfig(length_scale=SPEEDS[speed]))
             audio = after_the_pause(np.concatenate([chunk.audio_float_array for chunk in chunks]).astype(np.float64), rate, 0.05)
@@ -116,17 +120,18 @@ def record_word(job):
                 continue
             audio = tidy(audio, rate)
             file = as_file(audio, rate)
-            verdict = judge_word(listener, *soundfile.read(io.BytesIO(file), dtype="float64"), ipa, others)
+            take = soundfile.read(io.BytesIO(file), dtype="float64")
+            verdict = judge_word(listener, *take, ipa, others)
             heard.append(verdict["heard"].removeprefix("œ̃kafe"))
             if verdict["right"]:
-                right.append((verdict["margin"], len(right), file, len(audio) / rate))
-        if len(right) >= ENOUGH:
+                right.append((clearness(listener, *take, ipa), len(right), file, len(audio) / rate))
+        if sum(clear > 0 for clear, *_ in right) >= ENOUGH:
             break
     if not right:
         return name + speed, text, ipa, {"right": False, "heard": " ".join(sorted(set(heard))), "rise": None, "likelihood": np.nan}, 0
-    margin, _, file, seconds = max(right)
+    clear, _, file, seconds = max(right)
     save(unit, name + speed, file)
-    return name + speed, text, ipa, {"right": True, "heard": ipa, "rise": None, "likelihood": margin}, seconds
+    return name + speed, text, ipa, {"right": True, "heard": ipa, "rise": None, "likelihood": clear}, seconds
 
 
 def record(job):

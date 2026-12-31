@@ -1,7 +1,7 @@
 {
   "id": "vowels",
 
-  "list": [
+  "vowels": [
     {
       "id": "a", "sound": "a", "sounds": ["a"], "example": "madame", "also": ["à", "â"],
       "from": { "like": "“uh”", "mouth": { "open": 0.28, "round": 0, "front": 0.5, "high": 0.45 } },
@@ -19,7 +19,7 @@
         "text": ["In English, a vowel without stress turns into “uh”. In French, every vowel keeps its full sound.", "So give *ma* as much time, and as open a mouth, as *dam[e]*."],
         "right": "madame", "wrong": "muh-dam"
       },
-      "pairs": [["la", "le"], ["ma", "me"], ["sa", "ce"]],
+      "pairs": [["la", "le"], ["ta", "te"], ["sa", "ce"]],
       "say": ["la", "ca-va", "madame", "bonjour-madame"]
     },
     {
@@ -38,7 +38,7 @@
         "text": ["If your tongue is too far forward, *vou[s]*, “you”, sounds like *vu*, “seen”.", "Your lips are the same for both. Only your tongue is different."],
         "right": "vous", "wrong": "vu"
       },
-      "pairs": [["tout", "tu"], ["roue", "rue"], ["doux", "du"]],
+      "pairs": [["tout", "tu"], ["roue", "rue"], ["loup", "lu"]],
       "say": ["vous", "bonjour", "vous-etes-dou", "sil-vous-plait"]
     },
     {
@@ -137,7 +137,7 @@
         "text": ["If your tongue goes back, *deu[x]*, “two”, sounds like *dou[x]*, “soft”.", "Keep it in front, as for *é*. Only your lips go forward."],
         "right": "deux", "wrong": "doux"
       },
-      "pairs": [["le", "les"], ["je", "jai"], ["deux", "du"]],
+      "pairs": [["le", "les"], ["je", "jai"], ["jeu", "jus"]],
       "say": ["deux", "monsieur", "le-livre", "deux-euros"]
     },
     {
@@ -224,8 +224,7 @@
     "la": { "fr": "la", "en": "the (feminine)", "ipa": "la" },
     "le": { "fr": "le", "en": "the (masculine)", "ipa": "lə" },
     "les": { "fr": "le[s]", "en": "the (plural)", "ipa": "le" },
-    "ma": { "fr": "ma", "en": "my (feminine)", "ipa": "ma" },
-    "me": { "fr": "me", "en": "me", "ipa": "mə" },
+    "te": { "fr": "te", "en": "you (as in “to you”)", "ipa": "tə" },
     "sa": { "fr": "sa", "en": "his, her (feminine)", "ipa": "sa" },
     "ce": { "fr": "ce", "en": "this", "ipa": "sə" },
     "vous": { "fr": "vou[s]", "en": "you (polite, or several people)", "ipa": "vu" },
@@ -235,7 +234,10 @@
     "roue": { "fr": "rou[e]", "en": "wheel", "ipa": "ʁu" },
     "rue": { "fr": "ru[e]", "en": "street", "ipa": "ʁy" },
     "doux": { "fr": "dou[x]", "en": "soft", "ipa": "du" },
-    "du": { "fr": "du", "en": "of the", "ipa": "dy" },
+    "loup": { "fr": "lou[p]", "en": "wolf", "ipa": "lu" },
+    "lu": { "fr": "lu", "en": "read (as in “I have read”)", "ipa": "ly" },
+    "jeu": { "fr": "jeu", "en": "game", "ipa": "ʒø" },
+    "jus": { "fr": "ju[s]", "en": "juice", "ipa": "ʒy" },
     "deux": { "fr": "deu[x]", "en": "two", "ipa": "dø" },
     "des": { "fr": "de[s]", "en": "some", "ipa": "de" },
     "ble": { "fr": "blé", "en": "wheat", "ipa": "ble" },
@@ -324,5 +326,16 @@
     "bee-en": { "like": "“bee-en”", "ipa": "bjɛn" }
   },
 
-  "names": ["Jean", "Jeanne"]
+  "names": ["Jean", "Jeanne"],
+
+  "sources": [
+    { "for": "French keeps every vowel full, where English weakens it", "name": "Arizona State University", "url": "https://www.asu.edu/courses/fpw/section_ECaduc/" },
+    { "for": "French vowels stay still, English ones slide", "name": "Arizona State University", "url": "https://www.asu.edu/courses/fpw/section_Diphthongs/index.html" },
+    { "for": "What the lips, the tongue, the jaw and the nose do (in French)", "name": "Office québécois de la langue française", "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/22133/la-prononciation/notions-de-base-en-phonetique/les-traits-articulatoires-des-voyelles" },
+    { "for": "From a sound that you know to the new one", "name": "French Today", "url": "https://www.frenchtoday.com/blog/french-pronunciation/vowels/" },
+    { "for": "From “ee” to u", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/u/" },
+    { "for": "on, an and in: through the nose, without an n", "name": "Lawless French", "url": "https://www.lawlessfrench.com/pronunciation/nasal-vowels/" },
+    { "for": "ou and u are hard for English speakers", "name": "University of Southampton", "url": "https://eprints.soton.ac.uk/486141/" },
+    { "for": "Seeing the mouth helps more than hearing alone", "name": "Michigan State University", "url": "https://d.lib.msu.edu/etd/2350/FULL_TEXT/view" }
+  ]
 }

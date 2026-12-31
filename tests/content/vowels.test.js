@@ -10,11 +10,11 @@ import { spells } from './sounds.js';
 
 const folder = new URL('../../site/units/', import.meta.url);
 const read = (name) => JSON.parse(readFileSync(new URL(name, folder), 'utf8'));
-const vowels = read('vowels.json');
+const content = read('vowels.json');
 const table = read('letters.json');
 const units = readdirSync(folder).filter((name) => /^\d/.test(name)).map(read);
 const spelling = nspell(dictionary);
-const { list, phrases, mistakes, names } = vowels;
+const { vowels: list, phrases, mistakes, names } = content;
 
 const VOWEL = /^([aeiouyøœəɛɔ]|[ɛɑɔœ]\u0303)$/u;
 const sounds = (id) => soundsIn((phrases[id] ?? mistakes[id]).ipa);
@@ -111,6 +111,23 @@ for (const vowel of list) {
     });
   });
 }
+
+test('each vowel has its training in one unit, which uses it', () => {
+  const chosen = units.filter((unit) => unit.vowel);
+  assert.deepEqual(chosen.map((unit) => unit.vowel).sort(), list.map(({ id }) => id).sort());
+  for (const { id, vowel, phrases: taught } of chosen) {
+    const one = list.find((other) => other.id === vowel);
+    assert.ok(Object.values(taught).some(({ ipa }) => soundsIn(ipa).some((sound) => own(one).includes(sound))), `${id}: ${vowel}`);
+  }
+});
+
+test('the page says where the facts come from', () => {
+  assert.ok(content.sources.length >= 5);
+  for (const source of content.sources) {
+    assert.ok(source.for && source.name, JSON.stringify(source));
+    assert.equal(new URL(source.url).protocol, 'https:');
+  }
+});
 
 test('everything is used, and everything used is there', () => {
   const used = new Set(list.flatMap((vowel) => [vowel.example, vowel.trap.right, vowel.trap.wrong, ...vowel.pairs.flat(), ...vowel.say]));
