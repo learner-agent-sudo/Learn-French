@@ -31,6 +31,8 @@
   --button: #1a3cc0;
   --button-ink: #ffffff;
   --focus: #d97700;
+  --tongue: #f7a9b8; /* in the drawings of a mouth */
+  --hole: #1b2350;
   --lift: 0 1px 2px rgb(27 35 80 / 0.12), 0 6px 18px rgb(27 35 80 / 0.1);
 }
 
@@ -56,6 +58,8 @@
     --button: #a8c2ff;
     --button-ink: #111a33;
     --focus: #ffb454;
+    --tongue: #a94a5f;
+    --hole: #0e1218;
     --lift: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 18px rgb(0 0 0 / 0.3);
   }
 }
