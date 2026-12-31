@@ -1,6 +1,6 @@
 // The conversations of real people: a film, and captions that follow the voice.
 import { readFileSync } from 'node:fs';
-import { answer, currentStep, goOn, isCard, learnerOf, openLesson, prepare, said, startAt, stepAt, stepsOf, unit, verdict } from './learner.js';
+import { answer, currentStep, goOn, hurryFilms, isCard, openLesson, said, startAt, stepAt, stepsOf, unit, verdict } from './learner.js';
 import { expect, expectAccessible, test } from './watch.js';
 
 const times = JSON.parse(readFileSync(new URL(`../../site/films/${unit.id}.json`, import.meta.url), 'utf8'));
@@ -206,21 +206,19 @@ test.describe('without a connection', () => {
   });
 });
 
-for (const id of [unit.id, '02-je-mappelle']) {
-  test(`the conversation of ${id} can be done from beginning to end`, async ({ page }) => {
-    const learner = learnerOf(id);
-    await prepare(page, {});
-    await learner.openLesson(page, 'conversation');
-    for (let step = await currentStep(page); step; step = await currentStep(page)) {
-      if (!isCard(step)) {
-        await learner.answer(page, step);
-        if (step.do !== 'reply') await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', 'right');
-      }
-      await goOn(page);
+test('the whole conversation can be done from beginning to end', async ({ page }) => { // those of the other units: see units.spec.js
+  test.slow(); // films
+  await hurryFilms(page);
+  await openLesson(page, 'conversation');
+  for (let step = await currentStep(page); step; step = await currentStep(page)) {
+    if (!isCard(step)) {
+      await answer(page, step);
+      if (step.do !== 'reply') await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', 'right');
     }
-    await expect(page.getByRole('heading', { level: 1, name: 'Conversation is done' })).toBeFocused();
-    const questions = learner.stepsOf('conversation').filter((step) => step.do === 'grasp').length;
-    await expect(page.getByText(`${questions} of ${questions} exercises right first time.`), 'without the listener, replies are not counted').toBeVisible();
-    await expect(film(page), 'the film stops at the end').toHaveCount(0);
-  });
-}
+    await goOn(page);
+  }
+  await expect(page.getByRole('heading', { level: 1, name: 'Conversation is done' })).toBeFocused();
+  const questions = stepsOf('conversation').filter((step) => step.do === 'grasp').length;
+  await expect(page.getByText(`${questions} of ${questions} exercises right first time.`), 'without the listener, replies are not counted').toBeVisible();
+  await expect(film(page), 'the film stops at the end').toHaveCount(0);
+});

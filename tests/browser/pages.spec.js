@@ -64,6 +64,7 @@ for (const [name, options] of [['in light colours', {}], ['in dark colours', { c
         await expect.poll(() => link.locator('img').evaluate((picture) => picture.naturalWidth), `the picture of unit ${number}`).toBeGreaterThan(0);
       }
       await expect(links.first()).toContainText('8 minutes');
+      await expect(links.nth(2), 'people without a name').toContainText('with Virginie and a baker');
       await expect(links.nth(1)).toContainText('Done');
       await expectAccessible(page);
       await links.first().click();

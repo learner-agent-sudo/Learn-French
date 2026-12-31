@@ -192,6 +192,17 @@ test.describe('with the listener', () => {
     await expect(lines(page).last()).toHaveText(/I’m from …$/);
   });
 
+  test('any age is a right answer, and a single reply is not counted', async ({ page }) => {
+    await open(page, 'answer', { id: '05-jai-vingt-ans' });
+    await button(page, 'Start').click();
+    await myTurn(page, 'Say how old you are.');
+    expect(await said(turn(page))).toContain('say this, with your own age in place of trente:');
+    await answer(page, 'audio/05-jai-vingt-ans/jai-vingt-ans.mp3');
+    await heardAs(page, 'right');
+    await goOn(page);
+    await expect(page.getByText('Your reply was right at once.')).toBeVisible();
+  });
+
   test('by heart, the microphone opens by itself, and the conversation goes on without a tap', async ({ page }) => {
     await open(page, 'hello', { heart: true });
     const replies = ['bonjour-madame', 'bonjour', 'de-rien', 'merci'];
@@ -286,6 +297,24 @@ test('the film can be stopped, heard again and passed over', async ({ page }) =>
   await button(page, 'Skip').click(); // at the end, there is no reply to skip
   await expect(heading(page, 'The whole conversation')).toBeVisible();
   await expect(lines(page).filter({ hasText: /^You/ })).toHaveCount(3);
+});
+
+test('a fast question can be heard again, and then slowly', async ({ page }) => {
+  test.slow(); // the films take their time
+  await page.addInitScript(() => { // how fast the film is, every time it starts
+    window.speeds = [];
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function () { if (this.localName === 'video') window.speeds.push(this.playbackRate); return play.call(this); };
+  });
+  await open(page, 'help', { listener: false, id: '07-je-ne-comprends-pas' });
+  await button(page, 'Start').click();
+  for (const cue of ['Ask the teacher to say it again.', 'Ask for more slowly.', 'Say that you are not hungry.', 'Say that you do not like coffee.']) {
+    await myTurn(page, cue);
+    await button(page, 'Skip').click();
+  }
+  await expect(heading(page, 'The whole conversation')).toBeVisible();
+  expect(await page.evaluate(() => window.speeds)).toEqual([1, 1, 0.75, 1, 1]);
+  await expect(lines(page).filter({ hasText: /^Interviewer Qu’est-ce que vous prenez/ }), 'with a capital, although the film has more before it').toHaveCount(3);
 });
 
 test('if the microphone is blocked, the app says what to do, and another tap tries again', async ({ page }) => {

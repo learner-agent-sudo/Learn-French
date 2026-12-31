@@ -1,6 +1,6 @@
 // Plays every unit after the first one on a small phone: each exercise wrong at first, then right. Nothing may be wider than the screen.
 // Unit 1 is played in every browser, and in more detail, by lessons.spec.js.
-import { currentStep, goOn, isCard, learnerOf, prepare, ready, saved, verdict } from './learner.js';
+import { currentStep, goOn, hurryFilms, isCard, learnerOf, prepare, ready, saved, verdict } from './learner.js';
 import { expect, expectAccessible, test } from './watch.js';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' }, viewport: { width: 320, height: 640 } });
@@ -58,6 +58,28 @@ for (const { id, number, title } of ready.slice(1)) {
         await expect(page.getByText(`${count} of ${count} exercises right first time.`)).toBeVisible();
       });
     }
+
+    test('the conversation', async ({ page }) => {
+      test.slow(); // films
+      await hurryFilms(page);
+      await openLesson(page, 'conversation');
+      const missed = new Set();
+      for (let step = await currentStep(page); step; step = await currentStep(page)) {
+        await expectNarrow(page, step);
+        if (step.do === 'grasp') {
+          const text = JSON.stringify(step);
+          const again = missed.has(text);
+          missed.add(text);
+          await answer(page, step, again);
+          await expect(verdict(page), text).toHaveAttribute('data-verdict', again ? 'right' : 'wrong');
+          await expect(verdict(page), 'a sentence ends with one full stop').not.toContainText('.”.');
+        } else if (!isCard(step)) await answer(page, step, true, () => expectNarrow(page, step));
+        await expectNarrow(page, step);
+        await goOn(page);
+      }
+      await expect(page.getByRole('heading', { level: 1, name: 'Conversation is done' })).toBeVisible();
+      await expect(page.getByText(`0 of ${missed.size} exercises right first time.`), 'without the listener, replies are not counted').toBeVisible();
+    });
 
     test('with the sound off, every listening question can be answered by reading', async ({ page }) => {
       const steps = unit.lessons.flatMap((lesson) => lesson.steps).filter((step) => step.do === 'hear')

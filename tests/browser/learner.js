@@ -93,8 +93,8 @@ export function learnerOf(name) {
     await openLesson(page, part);
   }
 
-  /** Fill in an answer, right or wrong, up to the moment the app says how it was. A conversation stops at its last reply. This learner never speaks: every spoken reply is skipped. */
-  async function answer(page, step, right = true) {
+  /** Fill in an answer, right or wrong, up to the moment the app says how it was. A conversation stops at its last reply. This learner never speaks: every spoken reply is skipped. look: is called before that. */
+  async function answer(page, step, right = true, look = () => {}) {
     switch (step.do) {
       case 'hear': case 'choose': {
         const answerId = step.answer ?? step.phrase ?? step.line;
@@ -169,6 +169,7 @@ export function learnerOf(name) {
         for (const { say } of unit.conversation.talks[step.talk].turns) {
           if (!say) continue;
           await expect(page.getByRole('heading', exactly('Your turn'))).toBeVisible();
+          await look();
           await button(page, 'Skip').click();
         }
         return expect(page.getByRole('heading', exactly('The whole conversation'))).toBeVisible();
