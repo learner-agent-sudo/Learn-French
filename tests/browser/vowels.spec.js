@@ -284,9 +284,10 @@ test('the keyboard is enough, and the focus is never lost', async ({ page, isMob
     await page.keyboard.press('Enter');
     await expect.poll(() => page.evaluate(() => document.activeElement.matches('h1, input'))).toBe(true);
   }
-  const { phrase, options } = await currentStep(page);
-  await tabTo(page.getByRole('radio').first());
-  await page.keyboard.press(options[0] === phrase ? 'Space' : 'ArrowDown');
+  const { phrase } = await currentStep(page);
+  const first = page.getByRole('radio').first();
+  await tabTo(first);
+  await page.keyboard.press(await first.inputValue() === phrase ? 'Space' : 'ArrowDown'); // the options stand in any order
   await tabTo(button(page, 'Check'));
   await page.keyboard.press('Enter');
   await expect(verdict(page)).toHaveAttribute('data-verdict', 'right');
