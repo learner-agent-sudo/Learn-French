@@ -111,7 +111,7 @@ export function aloud({ phrase, line, scene, who, says, vowel }, lesson) {
     const slow = setTimeout(() => { hint.textContent = 'Your phone is working on it. The first answer takes longest.'; }, 4000);
     try {
       const others = trained ? [] : Object.entries({ ...unit.phrases, ...unit.lines }).map(([other, { ipa: sounds }]) => [other, soundsIn(sounds)]);
-      const heard = await hear(samples, { groups, sounds: soundsIn(ipa), strict: Boolean(trained) }, others);
+      const heard = await hear(samples, { phrases: [groups], others, strict: Boolean(trained) });
       const marks = trained ? heard.marks.filter(({ sound }) => sound && vowelOf(unit.vowels, sound) === trained) : heard.marks; // those that count
       const { verdict, tally, notes, faults, doubt } = trained ? correctVowel(groups, heard, marks) : correct(groups, heard);
       const cut = early && verdict !== 'right' && 'You may have begun before I was listening. Wait for “Speak now”.';

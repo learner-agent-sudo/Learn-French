@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { EARLY, fit, judge, mistaken, placesOf, prepare, weigh } from '../../site/app/ear.js';
-import { join, soundsIn } from '../../site/app/letters.js';
+import { closest, EARLY, fit, judge, mistaken, placesOf, prepare, weigh } from '../../site/app/ear.js';
+import { join, OWN, soundsIn, withOwn } from '../../site/app/letters.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url)));
 const VOCAB = read('tools/audio/vocab.json'); // the order of the late opinion's output, as its makers give it
@@ -138,6 +138,29 @@ test('weak signs give a doubt, not a correction', () => {
 test('a letter that cannot be told apart from its neighbour is not judged', () => {
   const [silent] = placesOf(join('E[t] toi ?', 'etwa')).filter(({ sound }) => !sound);
   assert.deepEqual(silent.wrong.map((sounds) => sounds.join('')), [], 'the t of E[t] in front of the t of toi');
+});
+
+test('of several right answers, the one that was said is found, even with a mistake in it', () => {
+  const ids = ['bonjour', 'bonjour-madame', 'bonjour-monsieur'];
+  const said = (ipa) => ids[closest(heard(ipa), ids.map((id) => soundsIn(everything[id].ipa)))];
+  assert.equal(said('bɔ̃ʒuʁ'), 'bonjour');
+  assert.equal(said('bɔ̃ʒuʁmadam'), 'bonjour-madame');
+  assert.equal(said('bɔnʒuʁmədam'), 'bonjour-madame');
+  assert.equal(said('bɔ̃ʒuʁmisjø'), 'bonjour-monsieur');
+});
+
+test('learners put words of their own into a sentence, and only the rest is judged', () => {
+  const groups = withOwn("Je m'appell[e] Alex.", 'ʒəmapɛlalɛks', 'Alex');
+  const sounds = [...soundsIn('ʒəmapɛl'), OWN];
+  const say = (ipa) => judge(heard(ipa), groups).filter(({ mark }) => mark !== 'right').map(({ letters, mark, heard: instead = '' }) => `${letters} ${mark} ${instead}`.trim()).join(', ');
+  for (const name of ['alɛks', 'bɛʁnaʁ', 'lyk', 'ʃaʁlɔt']) {
+    assert.equal(say(`ʒəmapɛl${name}`), 'Alex free', name);
+    assert.ok(fit(heard(`ʒəmapɛl${name}`), sounds) > -0.2, name);
+  }
+  assert.equal(say('dʒəmapɛlbɛʁnaʁ'), 'J off dʒ, Alex free', 'a mistake before the name is still found');
+  assert.equal(say('ʒəmapɛlemil'), 'Alex free', 'the first sound of the name is not taken for the silent e before it');
+  assert.equal(say('ʒəmapɛbɛʁnaʁ'), 'Alex free', 'whether the sound before the name is missing, nobody can tell');
+  assert.ok(fit(heard('bɛʁnaʁ'), sounds) < -5, 'the name alone does not fit');
 });
 
 test('the app notices when another phrase was read', () => {

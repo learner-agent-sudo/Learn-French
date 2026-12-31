@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { typeset } from '../../site/app/french.js';
-import { aroundLetters, boxesOf, clue, elsewhere, groupsIn, isTaught, join, phrasesWith, recordingOf, soundLike, soundsIn, whyNot, whyNotLike } from '../../site/app/letters.js';
+import { aroundLetters, boxesOf, clue, elsewhere, groupsIn, isTaught, join, phrasesWith, recordingOf, soundLike, soundsIn, whyNot, whyNotLike, withOwn } from '../../site/app/letters.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../../site/units/${name}.json`, import.meta.url), 'utf8'));
 const unit = { ...read('01-bonjour'), letters: read('letters') };
@@ -47,6 +47,12 @@ test('letters that do not fit the sounds are noticed', () => {
 
 /** "b on j ou r": the boxes of a phrase, words apart, silent letters in brackets. */
 const boxes = (id) => boxesOf(unit, id)?.map((word) => word.map(({ letters, silent }) => (silent ? `(${letters})` : letters)).join(' ')).join(' | ');
+
+test('words of the learner’s own are one group, whatever they sound like', () => {
+  const shown = (...phrase) => withOwn(...phrase).map(({ letters, sounds, silent }) => (sounds ? `${letters}=${sounds.join('')}` : silent ? `(${letters})` : letters)).join(' ').normalize('NFC');
+  assert.equal(shown("Je m'appell[e] Alex.", 'ʒəmapɛlalɛks', 'Alex'), 'J=ʒ e=ə   m=m \' a=a pp=p e=ɛ ll=l (e)   Alex=… .');
+  assert.equal(shown("J'ai trent[e] an[s].", 'ʒetʁɑ̃tɑ̃', 'trent[e]'), 'J=ʒ \' ai=e   trente=…   an=ɑ̃ (s) .', 'also in the middle');
+});
 
 test('a phrase is laid out in boxes: one for each sound, and one for each silent letter', () => {
   assert.equal(boxes('bonjour'), 'b on j ou r');

@@ -4,7 +4,7 @@
 //   early   from its sixth layer: it follows the sound itself
 // This file asks how much better the recording fits the phrase when one sound is changed. If it fits clearly better,
 // that sound was probably off, and the change says how.
-import { soundsIn } from './letters.js';
+import { OWN, soundsIn } from './letters.js';
 
 const NEVER = -1e30;
 const either = (a, b) => { // log(exp(a) + exp(b))
@@ -23,6 +23,7 @@ const numbersOf = (names, alike) => new Map(names.flatMap((name, number) => [nam
 const LATE = ['', ...'aeoøiuyʁwjvbdfhklmnpstzçðŋɡɬɲʃʒ\u0303θ'];
 /** What the early opinion can tell apart, in the order of its output. It is trained by tools/listener/build.py, which has the same list. */
 export const EARLY = ['', ...'aeoøiuy', 'ɛ̃', 'ɑ̃', 'ɔ̃', ...'ptkbdɡfsʃvzʒmnɲlʁjw'];
+const ANYTHING = Math.max(LATE.length, EARLY.length); // the number of OWN, in both opinions: see letters.js
 
 const late = {
   width: OUTPUT.length,
@@ -38,6 +39,7 @@ const early = {
 };
 early.columns = EARLY.map((_, number) => number);
 const OPINIONS = { late, early };
+for (const { numbers } of Object.values(OPINIONS)) numbers.set(OWN, ANYTHING);
 
 /** The raw output of the listener -> for every moment, the log-probability of each sound, with sounds that are alike taken together. */
 export function prepare(raw, opinion) {
@@ -46,7 +48,8 @@ export function prepare(raw, opinion) {
   for (let start = 0; start < raw.length; start += width) {
     const scores = raw.subarray(start, start + width);
     const total = scores.reduce(either, NEVER);
-    const row = new Float64Array(Math.max(...columns) + 1).fill(NEVER);
+    const row = new Float64Array(ANYTHING + 1).fill(NEVER);
+    row[ANYTHING] = 0; // certain
     scores.forEach((score, i) => { row[columns[i]] = either(row[columns[i]], score - total); });
     table.push(row);
   }
@@ -184,6 +187,7 @@ const LETTERS = { t: ['t'], d: ['d', 't'], s: ['s', 'z'], z: ['z', 's'], x: ['ks
 
 /** What may be heard instead of the right sound. */
 function wrong(sound) {
+  if (sound === OWN) return [];
   const symbol = sound.normalize('NFC');
   const plain = sound.normalize('NFD')[0];
   if (sound.normalize('NFD').length > 1) { // a nasal vowel: not through the nose, or with an n or m after it, or another one
@@ -202,7 +206,8 @@ export function placesOf(groups) {
     if (silent) return [{ group, letters, right: [[]], wrong: [...letters.toLowerCase()].flatMap((letter) => LETTERS[letter] ?? []).map(soundsIn) }];
     return (sounds ?? []).map((sound) => ({ group, letters, sound, right: right(sound), wrong: wrong(sound) }));
   });
-  const spoken = (list) => key(late.spell(list.find(({ sound }) => sound)?.right[0] ?? []));
+  const next = (list) => list.find(({ sound }) => sound);
+  const spoken = (list) => key(late.spell(next(list)?.right[0] ?? []));
   return places.map((place, i) => {
     const known = new Set(place.right.map((heard) => key(late.spell(heard)))); // what counts as the right sound, and what was already seen
     // *E[t] toi*: whoever says one t says the second one. *bien, merci*: the m after the nasal vowel belongs to the next word.
@@ -210,9 +215,11 @@ export function placesOf(groups) {
       known.add(key(late.spell(good).concat(spoken(places.slice(i + 1)).split(',').map(Number))));
       if (!good.length) known.add(spoken(places.slice(0, i).reverse()));
     }
+    // Nobody knows where the learner's own words begin and end. So next to them, a sound may only seem to be missing, and a silent letter may only seem to be said.
+    const besideOwn = [places.slice(i + 1), places.slice(0, i).reverse()].some((list) => next(list)?.sound === OWN);
     return { ...place, wrong: place.wrong.filter((heard) => {
       const own = key(late.spell(heard));
-      return !known.has(own) && known.add(own);
+      return !(besideOwn && !(place.sound && heard.length)) && !known.has(own) && known.add(own);
     }) };
   });
 }
@@ -232,8 +239,15 @@ function gains(table, opinion, places) {
   });
 }
 
+const total = (tables, sounds) => forwards(tables.late, ways(sounds.map((sound) => right(sound).map(late.spell))));
 /** How well the recording fits these sounds, per sound: 0 is perfect, lower is worse. */
-export const fit = (tables, sounds) => forwards(tables.late, ways(sounds.map((sound) => right(sound).map(late.spell)))) / sounds.length;
+export const fit = (tables, sounds) => total(tables, sounds) / sounds.filter((sound) => sound !== OWN).length;
+
+/** Which of these phrases was said? Each is a list of sounds, and either all of them or none have words of the learner's own. -> its number */
+export function closest(tables, phrases) {
+  const fits = phrases.map((sounds) => total(tables, sounds)); // of the whole recording, not per sound: "Bonjour" explains only half of "Bonjour, madame"
+  return fits.indexOf(Math.max(...fits));
+}
 
 /**
  * For every place, everything that might be heard instead, with how much better it fits than the right sound (as a logarithm):
@@ -264,7 +278,7 @@ const CLOSE = { a: -3.5 };
  * Judges a recording of a phrase. groups: its letters and sounds, from letters.js.
  * strict: as in a vowel training, where the right sound has to fit better than all others.
  * -> for every sound, and every silent letter: its group, and a mark.
- *    'right'   'off': something else was said, see heard ('' is nothing)   'unsure': perhaps   'free': an r, which cannot be judged
+ *    'right'   'off': something else was said, see heard ('' is nothing)   'unsure': perhaps   'free': not judged, as an r, or the learner's own words
  */
 export function judge(tables, groups, strict = false) {
   const places = placesOf(groups);
@@ -278,7 +292,7 @@ export function judge(tables, groups, strict = false) {
       return { heard, doubt, proof: gain >= needed ? gain / needed : Math.min(hint / needed, 0.99) };
     }).filter(({ doubt }) => doubt).sort((a, b) => b.proof - a.proof);
     if (most) return { group, letters, sound, mark: most.proof >= 1 ? 'off' : 'unsure', heard: most.heard, proof: most.proof };
-    return { group, letters, sound, mark: sound === 'ʁ' ? 'free' : 'right' };
+    return { group, letters, sound, mark: ['ʁ', OWN].includes(sound) ? 'free' : 'right' };
   });
 }
 

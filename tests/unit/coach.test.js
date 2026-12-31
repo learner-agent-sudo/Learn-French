@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { correct, correctVowel, inShort, tip } from '../../site/app/coach.js';
 import { placesOf } from '../../site/app/ear.js';
-import { join } from '../../site/app/letters.js';
+import { join, withOwn } from '../../site/app/letters.js';
 
 const folder = new URL('../../site/units/', import.meta.url);
 const units = readdirSync(folder).filter((name) => /^\d/.test(name)).map((name) => JSON.parse(readFileSync(new URL(name, folder), 'utf8')));
@@ -52,6 +52,14 @@ test('the explanations say what was heard, where, and what to do', () => {
   assert.equal(answer('comment-allez-vous', { t: '' }).notes[0], 'I did not hear *t* in *Comment*. You say it here because it links the two words.');
   assert.match(answer('sil-vous-plait', { v: 'w' }).notes[0], /^\*v\* in \*vou\[s\]\* sounded like “w”\. Your upper teeth/);
   assert.equal(answer('sil-vous-plait', { l: '' }).notes[0], "I did not hear *l* in *S'il*. Say it like the “l” of “let”.", 'the l is there twice, but named once');
+});
+
+test('a name alone is not an answer: the sentence around it must be there', () => {
+  const groups = withOwn("Je m'appell[e] Alex.", 'ʒəmapɛlalɛks', 'Alex');
+  const heard = (fit) => ({ marks: placesOf(groups).map(({ group, letters, sound }) => ({ group, letters, sound, mark: sound === '…' ? 'free' : 'right' })), fit, other: null });
+  assert.equal(correct(groups, heard(-1.5)).verdict, 'right');
+  assert.equal(correct(groups, heard(-3.4)).verdict, 'unclear');
+  assert.equal(answer('madame', {}, { fit: -3.4 }).verdict, 'right', 'elsewhere, a bad fit alone does not matter');
 });
 
 test('the advice fits the mistake, and names which of two equal letters was off', () => {

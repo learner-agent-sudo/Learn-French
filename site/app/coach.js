@@ -1,6 +1,6 @@
 // Turns what the listener heard into a teacher's answer: what was off, what it sounded like, and how to say it.
 // Where the advice comes from is listed on the page of each unit.
-import { join } from './letters.js';
+import { join, OWN } from './letters.js';
 
 /** How to say each sound, for somebody who speaks English. */
 const HOW = Object.entries({
@@ -156,19 +156,28 @@ export function inShort(unit, faults) {
   });
 }
 
+/** Does the recording fit so badly that it was something else? off: how many sounds were off, of those that were judged. */
+function unclear({ marks, fit }, off, judged) {
+  // If only a name was said, and not "Je m'appelle" before it, its sounds are taken for those, and no other sounds would fit better. So only the fit tells.
+  // It was between -3.4 and -7.1 for 18 of 19 such recordings, and not below -1.5 for 22 of 23 whole sentences.
+  if (marks.some(({ sound }) => sound === OWN)) return fit < -3;
+  return fit < -4.5 && off >= judged / 2;
+}
+
 /**
- * The answer to a recording. judged: { marks, fit, other } from the listener.
+ * The answer to a recording. heard: { marks, fit, other } from the listener.
  * -> verdict: 'right', 'nearly', 'wrong', 'other' (another phrase was said) or 'unclear' (nothing fits)
  *    tally: how many sounds were right, if not all is well    notes: at most two, the surest first    faults: the sounds that were off
  *    doubt: the sound that the app is not sure about, if nothing was off
  */
-export function correct(groups, { marks, fit, other }) {
+export function correct(groups, heard) {
+  const { marks, other } = heard;
   if (other) return { verdict: 'other', notes: [], faults: [] };
   const off = marks.filter(({ mark }) => mark === 'off').sort((a, b) => b.proof - a.proof);
   const sounds = marks.filter(({ mark, sound }) => sound && mark !== 'free');
   const judged = sounds.length;
   const good = sounds.filter(({ mark }) => mark === 'right').length;
-  if (fit < -4.5 && off.length >= judged / 2) return { verdict: 'unclear', notes: [], faults: [] };
+  if (unclear(heard, off.length, judged)) return { verdict: 'unclear', notes: [], faults: [] };
   const verdict = !off.length ? 'right' : off.length > Math.max(2, judged / 4) ? 'wrong' : 'nearly';
   const [doubt] = off.length ? [] : marks.filter(({ mark }) => mark === 'unsure').sort((a, b) => b.proof - a.proof);
   return {

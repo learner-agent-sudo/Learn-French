@@ -1,5 +1,5 @@
 // Which letters write which sound. "Bonjour" and [bɔ̃ʒuʁ] -> b [b], on [ɔ̃], j [ʒ], ou [u], r [ʁ]
-import { entry, segments, typeset } from './french.js';
+import { entry, plain, segments, typeset } from './french.js';
 
 /** "bɔ̃ʒuʁ" -> ['b', 'ɔ̃', 'ʒ', 'u', 'ʁ'] */
 export const soundsIn = (ipa) => ipa.normalize('NFD').match(/\p{L}\u0303?/gu) ?? [];
@@ -57,6 +57,23 @@ export function join(marked, ipa) {
     else list.push({ ...group });
     return list;
   }, []) ?? null;
+}
+
+/** Stands for the sounds of words that are the learner's own, such as their name. ear.js takes anything there as right. */
+export const OWN = '…';
+
+/** The groups of a phrase in which learners put words of their own: of "Je m'appell[e] Alex." with "Alex" in own, "Alex" becomes one group with the sound OWN. */
+export function withOwn(marked, ipa, own) {
+  const groups = join(marked, ipa);
+  const start = plain(marked).indexOf(plain(own));
+  const end = start + plain(own).length;
+  let at = 0;
+  return groups.flatMap((group) => {
+    const from = at;
+    at += group.letters.length;
+    if (from >= end || at <= start) return [group];
+    return from === start ? [{ letters: plain(own), sounds: [OWN] }] : [];
+  });
 }
 
 /**

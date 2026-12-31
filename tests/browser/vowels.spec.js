@@ -382,7 +382,7 @@ test.describe('with the listener', () => {
 
   /** What the app says to recordings that are said in a training: [vowel, the word on the screen, the recording] -> { "a: madame <- muh-dam": 'nearly' } */
   const answers = (page, list) => page.evaluate(async ([content, all]) => {
-    const [{ hear }, { correctVowel }, { join, soundsIn }, { evenOut, resample }, { vowelOf: belongs }] = await Promise.all(['listener', 'coach', 'letters', 'speech', 'training'].map((name) => import(`./app/${name}.js`)));
+    const [{ hear }, { correctVowel }, { join }, { evenOut, resample }, { vowelOf: belongs }] = await Promise.all(['listener', 'coach', 'letters', 'speech', 'training'].map((name) => import(`./app/${name}.js`)));
     const context = new AudioContext();
     const found = {};
     for (const [id, phrase, name] of all) {
@@ -390,7 +390,7 @@ test.describe('with the listener', () => {
       const samples = resample(evenOut(sound.getChannelData(0)), context.sampleRate, 16_000);
       const { fr, ipa } = content.phrases[phrase];
       const groups = join(fr, ipa);
-      const heardNow = await hear(samples, { groups, sounds: soundsIn(ipa), strict: true }, []);
+      const heardNow = await hear(samples, { phrases: [groups], others: [], strict: true });
       const asked = heardNow.marks.filter((one) => one.sound && belongs(content.vowels, one.sound)?.id === id);
       found[`${id}: ${phrase} <- ${name}`] = correctVowel(groups, heardNow, asked).verdict;
     }

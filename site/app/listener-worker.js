@@ -1,6 +1,6 @@
 // The listener at work, in a thread of its own. listener.js starts it, and sends it recordings.
 import * as runtime from '../listener/ort.wasm.bundle.min.mjs'; // ONNX Runtime Web 1.31.1, which runs the model
-import { fit, judge, mistaken, prepare } from './ear.js';
+import { closest, fit, judge, mistaken, prepare } from './ear.js';
 import { release } from './files.js';
 
 const MARGIN = 5_600; // samples of silence that the model needs before and after a short phrase
@@ -40,15 +40,17 @@ async function wake({ files }) {
   release(runtime.env.wasm.wasmBinary);
 }
 
-/** What was said? -> marks: one for every sound and silent letter, see ear.js. fit: how well it all fits. other: the phrase that was said instead. */
-async function hear({ samples, groups, sounds, strict, others }) {
+/** What was said? -> said: the number of the phrase. marks: one for every sound and silent letter of it, see ear.js. fit: how well it all fits. other: what was said instead of any of the phrases. */
+async function hear({ samples, phrases, others, strict }) {
   const mean = samples.reduce((sum, value) => sum + value, 0) / (samples.length + 2 * MARGIN);
   const input = new Float32Array(samples.length + 2 * MARGIN).fill(-mean);
   samples.forEach((value, i) => { input[MARGIN + i] = value - mean; });
   const spread = Math.sqrt(input.reduce((sum, value) => sum + value ** 2, 0) / input.length + 1e-7);
   const { logits, early } = await session.run({ input_values: new runtime.Tensor('float32', input.map((value) => value / spread), [1, input.length]) });
   const tables = { late: prepare(logits.data, 'late'), early: prepare(early.data, 'early') };
-  return { marks: judge(tables, groups, strict), fit: fit(tables, sounds), other: mistaken(tables, sounds, others) };
+  const sounds = phrases.map((groups) => groups.flatMap((group) => group.sounds ?? []));
+  const said = closest(tables, sounds);
+  return { said, marks: judge(tables, phrases[said], strict), fit: fit(tables, sounds[said]), other: mistaken(tables, sounds[said], others) };
 }
 
 const tasks = { wake, hear };

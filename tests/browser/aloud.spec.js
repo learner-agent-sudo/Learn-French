@@ -159,7 +159,7 @@ test.describe('with the listener', () => {
     await start(page, 'oui');
     const { marks } = await page.evaluate(async () => {
       const { hear } = await import('./app/listener.js');
-      return hear(new Float32Array(13 * 16_000).map((_, i) => Math.sin(i / 10) / 10), { groups: [{ letters: 'oui', sounds: ['w', 'i'] }], sounds: ['w', 'i'] }, []);
+      return hear(new Float32Array(13 * 16_000).map((_, i) => Math.sin(i / 10) / 10), { phrases: [[{ letters: 'oui', sounds: ['w', 'i'] }]], others: [] });
     });
     expect(marks).toHaveLength(2);
   });
@@ -181,7 +181,7 @@ test.describe('with the listener', () => {
             const samples = resample(evenOut(sound.getChannelData(0)), context.sampleRate, 16_000);
             const { fr, ipa } = all[id];
             const groups = join(fr, ipa);
-            const { verdict, notes } = correct(groups, await hear(samples, { groups, sounds: soundsIn(ipa) }, others));
+            const { verdict, notes } = correct(groups, await hear(samples, { phrases: [groups], others }));
             answers[id] = [verdict, ...notes];
           }
           return answers;
