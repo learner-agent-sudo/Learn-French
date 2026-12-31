@@ -87,7 +87,8 @@ test.describe('with the listener', () => {
         await expect(marked(page, 'right')).toHaveText(['S', 'a', 'l']);
         const advice = 'u sounded like “o[oh]”\\. Say “ee”, keep your tongue there, and round your lips as if to blow out a candle\\.';
         await expect(page.locator('.notes')).toHaveText(new RegExp(`^${advice}$`));
-        await expect(announced(page)).toHaveText(new RegExp(`^Almost\\. ${advice}$`));
+        await expect(announced(page)).toHaveText(new RegExp(`^Almost\\. 3 of 4 sounds were right\\. ${advice}$`));
+        await expect(page.locator('.remark')).toContainText('Almost! 3 of 4 sounds were right.');
         await expect(page.getByText('This one comes back before the end.')).toBeVisible();
         await page.getByText('What do the marks mean?').click();
         await expect(page.getByText('I heard something else.')).toBeVisible();
@@ -125,7 +126,7 @@ test.describe('with the listener', () => {
     await read(page, 'vous-s');
     await expect(verdict(page)).toHaveAttribute('data-verdict', 'nearly', { timeout: 30_000 });
     await expect(marked(page, 'off')).toHaveText(['s']);
-    await expect(announced(page)).toHaveText('Almost. I heard the s at the end of vous. It is silent.');
+    await expect(announced(page)).toHaveText('Almost. All the sounds were right. I heard the s at the end of vous. It is silent.');
     await goOn(page);
     await read(page, 'comment-allez-vous');
     await expect(verdict(page)).toHaveAttribute('data-verdict', 'right', { timeout: 30_000 });
@@ -135,6 +136,22 @@ test.describe('with the listener', () => {
     await expect(page.getByRole('region', { name: 'Your sounds to practise' }).getByRole('listitem')).toHaveText([/^u, as in Salut.*Say “ee”/, /^Letters in grey pencil are silent/]);
     await expectAccessible(page);
     expect((await saved(page)).log.map((entry) => entry.slice(1))).toEqual([[`${unit.id}/salut`, 'aloud', 1], [`${unit.id}/comment-allez-vous`, 'aloud', 0.5], [`${unit.id}/comment-allez-vous`, 'aloud', 1]]);
+  });
+
+  test('whoever begins to speak too early is told so, unless all is well', async ({ page }) => {
+    const early = 'You may have begun before I was listening. Wait for “Speak now”.';
+    await start(page, 'salut');
+    await set(page, { after: -0.2 }); // the recording itself begins with 0.12 seconds of silence
+    await read(page, 'salut-oo');
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'nearly', { timeout: 30_000 });
+    await expect(page.locator('.notes li')).toHaveText([early, /^u sounded like/]);
+    await read(page, 'bonsoir', 'Say it again');
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'again', { timeout: 30_000 });
+    await expect(page.locator('.notes li')).toHaveText([early, /^That sounded like Bonsoir/]);
+    await set(page, { after: 0.4 });
+    await read(page, 'salut-oo', 'Say it again');
+    await expect(verdict(page)).toHaveAttribute('data-verdict', 'nearly', { timeout: 30_000 });
+    await expect(page.locator('.notes li')).toHaveText([/^u sounded like/]);
   });
 
   test('the longest recording fits into the memory that the listener may use', async ({ page, isMobile }) => {

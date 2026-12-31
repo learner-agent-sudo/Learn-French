@@ -153,7 +153,7 @@ export function player({ session, name, back, unitOf, keep, finish, above, hears
   }
 
   /** Show how the answer was, remember it, and prepare what comes next. */
-  function answer({ verdict, notes, results, answer: id, helped, retry, again: mayRepeat = false, faults = [], more = false, done: allRight = verdict === 'right' }) {
+  function answer({ verdict, tally, notes, results, answer: id, helped, retry, again: mayRepeat = false, faults = [], more = false, done: allRight = verdict === 'right' }) {
     if (faults.length) goTo({ ...session, faults: [...(session.faults ?? []), ...faults] }); // for the last screen
     const [remark, meaning] = REMARKS[verdict]?.[answered % REMARKS[verdict].length] ?? [];
     const [index] = session.queue;
@@ -171,12 +171,12 @@ export function player({ session, name, back, unitOf, keep, finish, above, hears
     }
     if (verdict) form.dataset.verdict = verdict;
     feedback.replaceChildren(...[
-      remark && h('p', { class: 'remark' }, h('b', { lang: 'fr' }, typeset(remark)), ' ', h('span', {}, retry ? `${meaning} Correct it and check again.` : meaning)),
+      remark && h('p', { class: 'remark' }, h('b', { lang: 'fr' }, typeset(remark)), ' ', h('span', {}, [meaning, retry ? 'Correct it and check again.' : tally].filter(Boolean).join(' '))),
       id && h('div', { class: 'right-answer' }, listenSmall(unit, id), h('p', {}, french(entry(unit, id).fr, 'b'), ' ', h('span', { class: 'meaning' }, entry(unit, id).en))),
       notes.length > 0 && h('ul', { class: 'notes' }, notes.map((note) => h('li', {}, explain(note)))),
       comesBack && h('p', { class: 'comes-back' }, verdict === 'right' ? 'This conversation comes back before the end, because of an earlier reply.' : 'This one comes back before the end.'),
     ].filter(Boolean));
-    announce([{ right: 'Right.', nearly: 'Almost.', wrong: 'Not right.' }[verdict], id && verdict !== 'right' ? `The answer is ${plain(entry(unit, id).fr)}` : '', ...notes.map(spokenText)].filter(Boolean).join(' '));
+    announce([{ right: 'Right.', nearly: 'Almost.', wrong: 'Not right.' }[verdict], tally, id && verdict !== 'right' ? `The answer is ${plain(entry(unit, id).fr)}` : '', ...notes.map(spokenText)].filter(Boolean).join(' '));
     drawTop();
     if (retry) return exercise.retry();
     state = 'checked';

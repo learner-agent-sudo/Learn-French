@@ -5,6 +5,7 @@ import { unit } from './learner.js';
 /**
  * Put it in the place of the real one, before the app starts. state, which a test can change later:
  *   says        what will be heard next, or null for nobody
+ *   after       how many seconds later it begins. Below zero, its beginning is lost, as when somebody speaks too early
  *   noise       how loud the room is: 0.001 is quiet
  *   dead        true: only zeros arrive, as when the phone's own switch is off
  *   error       the name of the error with which the browser refuses
@@ -16,7 +17,7 @@ export async function pretendMicrophone(page, state = {}) {
   await page.route('**/mistakes/*', (route) => route.fulfill({ path: fileURLToPath(new URL(`./mistakes/${route.request().url().split('/').at(-1)}`, import.meta.url)) }));
   await page.addInitScript((given) => {
     if (!navigator.mediaDevices) return; // an empty page
-    const microphone = { says: null, noise: 0.001, dead: false, error: null, permission: 'granted', travels: false, streams: [], ...given };
+    const microphone = { says: null, after: 0.4, noise: 0.001, dead: false, error: null, permission: 'granted', travels: false, streams: [], ...given };
     window.microphone = microphone;
     const LENGTH = 14; // seconds: longer than any recording
     let heard; // the room, and the voice in it, as one piece of sound
@@ -40,8 +41,8 @@ export async function pretendMicrophone(page, state = {}) {
       if (!microphone.dead) samples.forEach((_, i) => { samples[i] = (chance() - 0.5) * microphone.noise; });
       if (microphone.says) {
         const voice = await context.decodeAudioData(await (await fetch(microphone.says)).arrayBuffer());
-        const start = Math.round(0.4 * context.sampleRate);
-        voice.getChannelData(0).forEach((value, i) => { samples[start + i] += value; });
+        const start = Math.round(microphone.after * context.sampleRate);
+        voice.getChannelData(0).forEach((value, i) => { if (start + i >= 0) samples[start + i] += value; });
       }
       const out = context.createMediaStreamDestination();
       kept.push(out);

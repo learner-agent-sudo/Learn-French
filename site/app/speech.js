@@ -8,11 +8,13 @@ export const PIECE = 0.02;
 export const loudness = (samples) => 10 * Math.log10(samples.reduce((sum, value) => sum + value ** 2, 0) / samples.length + 1e-12);
 
 const DEAD = -95; // no microphone is this quiet: it has not started yet
+const EARLY = 0.1; // seconds. Nobody answers "Speak now" that fast
 const middle = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
 
 /**
  * Where is the speech? levels: the loudness of every piece so far.
  * -> the numbers of its first and last piece, and by how many decibels it stands out from the room; null if there is none yet.
+ *    from: where the sound before it begins, because an s or an f is much softer than the vowel after it
  */
 export function speechIn(levels) {
   const smooth = levels.map((_, i) => middle(levels.slice(Math.max(0, i - 2), i + 3)));
@@ -23,7 +25,8 @@ export function speechIn(levels) {
   const loudest = sorted.at(-1);
   const clear = loudest - room;
   if (clear < 10 || loudest < -60) return null;
-  const bar = room + Math.max(9, 0.45 * clear);
+  const soft = room + 9;
+  const bar = Math.max(soft, room + 0.45 * clear);
   const runs = []; // stretches of loud pieces, as [first, last]
   smooth.forEach((level, i) => {
     if (level <= bar) return;
@@ -31,7 +34,11 @@ export function speechIn(levels) {
     else runs.push([i, i]);
   });
   const spoken = runs.filter(([first, last]) => last - first >= 5); // shorter ones are a tap on the screen, or noise
-  return spoken.length ? { first: spoken[0][0], last: spoken.at(-1)[1], clear } : null;
+  if (!spoken.length) return null;
+  const [[first]] = spoken;
+  let from = first;
+  while (from > start && smooth[from - 1] > soft) from -= 1;
+  return { from, first, last: spoken.at(-1)[1], clear };
 }
 
 /**
@@ -58,13 +65,14 @@ export function follow(rate, { pause = 1.1, patience = 7, limit = 12 } = {}) {
     },
     /**
      * What was said, with a little silence around it. clear: how far it stands out from the room, in decibels.
+     * early: the voice was there as soon as the microphone was, so the first sound may be missing.
      * If no speech was found: dead, when nothing but zeros came, or else room, how loud it was.
      */
     result() {
       const found = speechIn(levels);
       if (!found) return on < 0 ? { dead: true } : { room: middle(levels.slice(on)) };
       const [before, after] = [0.3 / PIECE, 0.5 / PIECE]; // the last sounds of a word are soft, so more is kept after it
-      return { sound: join(pieces.slice(Math.max(0, found.first - before), found.last + 1 + after), rate), clear: found.clear };
+      return { sound: join(pieces.slice(Math.max(0, found.first - before), found.last + 1 + after), rate), clear: found.clear, early: (found.from - on) * PIECE < EARLY };
     },
   };
 }

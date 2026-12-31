@@ -19,7 +19,8 @@ async function reason({ name }) {
  * report is told 'asking' if the browser will ask for the microphone, 'on' once it hears, 'speaking' once there is speech,
  * and in between how loud it is, from 0 to 1.
  * -> stop(): ends the recording and keeps it. leave(): throws it away. over: a promise of
- *    { samples, own, clear }  for the listener, for the learner's ear, and how far the voice stands out from the room
+ *    { samples, own, clear, early }  for the listener, for the learner's ear, how far the voice stands out from the room,
+ *                             and whether it was there before the microphone
  *    { problem }              'blocked', 'closed', 'missing', 'busy', 'dead' (only zeros), 'silence', 'noise', 'left' or 'failed'
  */
 export function record(options, report) {
@@ -57,10 +58,10 @@ export function record(options, report) {
     context.createMediaStreamSource(stream).connect(recorder).connect(context.destination); // the recorder itself makes no sound
     await context.resume();
     if (await ended === 'left') return { problem: 'left' };
-    const { sound, clear, dead, room } = take.result();
+    const { sound, clear, early, dead, room } = take.result();
     if (!sound) return { problem: dead ? 'dead' : room > LOUD ? 'noise' : 'silence' };
     if (clear < NOISE) return { problem: 'noise' };
-    return { samples: resample(sound, context.sampleRate, RATE), own: { sound: evenOut(sound), rate: context.sampleRate }, clear };
+    return { samples: resample(sound, context.sampleRate, RATE), own: { sound: evenOut(sound), rate: context.sampleRate }, clear, early };
   }
 
   const over = listen().catch((error) => {

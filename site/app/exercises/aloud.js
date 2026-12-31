@@ -102,23 +102,24 @@ export function aloud({ phrase, line, scene, who, says }, lesson) {
   /** Compare by ear: no marks, and nothing is remembered. */
   const byEar = (...notes) => ({ ...outcome(), done: true, verdict: null, notes: [...notes, 'Now compare: tap “Listen”, then “You”.'] });
 
-  async function judge({ samples, clear }) {
+  async function judge({ samples, clear, early }) {
     const slow = setTimeout(() => { hint.textContent = 'Your phone is working on it. The first answer takes longest.'; }, 4000);
     try {
       const others = Object.entries({ ...unit.phrases, ...unit.lines }).map(([name, { ipa: sounds }]) => [name, soundsIn(sounds)]);
       const heard = await hear(samples, { groups, sounds: soundsIn(ipa) }, others);
-      const { verdict, notes, faults } = correct(groups, heard);
+      const { verdict, tally, notes, faults } = correct(groups, heard);
+      const cut = early && verdict !== 'right' && 'You may have begun before I was listening. Wait for “Speak now”.';
       if (['other', 'unclear'].includes(verdict)) {
         text.mark([]);
-        return { ...outcome(), verdict: 'again', notes: [verdict === 'other'
+        return { ...outcome(), verdict: 'again', notes: [cut, verdict === 'other'
           ? `That sounded like *${entry(unit, heard.other).fr}* Read what is on the screen.`
-          : 'I could not match this with the phrase. Listen to it first, then read it a little more slowly.'] };
+          : 'I could not match this with the phrase. Listen to it first, then read it a little more slowly.'].filter(Boolean) };
       }
       text.mark(heard.marks);
       marks.hidden = false;
       said ||= verdict === 'right';
       best = Math.max(best ?? 0, { right: tries > 1 ? 0.5 : 1, nearly: 0.5, wrong: 0 }[verdict]);
-      return { ...outcome(), verdict, faults, notes: [...notes, clear < NOISY && 'It is noisy around you, so I may be wrong.'].filter(Boolean) };
+      return { ...outcome(), verdict, tally, faults, notes: [cut, ...notes, clear < NOISY && 'It is noisy around you, so I may be wrong.'].filter(Boolean) };
     } catch (error) {
       if (error.name === 'AbortError') return null; // the learner left
       console.error(error);

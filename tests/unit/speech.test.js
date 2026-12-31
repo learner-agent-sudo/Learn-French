@@ -106,6 +106,21 @@ test('a recording ends by itself after the last word, and keeps a little silence
   assert.equal(dead, undefined);
 });
 
+test('it is known whether somebody was speaking before the microphone was on', () => {
+  assert.equal(play(mix(6, [1, voice(1, 0.2)])).early, false);
+  assert.equal(play(mix(6, [0.2, voice(1, 0.2)])).early, false, 'a quick answer');
+  assert.equal(play(mix(6, [0, voice(1, 0.2)])).early, true);
+  assert.equal(play(mix(6, [0, noise(0.2, 0.012)], [0.2, voice(1, 0.2)])).early, true, 'a soft s, then the vowel');
+  assert.equal(play(mix(6, [0.4, noise(0.2, 0.012)], [0.6, voice(1, 0.2)])).early, false);
+  assert.equal(play(mix(6, [0, noise(0.03, 0.5)], [0.8, voice(1, 0.2)])).early, false, 'the tap on the button');
+  const late = mix(6, [0, voice(1.5, 0.2)]);
+  late.fill(0, 0, 0.3 * RATE);
+  assert.equal(play(late).early, true, 'the microphone started in the middle of a word');
+  const patient = mix(6, [1, voice(1, 0.2)]);
+  patient.fill(0, 0, 0.3 * RATE);
+  assert.equal(play(patient).early, false);
+});
+
 test('a pause between two sentences does not end a recording that expects one', () => {
   const two = mix(8, [0.5, voice(0.8, 0.2)], [2.8, voice(0.7, 0.2)]);
   near(play(two).sound.length / RATE, 1.6, 0.1);

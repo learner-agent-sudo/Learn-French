@@ -48,10 +48,35 @@ test('the explanations say what was heard, where, and what to do', () => {
   assert.equal(answer('salut', { u: 'u' }).notes[0], '*u* sounded like “oo”. Say “ee”, keep your tongue there, and round your lips as if to blow out a candle.');
   assert.equal(answer('salut', { t: 't' }).notes[0], 'I heard the *t* at the end of *Salu[t]*. It is silent.');
   assert.equal(answer('bonsoir', { oi: 'v' }).notes[0], '*oi* was not right. Say “wa”, in one go.');
-  assert.match(answer('bonjour-madame', { on: 'o' }).notes[0], /^\*on\* in \*Bonjour\* did not go through your nose\. /);
+  assert.equal(answer('bonjour-madame', { on: 'o' }).notes[0], '*on* in *Bonjour* did not go through your nose. Round your lips and say “oh”, partly through your nose.');
   assert.equal(answer('comment-allez-vous', { t: '' }).notes[0], 'I did not hear *t* in *Comment*. You say it here because it links the two words.');
   assert.match(answer('sil-vous-plait', { v: 'w' }).notes[0], /^\*v\* in \*vou\[s\]\* sounded like “w”\. Your upper teeth/);
   assert.equal(answer('sil-vous-plait', { l: '' }).notes[0], "I did not hear *l* in *S'il*. Say it like the “l” of “let”.", 'the l is there twice, but named once');
+});
+
+test('the advice fits the mistake, and names which of two equal letters was off', () => {
+  /** "madame" with one of its vowels said as something else. */
+  const madame = (which, heard) => {
+    const list = marks('madame');
+    Object.assign(list.filter(({ sound }) => sound === 'a')[which], { mark: 'off', heard, proof: 2 });
+    return correct(groupsOf('madame'), { marks: list, fit: -0.5, other: null });
+  };
+  assert.deepEqual(madame(0, 'ø').notes, ['The first *a* sounded like “uh”. English weakens vowels like this, French does not. Drop your jaw and say a full “ah”.']);
+  assert.deepEqual(madame(1, 'e').notes, ['The second *a* sounded like “eh”. Open your mouth wider: drop your jaw, and say “ah”.']);
+  assert.deepEqual(answer('madame', { a: 'ø' }).notes, ['*a* sounded like “uh”. English weakens vowels like this, French does not. Drop your jaw and say a full “ah”.'], 'both of them');
+  assert.match(answer('bonjour-madame', { a: 'ø' }).notes[0], /^\*a\* in \*madam\[e\]\* sounded like “uh”/);
+  assert.equal(answer('bonjour', { ou: 'y' }).notes[0], '*ou* sounded like the *u* of *salu[t]*. Your tongue was too far forward. Pull it back, and keep your lips in a small, tight circle.');
+  assert.match(answer('salut', { a: 'i' }).notes[0], /Open your mouth and say “ah”\.$/, 'the general advice for all other mistakes');
+});
+
+test('an answer that is not right yet says how much of it was', () => {
+  assert.equal(answer('madame', { d: 't' }).tally, '4 of 5 sounds were right.');
+  assert.equal(answer('madame', { d: 't', m: '?n' }).tally, '3 of 5 sounds were right.', 'a doubt about the last m is not counted as right');
+  assert.equal(answer('bonjour', { on: 'ɔn' }).tally, '3 of 4 sounds were right.', 'the r is not judged, so it is not counted');
+  assert.equal(answer('oui', { i: 'e' }).tally, '1 of 2 sounds was right.');
+  assert.equal(answer('salut', { t: 't' }).tally, 'All the sounds were right.', 'and a silent letter was said');
+  assert.equal(answer('salut', { u: '?u' }).tally, undefined, 'a right answer needs no numbers');
+  assert.equal(answer('oui', { Ou: 'v', i: 'e' }).tally, undefined, 'nor does one in which nothing was right');
 });
 
 test('the verdict depends on how much was off', () => {

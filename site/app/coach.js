@@ -41,6 +41,46 @@ const HOW = Object.entries({
   ɲ: 'Say it like the “ny” of “canyon”.',
 });
 
+const FULL = 'English weakens vowels like this, French does not.';
+/** What to change, where the wrong sound tells what the mouth did: [right sound][what was heard]. For all others, HOW says it from the start. */
+const CURE = {
+  a: {
+    ø: `${FULL} Drop your jaw and say a full “ah”.`,
+    e: 'Open your mouth wider: drop your jaw, and say “ah”.',
+    o: 'Keep your lips loose, not round. Open your mouth wide, and say “ah”.',
+  },
+  u: {
+    y: 'Your tongue was too far forward. Pull it back, and keep your lips in a small, tight circle.',
+    i: 'Pull your tongue back, push your lips forward into a small circle, and say “oo”.',
+    o: 'Close your lips more, to a small, tight circle, and say a long “oo”.',
+    ø: 'Your lips were too loose. Push them forward into a small, tight circle, and say “oo”.',
+  },
+  y: {
+    i: 'Your tongue was right. Keep it there, and push your lips forward, as if to blow out a candle.',
+    ju: 'Start without a “y”: say “ee”, keep your tongue there, and round your lips.',
+    ø: 'Close your mouth a little more: say “ee”, keep your tongue there, and round your lips.',
+  },
+  i: {
+    e: 'Close your mouth more, smile, and say a short, tight “ee”.',
+    ø: `${FULL} Smile, and say a short, clear “ee”.`,
+  },
+  e: { ø: `${FULL} Smile, and say “ay” without moving your mouth.` },
+  ɛ: {
+    ej: 'Say only the “e” of “bed”, and keep your mouth still until it ends.',
+    a: 'Close your mouth a little, and say it like the “e” of “bed”.',
+    ø: `${FULL} Say a clear “e”, as in “bed”.`,
+  },
+  ə: { e: 'Round your lips a little: it is a very short “uh”.', a: 'Close your mouth a little, and round your lips: it is a very short “uh”.' },
+  ø: { e: 'Your tongue was right. Keep it there, and push your lips forward into a circle.' },
+  œ: { e: 'Your tongue was right. Keep it there, and round your lips.' },
+  o: { u: 'Open your mouth a little more, and keep your lips round: “oh”, without a “w” at the end.', ø: `${FULL} Round your lips, and say a clear “oh”.` },
+  ɔ: { a: 'Close your mouth a little, and round your lips.', u: 'Open your mouth a little more, and keep your lips round.', ø: `${FULL} Round your lips, and say a clear, short “o”.` },
+  'ɔ̃': { 'ɑ̃': 'Round your lips more, as for “oh”, and let the air go through your nose.' },
+  'ɑ̃': { 'ɔ̃': 'Open your mouth wide and leave your lips loose: “ah”, partly through your nose.', 'ɛ̃': 'Open your mouth wider: “ah”, partly through your nose.' },
+  'ɛ̃': { 'ɑ̃': 'Close your mouth a little and smile: “eh”, partly through your nose.', 'ɔ̃': 'Spread your lips and smile: “eh”, partly through your nose.' },
+};
+const cures = Object.entries(CURE).map(([sound, by]) => [sound, Object.entries(by)]);
+
 /** What it sounded like. */
 const HEARD = Object.entries({
   a: '“ah”', e: '“eh”', o: '“oh”', ø: '“uh”', i: '“ee”', u: '“oo”', y: 'the *u* of *salu[t]*',
@@ -65,11 +105,22 @@ function wordOf(groups, index) {
   return groups.slice(start, end < 0 ? undefined : end).map(({ letters, silent }) => (silent ? `[${letters}]` : letters)).join('');
 }
 
-/** One mark of the listener as a sentence, and how to do better. */
-export function tip(groups, { group, letters, sound, mark, heard }) {
+/** "the first " if the word has the same letters with the same sound again, as in "Madame". */
+function whichOf(groups, index) {
+  const { letters, sounds } = groups[index];
+  let [start, end] = [index, index];
+  while (start > 0 && !isMark(groups[start - 1])) start -= 1;
+  while (end < groups.length - 1 && !isMark(groups[end + 1])) end += 1;
+  const same = groups.map((_, i) => i).slice(start, end + 1).filter((i) => groups[i].sounds?.join() === sounds?.join() && groups[i].letters.toLowerCase() === letters.toLowerCase());
+  return same.length > 1 ? `the ${['first', 'second', 'third'][same.indexOf(index)]} ` : '';
+}
+
+/** One mark of the listener as a sentence, and how to do better. all: it is true for every such letter in the phrase. */
+export function tip(groups, { group, letters, sound, mark, heard, all = false }) {
   const words = groups.map((_, i) => wordOf(groups, i));
   const several = new Set(groups.flatMap(({ sounds }, i) => (sounds ? words[i] : []))).size > 1;
-  const name = `*${letters.toLowerCase()}*${several && letters !== words[group] ? ` in *${words[group]}*` : ''}`;
+  const name = `${!all && sound ? whichOf(groups, group) : ''}*${letters.toLowerCase()}*${several && letters !== words[group] ? ` in *${words[group]}*` : ''}`;
+  const Name = name.replace(/^t/, 'T'); // at the start of a sentence
   const sure = mark === 'off';
   if (!sound) {
     const silent = `the *${letters}* ${words[group].endsWith(`[${letters}]`) ? 'at the end of' : 'in'} *${words[group]}*`;
@@ -77,7 +128,7 @@ export function tip(groups, { group, letters, sound, mark, heard }) {
   }
 
   const together = groups[group].sounds.length > 1 && TOGETHER[letters.toLowerCase()];
-  if (together) return `${sure ? `${name} was not right.` : `I am not sure about ${name}.`} Say ${together}, in one go.`;
+  if (together) return `${sure ? `${Name} was not right.` : `I am not sure about ${name}.`} Say ${together}, in one go.`;
 
   const links = /^[tdszxnp]$/i.test(letters) && groups[group + 1] && isMark(groups[group + 1]) && groups[group + 2];
   const how = !heard && links ? 'You say it here because it links the two words.' : find(HOW, sound);
@@ -85,8 +136,8 @@ export function tip(groups, { group, letters, sound, mark, heard }) {
   if (!heard) return `I did not hear ${name}. ${how}`;
   const nasal = sound.normalize('NFD').length > 1;
   if (nasal && /[nm]$/.test(heard)) return `I heard an ${heard.at(-1)} after ${name}. ${how}`;
-  if (nasal && heard.normalize('NFD').length === 1) return `${name} did not go through your nose. ${how}`;
-  return `${name} sounded like ${find(HEARD, heard)}. ${how}`;
+  if (nasal && heard.normalize('NFD').length === 1) return `${Name} did not go through your nose. ${how.split(/(?<=\.) /)[0]}`; // there was no n either, so nothing is said about it
+  return `${Name} sounded like ${find(HEARD, heard)}. ${find(find(cures, sound) ?? [], heard) ?? how}`;
 }
 
 /** The sounds that were off more than once in a lesson: at most two, each with advice and a phrase to hear it in. faults: from correct(), of all recordings. */
@@ -106,15 +157,23 @@ export function inShort(unit, faults) {
 /**
  * The answer to a recording. judged: { marks, fit, other } from the listener.
  * -> verdict: 'right', 'nearly', 'wrong', 'other' (another phrase was said) or 'unclear' (nothing fits)
- *    notes: at most two, the surest first    faults: the sounds that were off
+ *    tally: how many sounds were right, if not all is well    notes: at most two, the surest first    faults: the sounds that were off
  */
 export function correct(groups, { marks, fit, other }) {
   if (other) return { verdict: 'other', notes: [], faults: [] };
   const off = marks.filter(({ mark }) => mark === 'off').sort((a, b) => b.proof - a.proof);
-  const judged = marks.filter(({ mark, sound }) => sound && mark !== 'free').length;
+  const sounds = marks.filter(({ mark, sound }) => sound && mark !== 'free');
+  const judged = sounds.length;
+  const good = sounds.filter(({ mark }) => mark === 'right').length;
   if (fit < -4.5 && off.length >= judged / 2) return { verdict: 'unclear', notes: [], faults: [] };
   const verdict = !off.length ? 'right' : off.length > Math.max(2, judged / 4) ? 'wrong' : 'nearly';
   const unsure = marks.filter(({ mark }) => mark === 'unsure').sort((a, b) => b.proof - a.proof);
-  const named = (off.length ? off : unsure.slice(0, 1)).filter(({ sound, heard }, i, list) => list.findIndex((one) => one.sound === sound && one.heard === heard) === i);
-  return { verdict, notes: named.slice(0, 2).map((one) => tip(groups, one)), faults: off.map(({ sound, letters }) => sound ?? `[${letters}]`) };
+  const alike = (one) => (other) => one.sound === other.sound && one.heard === other.heard;
+  const named = (off.length ? off : unsure.slice(0, 1)).filter((one, i, list) => list.findIndex(alike(one)) === i);
+  return {
+    verdict,
+    ...(off.length && good && { tally: good === judged ? 'All the sounds were right.' : `${good} of ${judged} sounds ${good === 1 ? 'was' : 'were'} right.` }),
+    notes: named.slice(0, 2).map((one) => tip(groups, { ...one, all: off.filter(alike(one)).length > 1 })),
+    faults: off.map(({ sound, letters }) => sound ?? `[${letters}]`),
+  };
 }
