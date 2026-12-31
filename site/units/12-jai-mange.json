@@ -159,7 +159,10 @@
     "ils-ont-trouve-la-cle": { "fr": "Ils on[t] trouvé la clé.", "en": "They’ve found the key.", "ipa": "ilzɔ̃tʁuvelakle" },
     "il-est-noir": { "fr": "Il e[st] noir.", "en": "It’s black.", "ipa": "ilɛnwaʁ" },
     "vous-avez-pris-le-train-a-quelle-heure": { "fr": "Vous ave[z] pri[s] le train à quell[e] [h]eur[e] ?", "en": "At what time did you take the train?", "ipa": "vuzavepʁilətʁɛ̃akɛlœʁ" },
-    "oui-merci": { "fr": "Oui ! Merci !", "en": "Yes! Thank you!", "ipa": "wimɛʁsi" }
+    "oui-merci": { "fr": "Oui ! Merci !", "en": "Yes! Thank you!", "ipa": "wimɛʁsi" },
+
+    "quest-ce-que-vous-avez-fait-hier": { "fr": "Qu'e[st]-c[e] que vous ave[z] fai[t] [h]ier ?", "en": "What did you do yesterday? (polite)", "ipa": "kɛskəvuzavefɛjɛʁ" },
+    "et-vous": { "fr": "E[t] vou[s] ?", "en": "And you? (polite)", "ipa": "evu" }
   },
 
   "names": ["Emma", "Léa", "Camille", "Paris"],
@@ -308,6 +311,60 @@
     ]
   },
 
+  "conversation": {
+    "title": "What did you do?",
+    "minutes": 6,
+    "films": {
+      "weekend": {
+        "by": "fi",
+        "lines": {
+          "asks-yesterday": { "who": "Interviewer", "fr": "Qu'e[st]-c[e] que vous ave[z] fai[t] [h]ier ?", "en": "What did you do yesterday?", "ipa": "kɛs kə vuz ave fɛ jɛʁ" },
+          "work-day": { "who": "Franck", "fr": "Ben, [h]ier, c'étai[t] un jour de travail.", "en": "Well, yesterday was a working day.", "ipa": "bɛ̃ jɛʁ setɛ œ̃ ʒuʁ də tʁavaj" },
+          "new-car": { "who": "Franck", "fr": "Donc, j'ai travaillé, mai[s] j'ai égal[e]men[t] reçu ma nouvell[e] voitur[e].", "en": "So I worked, but I also got my new car.", "ipa": "dɔ̃k ʒe tʁavaje mɛ ʒe eɡalmɑ̃ ʁəsy ma nuvɛl vwatyʁ" },
+          "asks-weekend": { "who": "Interviewer", "fr": "Qu'e[st]-c[e] que vous ave[z] fai[t] le week-end dernie[r] ?", "en": "What did you do last weekend?", "ipa": "kɛs kə vuz ave fɛ lə wikɛnd dɛʁnje" },
+          "rested": { "who": "Stéphanie", "fr": "Le week-end dernie[r], je me sui[s] beaucou[p] reposé[e].", "en": "Last weekend, I rested a lot.", "ipa": "lə wikɛnd dɛʁnje ʒə mə sɥi boku ʁəpoze" },
+          "video": { "who": "Stéphanie", "fr": "J'ai loué un[e] cassett[e] vidéo,", "en": "I rented a video,", "ipa": "ʒe lwe yn kasɛt video" },
+          "cooked": { "who": "Stéphanie", "fr": "j'ai cuisiné,", "en": "I cooked,", "ipa": "ʒe kɥizine" },
+          "mousse": { "who": "Stéphanie", "fr": "j'ai fai[t] un[e] mouss[e] au chocola[t],", "en": "I made a chocolate mousse,", "ipa": "ʒe fɛ yn mus o ʃɔkɔla" },
+          "tidied": { "who": "Stéphanie", "fr": "e[t] j'ai rangé la maison,", "en": "and I tidied the house,", "ipa": "e ʒe ʁɑ̃ʒe la mɛzɔ̃" },
+          "slept": { "who": "Stéphanie", "fr": "e[t] j'ai dormi.", "en": "and I slept.", "ipa": "e ʒe dɔʁmi" },
+          "nice": { "who": "Interviewer", "fr": "Trè[s] bien, un week-end agréabl[e].", "en": "Very good, a nice weekend.", "ipa": "tʁɛ bjɛ̃ œ̃ wikɛnd aɡʁeabl" }
+        }
+      }
+    },
+    "talks": {
+      "answer": {
+        "title": "And what did you do?",
+        "text": ["The teacher asks you about yesterday, and then about your weekend."],
+        "turns": [
+          { "play": ["asks-yesterday"], "cue": "Say what you did yesterday.", "say": ["hier-jai-travaille", "jai-regarde-un-film", "jai-bien-dormi"] },
+          { "play": ["asks-weekend"], "cue": "Say what you did at the weekend. You were not alone.", "say": ["nous-avons-visite-paris"] },
+          { "play": ["nice"] }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask Franck and Stéphanie",
+        "text": ["In the lesson, you ask a friend *Qu'e[st]-c[e] que tu a[s] fai[t] ?* Here you say *vous ave[z]*."],
+        "turns": [
+          { "cue": "Ask Franck what he did yesterday.", "say": ["quest-ce-que-vous-avez-fait-hier"] },
+          { "play": ["work-day", "new-car"], "cue": "Now ask Stéphanie. “And you?” is enough.", "say": ["et-vous"] },
+          { "play": ["mousse", "tidied", "slept"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "weekend", "title": "Yesterday, and last weekend", "text": [
+        "Franck and Stéphanie say what they did. Listen for *j'ai* and the verb after it: *travaillé*, *loué*, *cuisiné*, *dormi*.",
+        "Franck begins with *Ben*: a relaxed *bien*, like “well…”. The film is from the early 2000s: Stéphanie still rented a video tape, *un[e] cassett[e] vidéo*."
+      ] },
+      { "do": "grasp", "film": "weekend", "play": ["cooked", "mousse"], "ask": "What did Stéphanie make?", "options": ["A chocolate mousse", "A chocolate cake", "A hot chocolate"], "answer": "A chocolate mousse", "because": "*J'ai fai[t] un[e] mouss[e] au chocola[t]* means “I made a chocolate mousse”." },
+      { "do": "reply", "film": "weekend", "talk": "answer" },
+      { "do": "reply", "film": "weekend", "talk": "answer", "heart": true },
+      { "do": "reply", "film": "weekend", "talk": "ask" },
+      { "do": "reply", "film": "weekend", "talk": "ask", "heart": true }
+    ]
+  },
+
   "verbs": {
     "ai": ["avoir", "je"], "as": ["avoir", "tu"], "a": ["avoir", "il"], "avons": ["avoir", "nous"], "avez": ["avoir", "vous"], "ont": ["avoir", "ils"],
     "mangé": ["manger", "", "K"], "travaillé": ["travailler", "", "K"], "regardé": ["regarder", "", "K"], "visité": ["visiter", "", "K"], "oublié": ["oublier", "", "K"], "trouvé": ["trouver", "", "K"],
@@ -316,7 +373,7 @@
     "mange": ["manger", "je il"], "mangez": ["manger", "vous"], "vais": ["aller", "je"], "vas": ["aller", "tu"], "va": ["aller", "il"], "est": ["être", "il"]
   },
   "nouns": { "film": "M", "train": "M", "café": "M", "thé": "M", "sac": "M", "clé": "F", "matin": "M", "soir": "M", "ville": "F", "faim": "F", "heure": "F" },
-  "confirmed": ["ai", "la", "le", "mange", "mangé", "matin", "ne", "oublié", "oui", "que", "regardé", "travaillé", "trouvé", "visité", "voilà"],
+  "confirmed": ["ai", "cuisiné", "de", "la", "le", "loué", "mais", "mange", "mangé", "matin", "mousse", "ne", "oublié", "oui", "que", "rangé", "regardé", "travaillé", "trouvé", "visité", "voilà"],
 
   "sources": [
     { "for": "The past with avoir", "name": "The University of Texas at Austin", "url": "https://laits.utexas.edu/tex/gr/tap2.html" },

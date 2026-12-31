@@ -157,14 +157,18 @@
     "je-dormais-quand-le-telephone-a-sonne": { "fr": "Je dormai[s] quan[d] le téléphon[e] a sonné.", "en": "I was asleep when the phone rang.", "ipa": "ʒədɔʁmɛkɑ̃lətelefɔnasɔne" },
     "hier-il-y-avait-une-fete-chez-lea": { "fr": "[H]ier, il y avait un[e] fêt[e] che[z] Léa.", "en": "There was a party at Léa’s place yesterday.", "ipa": "jɛʁiliavɛtynfɛtʃelea" },
     "tu-prends-le-bus": { "fr": "Tu pren[ds] le bus ?", "en": "Do you take the bus?", "ipa": "typʁɑ̃ləbys" },
-    "jai-regarde-un-film": { "fr": "J'ai regardé un film.", "en": "I watched a film.", "ipa": "ʒeʁəɡaʁdeœ̃film" }
+    "jai-regarde-un-film": { "fr": "J'ai regardé un film.", "en": "I watched a film.", "ipa": "ʒeʁəɡaʁdeœ̃film" },
+
+    "pourquoi": { "fr": "Pourquoi ?", "en": "Why?", "ipa": "puʁkwa" },
+    "cetait-mon-anniversaire": { "fr": "C'étai[t] mon anniversair[e].", "en": "It was my birthday.", "ipa": "setɛmɔ̃nanivɛʁsɛʁ" },
+    "cetait-noel": { "fr": "C'étai[t] Noël.", "en": "It was Christmas.", "ipa": "setɛnɔɛl" }
   },
 
   "variants": {
     "j'étais fatiguée": { "word": "j'étais fatigué", "note": "*fatigué[e]* is right too: that is how a woman writes it. It sounds the same." }
   },
 
-  "names": ["Emma", "Léa", "Camille", "Paris"],
+  "names": ["Camille", "Emma", "Léa", "Noël", "Paris"],
 
   "lessons": [
     {
@@ -313,6 +317,57 @@
     ]
   },
 
+  "conversation": {
+    "title": "When Virginie was a girl",
+    "minutes": 7,
+    "films": {
+      "virginie": {
+        "by": "fi",
+        "lines": {
+          "asks-fifteen": { "who": "Interviewer", "fr": "E[t] qu'e[st]-c[e] que vou[s] faisie[z] pour vous amuse[r] à quinz[e] an[s] ?", "en": "And what did you do for fun when you were 15?", "ipa": "e kɛs kə vu fəzje puʁ vuz amyze a kɛ̃z ɑ̃" },
+          "volleyball": { "who": "Virginie", "fr": "Je jouais au volley-ball, je dansai[s],", "en": "I played volleyball, I danced,", "ipa": "ʒə ʒwɛz o vɔlɛbol ʒə dɑ̃sɛ" },
+          "friends": { "who": "Virginie", "fr": "j'allais en boum, j'allai[s] voir mes ami[s].", "en": "I went to parties, I went to see my friends.", "ipa": "ʒalɛz ɑ̃ bum ʒalɛ vwaʁ mez ami" },
+          "asks-day": { "who": "Interviewer", "fr": "E[t] quan[d] vous étie[z] petit[e], quell[e] étai[t] votr[e] fêt[e] préféré[e] ?", "en": "And when you were little, what was your favourite holiday?", "ipa": "e kɑ̃ vuz etje pətit kɛl etɛ vɔtʁ fɛt pʁefeʁe" },
+          "birthday": { "who": "Virginie", "fr": "Je pens[e] que c'étai[t] mon anniversair[e].", "en": "I think that it was my birthday.", "ipa": "ʒə pɑ̃s kə setɛ mɔ̃n anivɛʁsɛʁ" },
+          "asks-why": { "who": "Interviewer", "fr": "Pourquoi ?", "en": "Why?", "ipa": "puʁkwa" },
+          "presents": { "who": "Virginie", "fr": "Parc[e] que j'avai[s] plein de cadeau[x], e[t] je mang[e]ai[s] du gâteau.", "en": "Because I had lots of presents, and I ate cake.", "ipa": "paʁs kə ʒavɛ plɛ̃ də kado e ʒə mɑ̃ʒɛ dy ɡato" },
+          "good": { "who": "Interviewer", "fr": "C'e[st] bien.", "en": "That’s good.", "ipa": "sɛ bjɛ̃" }
+        }
+      }
+    },
+    "talks": {
+      "answer": {
+        "title": "And when you were young?",
+        "text": ["The teacher wants to know more about you. Choose what fits you best."],
+        "turns": [
+          { "play": ["asks-fifteen"], "cue": "Say what you did, or liked, at 15.", "say": ["on-regardait-la-tele", "jaimais-la-plage", "jaimais-beaucoup-lecole"] },
+          { "play": ["asks-day"], "cue": "What was your favourite holiday as a child?", "say": ["cetait-mon-anniversaire", "cetait-noel"] },
+          { "play": ["asks-why"], "cue": "Say that it was great.", "say": ["cetait-super"] },
+          { "play": ["good"] }
+        ]
+      },
+      "ask": {
+        "title": "Now you talk with Virginie",
+        "text": ["She tells you about the best day of the year when she was little."],
+        "turns": [
+          { "play": ["birthday"], "cue": "Ask her why.", "say": ["pourquoi"] },
+          { "play": ["presents"], "cue": "Say that that was great.", "say": ["cetait-super"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "virginie", "title": "At 15, and when she was little", "text": [
+        "Virginie says how things used to be. Listen for the ending “ais”: *je jouai[s]*, *je dansai[s]*, *j'allai[s]*, *j'avai[s]*.",
+        "*Un[e] boum* is a party of young people. *Un[e] fêt[e]* can be a party, or a holiday such as Christmas."
+      ] },
+      { "do": "grasp", "film": "virginie", "play": ["birthday", "asks-why", "presents"], "ask": "Why did Virginie like her birthday?", "options": ["She got presents and cake.", "She went to a restaurant.", "She did not have to go to school."], "answer": "She got presents and cake.", "because": "*Plein de cadeau[x]* is “lots of presents”, and *du gâteau* is “cake”." },
+      { "do": "reply", "film": "virginie", "talk": "answer" },
+      { "do": "reply", "film": "virginie", "talk": "answer", "heart": true },
+      { "do": "reply", "film": "virginie", "talk": "ask" },
+      { "do": "reply", "film": "virginie", "talk": "ask", "heart": true }
+    ]
+  },
+
   "verbs": {
     "étais": ["être", "je tu", "I"], "était": ["être", "il", "I"], "étions": ["être", "nous", "I"], "étiez": ["être", "vous", "I"], "étaient": ["être", "ils", "I"],
     "avais": ["avoir", "je tu", "I"], "avait": ["avoir", "il", "I"],
@@ -322,7 +377,7 @@
     "pleuvoir": ["pleuvoir", "", "W"], "parti": ["partir", "", "K"], "tombé": ["tomber", "", "K"], "venu": ["venir", "", "K"], "né": ["naître", "", "K"], "sonné": ["sonner", "", "K"], "regardé": ["regarder", "", "K"]
   },
   "nouns": { "restaurant": "M", "plage": "F", "école": "F", "télé": "F", "jour": "M", "maison": "F", "âge": "M", "téléphone": "M", "bus": "M", "film": "M", "monde": "M", "fête": "F" },
-  "confirmed": ["ai", "de", "fatigué", "fête", "la", "le", "les", "là", "monde", "ne", "né", "où", "que", "regardé", "sais", "sonné", "tombé", "téléphone", "âge"],
+  "confirmed": ["ai", "de", "du", "fatigué", "fête", "la", "le", "les", "là", "monde", "ne", "né", "où", "pense", "que", "regardé", "sais", "sonné", "tombé", "téléphone", "votre", "âge"],
 
   "sources": [
     { "for": "How to build this past", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/tap5.html" },

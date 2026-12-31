@@ -157,7 +157,11 @@
     "je-suis-ne-en-france": { "fr": "Je sui[s] né en Franc[e].", "en": "I was born in France.", "ipa": "ʒəsɥineɑ̃fʁɑ̃s" },
     "quest-ce-qui-sest-passe": { "fr": "Qu'e[st]-c[e] qui s'e[st] passé ?", "en": "What happened?", "ipa": "kɛskisɛpase" },
     "votre-amie-est-la": { "fr": "Votr[e] ami[e] e[st] là ?", "en": "Is your friend here?", "ipa": "vɔtʁamiɛla" },
-    "ou-sont-tes-parents": { "fr": "Où son[t] te[s] paren[ts] ?", "en": "Where are your parents?", "ipa": "usɔ̃tepaʁɑ̃" }
+    "ou-sont-tes-parents": { "fr": "Où son[t] te[s] paren[ts] ?", "en": "Where are your parents?", "ipa": "usɔ̃tepaʁɑ̃" },
+
+    "oui-je-suis-sorti": { "fr": "Oui, je sui[s] sorti.", "en": "Yes, I went out.", "ipa": "wiʒəsɥisɔʁti" },
+    "vous-etes-sorti": { "fr": "Vous êt[es] sorti ?", "en": "Did you go out? (polite)", "ipa": "vuzɛtsɔʁti" },
+    "avec-qui": { "fr": "Avec qui ?", "en": "With whom?", "ipa": "avɛkki" }
   },
 
   "variants": {
@@ -325,6 +329,58 @@
     ]
   },
 
+  "conversation": {
+    "title": "Did you go out?",
+    "minutes": 7,
+    "films": {
+      "weekend": {
+        "by": "fi",
+        "lines": {
+          "asks-jc": { "who": "Interviewer", "fr": "Qu'e[st]-c[e] que vous ave[z] fai[t] [h]ier ?", "en": "What did you do yesterday?", "ipa": "kɛs kə vuz ave fɛ jɛʁ" },
+          "worked": { "who": "Jean-Charles", "fr": "[H]ier, j'ai travaillé,", "en": "Yesterday I worked,", "ipa": "jɛʁ ʒe tʁavaje" },
+          "went-out": { "who": "Jean-Charles", "fr": "e[t] dan[s] l'aprè[s]-midi, en fin d'aprè[s]-midi, je sui[s] sorti avec ma femm[e].", "en": "and in the afternoon, in the late afternoon, I went out with my wife.", "ipa": "e dɑ̃ lapʁɛmidi ɑ̃ fɛ̃ dapʁɛmidi ʒə sɥi sɔʁti avɛk ma fam" },
+          "restaurant": { "who": "Jean-Charles", "fr": "On e[s]t allé au restauran[t],", "en": "We went to a restaurant,", "ipa": "ɔ̃n ɛt ale o ʁɛstoʁɑ̃" },
+          "cinema": { "who": "Jean-Charles", "fr": "e[t] aprè[s], nou[s] somm[es] sorti[s] au cinéma.", "en": "and afterwards we went out to the cinema.", "ipa": "e apʁɛ nu sɔm sɔʁti o sinema" },
+          "asks-franck": { "who": "Interviewer", "fr": "Alor[s], e[t] le week-end dernie[r], e[st]-c[e] que vous êt[es] sorti ?", "en": "So, and last weekend, did you go out?", "ipa": "alɔʁ e lə wikɛnd dɛʁnje ɛs kə vuz ɛt sɔʁti" },
+          "sunday": { "who": "Franck", "fr": "Oui, je sui[s] sorti dimanch[e] soir. J'étais au restauran[t].", "en": "Yes, I went out on Sunday evening. I was at a restaurant.", "ipa": "wi ʒə sɥi sɔʁti dimɑ̃ʃ swaʁ ʒetɛz o ʁɛstoʁɑ̃" },
+          "asks-children": { "who": "Interviewer", "fr": "D'accor[d]. Avec vos enfan[ts] ?", "en": "OK. With your children?", "ipa": "dakɔʁ avɛk voz ɑ̃fɑ̃" },
+          "luckily": { "who": "Franck", "fr": "Non, [h]eureus[e]men[t].", "en": "No, luckily not.", "ipa": "nɔ̃ øʁøzmɑ̃" },
+          "wife": { "who": "Franck", "fr": "Avec ma femm[e] seul[e]men[t].", "en": "Only with my wife.", "ipa": "avɛk ma fam sœlmɑ̃" }
+        }
+      }
+    },
+    "talks": {
+      "answer": {
+        "title": "And you?",
+        "text": ["*Allé* and *allé[e]* sound the same, and so do *sorti* and *sorti[e]*. So a man and a woman say these answers in the same way."],
+        "turns": [
+          { "play": ["asks-jc"], "cue": "Say where you were yesterday.", "say": ["je-suis-alle-au-marche", "je-suis-reste-chez-moi"] },
+          { "play": ["asks-franck"], "cue": "Did you go out last weekend? Say yes or no, in a whole sentence.", "say": ["oui-je-suis-sorti", "je-ne-suis-pas-sorti"] }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask Franck",
+        "text": ["He has children, and he is happy about a quiet evening."],
+        "turns": [
+          { "cue": "Ask him if he went out.", "say": ["vous-etes-sorti"] },
+          { "play": ["sunday"], "cue": "Ask with whom.", "say": ["avec-qui"] },
+          { "play": ["wife"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "weekend", "title": "Two evenings out", "text": [
+        "Jean-Charles and Franck went out. Listen for *je sui[s] sorti*, *on e[s]t allé* and *nou[s] somm[es] sorti[s]*.",
+        "As in the lesson, *on* means “we”: *on e[s]t allé* is the same as *nou[s] somm[es] allé[s]*."
+      ] },
+      { "do": "grasp", "film": "weekend", "play": ["restaurant", "cinema"], "ask": "Where did Jean-Charles and his wife go?", "options": ["To a restaurant, then to the cinema", "To the cinema, then to a restaurant", "To the market, then home"], "answer": "To a restaurant, then to the cinema", "because": "*Aprè[s]* means “afterwards”." },
+      { "do": "reply", "film": "weekend", "talk": "answer" },
+      { "do": "reply", "film": "weekend", "talk": "answer", "heart": true },
+      { "do": "reply", "film": "weekend", "talk": "ask" },
+      { "do": "reply", "film": "weekend", "talk": "ask", "heart": true }
+    ]
+  },
+
   "verbs": {
     "suis": ["être", "je"], "es": ["être", "tu"], "est": ["être", "il"], "sommes": ["être", "nous"], "êtes": ["être", "vous"], "sont": ["être", "ils"],
     "allé": ["aller", "", "K"], "allée": ["aller", "", "K"], "resté": ["rester", "", "K"], "arrivé": ["arriver", "", "K"], "sorti": ["sortir", "", "K"], "rentré": ["rentrer", "", "K"],
@@ -335,7 +391,7 @@
     "aller": ["aller", "", "W"], "venir": ["venir", "", "W"], "partir": ["partir", "", "W"], "rester": ["rester", "", "W"], "rentrer": ["rentrer", "", "W"], "manger": ["manger", "", "W"], "regarder": ["regarder", "", "W"]
   },
   "nouns": { "marché": "M", "plage": "F", "hôtel": "M", "train": "M", "matin": "M", "soir": "M", "heure": "F", "frère": "M", "amie": "F", "sac": "M" },
-  "confirmed": ["ai", "arrivé", "es", "la", "le", "là", "mangé", "marché", "matin", "ne", "né", "oublié", "où", "passé", "que", "rentré", "resté", "sommes", "tes", "toilettes", "tombé", "votre", "êtes"],
+  "confirmed": ["ai", "après", "arrivé", "es", "la", "le", "là", "mangé", "marché", "matin", "ne", "né", "oublié", "oui", "où", "passé", "que", "rentré", "resté", "sommes", "tes", "toilettes", "tombé", "travaillé", "votre", "êtes"],
 
   "sources": [
     { "for": "Which verbs take être", "name": "The University of Texas at Austin (PDF)", "url": "https://laits.utexas.edu/tex/pdf/tap3.pdf" },

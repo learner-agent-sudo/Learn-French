@@ -161,10 +161,14 @@
     "tu-parleras-francais": { "fr": "Tu parlera[s] françai[s] ?", "en": "Will you speak French?", "ipa": "typaʁləʁafʁɑ̃sɛ" },
     "on-part-quand": { "fr": "On par[t] quan[d] ?", "en": "When do we leave?", "ipa": "ɔ̃paʁkɑ̃" },
     "jadore-paris": { "fr": "J'ador[e] Pari[s] !", "en": "I love Paris!", "ipa": "ʒadɔʁpaʁi" },
-    "tu-viendras-samedi": { "fr": "Tu viendra[s] sam[e]di ?", "en": "Will you come on Saturday?", "ipa": "tyvjɛ̃dʁasamdi" }
+    "tu-viendras-samedi": { "fr": "Tu viendra[s] sam[e]di ?", "en": "Will you come on Saturday?", "ipa": "tyvjɛ̃dʁasamdi" },
+
+    "jirai-a-paris": { "fr": "J'irai à Pari[s].", "en": "I will go to Paris.", "ipa": "ʒiʁeapaʁi" },
+    "quest-ce-que-vous-ferez": { "fr": "Qu'e[st]-c[e] que vou[s] fere[z] ?", "en": "What will you do? (polite)", "ipa": "kɛskəvufəʁe" },
+    "et-vous": { "fr": "E[t] vou[s] ?", "en": "And you? (polite)", "ipa": "evu" }
   },
 
-  "names": ["Emma", "Léa", "Camille", "Paris"],
+  "names": ["Camille", "Caromb", "Emma", "France", "Léa", "Paris", "Provence"],
 
   "lessons": [
     {
@@ -315,6 +319,54 @@
     ]
   },
 
+  "conversation": {
+    "title": "Plans for the holidays",
+    "minutes": 6,
+    "films": {
+      "holidays": {
+        "by": "fi",
+        "lines": {
+          "asks-franck": { "who": "Interviewer", "fr": "Qu'e[st]-c[e] que vou[s] fere[z] pendan[t] le[s] vacanc[es] ?", "en": "What will you do during the holidays?", "ipa": "kɛs kə vu fəʁe pɑ̃dɑ̃ le vakɑ̃s" },
+          "car": { "who": "Franck", "fr": "Pendan[t] le[s] vacanc[es], je travaill[e]rai sur ma voitur[e] de cours[e],", "en": "During the holidays, I will work on my racing car,", "ipa": "pɑ̃dɑ̃ le vakɑ̃s ʒə tʁavajʁe syʁ ma vwatyʁ də kuʁs" },
+          "exercise": { "who": "Franck", "fr": "e[t] je ferai de l'exercic[e].", "en": "and I will get some exercise.", "ipa": "e ʒə fəʁe də lɛɡzɛʁsis" },
+          "asks-virginie": { "who": "Interviewer", "fr": "Qu'e[st]-c[e] que vou[s] fere[z] pendan[t] le[s] vacanc[es] ?", "en": "What will you do during the holidays?", "ipa": "kɛs kə vu fəʁe pɑ̃dɑ̃ le vakɑ̃s" },
+          "parents": { "who": "Virginie", "fr": "J'irai voir me[s] paren[ts] à Carom[b], en Provenc[e].", "en": "I will go and see my parents in Caromb, in Provence.", "ipa": "ʒiʁe vwaʁ me paʁɑ̃ a kaʁɔ̃ ɑ̃ pʁɔvɑ̃s" },
+          "shops": { "who": "Virginie", "fr": "J'irai fair[e] le[s] magasin[s] en Franc[e].", "en": "I will go shopping in France.", "ipa": "ʒiʁe fɛʁ le maɡazɛ̃ ɑ̃ fʁɑ̃s" }
+        }
+      }
+    },
+    "talks": {
+      "answer": {
+        "title": "And your holidays?",
+        "text": ["The teacher asks you what you will do. *On verra* is a good answer if you do not know yet."],
+        "turns": [
+          { "play": ["asks-virginie"], "cue": "Say what you will do in your holidays.", "say": ["jirai-a-paris", "je-ferai-des-photos", "on-verra"] },
+          { "play": ["parents", "shops"], "cue": "Tell Virginie that it will be great.", "say": ["ce-sera-super"] }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask Franck and Virginie",
+        "text": ["Franck lives in the USA, and so does Virginie. Her parents live in France."],
+        "turns": [
+          { "cue": "Ask Franck what he will do.", "say": ["quest-ce-que-vous-ferez"] },
+          { "play": ["car", "exercise"], "cue": "Now ask Virginie. “And you?” is enough.", "say": ["et-vous"] },
+          { "play": ["parents"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "holidays", "title": "What will they do?", "text": [
+        "Listen for the *r* before the ending: *je travaill[e]rai*, *je ferai*, *j'irai*.",
+        "Caromb is a village in Provence, in the south of France."
+      ] },
+      { "do": "grasp", "film": "holidays", "play": ["car", "exercise"], "ask": "What will Franck do?", "options": ["Work on his racing car", "Buy a new car", "Drive to France"], "answer": "Work on his racing car", "because": "*Un[e] voitur[e] de cours[e]* is a racing car." },
+      { "do": "reply", "film": "holidays", "talk": "answer" },
+      { "do": "reply", "film": "holidays", "talk": "answer", "heart": true },
+      { "do": "reply", "film": "holidays", "talk": "ask" },
+      { "do": "reply", "film": "holidays", "talk": "ask", "heart": true }
+    ]
+  },
+
   "verbs": {
     "serai": ["être", "je", "F"], "seras": ["être", "tu", "F"], "sera": ["être", "il", "F"], "serons": ["être", "nous", "F"], "serez": ["être", "vous", "F"], "seront": ["être", "ils", "F"],
     "mangerai": ["manger", "je", "F"], "mangeras": ["manger", "tu", "F"], "mangera": ["manger", "il", "F"], "mangerons": ["manger", "nous", "F"], "mangerez": ["manger", "vous", "F"], "mangeront": ["manger", "ils", "F"],
@@ -325,7 +377,7 @@
     "manger": ["manger", "", "W"], "chercher": ["chercher", "", "W"], "pleuvoir": ["pleuvoir", "", "W"]
   },
   "nouns": { "jour": "M", "temps": "M", "semaine": "F", "année": "F", "cinéma": "M", "soir": "M", "français": "M" },
-  "confirmed": ["adore", "ai", "des", "fera", "feras", "la", "le", "les", "là", "mange", "mangé", "ne", "que"],
+  "confirmed": ["adore", "ai", "course", "de", "des", "fera", "feras", "la", "le", "les", "là", "mange", "mangé", "ne", "que", "sur"],
 
   "sources": [
     { "for": "How to build this future", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/future-tense-conjugations/" },

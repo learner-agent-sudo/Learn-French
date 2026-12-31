@@ -6,6 +6,8 @@
     "vid_04": { "url": "https://laits.utexas.edu/fi_media/zip/vid_04.zip", "sha256": "c9ad66e212b51b7c56f41f9994f426bf6fdc7b617ba6c55a4114c04fa34211d7" },
     "vid_05": { "url": "https://laits.utexas.edu/fi_media/zip/vid_05.zip", "sha256": "85219305d806c1810cc9593cc7d5236cca882166f8c2cded673996250def2849" },
     "vid_06": { "url": "https://laits.utexas.edu/fi_media/zip/vid_06.zip", "sha256": "f25deb90bf529fc5976461ed55836d08f9cc4cd869e675a2646045ee2370f593" },
+    "vid_07": { "url": "https://laits.utexas.edu/fi_media/zip/vid_07.zip", "sha256": "21c8a98c0b716b9110b6525625cc10754fcb2f4cb1333e77cd42686f9d5aef8d" },
+    "vid_13": { "url": "https://laits.utexas.edu/fi_media/zip/vid_13.zip", "sha256": "934411852b92b4b99585d891a058b68104cf9bd2f93d03a1f993757c704f527e" },
     "fsi_01": { "url": "https://dominik-peters.de/fsi/audio/01.01_276_297.mp3", "sha256": "ddff919ccf1f8957c3cd128530cf4ba808a377991a54f08aea578ed7a1021a33" }
   },
   "films": {
@@ -84,6 +86,30 @@
       "weekend": {
         "cuts": [["vid_03", "03_int_vi_prochain", 0.1, 11.75], ["vid_03", "03_int_st_prochain", 0.1, 5.3]],
         "still": 2.35
+      }
+    },
+    "12-jai-mange": {
+      "weekend": {
+        "cuts": [["vid_06", "06_int_fr_weekend", 0.1, 2.0], ["vid_06", "06_int_fr_weekend", 2.0, 8.3], ["vid_06", "06_int_st_weekend", 0.0, 19.5], ["vid_06", "06_int_st_weekend", 19.5, 22.1]],
+        "still": 6.5
+      }
+    },
+    "13-je-suis-alle": {
+      "weekend": {
+        "cuts": [["vid_06", "06_int_jc_weekend", 0.45, 12.35], ["vid_06", "06_int_fr_weekend", 8.85, 16.1], ["vid_06", "06_int_fr_weekend", 16.1, 18.4], ["vid_06", "06_int_fr_weekend", 18.4, 21.9]],
+        "still": 3.4
+      }
+    },
+    "14-quand-jetais-petit": {
+      "virginie": {
+        "cuts": [["vid_07", "07_int_vi_15ans", 0.1, 10.15], ["vid_07", "07_int_vi_etiez", 0.0, 14.6], ["vid_07", "07_int_vi_etiez", 14.6, 15.75]],
+        "still": 8.5
+      }
+    },
+    "15-demain": {
+      "holidays": {
+        "cuts": [["vid_13", "13_int_fr_vacances", 0.0, 2.02], ["vid_13", "13_int_fr_vacances", 2.02, 8.6], ["vid_13", "13_int_vi_vacances", 14.2, 24.3]],
+        "still": 3.5
       }
     }
   }
