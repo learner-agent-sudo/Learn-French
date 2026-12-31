@@ -100,8 +100,21 @@ test('a vowel training doubts sooner than “Read aloud”, but both doubt an *a
   assert.deepEqual(half('madame', 'a', 'mədam', 0.6), ['off ø', 'off ø']);
   assert.deepEqual(half('madame', 'a', 'medam', 0.48), ['right', 'right']);
   assert.deepEqual(half('madame', 'a', 'medam', 0.52), ['right', 'unsure e'], 'in a training, the right vowel must fit best');
-  assert.deepEqual(half('merci', 'i', 'mɛʁsə', 0.48), ['right', 'unsure ø'], 'and an “uh” must not come close to any vowel');
   assert.ok(judge(heard(phrases.madame.ipa), join(phrases.madame.fr, phrases.madame.ipa), true).every(({ mark }) => mark === 'right'), 'what is clearly right stays right');
+});
+
+test('a weak vowel is doubted, although the late opinion forgives it in a word that it knows', () => {
+  /** The late opinion hears what it expects, and the early one hears another vowel, up to this share: ["Read aloud", training] */
+  const forgiven = (id, letter, other, share) => [false, true].map((strict) => {
+    const { fr, ipa } = phrases[id];
+    const { mark, heard: instead } = judge({ late: heard(ipa).late, early: between(ipa, other, share).early }, join(fr, ipa), strict).find(({ letters, sound }) => letters === letter && sound);
+    return `${mark} ${instead ?? ''}`.trim();
+  });
+  assert.deepEqual(forgiven('comment-allez-vous', 'o', 'kəmɑ̃talevu', 1), ['unsure ø', 'unsure ø'], '“kuh-mon”: a doubt, since the opinions differ');
+  assert.deepEqual(forgiven('merci', 'i', 'mɛʁsə', 0.45), ['right', 'right']);
+  assert.deepEqual(forgiven('merci', 'i', 'mɛʁsə', 0.52), ['right', 'unsure ø'], 'a training doubts sooner');
+  assert.deepEqual(forgiven('merci', 'i', 'mɛʁsə', 0.58), ['unsure ø', 'unsure ø']);
+  assert.deepEqual(forgiven('merci', 'i', 'mɛʁsa', 1), ['right', 'right'], 'for any other vowel, one opinion alone is not enough');
 });
 
 test('an r is only judged when it is clearly another sound', () => {

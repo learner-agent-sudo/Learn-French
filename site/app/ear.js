@@ -235,10 +235,13 @@ function gains(table, opinion, places) {
 /** How well the recording fits these sounds, per sound: 0 is perfect, lower is worse. */
 export const fit = (tables, sounds) => forwards(tables.late, ways(sounds.map((sound) => right(sound).map(late.spell)))) / sounds.length;
 
-/** For every place, everything that might be heard instead, with how much better it fits than the right sound (as a logarithm). */
+/**
+ * For every place, everything that might be heard instead, with how much better it fits than the right sound (as a logarithm):
+ * gain is what both opinions say together, and alone is what the early one says.
+ */
 export function compare(tables, places) {
   const [first, second] = ['late', 'early'].map((opinion) => gains(tables[opinion], opinion, places));
-  return places.map((place, i) => place.wrong.map((heard, j) => ({ heard: heard.join('').normalize('NFC'), gain: first[i][j] + second[i][j] / 2 })));
+  return places.map((place, i) => place.wrong.map((heard, j) => ({ heard: heard.join('').normalize('NFC'), gain: first[i][j] + second[i][j] / 2, alone: second[i][j] })));
 }
 
 // How much better a wrong sound must fit before the app says that it was heard. With half of that, the app is not sure.
@@ -252,16 +255,14 @@ const HIGHER = {
 };
 const pair = (sound, heard) => `${sound?.normalize('NFC') ?? '()'}→${heard}`.normalize('NFC');
 const bar = (sound, heard) => HIGHER[pair(sound, heard)] ?? BAR;
-// An *a* is doubted as soon as "uh" comes close. The listener knows common words, and forgives a weak vowel in them: with half of BAR, it
-// noticed 26 of 96 recordings of "muh-dam", and none of 60 of "Bonjour, muh-dam". This finds all of them. The price: of 1,199 right ones
-// in sentences by French speakers, the app then doubts 2.7% instead of 1.8%.
-const DOUBT = { 'a→ø': -3.5 };
-// In a vowel training, the right vowel has to fit best, and an "uh" must not even come close to any of them. The price: of 2,025 right
-// vowels in single words by French speakers, the app then doubts 4% instead of 2%.
-const CLOSE = { ø: -2 };
+// English turns a vowel without stress into "uh". The late opinion forgives that in common words. So if "uh" is what the early one hears
+// best, that alone is enough for a doubt. An *a* is doubted even if "uh" only comes close: that finds all of 60 "Bonjour, muh-dam".
+const WEAK = 'ø';
+const CLOSE = { a: -3.5 };
 
 /**
- * Judges a recording of a phrase. groups: its letters and sounds, from letters.js. strict: doubt a vowel sooner, as in a vowel training.
+ * Judges a recording of a phrase. groups: its letters and sounds, from letters.js.
+ * strict: as in a vowel training, where the right sound has to fit better than all others.
  * -> for every sound, and every silent letter: its group, and a mark.
  *    'right'   'off': something else was said, see heard ('' is nothing)   'unsure': perhaps   'free': an r, which cannot be judged
  */
@@ -269,8 +270,13 @@ export function judge(tables, groups, strict = false) {
   const places = placesOf(groups);
   return compare(tables, places).map((others, i) => {
     const { group, letters, sound } = places[i];
-    const enough = (heard) => DOUBT[pair(sound, heard)] ?? (strict ? CLOSE[heard] ?? 0 : bar(sound, heard) / 2);
-    const [most] = others.filter(({ heard, gain }) => gain >= enough(heard)).map(({ heard, gain }) => ({ heard, proof: gain / bar(sound, heard) })).sort((a, b) => b.proof - a.proof);
+    const clearest = Math.max(...others.map(({ alone }) => alone));
+    const [most] = others.map(({ heard, gain, alone }) => {
+      const needed = bar(sound, heard);
+      const hint = heard === WEAK && alone === clearest ? Math.max(gain, alone) : gain;
+      const doubt = hint >= (strict ? 0 : needed / 2) || (heard === WEAK && gain >= CLOSE[sound]);
+      return { heard, doubt, proof: gain >= needed ? gain / needed : Math.min(hint / needed, 0.99) };
+    }).filter(({ doubt }) => doubt).sort((a, b) => b.proof - a.proof);
     if (most) return { group, letters, sound, mark: most.proof >= 1 ? 'off' : 'unsure', heard: most.heard, proof: most.proof };
     return { group, letters, sound, mark: sound === 'ʁ' ? 'free' : 'right' };
   });
