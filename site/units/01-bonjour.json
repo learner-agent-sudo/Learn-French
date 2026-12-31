@@ -344,7 +344,7 @@
       "hello": {
         "by": "fi",
         "lines": {
-          "asks-virginie": { "who": "Interviewer", "fr": "Bonjour.", "en": "Hello.", "ipa": "bɔ̃ʒuʁ" },
+          "asks-virginie": { "who": "Interviewer", "fr": "Bonjour.", "en": "Hello.", "ipa": "bɔ̃ʒuʁ", "clear": -2.2 },
           "virginie": { "who": "Virginie", "fr": "Bonjour.", "en": "Hello.", "ipa": "bɔ̃ʒuʁ" },
           "asks-caroline": { "who": "Interviewer", "fr": "Bonjour, mad[e]moisell[e].", "en": "Hello, miss.", "ipa": "bɔ̃ʒuʁ madmwazɛl" },
           "caroline": { "who": "Caroline", "fr": "Bonjour, madam[e].", "en": "Hello, madam.", "ipa": "bɔ̃ʒuʁ madam" },

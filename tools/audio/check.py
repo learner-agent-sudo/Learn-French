@@ -11,11 +11,12 @@ import json
 import multiprocessing
 import sys
 
-from following import CLEAR, FILMS, films_of, load_film, times
+from following import CLEAR, FILMS, SOURCES, films_of, load_film, times
 from hearing import SITE, Listener, judge, judge_sound, judge_word, load, recordings, rivals, single_sounds, starts
 
 CLOSE = 0.06  # seconds that a measured time may differ: nobody sees less
-CLOSE_IN_FILMS = 0.1  # there, words run into each other, and the two formats of a film differ a little
+CLOSE_IN_FILMS = 0.1  # there, words run into each other
+ALIKE = 0.95  # how alike the sound of the two formats of a film is, at the same moments: 1 is the same. They have 0.98 and more
 
 
 def start():
@@ -43,11 +44,15 @@ def check(job):
 
 def check_film(job):
     """Compare a film with its captions. -> what is wrong, as sentences"""
-    unit, name, kind = job
+    unit, name = job
     lines = films_of(unit)[name]["lines"]
     noted = json.loads((FILMS / f"{unit}.json").read_text(encoding="utf-8"))[name]["lines"]
+    (webm, rate), (mp4, _) = (load_film(FILMS / unit / f"{name}.{kind}") for kind in ("webm", "mp4"))
     wrong = []
-    for line, found in times(listener, *load_film(FILMS / unit / f"{name}.{kind}"), lines).items():
+    shorter = min(len(webm), len(mp4))
+    if webm[:shorter] @ mp4[:shorter] < ALIKE * ((webm @ webm) * (mp4 @ mp4)) ** 0.5:
+        wrong.append(f"its two formats do not sound the same at the same time. Run make_films.py {unit} {name} again.")
+    for line, found in times(listener, webm, rate, lines, SOURCES["films"][unit][name]["cuts"]).items():
         if found["fit"] < lines[line].get("clear", CLEAR):
             wrong.append(f"{line}: \"{lines[line]['fr']}\" does not fit ({found['fit']})")
         late = max(abs(a - b) for a, b in zip(found["at"], noted[line][0], strict=True))
@@ -72,12 +77,12 @@ if __name__ == "__main__":
             if verdict.get("late", 0) > CLOSE:
                 wrong += 1
                 print(f"WRONG {folder}/{name}: the times of its sounds are {verdict['late']:.2f} s off. Run make_times.py again.")
-        films = [(unit, name, kind) for unit in folders if (SITE / "units" / f"{unit}.json").exists() for name in films_of(unit) for kind in ("webm", "mp4")]
+        films = [(unit, name) for unit in folders if (SITE / "units" / f"{unit}.json").exists() for name in films_of(unit)]
         captions = off = 0
-        for (unit, name, kind), lines, problems in pool.imap(check_film, films):
+        for (unit, name), lines, problems in pool.imap(check_film, films):
             captions, off = captions + lines, off + len(problems)
             for problem in problems:
-                print(f"WRONG {unit}/{name}.{kind}, {problem}")
+                print(f"WRONG {unit}/{name}: {problem}")
     print(f"{len(jobs) - wrong} of {len(jobs)} recordings are right")
     print(f"{len(films)} films with {captions} captions, {off} problems")
     sys.exit(bool(wrong or off) or not jobs)
