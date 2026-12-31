@@ -143,7 +143,8 @@
     "salut-ca-va": { "fr": "Salu[t] ! Ça va ?", "en": "Hi! How’s it going?", "ipa": "salysava" },
     "ca-va-merci": { "fr": "Ça va, merci !", "en": "I’m OK, thanks!", "ipa": "savamɛʁsi" },
     "bonjour-comment": { "fr": "Bonjour ! Comment alle[z]-vou[s] ?", "en": "Hello! How are you?", "ipa": "bɔ̃ʒuʁkɔmɑ̃talevu" },
-    "tres-bien-merci": { "fr": "Trè[s] bien, merci.", "en": "Very well, thank you.", "ipa": "tʁɛbjɛ̃mɛʁsi" }
+    "tres-bien-merci": { "fr": "Trè[s] bien, merci.", "en": "Very well, thank you.", "ipa": "tʁɛbjɛ̃mɛʁsi" },
+    "de-rien": { "fr": "De rien.", "en": "You’re welcome.", "ipa": "dəʁjɛ̃" }
   },
 
   "groups": {
@@ -338,7 +339,7 @@
   },
   "conversation": {
     "title": "Real people say hello",
-    "minutes": 5,
+    "minutes": 8,
     "films": {
       "hello": {
         "by": "fi",
@@ -365,16 +366,44 @@
         }
       }
     },
+    "talks": {
+      "hello": {
+        "title": "Now they speak to you",
+        "text": ["When somebody has spoken, the film stops, and you answer aloud."],
+        "turns": [
+          { "play": ["virginie"], "cue": "Virginie says hello. Say hello to her.", "say": ["bonjour", "bonjour-madame"] },
+          { "cue": "This is Caroline. Speak first: say hello to her.", "say": ["bonjour-madame", "bonjour"] },
+          { "play": ["caroline"] },
+          { "play": ["thanks"], "cue": "Elisabeth thanks you. Say that she is welcome.", "say": ["de-rien"] },
+          { "cue": "Now Amena has helped you. Thank her.", "say": ["merci"] },
+          { "play": ["welcome"] }
+        ]
+      },
+      "street": {
+        "title": "Take part in the scene",
+        "text": ["You play Mrs Durand first. Then you play Janine."],
+        "turns": [
+          { "play": ["janine"], "cue": "You are Mrs Durand. Say that you are well, and thank her.", "say": ["tres-bien-merci", "ca-va-bien-merci", "bien-et-vous"] },
+          { "cue": "Now you are Janine. Ask how Mrs Durand is.", "say": ["comment-allez-vous", "bonjour-comment"] },
+          { "play": ["well"] },
+          { "play": ["bye-miss"], "cue": "Mr Lelong says goodbye. Say goodbye to him.", "say": ["au-revoir-monsieur", "au-revoir"] }
+        ]
+      }
+    },
     "steps": [
       { "do": "follow", "film": "hello", "title": "Hear how French people say hello", "text": [
         "Real people, filmed by a university. They speak as fast as they always do. Tap “Play”, and read along.",
         "*Mad[e]moisell[e]* is for a young woman. Today many people say *madam[e]* to every woman, and so do official forms."
       ] },
       { "do": "grasp", "film": "hello", "play": ["thanks", "welcome"], "ask": "Elisabeth says *Merci.* Amena answers *De rien.* What does she mean?", "options": ["You’re welcome.", "Thank you, too.", "Goodbye."], "answer": "You’re welcome.", "because": "*De rien* is the usual answer to *merci*. It is like “It was nothing.”" },
+      { "do": "reply", "film": "hello", "talk": "hello" },
+      { "do": "reply", "film": "hello", "talk": "hello", "heart": true },
       { "do": "follow", "film": "street", "title": "Three people meet in the street", "text": [
         "In the interviews, nobody asks “How are you?”. So this is an acted scene, from an old course. It has no picture."
       ] },
-      { "do": "grasp", "film": "street", "play": ["janine", "well"], "ask": "Janine asks how Mrs Durand is. What does she answer?", "options": ["Very well.", "Not so well.", "She does not say."], "answer": "Very well.", "because": "She says *Trè[s] bien, merci.*" }
+      { "do": "grasp", "film": "street", "play": ["janine", "well"], "ask": "Janine asks how Mrs Durand is. What does she answer?", "options": ["Very well.", "Not so well.", "She does not say."], "answer": "Very well.", "because": "She says *Trè[s] bien, merci.*" },
+      { "do": "reply", "film": "street", "talk": "street" },
+      { "do": "reply", "film": "street", "talk": "street", "heart": true }
     ]
   },
 

@@ -111,6 +111,7 @@ test('the English can be hidden, and stays hidden in the next film', async ({ pa
   await goOn(page);
   await answer(page, stepsOf('conversation')[1]);
   await goOn(page);
+  while ((await currentStep(page)).do === 'reply') await button(page, 'Skip').click();
   await expect(page.getByRole('heading', { name: 'Three people meet in the street' })).toBeVisible();
   await expect(lines(page).first().getByText('Hello, Janine.')).toBeHidden();
   await button(page, 'Show English').click();
@@ -213,11 +214,13 @@ for (const id of [unit.id, '02-je-mappelle']) {
     for (let step = await currentStep(page); step; step = await currentStep(page)) {
       if (!isCard(step)) {
         await learner.answer(page, step);
-        await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', 'right');
+        if (step.do !== 'reply') await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', 'right');
       }
       await goOn(page);
     }
     await expect(page.getByRole('heading', { level: 1, name: 'Conversation is done' })).toBeFocused();
+    const questions = learner.stepsOf('conversation').filter((step) => step.do === 'grasp').length;
+    await expect(page.getByText(`${questions} of ${questions} exercises right first time.`), 'without the listener, replies are not counted').toBeVisible();
     await expect(film(page), 'the film stops at the end').toHaveCount(0);
   });
 }

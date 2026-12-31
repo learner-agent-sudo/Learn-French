@@ -110,6 +110,9 @@
 @media (max-height: 30rem) {
   .film { position: static; } /* it would hide everything else */
 }
+@media (max-height: 40rem) and (max-width: 36rem) { /* on a small phone, a correction needs the room: the words that it is about come before the picture */
+  .lesson:has([data-verdict]:not([data-verdict="right"])) .film { position: static; }
+}
 @media (max-height: 30rem) and (min-width: 36rem) { /* a phone that is held sideways: the film stands beside the words */
   .lesson:has(.film) { grid-template: auto auto 1fr / 45% 1fr; max-width: none; }
   .lesson:has(.film) .lesson-top { grid-column: 1 / -1; }
@@ -121,6 +124,7 @@
 .film video { display: block; width: 100%; aspect-ratio: 4 / 3; background: #000000; object-fit: cover; }
 .film-button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; border-radius: inherit; }
 .film-button:focus-visible { outline-offset: -4px; }
+.film-button:disabled .icon { visibility: hidden; }
 .film-button .icon { width: 4rem; height: 4rem; padding: 0.9rem; border-radius: 50%; background: var(--paper); color: var(--french); box-shadow: 0 0 0 2px var(--edge); }
 .film:not([data-state="ready"]) .film-button .icon { opacity: 0; }
 .film:not([data-state="ready"]) .film-button:focus-visible .icon { opacity: 1; }
@@ -147,6 +151,25 @@
 .captions[data-plain] .meaning { display: none; }
 .token { border-radius: 0.2em; padding: 0.08em 0.12em; margin-inline: -0.12em; }
 .token[data-lit] { background: var(--green-wash); box-shadow: 0 0.12em 0 var(--green-pen); }
+
+/* the learner's turn to speak */
+.turn { display: grid; gap: 0.6rem; }
+.turn:empty { display: none; }
+.turn h2 { width: fit-content; padding: 0.05em 0.6em; margin-left: -0.6rem; border-radius: 0.3em; background: var(--french); color: var(--paper); font-size: 1.125rem; }
+.turn h2:focus { outline: none; }
+.turn .sounds { font-size: clamp(1.7rem, 8.5vw, 2.6rem); line-height: 1.6; }
+.turn > .sounds { padding-top: 0.2em; }
+.answers { display: grid; gap: 0.5rem; margin-left: -0.6rem; }
+.answers li { display: flex; align-items: start; gap: 0.35rem; }
+.answers .listen-small { margin-top: 0.55rem; }
+.answers .sounds { font-size: clamp(1.45rem, 6.8vw, 2rem); }
+.answers .meaning { margin-top: -0.2rem; }
+/* here, learners put a word of their own */
+.sound.own { padding-inline: 0.2em; margin-inline: 0.05em; border: 2px dashed var(--edge); border-radius: 0.2em; line-height: 1.15; }
+.captions .mine { background: none; }
+.captions .mine[data-on] { background: var(--green-wash); }
+.captions .mine .who { color: var(--french); }
+.captions .sounds { font-size: 1.25rem; line-height: 1.7; }
 
 /* ---------- Options ---------- */
 
@@ -288,7 +311,7 @@ summary { padding: 0.5rem 0; min-height: 2.75rem; color: var(--french); cursor: 
 .mic-hint { margin-bottom: 0.75rem; }
 .offer .actions { flex-direction: column-reverse; } /* the first choice on top, over the whole width */
 /* a ring around the button grows with the voice */
-.mic { --level: 0; }
+.mic { --level: 0; padding-inline: 0.5rem; white-space: nowrap; }
 .mic[data-state="on"], .mic[data-state="speaking"] { background: var(--green-pen); border-color: var(--green-pen); color: var(--paper); box-shadow: 0 0 0 calc(0.6rem * var(--level)) color-mix(in srgb, var(--green-pen) 35%, transparent); transition: box-shadow 0.08s linear; }
 
 .download { display: grid; gap: 0.3rem; margin-bottom: 0.5rem; }

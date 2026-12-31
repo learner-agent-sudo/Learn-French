@@ -12,7 +12,7 @@ const SCREENS = [
   [1, 'boxes', 'salut'], [2, 'sounds', 'sil-vous-plait'], [2, 'write', 'sil-vous-plait'],
   [2, 'gap'], [2, 'sort'], [3, 'mean'], [3, 'meet', 'comment-allez-vous'], [3, 'silent', 'comment-allez-vous'], [3, 'talk'],
   ['phonics', 'missing'], ['phonics', 'says'], ['phonics', 'missing', 'sil-vous-plait'], ['phonics', 'says', 'comment-allez-vous'],
-  ['watch', 'watch'], ['watch', 'choose'], ['watch', 'sort'], ['watch', 'grasp'], ['conversation', 'follow'], ['conversation', 'grasp'],
+  ['watch', 'watch'], ['watch', 'choose'], ['watch', 'sort'], ['watch', 'grasp'], ['conversation', 'follow'], ['conversation', 'grasp'], ['conversation', 'reply'],
 ];
 
 /** What Unit 1 does not have: verb tables, verb forms to type, and questions about a sentence that is not a phrase of the unit. */
@@ -24,6 +24,11 @@ async function look(page, [part, kind, phrase], { startAt, stepAt, stepsOf, answ
   await expectAccessible(page);
   const step = stepsOf(part)[index];
   if (isCard(step)) return;
+  if (step.do === 'reply') { // what the app says about a reply is looked at in conversation.spec.js
+    await answer(page, step);
+    await expectAccessible(page);
+    return;
+  }
   await answer(page, step, false);
   await expect(verdict(page)).toHaveAttribute('data-verdict', 'wrong');
   await expectAccessible(page);

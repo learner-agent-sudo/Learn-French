@@ -20,6 +20,7 @@ import { follow } from './follow.js';
 import { form } from './form.js';
 import { match } from './match.js';
 import { choose, gap, grasp, hear, mean, missing, says } from './pick.js';
+import { reply } from './reply.js';
 import { silent } from './silent.js';
 import { sort } from './sort.js';
 import { fill, sounds } from './sounds.js';
@@ -27,7 +28,7 @@ import { talk } from './talk.js';
 import { mouth, trap } from './vowel.js';
 import { recall, write } from './write.js';
 
-const KINDS = { meet, rule, sounds, watch, follow, hear, mean, choose, gap, form, grasp, match, silent, boxes: fill, missing, says, build, sort, write, recall, talk, aloud, mouth, trap };
+const KINDS = { meet, rule, sounds, watch, follow, hear, mean, choose, gap, form, grasp, match, silent, boxes: fill, missing, says, build, sort, write, recall, talk, aloud, reply, mouth, trap };
 
 /** Steps that become another task while sound is off: listening becomes reading, and dictation becomes translation. In a vowel training, only the ear can answer. */
 export const changesWithSound = (step) => (step.do === 'hear' && !step.vowel) || step.do === 'write';

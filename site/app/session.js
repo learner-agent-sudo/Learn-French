@@ -43,5 +43,5 @@ export function carry(session, steps) {
 
 export const passed = ({ steps, queue }) => steps.length - queue.length;
 
-/** "14 of 16 right first time" */
-export const score = ({ steps, first }) => ({ first, exercises: steps.filter((step) => !isCard(step)).length });
+/** "14 of 16 right first time". counts(step): was it marked at all? */
+export const score = ({ steps, first }, counts = () => true) => ({ first, exercises: steps.filter((step) => !isCard(step) && counts(step)).length });

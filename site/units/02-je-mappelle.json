@@ -127,7 +127,8 @@
     "vous-etes-fatigues": { "fr": "Vous êt[es] fatigué[s] ?", "en": "Are you tired? (to several people)", "ipa": "vuzɛtfatiɡe" },
     "oui-nous-sommes-fatigues": { "fr": "Oui, nou[s] somm[es] fatigué[s].", "en": "Yes, we’re tired.", "ipa": "winusɔmfatiɡe" },
     "bonjour-vous-etes-dou": { "fr": "Bonjour ! Vous êt[es] d'où ?", "en": "Hello! Where are you from?", "ipa": "bɔ̃ʒuʁvuzɛtdu" },
-    "je-mappelle-paul": { "fr": "Je m'appell[e] Paul. Enchanté !", "en": "My name is Paul. Nice to meet you!", "ipa": "ʒəmapɛlpɔlɑ̃ʃɑ̃te" }
+    "je-mappelle-paul": { "fr": "Je m'appell[e] Paul. Enchanté !", "en": "My name is Paul. Nice to meet you!", "ipa": "ʒəmapɛlpɔlɑ̃ʃɑ̃te" },
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" }
   },
 
   "variants": {
@@ -299,7 +300,7 @@
 
   "conversation": {
     "title": "Virginie says who she is",
-    "minutes": 5,
+    "minutes": 7,
     "films": {
       "virginie": {
         "by": "fi",
@@ -313,11 +314,39 @@
         }
       }
     },
+    "talks": {
+      "answer": {
+        "title": "The same questions, but now for you",
+        "text": [
+          "The teacher behind the camera now asks you. Answer with your own name and town.",
+          "Does your town begin with a vowel? Then *de* becomes *d'*, as in *Je sui[s] d'Oslo.*"
+        ],
+        "turns": [
+          { "play": ["asks-hello"], "cue": "Say hello.", "say": ["bonjour"] },
+          { "play": ["asks-name"], "cue": "Say your name.", "say": ["je-mappelle-alex"], "own": { "fr": "Alex", "en": "Alex", "is": "name" } },
+          { "play": ["asks-town"], "cue": "Say where you are from.", "say": ["je-suis-de-paris"], "own": { "fr": "Pari[s]", "en": "Paris", "is": "town" } }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask Virginie",
+        "text": ["This time you speak first, and she answers you."],
+        "turns": [
+          { "cue": "Say hello to her.", "say": ["bonjour"] },
+          { "play": ["hello"], "cue": "Ask her name.", "say": ["comment-vous-appelez-vous"] },
+          { "play": ["name"], "cue": "Ask where she is from.", "say": ["vous-etes-dou"] },
+          { "play": ["town"] }
+        ]
+      }
+    },
     "steps": [
       { "do": "follow", "film": "virginie", "title": "Who is this?", "text": [
         "A teacher asks, and Virginie answers. She is not an actress: this is how people really speak. Tap “Play”, and read along."
       ] },
-      { "do": "grasp", "film": "virginie", "play": ["asks-town", "town"], "ask": "Where is Virginie from?", "options": ["From Paris.", "From Nice.", "She does not say."], "answer": "From Paris.", "because": "She says *Je sui[s] de Pari[s].*" }
+      { "do": "grasp", "film": "virginie", "play": ["asks-town", "town"], "ask": "Where is Virginie from?", "options": ["From Paris.", "From Nice.", "She does not say."], "answer": "From Paris.", "because": "She says *Je sui[s] de Pari[s].*" },
+      { "do": "reply", "film": "virginie", "talk": "answer" },
+      { "do": "reply", "film": "virginie", "talk": "answer", "heart": true },
+      { "do": "reply", "film": "virginie", "talk": "ask" },
+      { "do": "reply", "film": "virginie", "talk": "ask", "heart": true }
     ]
   },
 

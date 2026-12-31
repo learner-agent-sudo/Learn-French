@@ -20,6 +20,7 @@ function recordingsOf(unit, step) {
     const { sound, example, trap } = unit.vowels.find(({ id }) => id === step.vowel);
     return step.do === 'trap' ? [recording(unit, trap.right), recording(unit, trap.wrong)] : [singleSound(recordingOf(unit.letters, sound)), recording(unit, example)];
   }
+  if (step.do === 'reply') return unit.conversation.talks[step.talk].turns.flatMap(({ say = [] }) => say.map((id) => recording(unit, id)));
   const spoken = [step.phrase, step.line, step.answer, ...(step.examples ?? []), ...Object.keys(step.forms ?? {}), ...(step.lines ?? []).map((line) => line.says)].filter(Boolean);
   const boxes = ['sounds', 'boxes', 'write', 'recall'].includes(step.do) ? boxesOf(unit, step.phrase)?.flat() ?? [] : [];
   const keys = [...boxes.map((box) => box.key), ...(step.do === 'boxes' ? step.extra : []), step.do === 'says' && step.key].filter(Boolean);
@@ -142,10 +143,13 @@ export function player({ session, name, back, unitOf, keep, finish, above = [], 
     event.preventDefault();
     if (state === 'answering') return exercise.byItself ? undefined : answer(exercise.check());
     if (state === 'card') goTo(advance(session, true));
-    else if (goesOn) {
-      ask('answering');
-      return exercise.next();
-    } else settle();
+    else {
+      settle();
+      if (goesOn) {
+        ask('answering');
+        return exercise.next();
+      }
+    }
     return show();
   }
 

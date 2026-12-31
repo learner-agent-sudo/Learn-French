@@ -41,6 +41,7 @@ test('a wrong answer comes back at the end, and the lesson ends when nothing is 
   assert.equal(current(session), undefined);
   assert.equal(passed(session), 3);
   assert.deepEqual(score(session), { first: 1, exercises: 2 }, 'only exercises right at the first try count');
+  assert.deepEqual(score(session, (step) => step.do !== 'write'), { first: 1, exercises: 1 }, 'and only those that were marked at all');
 });
 
 test('an answer that needed a hint is done, but not right first time', () => {

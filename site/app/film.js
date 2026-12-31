@@ -69,7 +69,8 @@ const initial = (who) => who.split(' ').at(-1)[0];
  * element      the picture, which stays in view, with a button over it
  * by           a line that says who made the film
  * show(step)   puts the film of a step on the screen. step.play: the lines that a tap on it plays, if not all
- * tapped(act)  a tap on the film does this instead, until the next step
+ * tapped(act)  a tap on the film does this instead, until the next step. Without an act, it does nothing
+ * look(lines)  shows who will say these lines, before they do
  * play(lines, options), stop()
  * says()       the captions of this film
  */
@@ -114,8 +115,18 @@ export function film({ id: unit, conversation, films }) {
     return [line[0], time > over + EARLY ? -1 : starts.findLastIndex((start) => start - EARLY <= time)];
   }
 
+  function tapped(act) {
+    tap = act;
+    button.disabled = !act;
+  }
+
+  function look(lines) {
+    const [[from]] = piecesOf(lines);
+    if (Math.abs(screen.currentTime - from) > 0.02) screen.currentTime = from;
+  }
+
   function show({ film: next, play: lines }) {
-    tap = () => play(lines);
+    tapped(() => play(lines));
     if (next === name) return;
     name = next;
     const { by: maker, sound, lines: says } = conversation.films[name];
@@ -163,5 +174,5 @@ export function film({ id: unit, conversation, films }) {
     return how;
   }
 
-  return { element, by, show, play, stop, tapped: (act) => { tap = act; }, says: () => conversation.films[name].lines };
+  return { element, by, show, play, stop, tapped, look, says: () => conversation.films[name].lines };
 }

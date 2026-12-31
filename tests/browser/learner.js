@@ -58,6 +58,7 @@ const button = (page, name) => page.getByRole('button', exactly(name));
 export const check = (page) => button(page, 'Check').click();
 export const goOn = (page) => button(page, 'Continue').click();
 export const verdict = (page) => page.locator('form.lesson-form');
+export const without = (page) => button(page, 'Practise without it');
 
 const pick = (page, name) => page.getByRole('radio', exactly(name)).check();
 const other = (options, answer) => options.find((option) => option !== answer);
@@ -70,10 +71,11 @@ export function learnerOf(name) {
   /** The steps of a lesson (1, 2, …), of the phonics quiz ('phonics'), of reading aloud ('aloud'), of the conversation ('conversation') or of the listening part ('watch'). */
   const stepsOf = (part) => (part === 'phonics' ? QUIZ : (unit[part] ?? unit.lessons[part - 1]).steps);
 
-  /** Opens a lesson by its address and waits until it is on the screen. */
+  /** Opens a lesson by its address and waits until it is on the screen. Before a conversation, the app offers the listener. If it is not there, this learner does without it. */
   async function openLesson(page, part) {
     await page.goto(`./#/unit/${unit.id}/${part}`);
     await page.locator('.lesson h1').waitFor();
+    if (part === 'conversation' && await without(page).isVisible()) await without(page).click();
   }
 
   /** A session that stands at one step of a lesson. */
@@ -91,7 +93,7 @@ export function learnerOf(name) {
     await openLesson(page, part);
   }
 
-  /** Fill in an answer, right or wrong, up to the moment the app says how it was. A conversation stops at its last reply. */
+  /** Fill in an answer, right or wrong, up to the moment the app says how it was. A conversation stops at its last reply. This learner never speaks: every spoken reply is skipped. */
   async function answer(page, step, right = true) {
     switch (step.do) {
       case 'hear': case 'choose': {
@@ -162,6 +164,14 @@ export function learnerOf(name) {
         }
         return undefined;
       }
+      case 'reply':
+        await button(page, 'Start').click();
+        for (const { say } of unit.conversation.talks[step.talk].turns) {
+          if (!say) continue;
+          await expect(page.getByRole('heading', exactly('Your turn'))).toBeVisible();
+          await button(page, 'Skip').click();
+        }
+        return expect(page.getByRole('heading', exactly('The whole conversation'))).toBeVisible();
       default: throw new Error(`The learner does not know the exercise "${step.do}"`);
     }
   }

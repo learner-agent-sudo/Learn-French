@@ -8,7 +8,7 @@ import nspell from 'nspell';
 import { tip } from '../../site/app/coach.js';
 import { placesOf } from '../../site/app/ear.js';
 import { phrases as pieces, plain, segments, typeset } from '../../site/app/french.js';
-import { boxesOf, elsewhere, join, whyNot } from '../../site/app/letters.js';
+import { boxesOf, elsewhere, join, whyNot, withOwn } from '../../site/app/letters.js';
 import { meaningOf } from '../../site/app/practice.js';
 import { REMARKS, REWARD } from '../../site/app/remarks.js';
 import { checkSpelling } from '../../site/app/spelling.js';
@@ -67,6 +67,7 @@ const taught = new Set(); // words, likewise
 
 for (const unit of units) {
   const all = { ...unit.phrases, ...unit.lines };
+  const talks = unit.conversation?.talks ?? {}; // what the learner says to the people in the films
   const captions = Object.fromEntries(Object.entries(unit.conversation?.films ?? {}).flatMap(([film, { lines }]) => Object.entries(lines).map(([id, line]) => [`${film}/${id}`, line]))); // what people say in the films
   const steps = [...unit.lessons.flatMap((lesson, number) => lesson.steps.map((step) => ({ ...step, lesson: number + 1 }))), ...(unit.watch?.steps ?? []).map((step) => ({ ...step, lesson: 'about the video' })),
     ...(unit.aloud?.steps ?? []).map((step) => ({ ...step, lesson: 'reading aloud' })), ...(unit.conversation?.steps ?? []).map((step) => ({ ...step, lesson: 'the conversation' }))];
@@ -76,6 +77,7 @@ for (const unit of units) {
     ...steps.filter((step) => step.do === 'boxes').flatMap((step) => mistakes(unit, step)),
     ...steps.flatMap((step) => [step.ask, step.title, step.scene, step.because, step.hint, step.last !== true && step.last, ...(step.text ?? []), ...Object.values(step.why ?? {}),
       ...(step.lines ?? []).flatMap((line) => [line.then, ...Object.values(line.why ?? {})])]),
+    ...Object.values(talks).flatMap(({ title, text = [], turns }) => [title, ...text, ...turns.map(({ cue }) => cue)]),
     ...new Set(Object.values(all).flatMap(tips)),
   ].filter(Boolean);
 
@@ -212,6 +214,22 @@ for (const unit of units) {
             assert.equal(new Set([step.scene, step.who, step.says].map(Boolean)).size, 1, 'an answer has a scene, a person and what this person says');
             if (step.says) known(step.says);
             break;
+          case 'reply': {
+            const { title, turns } = talks[step.talk];
+            assert.ok(title && turns.length > 1);
+            for (const [index, { play = [], say, cue, own }] of turns.entries()) {
+              const name = `${step.talk}, turn ${index + 1}`;
+              for (const line of play) assert.ok(captions[`${step.film}/${line}`], `${name}: ${step.film}/${line}`);
+              assert.ok(play.length || (say && turns[index + 1]?.play), `${name}: somebody speaks to the learner, or answers in the next turn`);
+              assert.equal(Boolean(cue), Boolean(say), `${name}: the learner knows what to say`);
+              (say ?? []).forEach(known);
+              assert.equal(new Set(say).size, (say ?? []).length, name);
+              if (!own) continue;
+              assert.ok(own.is && say.every((id) => withOwn(all[id].fr, all[id].ipa, own.fr).filter(({ sounds }) => sounds?.includes('…')).length === 1), `${name}: "${own.fr}" stands in every reply`);
+              assert.ok(say.every((id) => all[id].en.split(own.en).length === 2), `${name}: "${own.en}" stands in every translation`);
+            }
+            break;
+          }
           default: assert.fail(`unknown exercise "${step.do}"`);
         }
         if (step.do === 'silent') {
@@ -252,12 +270,16 @@ for (const unit of units) {
       const { title, minutes, films, steps: about } = unit.conversation;
       assert.ok(title && minutes);
       const followed = new Set();
-      for (const { do: kind, film } of about) {
+      const spoken = []; // the talks, first with the words on the screen, and later by heart
+      for (const { do: kind, film, talk, heart = false } of about) {
         assert.ok(films[film], `${kind}: ${film}`);
         assert.ok(kind === 'follow' ? !followed.has(film) : followed.has(film), `${kind}: the learner follows "${film}" once, and before everything else about it`);
         followed.add(film);
+        if (talk) spoken.push(`${talk}${heart ? ' by heart' : ''}`);
+        if (heart) assert.ok(spoken.indexOf(talk) >= 0, `${talk}: with the words first`);
       }
       assert.deepEqual([...followed].sort(), Object.keys(films).sort(), 'every film is shown');
+      assert.deepEqual(spoken.toSorted(), Object.keys(talks).flatMap((talk) => [talk, `${talk} by heart`]).sort(), 'every talk is held twice');
     });
 
     test('nothing is asked before it has been taught, in this unit or an earlier one', () => {
@@ -266,7 +288,7 @@ for (const unit of units) {
         const needs = [
           ...(['hear', 'mean', 'choose'].includes(step.do) ? step.options : []), ...(step.do === 'match' ? step.phrases : []),
           ...(step.do === 'sort' ? Object.keys(step.items) : []), ...(['write', 'silent', 'sounds', 'boxes'].includes(step.do) ? [step.phrase] : []),
-          ...(step.do === 'aloud' ? [step.phrase ?? step.line] : []), ...(['gap', 'form', 'build', 'hear', 'mean'].includes(step.do) && step.line ? [step.line] : []), ...(step.lines ?? []).flatMap((line) => line.choices ?? []),
+          ...(step.do === 'aloud' ? [step.phrase ?? step.line] : []), ...(step.do === 'reply' ? talks[step.talk].turns.flatMap(({ say = [] }) => say) : []), ...(['gap', 'form', 'build', 'hear', 'mean'].includes(step.do) && step.line ? [step.line] : []), ...(step.lines ?? []).flatMap((line) => line.choices ?? []),
         ].flatMap((id) => words(all[id].fr)).concat(({ gap: step.options, build: step.extra }[step.do] ?? []).flatMap(words));
         const names = (unit.names ?? []).map((name) => name.toLowerCase());
         assert.deepEqual(needs.filter((word) => !taught.has(word) && !names.includes(word)), [], `lesson ${step.lesson}, "${step.do}" ${step.phrase ?? step.line ?? step.ask ?? ''}`);

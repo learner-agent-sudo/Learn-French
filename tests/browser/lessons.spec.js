@@ -1,5 +1,5 @@
 // Plays the lessons from beginning to end.
-import { answer, currentStep, exercisesIn, goOn, isCard, openLesson, prepare, saved, stepsOf, trainee, unit, verdict } from './learner.js';
+import { answer, currentStep, exercisesIn, goOn, isCard, openLesson, prepare, saved, stepsOf, trainee, unit, verdict, without } from './learner.js';
 import { expect, test } from './watch.js';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } }); // long tests need not wait for animations
@@ -123,16 +123,16 @@ test('the whole unit can be done by following what the app suggests, from the fi
   const done = [];
   const next = page.locator('.finish-next a.button');
   for (;;) {
-    const without = page.getByRole('button', { name: 'Practise without it' }); // a learner on a train cannot read aloud
-    await verdict(page).or(without).waitFor(); // the next lesson is open, and no longer the last screen of the one before
-    if (await without.isVisible()) await without.click();
+    await verdict(page).or(without(page)).waitFor(); // the next lesson is open, and no longer the last screen of the one before
+    if (await without(page).isVisible()) await without(page).click(); // a learner on a train cannot speak aloud
     let mistake = true; // one mistake in each part, as a learner would make
     for (let step = await currentStep(page); step; step = await currentStep(page)) {
       if (step.do === 'aloud') {
         await page.getByRole('button', { name: 'Skip' }).click();
         continue;
       }
-      if (!isCard(step)) {
+      if (step.do === 'reply') await answer(page, step);
+      else if (!isCard(step)) {
         await (step.vowel ? trainee : { answer }).answer(page, step, !mistake);
         await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', mistake ? 'wrong' : 'right');
         mistake = false;

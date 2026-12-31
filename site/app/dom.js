@@ -20,11 +20,13 @@ export function toTop(screen) {
   heading?.focus({ preventScroll: true });
 }
 
+const ROOM = 12; // pixels between what is brought into view and what is below it
+
 /** Scroll just as far as needed, so that these elements, one below the other, can be seen. above and below: what may cover the top of the screen, and its bottom. */
 export function bringIntoView([first, last = first], above, below) {
   const covers = (element) => getComputedStyle(element).position === 'sticky' && element.getBoundingClientRect().right > first.getBoundingClientRect().left;
   const top = covers(above) ? above.offsetHeight : 0;
-  const bottom = innerHeight - (covers(below) ? below.offsetHeight : 0);
+  const bottom = innerHeight - (covers(below) ? below.offsetHeight : 0) - ROOM;
   const over = first.getBoundingClientRect().top - top;
   const under = last.getBoundingClientRect().bottom - bottom;
   const by = over < 0 ? over : Math.min(over, Math.max(0, under));

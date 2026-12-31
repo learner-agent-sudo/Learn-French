@@ -28,14 +28,14 @@ export function lesson(unit, part, { hears = false } = {}) {
 
   /** The last screen: the score, what deserves another look, and what comes next. */
   function finish({ id, began, faults = [], ...session }) {
-    const { first, exercises } = score(session);
-    const marked = part !== 'aloud' || progress().log.some(([when, , kind]) => when >= began && kind === 'aloud'); // without the listener, nothing is
+    const heard = progress().log.some(([when, , kind]) => when >= began && kind === 'aloud');
+    const { first, exercises } = score(session, (step) => heard || !['aloud', 'reply'].includes(step.do)); // without the listener, what was said is not marked
     const sounds = inShort(unit, faults);
     save({ session: null, lessons: { ...progress().lessons, [id]: Date.now() } });
     const next = nextPart(parts(unit, progress()));
     return lastScreen({
       name: about.name,
-      score: marked ? `${first} of ${exercises} exercises right first time.` : 'Nothing was marked this time, so there is no score.',
+      score: exercises ? `${first} of ${exercises} exercises right first time.` : 'Nothing was marked this time, so there is no score.',
       sections: [
         sounds.length > 0 && h('section', { 'aria-labelledby': 'sounds' },
           h('h2', { id: 'sounds' }, 'Your sounds to practise'),

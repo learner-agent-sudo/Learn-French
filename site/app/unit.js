@@ -13,18 +13,22 @@ import { listenSmall } from './sound.js';
 import { progress } from './store.js';
 import { explain, french, unitName } from './write.js';
 
+/** The parts in which the learner speaks, as they are offered to somebody who does not have the listener yet. */
+const SPOKEN = {
+  aloud: { title: 'Read aloud', start: 'Start reading', about: 'You read French into your phone. The app marks each sound, and tells you how to fix what was off.' },
+  conversation: { title: 'Conversation', start: 'Start', about: 'You listen to real people and follow their words. Then they speak to you, and you answer aloud. The app marks each sound that you say.' },
+};
+
 export async function unit(id, part) {
   const listed = (await allUnits()).find((item) => item.id === id);
   if (!listed?.ready) return home();
   const content = await contentOf(id);
   const list = parts(content, progress());
   if (!list.some((item) => item.id === `${id}/${part}`)) return overview(content, list);
-  if (part !== 'aloud') return lesson(content, part);
+  if (!SPOKEN[part]) return lesson(content, part);
+  if (part === 'conversation' && !content.films) throw new Error(`films/${id}.json is missing`);
   const open = (hears) => lesson(content, part, { hears });
-  return await isHere() ? open(true) : offer({
-    title: 'Read aloud', back: `#/unit/${id}`, start: 'Start reading', marks: true,
-    about: 'You read French into your phone. The app marks each sound, and tells you how to fix what was off.',
-  }, open);
+  return await isHere() ? open(true) : offer({ ...SPOKEN[part], back: `#/unit/${id}`, marks: true }, open);
 }
 
 function overview(content, list) {
