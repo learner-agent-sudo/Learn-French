@@ -32,7 +32,7 @@ test.describe('the card', () => {
       const moments = [0.4, 0.41, 0.8, 0.81, 0.95]; // "b" ends at 0.31, and "j" at 0.69
       Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { get: () => (moments.length > 1 ? moments.shift() : moments[0]) });
     });
-    await startAt(page, 1, stepAt(1, 'sounds', 'bonjour'));
+    await startAt(page, 1, stepAt(1, 'sounds', 'bonjour'), { quiet: true }); // or else, now and then, the card plays by itself before the tap
     await button(page, 'Slowly').click();
     await expect.poll(() => page.evaluate(() => window.lit)).toEqual(['b', 'on', 'j', 'ou', 'r']);
   });
