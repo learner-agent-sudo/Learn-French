@@ -67,6 +67,7 @@ const taught = new Set(); // words, likewise
 
 for (const unit of units) {
   const all = { ...unit.phrases, ...unit.lines };
+  const captions = Object.fromEntries(Object.entries(unit.conversation?.films ?? {}).flatMap(([film, { lines }]) => Object.entries(lines).map(([id, line]) => [`${film}/${id}`, line]))); // what people say in the films
   const steps = [...unit.lessons.flatMap((lesson, number) => lesson.steps.map((step) => ({ ...step, lesson: number + 1 }))), ...(unit.watch?.steps ?? []).map((step) => ({ ...step, lesson: 'about the video' })),
     ...(unit.aloud?.steps ?? []).map((step) => ({ ...step, lesson: 'reading aloud' }))];
   const explanations = [
@@ -82,7 +83,7 @@ for (const unit of units) {
     test('every French word is spelled correctly', () => {
       const letterGroups = new Set([...Object.keys(unit.groups ?? {}), ...'abcdefghijklmnopqrstuvwxyzç', ...Object.values(all).flatMap(({ fr, ipa }) => join(fr, ipa).map(({ letters }) => letters.toLowerCase()))]);
       const french = [
-        ...Object.values(all).map((item) => item.fr),
+        ...Object.values({ ...all, ...captions }).map((item) => item.fr),
         ...explanations.flatMap((text) => pieces(text).map((piece) => piece.french).filter(Boolean)),
         ...steps.flatMap((step) => [...(step.hide ? [step.hide, ...(step.options ?? [])] : []), ...(step.do === 'build' ? step.extra : []), ...(step.also ?? [])]),
       ].filter((text) => !letterGroups.has(text));
@@ -109,18 +110,18 @@ for (const unit of units) {
     });
 
     test('the letters in ink spell exactly the sounds, so the right letters are marked as silent', () => {
-      for (const [id, { fr, ipa }] of Object.entries(all)) {
+      for (const [id, { fr, ipa }] of Object.entries({ ...all, ...captions })) {
         const ink = segments(fr).filter((piece) => !piece.silent).map((piece) => piece.text).join('').toLowerCase().replace(/[^\p{L}]+/gu, ' ').trim();
-        assert.ok(spells(ink, ipa.normalize('NFD')), `${id}: "${ink}" does not sound like [${ipa}]`);
+        assert.ok(spells(ink, ipa.replaceAll(' ', '').normalize('NFD')), `${id}: "${ink}" does not sound like [${ipa}]`);
       }
     });
 
     test('every sound of every phrase has its letters, so that a mistake in saying it can be shown', () => {
-      for (const [id, { fr, ipa }] of Object.entries(all)) {
+      for (const [id, { fr, ipa }] of Object.entries({ ...all, ...captions })) {
         const groups = join(fr, ipa);
         assert.ok(groups, `${id}: the letters of "${fr}" cannot be joined to [${ipa}]`);
         assert.equal(groups.map(({ letters }) => letters).join(''), plain(fr), id);
-        assert.equal(groups.flatMap(({ sounds }) => sounds ?? []).join(''), ipa.normalize('NFD'), id);
+        assert.equal(groups.flatMap(({ sounds }) => sounds ?? []).join(''), ipa.replaceAll(' ', '').normalize('NFD'), id);
       }
     });
 

@@ -297,12 +297,31 @@
     ]
   },
 
+  "conversation": {
+    "title": "Virginie says who she is",
+    "minutes": 5,
+    "films": {
+      "virginie": {
+        "by": "fi",
+        "lines": {
+          "asks-hello": { "who": "Interviewer", "fr": "Bonjour.", "en": "Hello.", "ipa": "bɔ̃ʒuʁ" },
+          "hello": { "who": "Virginie", "fr": "Bonjour.", "en": "Hello.", "ipa": "bɔ̃ʒuʁ" },
+          "asks-name": { "who": "Interviewer", "fr": "Commen[t] vous app[e]le[z]-vou[s] ?", "en": "What’s your name?", "ipa": "kɔmɑ̃ vuz aplevu" },
+          "name": { "who": "Virginie", "fr": "Je m'appell[e] Virgini[e] Roye[r].", "en": "My name is Virginie Royer.", "ipa": "ʒə mapɛl viʁʒini ʁwaje" },
+          "asks-town": { "who": "Interviewer", "fr": "E[t] vous êt[es] d'où ?", "en": "And where are you from?", "ipa": "e vuz ɛt du" },
+          "town": { "who": "Virginie", "fr": "Je sui[s] de Pari[s].", "en": "I’m from Paris.", "ipa": "ʒə sɥi də paʁi" }
+        }
+      }
+    },
+    "steps": []
+  },
+
   "verbs": {
     "suis": ["être", "je"], "es": ["être", "tu"], "est": ["être", "il"], "sommes": ["être", "nous"], "êtes": ["être", "vous"], "sont": ["être", "ils"],
     "appelle": ["appeler", "je il"], "appelles": ["appeler", "tu"], "appelez": ["appeler", "vous"]
   },
   "nouns": {},
-  "names": ["Alex", "Emma", "Nice", "Oslo", "Paul"],
+  "names": ["Alex", "Emma", "Nice", "Oslo", "Paul", "Royer", "Virginie"],
   "confirmed": ["de", "enchanté", "es", "fatigué", "fatigués", "oui", "où", "sommes", "ça", "êtes"],
 
   "sources": [

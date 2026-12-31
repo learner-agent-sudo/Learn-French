@@ -1,5 +1,6 @@
-# To check the recordings (GitHub does this for every change)
+# To check the recordings and the films (GitHub does this for every change)
+av==19.1.0
 numpy==2.5.5
 onnxruntime==1.32.0
 soundfile==0.14.0
-# To make new recordings, also install piper-tts==1.9.2
+# To make new recordings, also install piper-tts==1.9.2. To make new films, also ffmpeg

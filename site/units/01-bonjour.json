@@ -336,6 +336,38 @@
       { "do": "aloud", "phrase": "salut", "scene": "Emma has to go. Say goodbye to her.", "who": "Emma", "says": "ca-va-merci" }
     ]
   },
+  "conversation": {
+    "title": "Real people say hello",
+    "minutes": 5,
+    "films": {
+      "hello": {
+        "by": "fi",
+        "lines": {
+          "asks-virginie": { "who": "Interviewer", "fr": "Bonjour.", "en": "Hello.", "ipa": "bɔ̃ʒuʁ" },
+          "virginie": { "who": "Virginie", "fr": "Bonjour.", "en": "Hello.", "ipa": "bɔ̃ʒuʁ" },
+          "asks-caroline": { "who": "Interviewer", "fr": "Bonjour, mad[e]moisell[e].", "en": "Hello, miss.", "ipa": "bɔ̃ʒuʁ madmwazɛl" },
+          "caroline": { "who": "Caroline", "fr": "Bonjour, madam[e].", "en": "Hello, madam.", "ipa": "bɔ̃ʒuʁ madam" },
+          "elisabeth": { "who": "Elisabeth", "fr": "Bonjour, Amena.", "en": "Hello, Amena.", "ipa": "bɔ̃ʒuʁ amena" },
+          "amena": { "who": "Amena", "fr": "Bonjour, Elisabeth.", "en": "Hello, Elisabeth.", "ipa": "bɔ̃ʒuʁ elizabɛt" },
+          "thanks": { "who": "Elisabeth", "fr": "Merci.", "en": "Thank you.", "ipa": "mɛʁsi" },
+          "welcome": { "who": "Amena", "fr": "De rien.", "en": "You’re welcome.", "ipa": "də ʁjɛ̃" }
+        }
+      },
+      "street": {
+        "by": "fsi", "sound": true,
+        "lines": {
+          "durand": { "who": "Mrs Durand", "fr": "Bonjour, Janin[e].", "en": "Hello, Janine.", "ipa": "bɔ̃ʒuʁ ʒanin" },
+          "janine": { "who": "Janine", "fr": "Bonjour, madam[e]. Comment alle[z]-vou[s] ?", "en": "Hello, madam. How are you?", "ipa": "bɔ̃ʒuʁ madam kɔmɑ̃t alevu" },
+          "well": { "who": "Mrs Durand", "fr": "Trè[s] bien, merci.", "en": "Very well, thank you.", "ipa": "tʁɛ bjɛ̃ mɛʁsi" },
+          "bye-janine": { "who": "Mrs Durand", "fr": "Au r[e]voir, Janin[e].", "en": "Goodbye, Janine.", "ipa": "o ʁvwaʁ ʒanin" },
+          "bye-sir": { "who": "Janine", "fr": "Au r[e]voir, monsieu[r].", "en": "Goodbye, sir.", "ipa": "o ʁvwaʁ məsjø" },
+          "bye-miss": { "who": "Mr Lelong", "fr": "Au r[e]voir, mad[e]moisell[e].", "en": "Goodbye, miss.", "ipa": "o ʁvwaʁ madmwazɛl" }
+        }
+      }
+    },
+    "steps": []
+  },
+
   "watch": {
     "title": "A video: two neighbours in a lift",
     "minutes": 5,
@@ -408,6 +440,7 @@
 
   "verbs": { "va": ["aller", "il"], "allez": ["aller", "vous"], "plaît": ["plaire", "il"] },
   "nouns": { "café": "M" },
+  "names": ["Amena", "Elisabeth", "Janine", "Virginie"],
   "confirmed": ["oui", "te", "ça", "voilà"],
 
   "sources": [

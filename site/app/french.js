@@ -23,6 +23,9 @@ export function phrases(explanation) {
 /** French typography: curly apostrophes, and a space that never breaks before ! ? : and ; */
 export const typeset = (text) => text.replace(/'/g, '’').replace(/ ([!?:;])/g, '\u00a0$1');
 
+/** The words of a caption, each with the signs that belong to it: "E[t] vous êt[es] d'où ?" -> ["E[t]", "vous", "êt[es]", "d’où\u00a0?"] */
+export const tokens = (marked) => typeset(marked).split(' ');
+
 /** A phrase with the first letter of each word, and a line for every other one: "J'ai fai[m]." -> "J’a_ f___." */
 export const firstLetters = (marked) => typeset(plain(marked)).replace(/(\p{L})(\p{L}*)/gu, (_, first, rest) => first + '_'.repeat(rest.length));
 

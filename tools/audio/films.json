@@ -1,0 +1,24 @@
+{
+  "archives": {
+    "vid_01": { "url": "https://laits.utexas.edu/fi_media/zip/vid_01.zip", "sha256": "83205379ccc98ce2c30676497767b2b15b65316cec1f9a1b8fcc234652bf5281" },
+    "vid_02": { "url": "https://laits.utexas.edu/fi_media/zip/vid_02.zip", "sha256": "99e51b2eb956a967ac44aa52c3f73d1729047e29a57b310867f58823c574b56e" },
+    "fsi_01": { "url": "https://dominik-peters.de/fsi/audio/01.01_276_297.mp3", "sha256": "ddff919ccf1f8957c3cd128530cf4ba808a377991a54f08aea578ed7a1021a33" }
+  },
+  "films": {
+    "01-bonjour": {
+      "hello": {
+        "cuts": [["vid_01", "01_int_vi_jemepres", 0.35, 2.4], ["vid_01", "01_cul_appelle", 18.31, 20.7], ["vid_02", "02_me_voici", 8.13, 11.15], ["vid_02", "02_me_voici", 83.1, 85.25]],
+        "still": 1.75
+      },
+      "street": {
+        "cuts": [["fsi_01", null, 9.1, 13.55], ["fsi_01", null, 35.75, 39.75]]
+      }
+    },
+    "02-je-mappelle": {
+      "virginie": {
+        "cuts": [["vid_01", "01_int_vi_jemepres", 0.35, 9.75]],
+        "still": 1.75
+      }
+    }
+  }
+}
