@@ -16,6 +16,7 @@ import { meaningOf } from '../practice.js';
 import { aloud } from './aloud.js';
 import { build } from './build.js';
 import { meet, rule, watch } from './cards.js';
+import { follow } from './follow.js';
 import { form } from './form.js';
 import { match } from './match.js';
 import { choose, gap, grasp, hear, mean, missing, says } from './pick.js';
@@ -26,13 +27,14 @@ import { talk } from './talk.js';
 import { mouth, trap } from './vowel.js';
 import { recall, write } from './write.js';
 
-const KINDS = { meet, rule, sounds, watch, hear, mean, choose, gap, form, grasp, match, silent, boxes: fill, missing, says, build, sort, write, recall, talk, aloud, mouth, trap };
+const KINDS = { meet, rule, sounds, watch, follow, hear, mean, choose, gap, form, grasp, match, silent, boxes: fill, missing, says, build, sort, write, recall, talk, aloud, mouth, trap };
 
 /** Steps that become another task while sound is off: listening becomes reading, and dictation becomes translation. In a vowel training, only the ear can answer. */
 export const changesWithSound = (step) => (step.do === 'hear' && !step.vowel) || step.do === 'write';
 
-/** lesson: { unit, hears, returning, quiet, ready(yes), finish(), skip(), mute() }. quiet can change while the step is on the screen. */
+/** lesson: { unit, hears, returning, film, quiet, ready(yes), finish(), skip(), mute() }. quiet can change while the step is on the screen. */
 export function open(step, lesson) {
+  if (step.film) lesson.film.show(step);
   const task = step.do === 'hear' && !step.vowel && lesson.quiet ? meaningOf(lesson.unit, step) : step;
   return { as: task.do, ...KINDS[task.do](task, lesson) };
 }

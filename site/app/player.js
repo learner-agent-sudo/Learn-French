@@ -15,7 +15,7 @@ const spokenText = (text) => pieces(text).map((piece) => piece.text ?? plain(pie
 
 /** The recordings a step will need: phrases and lines, and the single sounds of a word that is written. A phonics card starts with the slow one. */
 function recordingsOf(unit, step) {
-  if (step.do === 'grasp') return [];
+  if (['grasp', 'follow'].includes(step.do)) return [];
   if (['mouth', 'trap'].includes(step.do)) {
     const { sound, example, trap } = unit.vowels.find(({ id }) => id === step.vowel);
     return step.do === 'trap' ? [recording(unit, trap.right), recording(unit, trap.wrong)] : [singleSound(recordingOf(unit.letters, sound)), recording(unit, example)];
@@ -32,11 +32,12 @@ function recordingsOf(unit, step) {
  * unitOf(step)       the unit that a step is about, with its content
  * keep(session)      runs after every step: saves how far the learner is
  * finish(session)    runs after the last step, and makes the last screen
- * above              something that stays above the steps (optional): a video. Then that is the sound, so the app itself only speaks when asked to
+ * above              what stays above the steps (optional): a video or a film. Then that is the sound, so the app itself only speaks when asked to
+ * film               the film of a conversation, for the steps that play it. See film.js
  * hears              can the app hear the learner? See listener.js
  * Returns { page, shown(), play(session) }. play starts again, with other steps.
  */
-export function player({ session, name, back, unitOf, keep, finish, above, hears = false }) {
+export function player({ session, name, back, unitOf, keep, finish, above = [], film, hears = false }) {
   let unit; // what the step on the screen is about
   let exercise; // the step on the screen
   let state; // 'card', 'answering' or 'checked'
@@ -57,8 +58,8 @@ export function player({ session, name, back, unitOf, keep, finish, above, hears
   const form = h('form', { class: 'lesson-form', novalidate: true, onsubmit: submit, onkeydown: (event) => {
     if (event.key === 'Enter' && event.repeat) event.preventDefault(); // holding the key down must not skip the correction
   } }, stage, h('div', { class: 'lesson-foot' }, feedback, foot));
-  const top = h('header', { class: 'lesson-top' }, h('a', { class: 'plain-button', href: back, 'aria-label': `Close this ${name}` }, icon('close')), bar, !above && sound);
-  const all = [top, above, form].filter(Boolean);
+  const top = h('header', { class: 'lesson-top' }, h('a', { class: 'plain-button', href: back, 'aria-label': `Close this ${name}` }, icon('close')), bar, !above.length && sound);
+  const all = [top, ...above, form];
   const page = h('div', { class: 'lesson' });
 
   /** Begin, or begin again, with these steps. */
@@ -100,8 +101,9 @@ export function player({ session, name, back, unitOf, keep, finish, above, hears
     exercise = open(step, {
       unit,
       hears,
+      film,
       returning: isReturning(session),
-      get quiet() { return Boolean(above) || progress().quiet; },
+      get quiet() { return above.length > 0 || progress().quiet; },
       ready: (yes) => { if (state === 'answering') go.disabled = !yes; },
       finish: () => answer(exercise.check()),
       skip: () => { goTo(advance(session, true, true)); show(); },

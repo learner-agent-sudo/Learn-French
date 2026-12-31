@@ -67,7 +67,7 @@ export function learnerOf(name) {
   const unit = { ...read(name), letters: read('letters') };
   const french = (id) => shown(entry(unit, id).fr);
 
-  /** The steps of a lesson (1, 2, …), of the phonics quiz ('phonics'), of reading aloud ('aloud') or of the listening part ('watch'). */
+  /** The steps of a lesson (1, 2, …), of the phonics quiz ('phonics'), of reading aloud ('aloud'), of the conversation ('conversation') or of the listening part ('watch'). */
   const stepsOf = (part) => (part === 'phonics' ? QUIZ : (unit[part] ?? unit.lessons[part - 1]).steps);
 
   /** Opens a lesson by its address and waits until it is on the screen. */
@@ -175,5 +175,5 @@ export const trainee = learnerOf('vowels');
 /** Most tests use Unit 1: it has every kind of part. */
 export const { unit, stepsOf, openLesson, sessionAt, stepAt, startAt, answer } = learnerOf('01-bonjour');
 
-export const isCard = (step) => ['meet', 'rule', 'sounds', 'watch', 'mouth', 'trap'].includes(step.do);
+export const isCard = (step) => ['meet', 'rule', 'sounds', 'watch', 'follow', 'mouth', 'trap'].includes(step.do);
 export const exercisesIn = (steps) => steps.filter((step) => !isCard(step)).length;

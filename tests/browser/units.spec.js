@@ -12,7 +12,7 @@ const expectRoom = async (page, step) => {
   for (const width of await page.locator('.forms .meaning').evaluateAll((all) => all.map((meaning) => meaning.getBoundingClientRect().width))) expect(width, JSON.stringify(step)).toBeGreaterThan(75);
 };
 
-const all = (id) => Object.fromEntries(['1', '2', '3', 'phonics', 'aloud', 'watch', 'check'].map((part) => [`${id}/${part}`, 1]));
+const all = (id) => Object.fromEntries(['1', '2', '3', 'phonics', 'aloud', 'conversation', 'watch', 'check'].map((part) => [`${id}/${part}`, 1]));
 
 for (const { id, number, title } of ready.slice(1)) {
   const { unit, openLesson, answer } = learnerOf(id);

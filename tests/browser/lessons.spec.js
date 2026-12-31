@@ -93,7 +93,7 @@ test('the phonics quiz: every wrong answer is explained and comes back, and the 
 });
 
 test('the unit check asks 12 mixed questions, and new ones the next time', async ({ page }) => {
-  await prepare(page, { lessons: Object.fromEntries([1, 2, 3, 'phonics', 'aloud', 'watch'].map((part) => [`${unit.id}/${part}`, 1]).concat([[`vowels/${unit.vowel}`, 1]])) });
+  await prepare(page, { lessons: Object.fromEntries([1, 2, 3, 'phonics', 'aloud', 'conversation', 'watch'].map((part) => [`${unit.id}/${part}`, 1]).concat([[`vowels/${unit.vowel}`, 1]])) });
   await page.goto('./');
   await expect(page.getByText('Unit check, 4 minutes')).toBeVisible();
   await page.getByRole('link', { name: 'Start', exact: true }).click();
@@ -117,7 +117,7 @@ test('the unit check asks 12 mixed questions, and new ones the next time', async
 });
 
 test('the whole unit can be done by following what the app suggests, from the first tap to the last', async ({ page }) => {
-  test.slow(); // three lessons, phonics, a vowel, reading aloud, the video and the check in one go
+  test.slow(); // three lessons, phonics, a vowel, reading aloud, the conversation, the video and the check in one go
   await page.goto('./');
   await page.getByRole('link', { name: 'Start', exact: true }).click();
   const done = [];
@@ -144,7 +144,7 @@ test('the whole unit can be done by following what the app suggests, from the fi
     if (![`#/unit/${unit.id}/`, '#/vowels/'].some((part) => href.startsWith(part))) break; // it leads out of this unit
     await next.click();
   }
-  expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Phonics quiz is done', 'Vowel training is done', 'Read aloud is done', 'Listening is done', 'Unit check is done']);
+  expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Phonics quiz is done', 'Vowel training is done', 'Read aloud is done', 'Conversation is done', 'Listening is done', 'Unit check is done']);
   await expect(next).toHaveText('Unit 2: Je m’appelle…');
   await expect(page.getByRole('button', { name: 'Practise again' })).toBeVisible();
   await page.goto('./');

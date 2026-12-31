@@ -2,6 +2,7 @@
 import { inShort } from './coach.js';
 import { nextPart, parts, resume, stepsOf } from './course.js';
 import { h } from './dom.js';
+import { film } from './film.js';
 import { anotherLook, lastScreen } from './finish.js';
 import { player } from './player.js';
 import { begin, score } from './session.js';
@@ -17,8 +18,10 @@ export function lesson(unit, part, { hears = false } = {}) {
   const afresh = () => begin(about.id, stepsOf(unit, part, progress()));
   const session = resume(unfinished(about.id), unit, part) ?? afresh();
   turnTo(session);
+  const scenes = part === 'conversation' ? film(unit) : undefined;
   const { page, play, shown } = player({
-    session, hears, finish, name: 'lesson', back: `#/unit/${unit.id}`, above: part === 'watch' && video(unit.watch.video),
+    session, hears, finish, name: 'lesson', back: `#/unit/${unit.id}`,
+    above: part === 'watch' ? [video(unit.watch.video)] : scenes && [scenes.element, scenes.by], film: scenes,
     unitOf: () => unit,
     keep: (now) => save({ session: now }),
   });

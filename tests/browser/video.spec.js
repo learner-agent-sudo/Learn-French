@@ -90,8 +90,8 @@ test.describe('without YouTube', () => {
   });
 });
 
-test('after reading aloud the video is suggested, and it can be passed over', async ({ page }) => {
-  const done = Object.fromEntries([...['1', '2', '3', 'phonics', 'aloud'].map((part) => `${unit.id}/${part}`), `vowels/${unit.vowel}`].map((name) => [name, 1]));
+test('after the conversation the video is suggested, and it can be passed over', async ({ page }) => {
+  const done = Object.fromEntries([...['1', '2', '3', 'phonics', 'aloud', 'conversation'].map((part) => `${unit.id}/${part}`), `vowels/${unit.vowel}`].map((name) => [name, 1]));
   await prepare(page, { lessons: done });
   await page.goto('./');
   await expect(page.getByRole('region', { name: 'Bonjour !' })).toContainText('Listening, 5 minutes');

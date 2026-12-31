@@ -69,7 +69,7 @@ for (const unit of units) {
   const all = { ...unit.phrases, ...unit.lines };
   const captions = Object.fromEntries(Object.entries(unit.conversation?.films ?? {}).flatMap(([film, { lines }]) => Object.entries(lines).map(([id, line]) => [`${film}/${id}`, line]))); // what people say in the films
   const steps = [...unit.lessons.flatMap((lesson, number) => lesson.steps.map((step) => ({ ...step, lesson: number + 1 }))), ...(unit.watch?.steps ?? []).map((step) => ({ ...step, lesson: 'about the video' })),
-    ...(unit.aloud?.steps ?? []).map((step) => ({ ...step, lesson: 'reading aloud' }))];
+    ...(unit.aloud?.steps ?? []).map((step) => ({ ...step, lesson: 'reading aloud' })), ...(unit.conversation?.steps ?? []).map((step) => ({ ...step, lesson: 'the conversation' }))];
   const explanations = [
     ...Object.values(unit.phrases).flatMap(({ note, how, when }) => [note, how, when]),
     ...Object.values(unit.variants ?? {}).map(({ note }) => note),
@@ -93,7 +93,7 @@ for (const unit of units) {
       const reformed = Object.keys(unit.variants ?? {}); // accepted spellings that the reference dictionary does not have
       assert.deepEqual([...checked].filter((word) => !spelling.correct(word) && !reformed.includes(word)), []);
       // A dictionary cannot tell which of two real words was meant, so these are confirmed by hand.
-      const used = new Set(Object.values(all).flatMap((item) => words(item.fr)));
+      const used = new Set(Object.values({ ...all, ...captions }).flatMap((item) => words(item.fr)));
       assert.deepEqual([...used].filter((word) => word.length > 1 && !names.includes(word) && twins(word).length).sort(), [...unit.confirmed].sort());
     });
 
@@ -164,7 +164,9 @@ for (const unit of units) {
             break;
           case 'choose': assert.ok(step.ask); chosen(step.options, step.answer, step.why); break;
           case 'watch': assert.ok(unit.watch.steps.length && step.title && step.text.length); break;
+          case 'follow': assert.ok(step.title && step.film); break;
           case 'grasp':
+            for (const line of step.play ?? []) assert.ok(captions[`${step.film}/${line}`], `${step.film}/${line}`);
             assert.ok(step.ask && step.because && step.options.length > 1 && step.options.includes(step.answer), step.ask);
             assert.equal(new Set(step.options).size, step.options.length, 'no option appears twice');
             break;
@@ -246,6 +248,18 @@ for (const unit of units) {
       for (const loud of ['meet', 'hear', 'write', 'talk']) assert.ok(!kinds.has(loud), `"${loud}" plays a recording by itself`);
     });
 
+    test('a conversation begins with its film, and every step knows which film it is about', { skip: !unit.conversation && 'this unit has no conversation' }, () => {
+      const { title, minutes, films, steps: about } = unit.conversation;
+      assert.ok(title && minutes);
+      const followed = new Set();
+      for (const { do: kind, film } of about) {
+        assert.ok(films[film], `${kind}: ${film}`);
+        assert.ok(kind === 'follow' ? !followed.has(film) : followed.has(film), `${kind}: the learner follows "${film}" once, and before everything else about it`);
+        followed.add(film);
+      }
+      assert.deepEqual([...followed].sort(), Object.keys(films).sort(), 'every film is shown');
+    });
+
     test('nothing is asked before it has been taught, in this unit or an earlier one', () => {
       for (const step of steps) {
         const teach = (id) => words(all[id].fr).forEach((word) => taught.add(word));
@@ -258,6 +272,7 @@ for (const unit of units) {
         assert.deepEqual(needs.filter((word) => !taught.has(word) && !names.includes(word)), [], `lesson ${step.lesson}, "${step.do}" ${step.phrase ?? step.line ?? step.ask ?? ''}`);
         if (step.do === 'meet') teach(step.phrase);
         if (step.do === 'rule') [...Object.keys(step.forms ?? {}), ...(step.examples ?? [])].forEach(teach); // each stands beside its meaning
+        if (step.do === 'follow') Object.values(unit.conversation.films[step.film].lines).forEach(({ fr }) => words(fr).forEach((word) => taught.add(word))); // so does each caption
       }
       const met = steps.filter((step) => step.do === 'meet').map((step) => step.phrase);
       assert.deepEqual([...met].sort(), Object.keys(unit.phrases).sort(), 'every phrase is introduced exactly once');

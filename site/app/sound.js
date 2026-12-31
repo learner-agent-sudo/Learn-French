@@ -26,6 +26,12 @@ export function stop() {
   tell = () => {};
 }
 
+/** Something else will be heard: a film. From now on, report is told 'ready' when it has to stop. */
+export function takeOver(report) {
+  stop();
+  tell = report;
+}
+
 /**
  * Play a recording. report is told what happens: 'playing', 'ready' (it is over),
  * 'blocked' (the browser wants a tap first) or 'failed' (it could not be loaded).

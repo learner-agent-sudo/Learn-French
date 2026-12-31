@@ -208,7 +208,7 @@ test.describe('without the listener', () => {
     await goOn(page);
     for (const _ of steps.slice(1)) await button(page, 'Skip').click();
     await expect(page.getByText('Nothing was marked this time, so there is no score.')).toBeVisible();
-    await expect(page.getByRole('link', { name: `Listening: ${unit.watch.title}` })).toBeVisible();
+    await expect(page.getByRole('link', { name: `Conversation: ${unit.conversation.title}` })).toBeVisible();
     expect((await saved(page)).log).toEqual([]);
   });
 

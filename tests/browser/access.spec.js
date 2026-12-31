@@ -12,7 +12,7 @@ const SCREENS = [
   [1, 'boxes', 'salut'], [2, 'sounds', 'sil-vous-plait'], [2, 'write', 'sil-vous-plait'],
   [2, 'gap'], [2, 'sort'], [3, 'mean'], [3, 'meet', 'comment-allez-vous'], [3, 'silent', 'comment-allez-vous'], [3, 'talk'],
   ['phonics', 'missing'], ['phonics', 'says'], ['phonics', 'missing', 'sil-vous-plait'], ['phonics', 'says', 'comment-allez-vous'],
-  ['watch', 'watch'], ['watch', 'choose'], ['watch', 'sort'], ['watch', 'grasp'],
+  ['watch', 'watch'], ['watch', 'choose'], ['watch', 'sort'], ['watch', 'grasp'], ['conversation', 'follow'], ['conversation', 'grasp'],
 ];
 
 /** What Unit 1 does not have: verb tables, verb forms to type, and questions about a sentence that is not a phrase of the unit. */

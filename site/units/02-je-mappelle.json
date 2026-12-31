@@ -313,7 +313,12 @@
         }
       }
     },
-    "steps": []
+    "steps": [
+      { "do": "follow", "film": "virginie", "title": "Who is this?", "text": [
+        "A teacher asks, and Virginie answers. She is not an actress: this is how people really speak. Tap “Play”, and read along."
+      ] },
+      { "do": "grasp", "film": "virginie", "play": ["asks-town", "town"], "ask": "Where is Virginie from?", "options": ["From Paris.", "From Nice.", "She does not say."], "answer": "From Paris.", "because": "She says *Je sui[s] de Pari[s].*" }
+    ]
   },
 
   "verbs": {

@@ -103,6 +103,51 @@
 .video-offer .button { display: inline-flex; align-items: center; gap: 0.5rem; }
 .video-offer .aside { font-size: 0.9375rem; }
 
+/* ---------- The film of a conversation, and its captions ---------- */
+
+.lesson:has(.film) { grid-template-rows: auto auto auto 1fr; }
+.film { position: sticky; top: 0; z-index: 1; padding: 0.25rem 1.25rem 0.5rem 1.85rem; background: inherit; } /* the paper and its margin, so that nothing shows through beside the picture */
+@media (max-height: 30rem) {
+  .film { position: static; } /* it would hide everything else */
+}
+@media (max-height: 30rem) and (min-width: 36rem) { /* a phone that is held sideways: the film stands beside the words */
+  .lesson:has(.film) { grid-template: auto auto 1fr / 45% 1fr; max-width: none; }
+  .lesson:has(.film) .lesson-top { grid-column: 1 / -1; }
+  .lesson .film { position: sticky; padding-right: 0; }
+  .lesson:has(.film) .lesson-form { grid-area: 2 / 2 / 4 / 3; }
+  .lesson:has(.film) .finish { grid-column: 1 / -1; }
+}
+.film-picture { position: relative; max-width: 24rem; border-radius: 0.5rem; overflow: hidden; }
+.film video { display: block; width: 100%; aspect-ratio: 4 / 3; background: #000000; object-fit: cover; }
+.film-button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; border-radius: inherit; }
+.film-button:focus-visible { outline-offset: -4px; }
+.film-button .icon { width: 4rem; height: 4rem; padding: 0.9rem; border-radius: 50%; background: var(--paper); color: var(--french); box-shadow: 0 0 0 2px var(--edge); }
+.film:not([data-state="ready"]) .film-button .icon { opacity: 0; }
+.film:not([data-state="ready"]) .film-button:focus-visible .icon { opacity: 1; }
+@media (hover: hover) { .film:not([data-state="ready"]) .film-button:hover .icon { opacity: 1; } } /* not with a finger: there it would stay */
+.film[data-state="wait"] .film-button .icon { animation: waiting 1s 0.5s ease-in-out infinite alternate; } /* the film is still being loaded */
+@keyframes waiting { from { opacity: 0.2; } to { opacity: 0.9; } }
+.film-by { padding: 0 1.25rem 0.25rem 1.85rem; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.35; }
+.film-by [lang="fr"] { color: inherit; }
+/* a scene without a picture: whoever speaks lights up */
+.film-picture[data-sound] { display: flex; align-items: center; padding: 0.9rem 0.5rem; border: 1px solid var(--rule-strong); }
+[data-sound] .film-button { position: static; order: -1; flex: none; width: auto; }
+.film [data-sound] .film-button .icon { width: 3.4rem; height: 3.4rem; opacity: 1; }
+.voices { flex: 1; display: flex; justify-content: space-evenly; gap: 0.25rem; }
+.voices li { display: grid; justify-items: center; gap: 0.3rem; font-size: 0.9375rem; line-height: 1.3; text-align: center; }
+.voices b { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border: 2px solid var(--edge); border-radius: 50%; font-size: 1.5rem; }
+.voices [data-lit] b { border-color: var(--green-pen); background: var(--green-wash); box-shadow: 0 0 0 4px var(--green-wash); }
+
+.captions { display: grid; margin-left: -0.6rem; }
+.captions li { display: flex; align-items: start; gap: 0.35rem; padding: 0.3rem 0.4rem 0.45rem 0; border-radius: 0.4rem; }
+.captions li[data-on] { background: color-mix(in srgb, var(--french) 9%, transparent); }
+.captions .who { color: var(--ink-soft); font-size: 0.9375rem; }
+.captions .says { font-size: 1.25rem; line-height: 1.5; }
+.captions .meaning { display: block; margin-top: 0.1rem; line-height: 1.35; }
+.captions[data-plain] .meaning { display: none; }
+.token { border-radius: 0.2em; padding: 0.08em 0.12em; margin-inline: -0.12em; }
+.token[data-lit] { background: var(--green-wash); box-shadow: 0 0.12em 0 var(--green-pen); }
+
 /* ---------- Options ---------- */
 
 .choices { display: grid; gap: 0.6rem; }
@@ -407,6 +452,7 @@ input.written::placeholder { color: var(--ink-soft); font-size: 1.125rem; opacit
   .lesson-top { padding: 0.75rem 1.5rem 0.5rem 1rem; gap: 0.75rem; }
   .stage { padding: 1rem 3.5rem 2.5rem 5.5rem; gap: 1.3rem; }
   .video { margin-inline: 5.5rem 3.5rem; }
+  .film, .film-by { padding-inline: 5.5rem 3.5rem; }
   .video-offer { margin: 0; }
   .stage h1 { font-size: 1.5rem; }
   .lesson-foot { padding: 1rem 3.5rem 1rem 5.5rem; border-radius: 0 0 0.3rem 0.3rem; }

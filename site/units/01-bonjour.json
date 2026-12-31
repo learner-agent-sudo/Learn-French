@@ -365,7 +365,17 @@
         }
       }
     },
-    "steps": []
+    "steps": [
+      { "do": "follow", "film": "hello", "title": "Hear how French people say hello", "text": [
+        "Real people, filmed by a university. They speak as fast as they always do. Tap “Play”, and read along.",
+        "*Mad[e]moisell[e]* is for a young woman. Today many people say *madam[e]* to every woman, and so do official forms."
+      ] },
+      { "do": "grasp", "film": "hello", "play": ["thanks", "welcome"], "ask": "Elisabeth says *Merci.* Amena answers *De rien.* What does she mean?", "options": ["You’re welcome.", "Thank you, too.", "Goodbye."], "answer": "You’re welcome.", "because": "*De rien* is the usual answer to *merci*. It is like “It was nothing.”" },
+      { "do": "follow", "film": "street", "title": "Three people meet in the street", "text": [
+        "In the interviews, nobody asks “How are you?”. So this is an acted scene, from an old course. It has no picture."
+      ] },
+      { "do": "grasp", "film": "street", "play": ["janine", "well"], "ask": "Janine asks how Mrs Durand is. What does she answer?", "options": ["Very well.", "Not so well.", "She does not say."], "answer": "Very well.", "because": "She says *Trè[s] bien, merci.*" }
+    ]
   },
 
   "watch": {
@@ -441,7 +451,7 @@
   "verbs": { "va": ["aller", "il"], "allez": ["aller", "vous"], "plaît": ["plaire", "il"] },
   "nouns": { "café": "M" },
   "names": ["Amena", "Elisabeth", "Janine", "Virginie"],
-  "confirmed": ["oui", "te", "ça", "voilà"],
+  "confirmed": ["de", "oui", "te", "ça", "voilà"],
 
   "sources": [
     { "for": "tu and vous", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/subject-pronouns-tu-vs-vous/" },

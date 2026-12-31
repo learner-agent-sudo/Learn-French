@@ -2,7 +2,7 @@
 const MOST_RETURNS = 2; // after that, the phrase is left for another day
 
 /** Cards that are read, not answered. */
-export const isCard = (step) => ['meet', 'rule', 'sounds', 'watch', 'mouth', 'trap'].includes(step.do);
+export const isCard = (step) => ['meet', 'rule', 'sounds', 'watch', 'follow', 'mouth', 'trap'].includes(step.do);
 
 export const begin = (id, steps, began = Date.now()) => ({ id, steps, began, queue: steps.map((_, index) => index), tries: steps.map(() => 0), first: 0 });
 
