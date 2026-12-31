@@ -49,7 +49,7 @@ The app can say that a vowel is off, but it does not teach how to make it. That 
 
 ## How it works
 
-- **Judging one vowel** uses the same listener as “Read aloud”, on the phone itself. A test with real voices showed that it is as reliable for a single short word as for a sentence.
+- **Judging one vowel** uses the same listener as “Read aloud”, on the phone itself. It can judge a single short word, too: in the test with single words by French speakers, it corrected 1.4% of the right vowels in words of one or two sounds, and 1.5% in long words. Of clearly wrong vowels, it noticed 93% and 88%.
 - **The drawings** are made by the app from five numbers per vowel: how open the jaw is, how round the lips are, how far forward and how high the tongue is, and whether air goes through the nose. The numbers follow the usual description of French vowels.
 - **What is remembered:** for each vowel, what was heard the last 20 times. It stays in the browser with the rest of your progress, and is part of the backup file.
 - **Recordings** are made with the same voice as before, and checked by measurement: each vowel has to be heard as itself, and each mistake as the mistake.

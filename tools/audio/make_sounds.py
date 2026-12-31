@@ -21,7 +21,6 @@ CARRIERS = ["Écoute ; ", "Voilà, ", "Écoutez bien, "]  # no single one leaves
 FEWER = {"ɑ̃": CARRIERS[:2]}  # "bien" ends in a nasal vowel itself, and pulls [ɑ̃] towards [ɔ̃]
 PACE = 1.6  # how much longer than the voice's own pace
 TAKES, ROUNDS = 5, 4  # for each carrier
-PAUSE = 0.09  # seconds. The silence inside a word, before a t or a k, is shorter.
 SHORTEST, LONGEST = 0.18, 0.65  # seconds
 FOLDER = SITE / "audio" / "sounds"
 ALL = list(single_sounds().values())
@@ -33,14 +32,6 @@ def stressed(ipa: str) -> str:
     return f"{ipa[:start]}ˈ{ipa[start:]}".replace("ɥ", "y")
 
 
-def after_the_pause(audio: np.ndarray, rate: int) -> np.ndarray | None:
-    window = rate // 100
-    level = np.sqrt(np.convolve(audio**2, np.ones(window) / window, "same"))
-    loud = np.flatnonzero(level > 0.02 * level.max())
-    pauses = np.flatnonzero(np.diff(loud) > PAUSE * rate)
-    return audio[loud[pauses[-1] + 1] - rate // 50 :] if len(pauses) else None
-
-
 def record(job):
     from piper_tts import SynthesisConfig
 
@@ -49,7 +40,7 @@ def record(job):
     for _ in range(ROUNDS):
         for carrier in FEWER.get(ipa, CARRIERS) * TAKES:
             chunks = make.voice.synthesize(f"{carrier}[[{stressed(ipa)}.]]", SynthesisConfig(length_scale=PACE))
-            audio = after_the_pause(np.concatenate([chunk.audio_float_array for chunk in chunks]).astype(np.float64), rate)
+            audio = make.after_the_pause(np.concatenate([chunk.audio_float_array for chunk in chunks]).astype(np.float64), rate)
             if audio is None:
                 continue
             file = make.as_file(make.tidy(audio, rate), rate)

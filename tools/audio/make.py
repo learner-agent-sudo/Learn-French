@@ -3,6 +3,7 @@
   python tools/audio/make.py 01-bonjour            everything
   python tools/audio/make.py 01-bonjour merci oui  only these
   python tools/audio/make.py 01-bonjour --missing  only what has no recording yet
+  python tools/audio/make.py vowels                the words of the vowel trainings, and typical mistakes
 
 A sentence that an earlier unit has already is copied from there, so that it sounds the same everywhere.
 Recordings that the unit no longer uses are removed.
@@ -18,7 +19,7 @@ import sys
 import numpy as np
 import soundfile
 
-from hearing import SITE, Listener, fetch, judge, must_rise, recordings, rise
+from hearing import SITE, Listener, fetch, judge, judge_word, must_rise, recordings, rise, rivals
 
 VOICE = "https://huggingface.co/rhasspy/piper-voices/resolve/6992629d6fdfcf57cbf19cae34e747a532a390f6/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx"
 VOICE_SHA256 = "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef"
@@ -33,7 +34,17 @@ SAY = {
     "Comment allez-vous ?": "[[kɔmɑ̃ talˈevˈu?]]",
     "Tu habites où ?": "[[ty abˌit ˈu?]]",
     "Sept, huit, neuf, dix.": "Sept. Huit. Neuf. Dix.",
+    # typical mistakes with a vowel
+    "“muh-dam”": "[[mədˈam!]]",
+    "“sa-loo”": "[[salˈu!]]",
+    "“ka-fay-ee”": "[[kafˈɛj]]",
+    "“play”, as in English": "[[plˈɛj]]",
+    "“boh-oo”": "[[bˈo ˈu]]",
+    "“bee-en”": "[[bjˈɛn]]",
 }
+# The voice was trained on sentences. A word that stands alone comes out better after another one, which is cut away again.
+LEADS = ["Écoute ; ", "Écoutez bien, ", "Répète ; ", "Écoute : "]
+ENOUGH = 8  # right takes of a single word, to choose the clearest from
 
 
 def sentences(text: str) -> list[str]:
@@ -60,6 +71,15 @@ def tidy(audio: np.ndarray, rate: int) -> np.ndarray:
     return np.concatenate([np.zeros(int(0.12 * rate)), audio, np.zeros(int(0.2 * rate))])
 
 
+def after_the_pause(audio: np.ndarray, rate: int, shortest: float = 0.09) -> np.ndarray | None:
+    """What follows the last pause. The silence inside a word, before a t or a k, is shorter."""
+    window = rate // 100
+    level = np.sqrt(np.convolve(audio**2, np.ones(window) / window, "same"))
+    loud = np.flatnonzero(level > 0.02 * level.max())
+    pauses = np.flatnonzero(np.diff(loud) > shortest * rate)
+    return audio[loud[pauses[-1] + 1] - rate // 50 :] if len(pauses) else None
+
+
 def as_file(audio: np.ndarray, rate: int) -> bytes:
     """The take as it will be in the app. What is judged is this, because making it small changes the sound a little."""
     file = io.BytesIO()
@@ -75,10 +95,46 @@ def start():
     voice, listener = PiperVoice.load(str(fetch(VOICE, VOICE_SHA256))), Listener(threads=1)
 
 
+def save(unit: str, name: str, file: bytes):
+    folder = SITE / "audio" / unit
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{name}.mp3").write_bytes(file)
+
+
+def record_word(job):
+    """A single word: of many right takes, keep the one that is hardest to mistake for the words that learners have to tell it from."""
+    from piper_tts import SynthesisConfig
+
+    unit, name, text, ipa, speed = job
+    rate, right, heard = voice.config.sample_rate, [], []
+    others = rivals(unit)[name]
+    for _ in range(ROUNDS):
+        for lead in LEADS * 2:
+            chunks = voice.synthesize(f"{lead}{SAY.get(text, text)}".rstrip(".") + "." * (text[-1] not in "!?"), SynthesisConfig(length_scale=SPEEDS[speed]))
+            audio = after_the_pause(np.concatenate([chunk.audio_float_array for chunk in chunks]).astype(np.float64), rate, 0.05)
+            if audio is None:
+                continue
+            audio = tidy(audio, rate)
+            file = as_file(audio, rate)
+            verdict = judge_word(listener, *soundfile.read(io.BytesIO(file), dtype="float64"), ipa, others)
+            heard.append(verdict["heard"].removeprefix("œ̃kafe"))
+            if verdict["right"]:
+                right.append((verdict["margin"], len(right), file, len(audio) / rate))
+        if len(right) >= ENOUGH:
+            break
+    if not right:
+        return name + speed, text, ipa, {"right": False, "heard": " ".join(sorted(set(heard))), "rise": None, "likelihood": np.nan}, 0
+    margin, _, file, seconds = max(right)
+    save(unit, name + speed, file)
+    return name + speed, text, ipa, {"right": True, "heard": ipa, "rise": None, "likelihood": margin}, seconds
+
+
 def record(job):
     from piper_tts import SynthesisConfig
 
     unit, name, text, ipa, speed = job
+    if name in rivals(unit):
+        return record_word(job)
     rate, best = voice.config.sample_rate, None
 
     def take():
@@ -102,9 +158,7 @@ def record(job):
         if best[1]["right"]:
             break
     file, verdict, seconds = best
-    folder = SITE / "audio" / unit
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{name}{speed}.mp3").write_bytes(file)
+    save(unit, name + speed, file)
     return name + speed, text, ipa, verdict, seconds
 
 

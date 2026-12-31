@@ -1,0 +1,328 @@
+{
+  "id": "vowels",
+
+  "list": [
+    {
+      "id": "a", "sound": "a", "sounds": ["a"], "example": "madame", "also": ["à", "â"],
+      "from": { "like": "“uh”", "mouth": { "open": 0.28, "round": 0, "front": 0.5, "high": 0.45 } },
+      "mouth": { "open": 1, "round": 0, "front": 0.55, "high": 0 },
+      "how": {
+        "Start": "Say “uh”, like the end of “sofa”.",
+        "Jaw": "Drop it, as if a doctor looks into your throat.",
+        "Tongue": "Let it lie low.",
+        "Lips": "Leave them loose, not round.",
+        "Test": "Put a finger under your chin and say *Madam[e]*. It must go down twice, equally far."
+      },
+      "remind": "Drop your jaw: a full “ah”.",
+      "trap": {
+        "title": "Not “muh-dam”",
+        "text": ["In English, a vowel without stress turns into “uh”. In French, every vowel keeps its full sound.", "So give *ma* as much time, and as open a mouth, as *dam[e]*."],
+        "right": "madame", "wrong": "muh-dam"
+      },
+      "pairs": [["la", "le"], ["ma", "me"], ["sa", "ce"]],
+      "say": ["la", "ca-va", "madame", "bonjour-madame"]
+    },
+    {
+      "id": "ou", "sound": "ou", "sounds": ["u"], "example": "vous", "also": ["où"],
+      "from": { "like": "the “oo” of “food”", "mouth": { "open": 0.2, "round": 0.55, "front": 0.55, "high": 0.9 } },
+      "mouth": { "open": 0.1, "round": 1, "front": 0, "high": 1 },
+      "how": {
+        "Start": "Say “oo”, as in “food”.",
+        "Tongue": "Pull it back, away from your teeth.",
+        "Lips": "Push them forward, into a small, tight circle.",
+        "Test": "Look in a mirror. Your lips make a small circle, as for a kiss."
+      },
+      "remind": "Lips in a tight circle, tongue back: “oo”.",
+      "trap": {
+        "title": "*Vou[s]* is not *vu*",
+        "text": ["If your tongue is too far forward, *vou[s]*, “you”, sounds like *vu*, “seen”.", "Your lips are the same for both. Only your tongue is different."],
+        "right": "vous", "wrong": "vu"
+      },
+      "pairs": [["tout", "tu"], ["roue", "rue"], ["doux", "du"]],
+      "say": ["vous", "bonjour", "vous-etes-dou", "sil-vous-plait"]
+    },
+    {
+      "id": "u", "sound": "u", "sounds": ["y"], "example": "salut", "also": ["û"],
+      "from": { "like": "“ee”", "mouth": { "open": 0.1, "round": 0, "front": 1, "high": 1 } },
+      "mouth": { "open": 0.1, "round": 1, "front": 1, "high": 1 },
+      "how": {
+        "Start": "Say “ee”, as in “see”, and hold it.",
+        "Tongue": "Leave it there. It must not move.",
+        "Lips": "Push them forward, as if to blow out a candle.",
+        "Test": "Go from “ee” to *u* and back, without a break. Only your lips move."
+      },
+      "remind": "Say “ee”, and push your lips forward.",
+      "trap": {
+        "title": "Not “sa-loo”",
+        "text": ["English does not have this sound, so it is easy to say “oo” in its place. But “oo” is *ou*, another French vowel.", "One can take the place of the other: *tu* is “you”, and *tou[t]* is “all”."],
+        "right": "salut", "wrong": "sa-loo"
+      },
+      "pairs": [["tu", "tout"], ["vu", "vous"], ["pur", "pour"]],
+      "say": ["tu", "salut", "tu-es-dou", "une-baguette"]
+    },
+    {
+      "id": "i", "sound": "i", "sounds": ["i"], "example": "merci", "also": ["y"],
+      "from": { "like": "the “i” of “sit”", "mouth": { "open": 0.32, "round": 0, "front": 0.8, "high": 0.72 } },
+      "mouth": { "open": 0.1, "round": 0, "front": 1, "high": 1 },
+      "how": {
+        "Start": "Say “i”, as in “sit”.",
+        "Tongue": "Push it up, close to the roof of your mouth.",
+        "Lips": "Smile. Now it is the “ee” of “see”.",
+        "Hold": "Keep it short, and do not move until it ends.",
+        "Test": "Look in a mirror. You see a smile, and your teeth almost touch."
+      },
+      "remind": "Smile: a short, clear “ee”.",
+      "trap": {
+        "title": "*Il* is not *ell[e]*",
+        "text": ["If your mouth is too open, *il*, “he”, sounds like *ell[e]*, “she”.", "So smile, and close your mouth almost completely."],
+        "right": "il", "wrong": "elle"
+      },
+      "pairs": [["lit", "les"], ["dit", "des"], ["ni", "nez"]],
+      "say": ["qui", "merci", "il-est-petit", "on-mange-ici"]
+    },
+    {
+      "id": "e-acute", "sound": "e-acute", "sounds": ["e"], "example": "cafe", "also": ["e[r]", "e[z]", "e[t]"],
+      "from": { "like": "“ee”", "mouth": { "open": 0.1, "round": 0, "front": 1, "high": 1 } },
+      "mouth": { "open": 0.32, "round": 0, "front": 0.95, "high": 0.68 },
+      "how": {
+        "Start": "Say “ee”, as in “see”.",
+        "Jaw": "Drop it a little. Now it is the beginning of “ay”.",
+        "Lips": "Keep the smile.",
+        "Hold": "Do not move until it ends. The “ay” of “day” slides up to “ee”, but *é* does not.",
+        "Test": "Say it for three seconds in front of a mirror. Nothing moves."
+      },
+      "remind": "Smile, and hold still: no “ee” at the end.",
+      "trap": {
+        "title": "Not “ka-fay-ee”",
+        "text": ["The “ay” of “day” is two sounds in one: it slides up to “ee”.", "*É* is only the first of them. Stop there."],
+        "right": "cafe", "wrong": "ka-fay-ee"
+      },
+      "pairs": [["les", "le"], ["des", "deux"], ["ble", "bleu"]],
+      "say": ["the", "cafe", "enchante", "un-cafe-sil-vous-plait"]
+    },
+    {
+      "id": "e-grave", "sound": "e-grave", "sounds": ["ɛ"], "example": "pere", "also": ["ê", "ai", "e"],
+      "from": { "like": "*é*", "mouth": { "open": 0.32, "round": 0, "front": 0.95, "high": 0.68 } },
+      "mouth": { "open": 0.64, "round": 0, "front": 0.85, "high": 0.34 },
+      "how": {
+        "Start": "Say *é*, as in *café*.",
+        "Jaw": "Drop it a little more. Now it is the “e” of “bed”.",
+        "Lips": "Leave them loose, not round.",
+        "Hold": "Do not move until it ends.",
+        "Test": "Say *é*, then *è*. Your chin goes down a little."
+      },
+      "remind": "The “e” of “bed”, and hold still.",
+      "trap": {
+        "title": "Not “play”",
+        "text": ["The word *plaî[t]*, as in *s'il vou[s] plaî[t]*, looks like “play”. But “play” slides up to “ee”.", "*Plaî[t]* stays where it is: say the “e” of “bed”, and stop."],
+        "right": "plait", "wrong": "play-ee"
+      },
+      "pairs": [["lait", "la"], ["sel", "salle"], ["pere", "peur"]],
+      "say": ["elle", "mon-pere", "cest-ma-mere", "sil-vous-plait"]
+    },
+    {
+      "id": "eu", "sound": "eu", "sounds": ["ø", "œ", "ə"], "example": "deux", "also": ["œu", "e"],
+      "from": { "like": "*é*", "mouth": { "open": 0.32, "round": 0, "front": 0.95, "high": 0.68 } },
+      "mouth": { "open": 0.32, "round": 0.95, "front": 0.92, "high": 0.68 },
+      "how": {
+        "Start": "Say *é*, as in *café*, and hold it.",
+        "Tongue": "Leave it there. It must not move.",
+        "Lips": "Push them forward, into a circle.",
+        "In *le*": "The e of *le*, *je* and *de* is the same, but shorter and weaker.",
+        "Test": "Go from *é* to *eu* and back, without a break. Only your lips move."
+      },
+      "remind": "Say *é*, and push your lips forward.",
+      "trap": {
+        "title": "*Deu[x]* is not *dou[x]*",
+        "text": ["If your tongue goes back, *deu[x]*, “two”, sounds like *dou[x]*, “soft”.", "Keep it in front, as for *é*. Only your lips go forward."],
+        "right": "deux", "wrong": "doux"
+      },
+      "pairs": [["le", "les"], ["je", "jai"], ["deux", "du"]],
+      "say": ["deux", "monsieur", "le-livre", "deux-euros"]
+    },
+    {
+      "id": "o", "sound": "o-end", "sounds": ["o", "ɔ"], "example": "beau", "also": ["ô", "au", "eau"],
+      "from": { "like": "the start of “oh”", "mouth": { "open": 0.45, "round": 0.3, "front": 0.35, "high": 0.45 } },
+      "mouth": { "open": 0.32, "round": 1, "front": 0.05, "high": 0.68 },
+      "how": {
+        "Start": "Say “oh”, as in “go”.",
+        "Lips": "Make them round from the very start, and push them forward.",
+        "Hold": "Do not move until it ends. “Go” closes to “oo”, but *o* does not.",
+        "In *port[e]*": "Before an r, the mouth opens a little more.",
+        "Test": "Say it for three seconds in front of a mirror. Your lips stay where they are."
+      },
+      "remind": "Round lips, and hold still: no “oo” at the end.",
+      "trap": {
+        "title": "Not “boh-oo”",
+        "text": ["The “oh” of “go” is two sounds in one: at the end, the lips close to “oo”.", "French *o* is only one. Round your lips first, then say it, then stop."],
+        "right": "beau", "wrong": "boh-oo"
+      },
+      "pairs": [["beau", "bon"], ["mot", "mou"], ["faux", "fou"]],
+      "say": ["beau", "lhotel", "moi-aussi", "cest-trop-cher"]
+    },
+    {
+      "id": "on", "sound": "on", "sounds": ["ɔ̃"], "example": "bonjour", "also": ["om"],
+      "from": { "like": "*o*", "mouth": { "open": 0.32, "round": 1, "front": 0.05, "high": 0.68 } },
+      "mouth": { "open": 0.34, "round": 1, "front": 0.05, "high": 0.55, "nose": 1 },
+      "how": {
+        "Start": "Say “oh”, with round lips.",
+        "Nose": "Let some of the air out through your nose.",
+        "Tongue": "Keep its tip down. If it goes up, an n follows.",
+        "Test": "Pinch your nose while you say it. The sound must change."
+      },
+      "remind": "“Oh” through your nose, the tip of your tongue down.",
+      "trap": {
+        "title": "*Bon* is not *bonn[e]*",
+        "text": ["The n of *bon* is only written. It tells you to use your nose.", "If you say the n, you say *bonn[e]*: that is “good” for a feminine noun."],
+        "right": "bon", "wrong": "bonne"
+      },
+      "pairs": [["bon", "beau"], ["mon", "mot"], ["son", "cent"]],
+      "say": ["non", "pardon", "bonjour", "cest-combien"]
+    },
+    {
+      "id": "an", "sound": "an", "sounds": ["ɑ̃"], "example": "enchante", "also": ["en", "am", "em"],
+      "from": { "like": "*a*", "mouth": { "open": 1, "round": 0, "front": 0.55, "high": 0 } },
+      "mouth": { "open": 0.88, "round": 0.2, "front": 0.12, "high": 0.05, "nose": 1 },
+      "how": {
+        "Start": "Say “ah”, with your mouth wide open.",
+        "Nose": "Let some of the air out through your nose.",
+        "Tongue": "Pull it back a little. Keep its tip down: if it goes up, an n follows.",
+        "Test": "Pinch your nose while you say it. The sound must change."
+      },
+      "remind": "“Ah” through your nose, the tip of your tongue down.",
+      "trap": {
+        "title": "*J[e]an* is not *J[e]ann[e]*",
+        "text": ["The n of *J[e]an*, a man’s name, is only written. It tells you to use your nose.", "If you say the n, you say *J[e]ann[e]*: that is a woman’s name."],
+        "right": "jean", "wrong": "jeanne"
+      },
+      "pairs": [["cent", "son"], ["banc", "bain"], ["temps", "ta"]],
+      "say": ["cent", "comment", "enchante", "jai-vingt-ans"]
+    },
+    {
+      "id": "in", "sound": "in", "sounds": ["ɛ̃", "œ̃"], "example": "bien", "also": ["un", "ain", "aim"],
+      "from": { "like": "the “a” of “bad”", "mouth": { "open": 0.75, "round": 0, "front": 0.75, "high": 0.2 } },
+      "mouth": { "open": 0.75, "round": 0, "front": 0.72, "high": 0.2, "nose": 1 },
+      "how": {
+        "Start": "Say “a”, as in “bad”, with a smile.",
+        "Nose": "Let some of the air out through your nose.",
+        "Tongue": "Keep its tip down. If it goes up, an n follows.",
+        "As *un*": "Many people say *un* in the same way. Others round their lips a little.",
+        "Test": "Pinch your nose while you say it. The sound must change."
+      },
+      "remind": "The “a” of “bad” through your nose, the tip of your tongue down.",
+      "trap": {
+        "title": "Not “bee-en”",
+        "text": ["The n of *bien* is only written. It tells you to use your nose.", "So say “yeh” through your nose, and stop before your tongue goes up."],
+        "right": "bien", "wrong": "bee-en"
+      },
+      "pairs": [["bain", "banc"], ["vin", "vont"], ["main", "mais"]],
+      "say": ["vin", "un-the", "jai-faim", "ca-va-bien"]
+    }
+  ],
+
+  "phrases": {
+    "la": { "fr": "la", "en": "the (feminine)", "ipa": "la" },
+    "le": { "fr": "le", "en": "the (masculine)", "ipa": "lə" },
+    "les": { "fr": "le[s]", "en": "the (plural)", "ipa": "le" },
+    "ma": { "fr": "ma", "en": "my (feminine)", "ipa": "ma" },
+    "me": { "fr": "me", "en": "me", "ipa": "mə" },
+    "sa": { "fr": "sa", "en": "his, her (feminine)", "ipa": "sa" },
+    "ce": { "fr": "ce", "en": "this", "ipa": "sə" },
+    "vous": { "fr": "vou[s]", "en": "you (polite, or several people)", "ipa": "vu" },
+    "vu": { "fr": "vu", "en": "seen", "ipa": "vy" },
+    "tout": { "fr": "tou[t]", "en": "all", "ipa": "tu" },
+    "tu": { "fr": "tu", "en": "you (to a friend)", "ipa": "ty" },
+    "roue": { "fr": "rou[e]", "en": "wheel", "ipa": "ʁu" },
+    "rue": { "fr": "ru[e]", "en": "street", "ipa": "ʁy" },
+    "doux": { "fr": "dou[x]", "en": "soft", "ipa": "du" },
+    "du": { "fr": "du", "en": "of the", "ipa": "dy" },
+    "deux": { "fr": "deu[x]", "en": "two", "ipa": "dø" },
+    "des": { "fr": "de[s]", "en": "some", "ipa": "de" },
+    "ble": { "fr": "blé", "en": "wheat", "ipa": "ble" },
+    "bleu": { "fr": "bleu", "en": "blue", "ipa": "blø" },
+    "nez": { "fr": "ne[z]", "en": "nose", "ipa": "ne" },
+    "ni": { "fr": "ni", "en": "nor", "ipa": "ni" },
+    "pur": { "fr": "pur", "en": "pure", "ipa": "pyʁ" },
+    "pour": { "fr": "pour", "en": "for", "ipa": "puʁ" },
+    "il": { "fr": "il", "en": "he", "ipa": "il" },
+    "elle": { "fr": "ell[e]", "en": "she", "ipa": "ɛl" },
+    "lit": { "fr": "li[t]", "en": "bed", "ipa": "li" },
+    "dit": { "fr": "di[t]", "en": "says", "ipa": "di" },
+    "plait": { "fr": "plaî[t]", "en": "pleases", "ipa": "plɛ" },
+    "lait": { "fr": "lai[t]", "en": "milk", "ipa": "lɛ" },
+    "sel": { "fr": "sel", "en": "salt", "ipa": "sɛl" },
+    "salle": { "fr": "sall[e]", "en": "room", "ipa": "sal" },
+    "pere": { "fr": "pèr[e]", "en": "father", "ipa": "pɛʁ" },
+    "peur": { "fr": "peur", "en": "fear", "ipa": "pœʁ" },
+    "je": { "fr": "je", "en": "I", "ipa": "ʒə" },
+    "jai": { "fr": "j'ai", "en": "I have", "ipa": "ʒe" },
+    "beau": { "fr": "beau", "en": "beautiful", "ipa": "bo" },
+    "bon": { "fr": "bon", "en": "good", "ipa": "bɔ̃" },
+    "bonne": { "fr": "bonn[e]", "en": "good (feminine)", "ipa": "bɔn" },
+    "bain": { "fr": "bain", "en": "bath", "ipa": "bɛ̃" },
+    "mot": { "fr": "mo[t]", "en": "word", "ipa": "mo" },
+    "mou": { "fr": "mou", "en": "soft", "ipa": "mu" },
+    "mon": { "fr": "mon", "en": "my", "ipa": "mɔ̃" },
+    "main": { "fr": "main", "en": "hand", "ipa": "mɛ̃" },
+    "mais": { "fr": "mai[s]", "en": "but", "ipa": "mɛ" },
+    "faux": { "fr": "fau[x]", "en": "false", "ipa": "fo" },
+    "fou": { "fr": "fou", "en": "mad", "ipa": "fu" },
+    "son": { "fr": "son", "en": "his, her", "ipa": "sɔ̃" },
+    "cent": { "fr": "cen[t]", "en": "a hundred", "ipa": "sɑ̃" },
+    "jean": { "fr": "J[e]an", "en": "John", "ipa": "ʒɑ̃" },
+    "jeanne": { "fr": "J[e]ann[e]", "en": "Joan", "ipa": "ʒan" },
+    "vont": { "fr": "von[t]", "en": "go (they)", "ipa": "vɔ̃" },
+    "banc": { "fr": "ban[c]", "en": "bench", "ipa": "bɑ̃" },
+    "vin": { "fr": "vin", "en": "wine", "ipa": "vɛ̃" },
+    "temps": { "fr": "tem[ps]", "en": "time, weather", "ipa": "tɑ̃" },
+    "ta": { "fr": "ta", "en": "your (feminine)", "ipa": "ta" },
+    "bien": { "fr": "bien", "en": "well", "ipa": "bjɛ̃" },
+    "cafe": { "fr": "Café", "en": "coffee", "ipa": "kafe" },
+    "the": { "fr": "Thé", "en": "tea", "ipa": "te" },
+
+    "ca-va": { "fr": "Ça va ?", "en": "How’s it going?", "ipa": "sava" },
+    "madame": { "fr": "Madam[e] !", "en": "Madam!", "ipa": "madam" },
+    "bonjour-madame": { "fr": "Bonjour, madam[e] !", "en": "Hello, madam!", "ipa": "bɔ̃ʒuʁmadam" },
+    "bonjour": { "fr": "Bonjour !", "en": "Hello!", "ipa": "bɔ̃ʒuʁ" },
+    "sil-vous-plait": { "fr": "S'il vou[s] plaî[t].", "en": "Please. (to a stranger)", "ipa": "silvuplɛ" },
+    "vous-etes-dou": { "fr": "Vous êt[es] d'où ?", "en": "Where are you from? (polite)", "ipa": "vuzɛtdu" },
+    "salut": { "fr": "Salu[t] !", "en": "Hi! (also: Bye!)", "ipa": "saly" },
+    "une-baguette": { "fr": "Un[e] baguett[e]", "en": "a baguette", "ipa": "ynbaɡɛt" },
+    "tu-es-dou": { "fr": "Tu e[s] d'où ?", "en": "Where are you from? (to a friend)", "ipa": "tyɛdu" },
+    "qui": { "fr": "Qui ?", "en": "Who?", "ipa": "ki" },
+    "merci": { "fr": "Merci.", "en": "Thank you.", "ipa": "mɛʁsi" },
+    "il-est-petit": { "fr": "Il e[st] peti[t].", "en": "He is small.", "ipa": "ilɛpəti" },
+    "on-mange-ici": { "fr": "On mang[e] ici ?", "en": "Shall we eat here?", "ipa": "ɔ̃mɑ̃ʒisi" },
+    "enchante": { "fr": "Enchanté !", "en": "Nice to meet you!", "ipa": "ɑ̃ʃɑ̃te" },
+    "un-cafe-sil-vous-plait": { "fr": "Un café, s'il vou[s] plaî[t].", "en": "A coffee, please.", "ipa": "œ̃kafesilvuplɛ" },
+    "mon-pere": { "fr": "mon pèr[e]", "en": "my father", "ipa": "mɔ̃pɛʁ" },
+    "cest-ma-mere": { "fr": "C'e[st] ma mèr[e].", "en": "That’s my mother.", "ipa": "sɛmamɛʁ" },
+    "le-livre": { "fr": "Le livr[e]", "en": "the book", "ipa": "ləlivʁ" },
+    "monsieur": { "fr": "Monsieu[r] !", "en": "Sir!", "ipa": "məsjø" },
+    "deux-euros": { "fr": "Deux euro[s].", "en": "Two euros.", "ipa": "døzøʁo" },
+    "moi-aussi": { "fr": "Moi aussi !", "en": "Me too!", "ipa": "mwaosi" },
+    "lhotel": { "fr": "L'[h]ôtel", "en": "the hotel", "ipa": "lotɛl" },
+    "cest-trop-cher": { "fr": "C'e[st] tro[p] cher.", "en": "It’s too expensive.", "ipa": "sɛtʁoʃɛʁ" },
+    "non": { "fr": "Non.", "en": "No.", "ipa": "nɔ̃" },
+    "pardon": { "fr": "Pardon.", "en": "Sorry. (also: Excuse me.)", "ipa": "paʁdɔ̃" },
+    "cest-combien": { "fr": "C'e[st] combien ?", "en": "How much is it?", "ipa": "sɛkɔ̃bjɛ̃" },
+    "comment": { "fr": "Commen[t] ?", "en": "How?", "ipa": "kɔmɑ̃" },
+    "jai-vingt-ans": { "fr": "J'ai vin[g]t an[s].", "en": "I’m twenty.", "ipa": "ʒevɛ̃tɑ̃" },
+    "ca-va-bien": { "fr": "Ça va bien.", "en": "I’m fine.", "ipa": "savabjɛ̃" },
+    "un-the": { "fr": "Un thé", "en": "a tea", "ipa": "œ̃te" },
+    "jai-faim": { "fr": "J'ai faim.", "en": "I’m hungry.", "ipa": "ʒefɛ̃" }
+  },
+
+  "lines": {},
+
+  "mistakes": {
+    "muh-dam": { "like": "“muh-dam”", "ipa": "mədam" },
+    "sa-loo": { "like": "“sa-loo”", "ipa": "salu" },
+    "ka-fay-ee": { "like": "“ka-fay-ee”", "ipa": "kafɛj" },
+    "play-ee": { "like": "“play”, as in English", "ipa": "plɛj" },
+    "boh-oo": { "like": "“boh-oo”", "ipa": "bou" },
+    "bee-en": { "like": "“bee-en”", "ipa": "bjɛn" }
+  },
+
+  "names": ["Jean", "Jeanne"]
+}

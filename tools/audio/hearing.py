@@ -27,6 +27,8 @@ SYMBOL = {number: symbol for symbol, number in VOCAB.items()}
 BLANK = VOCAB["[PAD]"]
 # Differences between French speakers, not mistakes: open and closed vowels, and the two nasal vowels of "un" and "vin".
 SAME = {"ɑ": "a", "ɛ": "e", "ɔ": "o", "œ": "ø", "ə": "ø", "ɥ": "y", "œ̃": "ɛ̃"}
+# In a word that teaches a vowel, é is not è, and "beau" does not have the o of "bol".
+STRICT = {one: other for one, other in SAME.items() if one not in "ɛɔ"}
 # What the model writes wrongly, however well it is said. Measured in the sound itself: after the k of "quatorze" there is
 # no more of a [w] than in "quatre", the z of "dix-huit" is as voiced as any other z of this voice, before the t of
 # "dit-on" the voice stops for 50 ms, and between the s and the k of "est-ce que" there is nothing but silence.
@@ -50,7 +52,7 @@ def fetch(url: str, sha256: str) -> Path:
     return path
 
 
-def sounds(ipa: str) -> list[str]:
+def sounds(ipa: str, alike: dict[str, str] = SAME) -> list[str]:
     """[bɔ̃ʒuʁ] -> b, ɔ̃, ʒ, u, ʁ, with the differences between speakers removed. A long vowel, as in "âge", counts as a short one."""
     found = []
     for character in unicodedata.normalize("NFD", ipa):
@@ -58,7 +60,7 @@ def sounds(ipa: str) -> list[str]:
             found[-1] += character
         elif character.isalpha() and character != "ː":
             found.append(character)
-    same = {unicodedata.normalize("NFD", a): unicodedata.normalize("NFD", b) for a, b in SAME.items()}
+    same = {unicodedata.normalize("NFD", a): unicodedata.normalize("NFD", b) for a, b in alike.items()}
     return [same.get(sound, sound) for sound in found]
 
 
@@ -196,13 +198,25 @@ def phrases(unit: str, *kinds: str):
     """The phrases of a unit: (id, French text, expected sounds)."""
     content = json.loads((SITE / "units" / f"{unit}.json").read_text(encoding="utf-8"))
     for kind in kinds or ("phrases",):
-        for name, item in content[kind].items():
-            yield name, plain(item["fr"]), item["ipa"]
+        for name, item in content.get(kind, {}).items():
+            yield name, plain(item.get("fr") or item["like"]), item["ipa"]
 
 
 def recordings(unit: str):
-    """Everything in a unit that is recorded: its phrases, and the lines of its conversations."""
-    return phrases(unit, "phrases", "lines")
+    """Everything in a unit that is recorded: its phrases, the lines of its conversations, and, for the vowels, typical mistakes."""
+    return phrases(unit, "phrases", "lines", "mistakes")
+
+
+def rivals(unit: str) -> dict[str, list[str]]:
+    """For each word of the vowel trainings, the sounds of the words that learners have to tell it from."""
+    content = json.loads((SITE / "units" / f"{unit}.json").read_text(encoding="utf-8"))
+    ipa = {name: item["ipa"] for kind in ("phrases", "mistakes") for name, item in content.get(kind, {}).items()}
+    found = {}
+    for vowel in content.get("list", []):
+        for one, other in [*vowel["pairs"], (vowel["trap"]["right"], vowel["trap"]["wrong"])]:
+            found.setdefault(one, []).append(ipa[other])
+            found.setdefault(other, []).append(ipa[one])
+    return found
 
 
 def judge(listener: Listener, audio: np.ndarray, rate: int, text: str, ipa: str) -> dict:
@@ -253,6 +267,23 @@ def judge_sound(listener: Listener, audio: np.ndarray, rate: int, ipa: str, all_
     rivals = [other for other in all_sounds if written(other) != written(ipa) and (other == "ə" or is_consonant(other) == is_consonant(ipa))]
     margin = fit(ipa) - max(map(fit, rivals))
     return {"right": sounds(heard) == sounds(lead_ipa + ipa) and margin > 0, "heard": heard, "margin": margin}
+
+
+def judge_word(listener: Listener, audio: np.ndarray, rate: int, ipa: str, others: list[str]) -> dict:
+    """Is this single word right? Alone, "la" sounds like "lar" to the model, so it hears "Un café ?" first, as in judge_sound().
+
+    others: the sounds of the words that learners have to tell it from. margin: how much better the right ones fit. The highest is the clearest.
+    """
+    lead, lead_ipa = load(SITE / "audio" / "01-bonjour" / "un-cafe.mp3")[0], "œ̃kafe"
+    scores = listener.scores(np.concatenate([lead, np.zeros(rate // 20), audio]), rate)
+    heard = listener.heard(scores)
+
+    def fit(word: str) -> float:
+        text = unicodedata.normalize("NFD", lead_ipa + word)
+        return listener.likelihood(scores, text) * len(text)
+
+    margin = fit(ipa) - max(map(fit, others))
+    return {"right": sounds(heard, STRICT) == sounds(lead_ipa + ipa, STRICT) and margin > 0, "heard": heard, "margin": margin}
 
 
 def load(path: Path) -> tuple[np.ndarray, int]:

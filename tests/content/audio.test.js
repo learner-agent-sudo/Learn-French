@@ -23,6 +23,11 @@ test('every single sound of the phonics table has a recording, and there are no 
   compare(new URL('audio/sounds/', site), [...new Set(Object.entries(table).map(([key, { say = key }]) => say))], 4_000, 12_000);
 });
 
+test('every word of the vowel trainings, and every mistake that they warn of, has a normal and a slow recording, and there are no others', () => {
+  const { phrases, mistakes } = JSON.parse(readFileSync(new URL('units/vowels.json', site), 'utf8'));
+  compare(new URL('audio/vowels/', site), Object.keys({ ...phrases, ...mistakes }).flatMap((id) => [id, `${id}-slow`]), 4_000, 60_000);
+});
+
 for (const unit of units) {
   test(`unit ${unit.number} has a normal and a slow recording of every phrase, and no others`, () => {
     compare(new URL(`audio/${unit.id}/`, site), Object.keys({ ...unit.phrases, ...unit.lines }).flatMap((id) => [id, `${id}-slow`]), 4_000, 60_000);

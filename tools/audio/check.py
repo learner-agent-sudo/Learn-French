@@ -3,12 +3,13 @@
   python tools/audio/check.py            everything
   python tools/audio/check.py 01-bonjour one unit
   python tools/audio/check.py sounds     the single sounds of the phonics table
+  python tools/audio/check.py vowels     the words of the vowel trainings, and the mistakes in them
 """
 import json
 import multiprocessing
 import sys
 
-from hearing import SITE, Listener, judge, judge_sound, load, recordings, single_sounds, starts
+from hearing import SITE, Listener, judge, judge_sound, judge_word, load, recordings, rivals, single_sounds, starts
 
 CLOSE = 0.06  # seconds that a measured time may differ: nobody sees less
 
@@ -23,8 +24,13 @@ def check(job):
     recording = load(SITE / "audio" / folder / f"{name}.mp3")
     if folder == "sounds":
         return job, judge_sound(listener, *recording, ipa, list(single_sounds().values()))
+    plain_name = name.removesuffix("-slow")
+    others = rivals(folder).get(plain_name)
+    if others:  # a single word that learners have to tell from another one
+        return job, judge_word(listener, *recording, ipa, others)
     verdict = judge(listener, *recording, text, ipa)
-    noted = json.loads((SITE / "audio" / f"{folder}.json").read_text(encoding="utf-8")).get(name.removesuffix("-slow"))
+    times = SITE / "audio" / f"{folder}.json"
+    noted = json.loads(times.read_text(encoding="utf-8")).get(plain_name) if times.exists() else None
     if name.endswith("-slow") and noted:  # when each sound begins, for lighting up its letters
         found = starts(listener, *recording, ipa)
         verdict["late"] = max(abs(a - b) for a, b in zip(found, noted, strict=True))
@@ -32,7 +38,7 @@ def check(job):
 
 
 if __name__ == "__main__":
-    folders = sys.argv[1:] or ["sounds", *sorted(path.stem for path in (SITE / "units").glob("[0-9]*.json"))]
+    folders = sys.argv[1:] or ["sounds", "vowels", *sorted(path.stem for path in (SITE / "units").glob("[0-9]*.json"))]
     jobs = [(unit, name + speed, text, ipa) for unit in folders if unit != "sounds" for name, text, ipa in recordings(unit) for speed in ("", "-slow")]
     if "sounds" in folders:
         jobs += [("sounds", name, name, ipa) for name, ipa in single_sounds().items()]
