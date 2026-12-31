@@ -8,7 +8,7 @@
     "01-bonjour": {
       "hello": {
         "cuts": [["vid_01", "01_int_vi_jemepres", 0.35, 2.4], ["vid_01", "01_cul_appelle", 18.31, 20.7], ["vid_02", "02_me_voici", 8.13, 11.15], ["vid_02", "02_me_voici", 83.1, 85.25]],
-        "still": 1.75
+        "still": 3.2
       },
       "street": {
         "cuts": [["fsi_01", null, 9.1, 13.55], ["fsi_01", null, 35.75, 39.75]]

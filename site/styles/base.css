@@ -160,7 +160,7 @@ button { cursor: pointer; }
 .book-next [lang="fr"] { color: inherit; }
 .book-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.8rem; max-width: 26rem; }
 .book-next .button { background: #ffffff; border-color: #ffffff; color: #1b2350; }
-.book-buttons > :first-child { grid-column: 1 / -1; } /* what comes next, and under it what is always at hand */
+.book-buttons > :first-child, .book-buttons > .wide { grid-column: 1 / -1; } /* what comes next, and under it what is always at hand */
 .book-next .button.quiet { gap: 0.4rem; padding: 0.4rem 0.1rem; background: transparent; border-color: currentColor; color: inherit; font-size: 0.9375rem; line-height: 1.25; text-align: center; }
 .book-buttons .icon { width: 1.35rem; height: 1.35rem; }
 @media (max-width: 21.9rem) { /* the smallest phones have no room for a drawing beside the words */

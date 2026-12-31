@@ -38,6 +38,7 @@ export async function home() {
             h('strong', {}, explain(next.title)),
             h('div', { class: 'book-buttons' },
               h('a', { class: 'button', href: next.address }, next.open ? 'Continue' : next.done ? 'Practise' : 'Start'),
+              h('a', { class: 'button quiet wide', href: '#/conversations' }, icon('talk'), 'Conversations'),
               h('a', { class: 'button quiet', href: '#/phonics' }, icon('sound'), 'Phonics'),
               h('a', { class: 'button quiet', href: '#/grammar' }, icon('table'), 'Grammar'),
               aloud && h('a', { class: 'button quiet', href: aloud.address }, icon('microphone'), aloud.name),
