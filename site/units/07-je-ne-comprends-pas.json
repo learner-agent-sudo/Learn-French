@@ -149,7 +149,10 @@
     "je-nai-pas-de-sac": { "fr": "Je n'ai pa[s] de sac.", "en": "I don’t have a bag.", "ipa": "ʒənepadəsak" },
     "pas-de-croissants": { "fr": "Il n'y a pa[s] de croissan[ts].", "en": "There are no croissants.", "ipa": "ilniapadəkʁwasɑ̃" },
     "oui-bien-sur": { "fr": "Oui, bien sûr !", "en": "Yes, of course!", "ipa": "wibjɛ̃syʁ" },
-    "je-suis-desolee": { "fr": "Je sui[s] désolé[e].", "en": "I’m sorry. (a woman)", "ipa": "ʒəsɥidezɔle" }
+    "je-suis-desolee": { "fr": "Je sui[s] désolé[e].", "en": "I’m sorry. (a woman)", "ipa": "ʒəsɥidezɔle" },
+
+    "vous-navez-pas-faim": { "fr": "Vou[s] n'ave[z] pa[s] faim ?", "en": "Aren’t you hungry? (polite)", "ipa": "vunavepafɛ̃" },
+    "pas-de-cafe": { "fr": "Pa[s] de café ?", "en": "No coffee?", "ipa": "padəkafe" }
   },
 
   "variants": {
@@ -303,6 +306,57 @@
     ]
   },
 
+  "conversation": {
+    "title": "Too fast? Ask for help",
+    "minutes": 6,
+    "films": {
+      "breakfast": {
+        "by": "fi",
+        "lines": {
+          "for-breakfast": { "who": "Interviewer", "fr": "E[t] pour le peti[t] déjeune[r],", "en": "And for breakfast,", "ipa": "e puʁ lə pəti deʒœne" },
+          "asks": { "who": "Interviewer", "fr": "qu'e[st]-c[e] que vou[s] prene[z] au peti[t] déjeune[r] ?", "en": "what do you have for breakfast?", "ipa": "kɛs kə vu pʁəne o pəti deʒœne" },
+          "nothing": { "who": "Stéphanie", "fr": "Je boi[s] du t[h]é, e[t] en général, je ne mang[e] rien.", "en": "I drink tea, and usually I eat nothing.", "ipa": "ʒə bwa dy te e ɑ̃ ʒeneʁal ʒə nə mɑ̃ʒ ʁjɛ̃" },
+          "no-coffee": { "who": "Interviewer", "fr": "Pa[s] de café ?", "en": "No coffee?", "ipa": "pa də kafe" },
+          "no": { "who": "Stéphanie", "fr": "Non.", "en": "No.", "ipa": "nɔ̃" },
+          "ok": { "who": "Interviewer", "fr": "D'accor[d].", "en": "OK.", "ipa": "dakɔʁ" }
+        }
+      }
+    },
+    "talks": {
+      "help": {
+        "title": "You do not catch the question. What now?",
+        "text": ["People speak fast, and that will not stop. But you can ask them to say it again. The film does what you ask."],
+        "turns": [
+          { "play": ["asks"], "cue": "That was fast. Ask the teacher to say it again.", "say": ["vous-pouvez-repeter"] },
+          { "play": ["asks"], "cue": "Still too fast. Ask for more slowly.", "say": ["plus-lentement"] },
+          { "play": ["asks"], "slow": true, "cue": "What do you have for breakfast? Say that you are not hungry.", "say": ["je-nai-pas-faim"] },
+          { "play": ["no-coffee"], "cue": "Say that you do not like coffee.", "say": ["je-naime-pas-le-cafe"] },
+          { "play": ["ok"] }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask Stéphanie",
+        "text": ["It is breakfast time, and Stéphanie is not eating."],
+        "turns": [
+          { "cue": "Ask her if she is not hungry.", "say": ["vous-navez-pas-faim"] },
+          { "play": ["nothing"], "cue": "She drinks tea. So ask: no coffee?", "say": ["pas-de-cafe"] },
+          { "play": ["no"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "breakfast", "title": "A fast question", "text": [
+        "You know the question from the bakery unit. Here it comes at full speed. Do not worry if you do not catch it.",
+        "*Je ne mang[e] rien* means “I eat nothing”. *Rien* takes the place of *pa[s]*."
+      ] },
+      { "do": "grasp", "film": "breakfast", "play": ["nothing"], "ask": "What does Stéphanie have for breakfast?", "options": ["Only tea", "Tea and bread", "Coffee"], "answer": "Only tea", "because": "She says *Je boi[s] du t[h]é* (I drink tea) and *je ne mang[e] rien* (I eat nothing)." },
+      { "do": "reply", "film": "breakfast", "talk": "help" },
+      { "do": "reply", "film": "breakfast", "talk": "help", "heart": true },
+      { "do": "reply", "film": "breakfast", "talk": "ask" },
+      { "do": "reply", "film": "breakfast", "talk": "ask", "heart": true }
+    ]
+  },
+
   "verbs": {
     "comprends": ["comprendre", "je tu"], "sais": ["savoir", "je tu"], "pouvez": ["pouvoir", "vous"], "peux": ["pouvoir", "tu"], "veut": ["vouloir", "il"],
     "répéter": ["répéter", "", "W"], "aider": ["aider", "", "W"], "dire": ["dire", "", "W"],
@@ -311,7 +365,7 @@
     "suis": ["être", "je"], "est": ["être", "il"]
   },
   "nouns": { "café": "M", "clé": "F", "sac": "M", "problème": "M", "fourchette": "F", "croissant": "M" },
-  "confirmed": ["ai", "aime", "aimes", "de", "dit", "désolé", "grave", "habites", "le", "mange", "marche", "ne", "oui", "où", "parle", "que", "sais", "sûr", "travaille", "ça"],
+  "confirmed": ["ai", "aime", "aimes", "de", "dit", "du", "désolé", "grave", "habites", "le", "mange", "marche", "ne", "oui", "où", "parle", "que", "sais", "sûr", "travaille", "ça"],
 
   "sources": [
     { "for": "ne … pas around the verb, and n’ before a vowel", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/neg1.html" },

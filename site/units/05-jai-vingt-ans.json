@@ -153,7 +153,9 @@
     "ils-ont-froid": { "fr": "Ils on[t] froi[d].", "en": "They’re cold.", "ipa": "ilzɔ̃fʁwa" },
     "il-a-froid": { "fr": "Il a froi[d].", "en": "He’s cold.", "ipa": "ilafʁwa" },
     "tu-as-froid": { "fr": "Tu a[s] froi[d] ?", "en": "Are you cold? (to a friend)", "ipa": "tyafʁwa" },
-    "douze-euros": { "fr": "Douz[e] euro[s].", "en": "Twelve euros.", "ipa": "duzøʁo" }
+    "douze-euros": { "fr": "Douz[e] euro[s].", "en": "Twelve euros.", "ipa": "duzøʁo" },
+
+    "et-vous": { "fr": "E[t] vou[s] ?", "en": "And you? (polite)", "ipa": "evu" }
   },
 
   "lessons": [
@@ -307,6 +309,56 @@
       { "do": "aloud", "phrase": "jai-froid", "scene": "You are waiting at the station, and it is snowing. Answer Léa: say that you are cold.", "who": "Léa", "says": "tu-as-froid" },
       { "do": "aloud", "line": "nous-avons-faim", "scene": "The waiter comes to your table. Say that you and your friend are hungry.", "who": "Waiter", "says": "bonjour" },
       { "do": "aloud", "phrase": "jai-une-idee", "scene": "There is nothing to eat in the house. Then you think of the restaurant next door. Say that you have an idea.", "who": "Emma", "says": "jai-faim" }
+    ]
+  },
+
+  "conversation": {
+    "title": "How old are you?",
+    "minutes": 5,
+    "films": {
+      "ages": {
+        "by": "fi",
+        "lines": {
+          "asks-amena": { "who": "Elisabeth", "fr": "Quel âg[e] ave[z]-vou[s] ?", "en": "How old are you?", "ipa": "kɛl aʒ avevu" },
+          "amena": { "who": "Amena", "fr": "J'ai vin[g]t-[h]uit an[s].", "en": "I am 28.", "ipa": "ʒe vɛ̃tɥit ɑ̃" },
+          "asks-franck": { "who": "Interviewer", "fr": "Quel âg[e] ave[z]-vou[s] ?", "en": "How old are you?", "ipa": "kɛl aʒ avevu" },
+          "franck": { "who": "Franck", "fr": "J'ai trent[e]-se[p]t an[s].", "en": "I am 37.", "ipa": "ʒe tʁɑ̃tsɛt ɑ̃" },
+          "asks-stephanie": { "who": "Interviewer", "fr": "Quel âg[e] ave[z]-vou[s] ?", "en": "How old are you?", "ipa": "kɛl aʒ avevu" },
+          "stephanie": { "who": "Stéphanie", "fr": "J'ai trent[e] an[s].", "en": "I am 30.", "ipa": "ʒe tʁɑ̃t ɑ̃" }
+        }
+      }
+    },
+    "talks": {
+      "answer": {
+        "title": "Now Elisabeth asks you",
+        "text": [
+          "Say your own age. For an age such as 45, say the tens, then the last number: *quarant[e]-cinq*. For 21 or 41, put *e[t] un* at the end.",
+          "From 70 on, French adds to 60 and to 80: *soixant[e]-dix* is 70, *quatre-vin[gts]* is 80, and *quatre-vin[gt]-dix* is 90."
+        ],
+        "turns": [
+          { "play": ["asks-amena"], "cue": "Say how old you are.", "say": ["jai-trente-ans"], "own": { "fr": "trent[e]", "en": "30", "is": "your own age" } },
+          { "play": ["amena"] }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask Franck and Stéphanie",
+        "text": ["In the film, you hear *Quel âg[e] ave[z]-vou[s] ?* Your sentence, *Vous ave[z] quel âg[e] ?*, means the same. It is less formal."],
+        "turns": [
+          { "cue": "This is Franck. Ask him how old he is.", "say": ["vous-avez-quel-age"] },
+          { "play": ["franck"], "cue": "Now ask Stéphanie. “And you?” is enough.", "say": ["et-vous", "vous-avez-quel-age"] },
+          { "play": ["stephanie"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "ages", "title": "Three people say how old they are", "text": [
+        "Three times the same question, and three ages. Try to catch the numbers before you read them."
+      ] },
+      { "do": "grasp", "film": "ages", "play": ["asks-franck", "franck"], "ask": "How old is Franck?", "options": ["27", "30", "37"], "answer": "37", "because": "*Trent[e]* is 30, and *se[p]t* is 7. So *trent[e]-se[p]t* is 37." },
+      { "do": "reply", "film": "ages", "talk": "answer" },
+      { "do": "reply", "film": "ages", "talk": "answer", "heart": true },
+      { "do": "reply", "film": "ages", "talk": "ask" },
+      { "do": "reply", "film": "ages", "talk": "ask", "heart": true }
     ]
   },
 

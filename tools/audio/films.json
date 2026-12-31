@@ -2,6 +2,7 @@
   "archives": {
     "vid_01": { "url": "https://laits.utexas.edu/fi_media/zip/vid_01.zip", "sha256": "83205379ccc98ce2c30676497767b2b15b65316cec1f9a1b8fcc234652bf5281" },
     "vid_02": { "url": "https://laits.utexas.edu/fi_media/zip/vid_02.zip", "sha256": "99e51b2eb956a967ac44aa52c3f73d1729047e29a57b310867f58823c574b56e" },
+    "vid_05": { "url": "https://laits.utexas.edu/fi_media/zip/vid_05.zip", "sha256": "85219305d806c1810cc9593cc7d5236cca882166f8c2cded673996250def2849" },
     "fsi_01": { "url": "https://dominik-peters.de/fsi/audio/01.01_276_297.mp3", "sha256": "ddff919ccf1f8957c3cd128530cf4ba808a377991a54f08aea578ed7a1021a33" }
   },
   "films": {
@@ -18,6 +19,40 @@
       "virginie": {
         "cuts": [["vid_01", "01_int_vi_jemepres", 0.35, 9.75]],
         "still": 1.75
+      }
+    },
+    "03-un-cafe": {
+      "breakfast": {
+        "cuts": [["vid_05", "05_int_vi_repas", 1.05, 11.15]],
+        "still": 1.0
+      },
+      "bakery": {
+        "cuts": [["vid_05", "05_voc_boul", 31.3, 34.55], ["vid_05", "05_voc_boul", 57.5, 58.6], ["vid_05", "05_voc_boul", 58.6, 59.5], ["vid_05", "05_voc_boul", 60.05, 62.0], ["vid_05", "05_voc_boul", 102.35, 103.75], ["vid_05", "05_voc_boul", 103.75, 105.2], ["vid_05", "05_voc_boul", 105.2, 106.2]],
+        "still": 0.7
+      }
+    },
+    "04-le-la-les": {
+      "market": {
+        "cuts": [["vid_05", "05_voc_fruits", 0.0, 1.25], ["vid_05", "05_voc_fruits", 2.1, 3.85], ["vid_05", "05_voc_fruits", 6.15, 7.45], ["vid_05", "05_voc_fruits", 9.15, 10.95], ["vid_05", "05_voc_fruits", 11.65, 13.2], ["vid_05", "05_voc_fruits", 14.7, 16.0], ["vid_05", "05_voc_fruits", 17.3, 19.85], ["vid_05", "05_voc_fruits", 22.15, 23.95]],
+        "still": 0.6
+      }
+    },
+    "05-jai-vingt-ans": {
+      "ages": {
+        "cuts": [["vid_02", "02_me_voici", 11.2, 13.3], ["vid_02", "02_me_voici", 13.3, 15.2], ["vid_02", "02_int_fr_per", 0.5, 1.85], ["vid_02", "02_int_fr_per", 1.85, 3.15], ["vid_02", "02_int_st_per", 0.85, 2.9]],
+        "still": 2.0
+      }
+    },
+    "06-je-parle": {
+      "people": {
+        "cuts": [["vid_01", "01_cul_appelle", 9.45, 12.85], ["vid_02", "02_me_voici", 20.95, 26.3], ["vid_02", "02_me_voici", 36.65, 46.35]],
+        "still": 1.2
+      }
+    },
+    "07-je-ne-comprends-pas": {
+      "breakfast": {
+        "cuts": [["vid_05", "05_int_st_repas", 0.85, 11.9], ["vid_05", "05_int_st_repas", 11.9, 12.75]],
+        "still": 1.0
       }
     }
   }

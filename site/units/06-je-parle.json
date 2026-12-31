@@ -143,10 +143,15 @@
     "il-aime-le-cafe": { "fr": "Il aim[e] le café.", "en": "He likes coffee.", "ipa": "ilɛmləkafe" },
     "ils-aiment-le-cafe": { "fr": "Ils aim[ent] le café.", "en": "They like coffee.", "ipa": "ilzɛmləkafe" },
     "on-regarde-la-tele": { "fr": "On regard[e] la télé ?", "en": "Shall we watch TV?", "ipa": "ɔ̃ʁəɡaʁdlatele" },
-    "oui-tu-as-faim": { "fr": "Oui ! Tu a[s] faim ?", "en": "Yes! Are you hungry?", "ipa": "wityafɛ̃" }
+    "oui-tu-as-faim": { "fr": "Oui ! Tu a[s] faim ?", "en": "Yes! Are you hungry?", "ipa": "wityafɛ̃" },
+
+    "vous-habitez-ou": { "fr": "Vous [h]abite[z] où ?", "en": "Where do you live? (polite)", "ipa": "vuzabiteu" },
+    "vous-aimez-le-cinema": { "fr": "Vous aime[z] le cinéma ?", "en": "Do you like the cinema? (polite)", "ipa": "vuzɛmeləsinema" },
+    "jaime-aller-au-cinema": { "fr": "J'aim[e] alle[r] au cinéma.", "en": "I like going to the cinema.", "ipa": "ʒɛmaleosinema" },
+    "jaime-beaucoup-lire": { "fr": "J'aim[e] beaucou[p] lir[e].", "en": "I like reading very much.", "ipa": "ʒɛmbokuliʁ" }
   },
 
-  "names": ["Paris", "Nice"],
+  "names": ["Amena", "Austin", "Chamonix", "Jérémy", "Nice", "Paris", "Texas"],
 
   "lessons": [
     {
@@ -292,6 +297,55 @@
     ]
   },
 
+  "conversation": {
+    "title": "Where they live, and what they like",
+    "minutes": 6,
+    "films": {
+      "people": {
+        "by": "fi",
+        "lines": {
+          "jeremy": { "who": "Jérémy", "fr": "Bonjour, je sui[s] Jérémy, je travaill[e] à l'[h]ôtel des Aiglon[s], à Chamoni[x].", "en": "Hello, I am Jérémy, I work at the hotel Les Aiglons in Chamonix.", "ipa": "bɔ̃ʒuʁ ʒə sɥi ʒeʁemi ʒə tʁavaj a lotɛl dez ɛɡlɔ̃ a ʃamɔni" },
+          "asks-home": { "who": "Elisabeth", "fr": "Où [h]abite[z]-vou[s] ?", "en": "Where do you live?", "ipa": "u abitevu" },
+          "home": { "who": "Amena", "fr": "En ce momen[t], j'[h]abit[e] à Austin, au Texas.", "en": "At the moment, I live in Austin, in Texas.", "ipa": "ɑ̃ sə mɔmɑ̃ ʒabit a ostin o tɛksas" },
+          "asks-likes": { "who": "Elisabeth", "fr": "Quel[s] son[t] vo[s] pass[e]-tem[ps] favori[s] ?", "en": "What do you like doing in your free time?", "ipa": "kɛl sɔ̃ vo pastɑ̃ favɔʁi" },
+          "likes": { "who": "Amena", "fr": "J'aim[e] beaucou[p] lir[e], j'aim[e] alle[r] au cinéma,", "en": "I like reading very much, I like going to the cinema,", "ipa": "ʒɛm boku liʁ ʒɛm ale o sinema" },
+          "likes-more": { "who": "Amena", "fr": "j'aim[e] alle[r] au concer[t], j'aim[e] énormémen[t] voyage[r].", "en": "I like going to concerts, I love travelling.", "ipa": "ʒɛm ale o kɔ̃sɛʁ ʒɛm enɔʁmemɑ̃ vwajaʒe" }
+        }
+      }
+    },
+    "talks": {
+      "answer": {
+        "title": "Now tell them about you",
+        "text": ["Jérémy is learning his job at a hotel. Elisabeth asks you two questions."],
+        "turns": [
+          { "play": ["jeremy"], "cue": "Say where you work. If you do not work, say that you are learning French.", "say": ["je-travaille-dans-un-bureau", "jetudie-le-francais"] },
+          { "play": ["asks-home"], "cue": "Say where you live.", "say": ["jhabite-a-paris"], "own": { "fr": "Pari[s]", "en": "Paris", "is": "your own town" } },
+          { "play": ["asks-likes"], "cue": "Say something that you like, too.", "say": ["jadore-la-musique", "jaime-aller-au-cinema", "jaime-beaucoup-lire"] }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask Amena",
+        "text": ["You speak first, and she answers. You do not know her, so you say *vou[s]*."],
+        "turns": [
+          { "cue": "Ask her where she lives.", "say": ["vous-habitez-ou"] },
+          { "play": ["home"], "cue": "Ask her if she likes the cinema.", "say": ["vous-aimez-le-cinema"] },
+          { "play": ["likes", "likes-more"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "people", "title": "Two people talk about themselves", "text": [
+        "Jérémy works in the French Alps. Amena is French, but she lives in the USA.",
+        "You hear three verbs of this unit: *je travaill[e]*, *j'[h]abit[e]*, *j'aim[e]*. After *j'aim[e]*, the next verb keeps its basic form: *j'aim[e] voyage[r]*."
+      ] },
+      { "do": "grasp", "film": "people", "play": ["asks-likes", "likes"], "ask": "What does Amena like?", "options": ["Reading and the cinema", "Cooking and television", "Sport and music"], "answer": "Reading and the cinema", "because": "*Lir[e]* means “to read”, and *alle[r] au cinéma* is “to go to the cinema”." },
+      { "do": "reply", "film": "people", "talk": "answer" },
+      { "do": "reply", "film": "people", "talk": "answer", "heart": true },
+      { "do": "reply", "film": "people", "talk": "ask" },
+      { "do": "reply", "film": "people", "talk": "ask", "heart": true }
+    ]
+  },
+
   "verbs": {
     "parle": ["parler", "je il"], "parles": ["parler", "tu"], "parlons": ["parler", "nous"], "parlez": ["parler", "vous"], "parlent": ["parler", "ils"],
     "aime": ["aimer", "je il"], "aimes": ["aimer", "tu"], "aimons": ["aimer", "nous"], "aimez": ["aimer", "vous"], "aiment": ["aimer", "ils"],
@@ -299,7 +353,7 @@
     "étudie": ["étudier", "je il"], "travaille": ["travailler", "je il"], "adore": ["adorer", "je il"], "regarde": ["regarder", "je il"], "écoute": ["écouter", "je il"], "mange": ["manger", "je il"]
   },
   "nouns": { "bureau": "M", "chocolat": "M", "français": "M", "musique": "F", "télé": "F" },
-  "confirmed": ["adore", "ai", "aime", "aimes", "habite", "habites", "la", "le", "les", "mange", "musique", "oui", "où", "parle", "parles", "regarde", "travaille", "écoute", "étudie"],
+  "confirmed": ["adore", "ai", "aime", "aimes", "des", "habite", "habites", "la", "le", "les", "mange", "musique", "oui", "où", "parle", "parles", "passe", "regarde", "travaille", "écoute", "étudie"],
 
   "sources": [
     { "for": "Verbs like parler, and which endings you hear", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/ver1.html" },

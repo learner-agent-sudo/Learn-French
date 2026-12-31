@@ -29,10 +29,11 @@ PAUSE = {"": 0.3, "-slow": 0.5}  # seconds between two sentences
 TAKES, ROUNDS = 8, 6
 NATURAL_RISE = 6  # semitones, in the last syllable of a question
 QUALITY = 0.6  # of the MP3 files
-# How the voice has to read a text: with these sounds where it misses a link, and with pauses where one word would swallow the end of another.
+# How the voice has to read a text: with these sounds where it misses a link or makes one that nobody makes, and with pauses where one word would swallow the end of another.
 SAY = {
     "Comment allez-vous ?": "[[kɔmɑ̃ talˈevˈu?]]",
     "Tu habites où ?": "[[ty abˌit ˈu?]]",
+    "Vous habitez où ?": "[[vuz abitˌe ˈu?]]",
     "Sept, huit, neuf, dix.": "Sept. Huit. Neuf. Dix.",
     # typical mistakes with a vowel
     "“muh-dam”": "[[mədˈam!]]",

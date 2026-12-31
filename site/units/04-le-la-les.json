@@ -139,7 +139,10 @@
     "voila-les-cles": { "fr": "Voilà le[s] clé[s].", "en": "Here are the keys.", "ipa": "vwalalekle" },
     "il-y-a-un-hotel": { "fr": "Il y a un [h]ôtel.", "en": "There’s a hotel.", "ipa": "iliaœ̃notɛl" },
     "il-y-a-des-livres": { "fr": "Il y a de[s] livr[es].", "en": "There are some books.", "ipa": "iliadelivʁ" },
-    "je-cherche-les-cles": { "fr": "Je cherch[e] le[s] clé[s].", "en": "I’m looking for the keys.", "ipa": "ʒəʃɛʁʃlekle" }
+    "je-cherche-les-cles": { "fr": "Je cherch[e] le[s] clé[s].", "en": "I’m looking for the keys.", "ipa": "ʒəʃɛʁʃlekle" },
+
+    "et-ca": { "fr": "E[t] ça ?", "en": "And that?", "ipa": "esa" },
+    "le-melon-sil": { "fr": "Le melon, s'il vou[s] plaî[t].", "en": "The melon, please.", "ipa": "ləməlɔ̃silvuplɛ" }
   },
 
   "names": ["Léa"],
@@ -294,9 +297,51 @@
     ]
   },
 
+  "conversation": {
+    "title": "What is this? At the market",
+    "minutes": 5,
+    "films": {
+      "market": {
+        "by": "fi",
+        "lines": {
+          "banana": { "who": "Greengrocer", "fr": "La banan[e].", "en": "The banana.", "ipa": "la banan" },
+          "pomelos": { "who": "Greengrocer", "fr": "Là, c'e[st] le[s] pomelo[s].", "en": "These are the grapefruits.", "ipa": "la sɛ le pɔmelo" },
+          "apricot": { "who": "Greengrocer", "fr": "L'abrico[t].", "en": "The apricot.", "ipa": "labʁiko" },
+          "white-peach": { "who": "Greengrocer", "fr": "Là, c'e[st] la pêch[e] blanch[e].", "en": "This is the white peach.", "ipa": "la sɛ la pɛʃ blɑ̃ʃ" },
+          "nectarine": { "who": "Greengrocer", "fr": "Vous ave[z] la nectarin[e],", "en": "You have the nectarine,", "ipa": "vuz ave la nɛktaʁin" },
+          "yellow-peach": { "who": "Greengrocer", "fr": "la pêch[e] jaun[e].", "en": "the yellow peach.", "ipa": "la pɛʃ ʒon", "clear": -2 },
+          "melon": { "who": "Greengrocer", "fr": "Là, c'e[st] le melon charentai[s].", "en": "This is the melon from the Charente region.", "ipa": "la sɛ lə məlɔ̃ ʃaʁɑ̃tɛ" },
+          "lettuce": { "who": "Greengrocer", "fr": "Aprè[s], c'e[st] la salad[e].", "en": "Then comes the lettuce.", "ipa": "apʁɛ sɛ la salad" }
+        }
+      }
+    },
+    "talks": {
+      "shop": {
+        "title": "Now you ask, and then you buy",
+        "text": ["You point at the fruit and ask. The person who sells it answers you."],
+        "turns": [
+          { "cue": "You see long yellow fruit. Ask what it is.", "say": ["quest-ce-que-cest"] },
+          { "play": ["banana"], "cue": "Point at the next fruit, and ask again.", "say": ["et-ca", "quest-ce-que-cest"] },
+          { "play": ["pomelos"], "cue": "Point at the round green fruit, and ask again.", "say": ["et-ca", "quest-ce-que-cest"] },
+          { "play": ["melon"], "cue": "You want this one. Ask for the melon.", "say": ["le-melon-sil"] },
+          { "play": ["lettuce"], "cue": "You do not need lettuce. Say that that is all, and thank them.", "say": ["cest-tout-merci"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "market", "title": "Fruit at a market in Lyon", "text": [
+        "Watch the hand, and read along. You see what each word means.",
+        "Listen for *le*, *la* and *les*. In *l'abrico[t]*, a vowel follows, so *le* becomes *l'*."
+      ] },
+      { "do": "grasp", "film": "market", "play": ["melon"], "ask": "Is *melon* a “he” or a “she” in French?", "options": ["He", "She"], "answer": "He", "because": "The voice says *c'e[st] le melon.* With *la banan[e]* and *la pêch[e]*, it is *la*." },
+      { "do": "reply", "film": "market", "talk": "shop" },
+      { "do": "reply", "film": "market", "talk": "shop", "heart": true }
+    ]
+  },
+
   "verbs": { "est": ["être", "il"], "cherche": ["chercher", "je il"], "a": ["avoir", "il"] },
   "nouns": { "ami": "M", "clé": "F", "école": "F", "hôtel": "M", "maison": "F", "porte": "F", "problème": "M", "toilette": "F", "téléphone": "M" },
-  "confirmed": ["cherche", "de", "des", "la", "le", "les", "livre", "livres", "porte", "que", "table", "toilettes", "téléphone", "voilà"],
+  "confirmed": ["après", "banane", "cherche", "de", "des", "la", "le", "les", "livre", "livres", "là", "pomelos", "porte", "pêche", "que", "table", "toilettes", "téléphone", "voilà", "ça"],
 
   "sources": [
     { "for": "le, la, l' and les", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/definite-article/" },

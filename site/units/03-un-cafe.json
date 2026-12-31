@@ -122,7 +122,10 @@
     "deux-cafes": { "fr": "Deu[x] café[s], s'il vou[s] plaî[t].", "en": "Two coffees, please.", "ipa": "døkafesilvuplɛ" },
     "deux-croissants": { "fr": "Deu[x] croissan[ts], s'il vou[s] plaî[t].", "en": "Two croissants, please.", "ipa": "døkʁwasɑ̃silvuplɛ" },
     "un-cafe-et-un-croissant": { "fr": "Un café e[t] un croissan[t], s'il vou[s] plaî[t].", "en": "A coffee and a croissant, please.", "ipa": "œ̃kafeeœ̃kʁwasɑ̃silvuplɛ" },
-    "une-baguette-et-deux-croissants": { "fr": "Un[e] baguett[e] e[t] deu[x] croissan[ts], s'il vou[s] plaî[t].", "en": "A baguette and two croissants, please.", "ipa": "ynbaɡɛtedøkʁwasɑ̃silvuplɛ" }
+    "une-baguette-et-deux-croissants": { "fr": "Un[e] baguett[e] e[t] deu[x] croissan[ts], s'il vou[s] plaî[t].", "en": "A baguette and two croissants, please.", "ipa": "ynbaɡɛtedøkʁwasɑ̃silvuplɛ" },
+
+    "bonjour-madame": { "fr": "Bonjour, madam[e].", "en": "Hello, madam.", "ipa": "bɔ̃ʒuʁmadam" },
+    "une-baguette-sil": { "fr": "Un[e] baguett[e], s'il vou[s] plaî[t].", "en": "A baguette, please.", "ipa": "ynbaɡɛtsilvuplɛ" }
   },
 
   "groups": { "tion": "“syoh” through your nose", "ien": "“yeh” through your nose" },
@@ -289,9 +292,70 @@
     ]
   },
 
+  "conversation": {
+    "title": "In a bakery in Lyon",
+    "minutes": 7,
+    "films": {
+      "breakfast": {
+        "by": "fi",
+        "lines": {
+          "asks": { "who": "Interviewer", "fr": "E[t] qu'e[st]-c[e] que vou[s] prene[z] au peti[t] déjeune[r] ?", "en": "And what do you have for breakfast?", "ipa": "e kɛs kə vu pʁəne o pəti deʒœne" },
+          "habit": { "who": "Virginie", "fr": "Je pren[ds] souven[t] un croissan[t] avec un café au lai[t],", "en": "I often have a croissant with a white coffee,", "ipa": "ʒə pʁɑ̃ suvɑ̃ œ̃ kʁwasɑ̃ avɛk œ̃ kafe o lɛ" },
+          "dips": { "who": "Virginie", "fr": "e[t] je tremp[e] mon croissan[t] dan[s] le café au lai[t].", "en": "and I dip my croissant in the coffee.", "ipa": "e ʒə tʁɑ̃p mɔ̃ kʁwasɑ̃ dɑ̃ lə kafe o lɛ" }
+        }
+      },
+      "bakery": {
+        "by": "fi",
+        "lines": {
+          "baguettes": { "who": "Baker", "fr": "Vous ave[z] différent[es] baguett[es], ici, en ba[s].", "en": "You have different baguettes, down here.", "ipa": "vuz ave difeʁɑ̃t baɡɛt isi ɑ̃ ba" },
+          "what": { "who": "Interviewer", "fr": "Commen[t] ça s'appell[e], encor[e] ?", "en": "What is this called again?", "ipa": "kɔmɑ̃ sa sapɛl ɑ̃kɔʁ" },
+          "croissant": { "who": "Baker", "fr": "Un croissan[t].", "en": "A croissant.", "ipa": "œ̃ kʁwasɑ̃" },
+          "chocolate": { "who": "Baker", "fr": "Vous ave[z] aussi de[s] pain[s] au chocola[t].", "en": "You also have pastries with chocolate inside.", "ipa": "vuz ave osi de pɛ̃ o ʃɔkɔla", "clear": -2.6 },
+          "tarts": { "who": "Baker", "fr": "Un[e] tart[e] au citron, un[e] tart[e] au chocola[t], un[e] tart[e] à l'orang[e].", "en": "A lemon tart, a chocolate tart, an orange tart.", "ipa": "yn taʁt o sitʁɔ̃ yn taʁt o ʃɔkɔla yn taʁt a lɔʁɑ̃ʒ", "clear": -2.5 }
+        }
+      }
+    },
+    "talks": {
+      "breakfast": {
+        "title": "Order your breakfast",
+        "text": ["In a hotel, a waiter asks the same question. There it means: what would you like?"],
+        "turns": [
+          { "play": ["asks"], "cue": "Order what you like.", "say": ["un-cafe-et-un-croissant", "un-cafe", "un-croissant"] },
+          { "play": ["habit", "dips"] }
+        ]
+      },
+      "bakery": {
+        "title": "You are the customer",
+        "text": ["This is a real bakery, and the baker shows you what she sells."],
+        "turns": [
+          { "cue": "You walk in. In a French shop, everybody says hello first.", "say": ["bonjour-madame", "bonjour"] },
+          { "play": ["baguettes"], "cue": "Ask for a baguette.", "say": ["je-voudrais-une-baguette", "une-baguette-sil"] },
+          { "play": ["chocolate"], "cue": "You prefer croissants. Order one or two.", "say": ["un-croissant", "deux-croissants"] },
+          { "play": ["tarts"], "cue": "They look good, but you have everything. Say that that is all, and thank her.", "say": ["cest-tout-merci"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "breakfast", "title": "What does Virginie have for breakfast?", "text": [
+        "You know her from Unit 2. Tap “Play”, and read along.",
+        "*Un café au lai[t]* is coffee with a lot of milk."
+      ] },
+      { "do": "grasp", "film": "breakfast", "play": ["habit", "dips"], "ask": "What does Virginie do with her croissant?", "options": ["She puts it in her coffee.", "She eats it with chocolate.", "She buys it at the bakery."], "answer": "She puts it in her coffee.", "because": "*Je tremp[e]* means “I dip”. Many people in France do this." },
+      { "do": "reply", "film": "breakfast", "talk": "breakfast" },
+      { "do": "reply", "film": "breakfast", "talk": "breakfast", "heart": true },
+      { "do": "follow", "film": "bakery", "title": "A real bakery", "text": [
+        "The baker shows what she sells. It is noisy in her shop, as in every shop. Play it twice, or tap “Slowly”.",
+        "*Un pain au chocola[t]* is made like a croissant, with chocolate inside."
+      ] },
+      { "do": "grasp", "film": "bakery", "play": ["tarts"], "ask": "Which tart does she not name?", "options": ["Strawberry", "Lemon", "Orange", "Chocolate"], "answer": "Strawberry", "because": "She says *citron* (lemon), *chocola[t]* and *orang[e]*." },
+      { "do": "reply", "film": "bakery", "talk": "bakery" },
+      { "do": "reply", "film": "bakery", "talk": "bakery", "heart": true }
+    ]
+  },
+
   "verbs": { "est": ["être", "il"] },
   "nouns": { "addition": "F", "baguette": "F", "café": "M", "carafe": "F", "croissant": "M", "eau": "F", "euro": "M", "jus": "M", "table": "F", "thé": "M" },
-  "confirmed": ["orange", "table", "voilà"],
+  "confirmed": ["des", "le", "orange", "que", "table", "trempe", "voilà", "ça"],
 
   "sources": [
     { "for": "un and une, and words that are a “he” or a “she”", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/indefinite-article/" },
