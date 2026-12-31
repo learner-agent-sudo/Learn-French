@@ -18,10 +18,13 @@ export async function unit(id, part) {
   if (!listed?.ready) return home();
   const content = await contentOf(id);
   const list = parts(content, progress());
-  if (!list.some((item) => item.part === part)) return overview(content, list);
+  if (!list.some((item) => item.id === `${id}/${part}`)) return overview(content, list);
   if (part !== 'aloud') return lesson(content, part);
   const open = (hears) => lesson(content, part, { hears });
-  return await isHere() ? open(true) : offer(content, open);
+  return await isHere() ? open(true) : offer({
+    title: 'Read aloud', back: `#/unit/${id}`, start: 'Start reading', marks: true,
+    about: 'You read French into your phone. The app marks each sound, and tells you how to fix what was off.',
+  }, open);
 }
 
 function overview(content, list) {
@@ -35,7 +38,7 @@ function overview(content, list) {
       h('h2', {}, 'Lessons'),
       h('ol', { class: 'contents' }, list.map((item) => h('li', {},
         h('a', { href: item.address, 'data-next': item === next },
-          h('span', {}, h('b', {}, item.name), ' ', item.title),
+          h('span', {}, h('b', {}, item.name), ' ', h('span', {}, explain(item.title))),
           h('small', {}, item.open ? 'Continue' : item.done ? [icon('tick'), 'Done'] : `${item.minutes} minutes`))))),
       next.done && !next.open && content.next && h('p', {}, h('a', { class: 'button', href: `#/unit/${content.next.id}` }, 'Go on to ', unitName(content.next))),
       h('h2', {}, 'How French works'),

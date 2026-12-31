@@ -1,5 +1,5 @@
 // Plays the lessons from beginning to end.
-import { answer, currentStep, exercisesIn, goOn, isCard, openLesson, prepare, saved, stepsOf, unit, verdict } from './learner.js';
+import { answer, currentStep, exercisesIn, goOn, isCard, openLesson, prepare, saved, stepsOf, trainee, unit, verdict } from './learner.js';
 import { expect, test } from './watch.js';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } }); // long tests need not wait for animations
@@ -71,7 +71,7 @@ test('the phonics quiz: every right answer is accepted', async ({ page }) => {
   await expect(page.getByText('10 of 10 exercises right first time.')).toBeVisible();
   const { log } = await saved(page);
   expect(log.map(([, name, , result]) => [name, result])).toEqual(session.steps.map((step) => [`letters/${step.key}`, 1]));
-  await expect(page.getByRole('link', { name: 'Read aloud: Say it, and hear how you did' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Vowel training: How to say a' })).toBeVisible();
 });
 
 test('the phonics quiz: every wrong answer is explained and comes back, and the last screen lists the letters', async ({ page }) => {
@@ -93,7 +93,7 @@ test('the phonics quiz: every wrong answer is explained and comes back, and the 
 });
 
 test('the unit check asks 12 mixed questions, and new ones the next time', async ({ page }) => {
-  await prepare(page, { lessons: Object.fromEntries([1, 2, 3, 'phonics', 'aloud', 'watch'].map((part) => [`${unit.id}/${part}`, 1])) });
+  await prepare(page, { lessons: Object.fromEntries([1, 2, 3, 'phonics', 'aloud', 'watch'].map((part) => [`${unit.id}/${part}`, 1]).concat([[`vowels/${unit.vowel}`, 1]])) });
   await page.goto('./');
   await expect(page.getByText('Unit check, 4 minutes')).toBeVisible();
   await page.getByRole('link', { name: 'Start', exact: true }).click();
@@ -117,7 +117,7 @@ test('the unit check asks 12 mixed questions, and new ones the next time', async
 });
 
 test('the whole unit can be done by following what the app suggests, from the first tap to the last', async ({ page }) => {
-  test.slow(); // three lessons, phonics, reading aloud, the video and the check in one go
+  test.slow(); // three lessons, phonics, a vowel, reading aloud, the video and the check in one go
   await page.goto('./');
   await page.getByRole('link', { name: 'Start', exact: true }).click();
   const done = [];
@@ -133,17 +133,18 @@ test('the whole unit can be done by following what the app suggests, from the fi
         continue;
       }
       if (!isCard(step)) {
-        await answer(page, step, !mistake);
+        await (step.vowel ? trainee : { answer }).answer(page, step, !mistake);
         await expect(verdict(page), JSON.stringify(step)).toHaveAttribute('data-verdict', mistake ? 'wrong' : 'right');
         mistake = false;
       }
       await goOn(page);
     }
     done.push(await page.getByRole('heading', { level: 1, name: / is done$/ }).innerText());
-    if (!(await next.getAttribute('href')).startsWith(`#/unit/${unit.id}/`)) break; // it leads out of this unit
+    const href = await next.getAttribute('href');
+    if (![`#/unit/${unit.id}/`, '#/vowels/'].some((part) => href.startsWith(part))) break; // it leads out of this unit
     await next.click();
   }
-  expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Phonics quiz is done', 'Read aloud is done', 'Listening is done', 'Unit check is done']);
+  expect(done).toEqual(['Lesson 1 is done', 'Lesson 2 is done', 'Lesson 3 is done', 'Phonics quiz is done', 'Vowel training is done', 'Read aloud is done', 'Listening is done', 'Unit check is done']);
   await expect(next).toHaveText('Unit 2: Je m’appelle…');
   await expect(page.getByRole('button', { name: 'Practise again' })).toBeVisible();
   await page.goto('./');

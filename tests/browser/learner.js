@@ -169,8 +169,11 @@ export function learnerOf(name) {
   return { unit, stepsOf, openLesson, sessionAt, stepAt, startAt, answer };
 }
 
+/** In a vowel training, the words are those of units/vowels.json. */
+export const trainee = learnerOf('vowels');
+
 /** Most tests use Unit 1: it has every kind of part. */
 export const { unit, stepsOf, openLesson, sessionAt, stepAt, startAt, answer } = learnerOf('01-bonjour');
 
-export const isCard = (step) => ['meet', 'rule', 'sounds', 'watch'].includes(step.do);
+export const isCard = (step) => ['meet', 'rule', 'sounds', 'watch', 'mouth', 'trap'].includes(step.do);
 export const exercisesIn = (steps) => steps.filter((step) => !isCard(step)).length;

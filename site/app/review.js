@@ -8,6 +8,7 @@ import { player } from './player.js';
 import { daysToNext, reviewOf } from './questions.js';
 import { begin, score } from './session.js';
 import { progress, save } from './store.js';
+import { explain } from './write.js';
 
 const ADDRESS = '#/review';
 const PER_MINUTE = 3; // questions, as in the unit check
@@ -28,6 +29,8 @@ function nextOnes(units) {
   const days = daysToNext(units, progress());
   return days ? `The next questions come ${days === 1 ? 'tomorrow' : `in ${days} days`}.` : '';
 }
+
+const whatItIs = ({ name, title }) => h('span', {}, `${name}: `, explain(title));
 
 /** Why there is nothing to ask now. */
 const nothingNow = (units) => (units.length ? `Nothing to repeat today. ${nextOnes(units)}` : 'It opens after your first lesson, and brings back what you are about to forget.');
@@ -61,7 +64,7 @@ export async function review() {
         h('a', { href: '#/' }, 'Back to your units'),
         h('h1', {}, 'Memory review'),
         h('p', {}, nothingNow(units)),
-        h('p', {}, h('a', { class: 'button', href: lesson.address }, `${lesson.name}: ${lesson.title}`))),
+        h('p', {}, h('a', { class: 'button', href: lesson.address }, whatItIs(lesson)))),
     };
   }
   const keep = (now) => save({ review: now });
@@ -81,7 +84,7 @@ export async function review() {
       sections: [h('p', {}, more ? 'More is waiting. You can go on now, or tomorrow.' : nextOnes(units)), anotherLook(units, began)],
       next: [
         more && h('button', { type: 'button', class: 'button', onclick: () => { keep(more); play(more); } }, count(more.steps.length, 'more question')),
-        h('a', { class: more ? 'button quiet' : 'button', href: lesson.address }, `${lesson.name}: ${lesson.title}`),
+        h('a', { class: more ? 'button quiet' : 'button', href: lesson.address }, whatItIs(lesson)),
         h('a', { href: '#/' }, 'Back to your units'),
       ],
     });
