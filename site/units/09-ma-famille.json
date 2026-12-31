@@ -42,7 +42,7 @@
     },
     "tu-as-des-freres-des-soeurs": {
       "fr": "Tu a[s] de[s] frèr[es], de[s] sœur[s] ?", "en": "Do you have brothers and sisters?", "ipa": "tyadefʁɛʁdesœʁ",
-      "note": "You also hear *de[s] frèr[es] e[t] sœur[s]*, in one go. To a stranger, begin with *Vous ave[z]*.",
+      "note": "You also hear *de[s] frèr[e]s e[t] sœur[s]*, in one go. To a stranger, begin with *Vous ave[z]*.",
       "how": "The last s of each word is silent. *sœur[s]* has the sound of *[h]eur[e]*.",
       "when": "You want to know if a new friend grew up alone, or with others. What do you ask?",
       "mix": ["tu-as-des-enfants", "comment-sappelle-ta-soeur", "jai-un-frere"], "like": [], "near": ["tu-as-des-enfants"]
@@ -152,10 +152,15 @@
     "il-sappelle-comment": { "fr": "Il s'appell[e] commen[t] ?", "en": "What’s his name?", "ipa": "ilsapɛlkɔmɑ̃" },
     "elle-sappelle-comment": { "fr": "Ell[e] s'appell[e] commen[t] ?", "en": "What’s her name?", "ipa": "ɛlsapɛlkɔmɑ̃" },
     "filou-cest-son-chien": { "fr": "Filou. C'e[st] son chien.", "en": "Filou. That’s her dog.", "ipa": "filusɛsɔ̃ʃjɛ̃" },
-    "bonjour-filou": { "fr": "Bonjour, Filou !", "en": "Hello, Filou!", "ipa": "bɔ̃ʒuʁfilu" }
+    "bonjour-filou": { "fr": "Bonjour, Filou !", "en": "Hello, Filou!", "ipa": "bɔ̃ʒuʁfilu" },
+
+    "jai-une-petite-famille": { "fr": "J'ai un[e] petit[e] famill[e].", "en": "I have a small family.", "ipa": "ʒeynpətitfamij" },
+    "vous-avez-des-freres-et-soeurs": { "fr": "Vous ave[z] de[s] frèr[e]s e[t] sœur[s] ?", "en": "Do you have brothers and sisters? (polite)", "ipa": "vuzavedefʁɛʁzesœʁ" },
+    "comment-sappelle-votre-soeur": { "fr": "Commen[t] s'appell[e] votr[e] sœur ?", "en": "What is your sister’s name? (polite)", "ipa": "kɔmɑ̃sapɛlvɔtʁsœʁ" },
+    "elle-habite-ou": { "fr": "Ell[e] [h]abit[e] où ?", "en": "Where does she live?", "ipa": "ɛlabitu" }
   },
 
-  "names": ["Camille", "Léa", "Filou"],
+  "names": ["Austin", "Camille", "Filou", "Houston", "Léa", "Paris", "Valérie"],
 
   "variants": {
     "soeur": { "word": "sœur", "note": "*soeur* is fine when you type. In print, the o and the e are joined: *sœur*." },
@@ -310,12 +315,64 @@
     ]
   },
 
+  "conversation": {
+    "title": "Do you have brothers and sisters?",
+    "minutes": 7,
+    "films": {
+      "families": {
+        "by": "fi",
+        "lines": {
+          "asks-amena": { "who": "Elisabeth", "fr": "Vous ave[z] un[e] grand[e] famill[e] ?", "en": "Do you have a big family?", "ipa": "vuz ave yn ɡʁɑ̃d famij" },
+          "amena": { "who": "Amena", "fr": "Oui, j'ai deu[x] sœur[s] e[t] un frèr[e].", "en": "Yes, I have two sisters and a brother.", "ipa": "wi ʒe dø sœʁ e œ̃ fʁɛʁ" },
+          "asks-jc": { "who": "Interviewer", "fr": "Alor[s], vous ave[z] un[e] grand[e] famill[e] ?", "en": "So, do you have a big family?", "ipa": "alɔʁ vuz ave yn ɡʁɑ̃d famij" },
+          "small": { "who": "Jean-Charles", "fr": "Non, j'ai un[e] petit[e] famill[e], ici à Austin.", "en": "No, I have a small family, here in Austin.", "ipa": "nɔ̃ ʒe yn pətit famij isi a ostin" },
+          "asks-brother": { "who": "Interviewer", "fr": "Donc, un frèr[e] ?", "en": "So, a brother?", "ipa": "dɔ̃k œ̃ fʁɛʁ" },
+          "jc-has": { "who": "Jean-Charles", "fr": "J'ai un frèr[e], un[e] sœur, e[t] me[s] paren[ts].", "en": "I have a brother, a sister, and my parents.", "ipa": "ʒe œ̃ fʁɛʁ yn sœʁ e me paʁɑ̃" },
+          "asks-sister": { "who": "Interviewer", "fr": "E[t] votr[e] sœur, commen[t] s'appell[e]-t-ell[e] ?", "en": "And your sister, what is her name?", "ipa": "e vɔtʁ sœʁ kɔmɑ̃ sapɛltɛl" },
+          "sister": { "who": "Jean-Charles", "fr": "Ell[e] s'appell[e] Valéri[e].", "en": "Her name is Valérie.", "ipa": "ɛl sapɛl valeʁi" },
+          "asks-home": { "who": "Interviewer", "fr": "E[t] où e[st]-c[e] qu'ell[e] [h]abit[e] ?", "en": "And where does she live?", "ipa": "e u ɛs kɛl abit" },
+          "home": { "who": "Jean-Charles", "fr": "Ell[e] [h]abit[e] à [H]ouston.", "en": "She lives in Houston.", "ipa": "ɛl abit a ustɔn" }
+        }
+      }
+    },
+    "talks": {
+      "answer": {
+        "title": "Now talk about your family",
+        "text": ["Choose the answer that fits you best."],
+        "turns": [
+          { "play": ["asks-amena"], "cue": "Say who is in your family.", "say": ["jai-un-frere", "jai-une-soeur", "jai-une-petite-famille"] },
+          { "play": ["asks-sister"], "cue": "Imagine that you have a sister, and give her name.", "say": ["elle-sappelle-camille"], "own": { "fr": "Camill[e]", "en": "Camille", "is": "her name" } }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask Jean-Charles",
+        "text": ["He is French, but he lives in the USA. You say *vou[s]* to him, so you say *votr[e] sœur*, not *ta sœur*."],
+        "turns": [
+          { "cue": "Ask him if he has brothers and sisters.", "say": ["vous-avez-des-freres-et-soeurs"] },
+          { "play": ["jc-has"], "cue": "Ask him his sister’s name.", "say": ["comment-sappelle-votre-soeur"] },
+          { "play": ["sister"], "cue": "Ask where she lives.", "say": ["elle-habite-ou"] },
+          { "play": ["home"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "families", "title": "Big and small families", "text": [
+        "Amena and Jean-Charles say who is in their families."
+      ] },
+      { "do": "grasp", "film": "families", "play": ["asks-amena", "amena"], "ask": "Who is in Amena’s family?", "options": ["Two sisters and a brother", "Two brothers and a sister", "One sister"], "answer": "Two sisters and a brother", "because": "*Sœur* is “sister”, and *frèr[e]* is “brother”." },
+      { "do": "reply", "film": "families", "talk": "answer" },
+      { "do": "reply", "film": "families", "talk": "answer", "heart": true },
+      { "do": "reply", "film": "families", "talk": "ask" },
+      { "do": "reply", "film": "families", "talk": "ask", "heart": true }
+    ]
+  },
+
   "verbs": {
     "ai": ["avoir", "je"], "as": ["avoir", "tu"], "a": ["avoir", "il"], "avez": ["avoir", "vous"], "est": ["être", "il"],
     "appelle": ["appeler", "je il"], "appelles": ["appeler", "tu"], "travaille": ["travailler", "je il"]
   },
   "nouns": { "famille": "F", "père": "M", "mère": "F", "frère": "M", "cousin": "M", "cousine": "F", "fils": "M", "fille": "F", "mari": "M", "femme": "F", "chien": "M", "amie": "F", "école": "F", "maison": "F", "gare": "F", "heure": "F" },
-  "confirmed": ["ai", "cousine", "des", "gare", "la", "là", "notre", "où", "tes", "voilà", "votre"],
+  "confirmed": ["ai", "cousine", "des", "gare", "habite", "la", "là", "notre", "oui", "où", "tes", "voilà", "votre"],
 
   "sources": [
     { "for": "mon, ma, mes, and mon before a vowel", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/possessive-adjectives-singular-possessors/" },

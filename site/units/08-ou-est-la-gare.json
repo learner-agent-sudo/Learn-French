@@ -141,7 +141,12 @@
     "a-neuf-heures": { "fr": "À neuf [h]eur[es].", "en": "At nine o’clock.", "ipa": "anœvœʁ" },
     "le-train-part-a-neuf-heures": { "fr": "Le train par[t] à neuf [h]eur[es].", "en": "The train leaves at nine o’clock.", "ipa": "lətʁɛ̃paʁanœvœʁ" },
     "pourquoi-tu-nes-pas-la": { "fr": "Pourquoi tu n'e[s] pa[s] là ?", "en": "Why aren’t you here?", "ipa": "puʁkwatynɛpala" },
-    "super": { "fr": "Super !", "en": "Great!", "ipa": "sypɛʁ" }
+    "super": { "fr": "Super !", "en": "Great!", "ipa": "sypɛʁ" },
+
+    "oui": { "fr": "Oui !", "en": "Yes!", "ipa": "wi" },
+    "ou-est-la-poste": { "fr": "Où e[st] la post[e] ?", "en": "Where is the post office?", "ipa": "uɛlapɔst" },
+    "est-ce-quil-y-a-un-restaurant": { "fr": "E[st]-c[e] qu'il y a un restauran[t] ?", "en": "Is there a restaurant?", "ipa": "ɛskiliaœ̃ʁɛstoʁɑ̃" },
+    "ou-est-la-pharmacie": { "fr": "Où e[st] la pharmaci[e] ?", "en": "Where is the pharmacy?", "ipa": "uɛlafaʁmasi" }
   },
 
   "lessons": [
@@ -285,12 +290,69 @@
     ]
   },
 
+  "conversation": {
+    "title": "A walk through a town in the Alps",
+    "minutes": 8,
+    "films": {
+      "chamonix": {
+        "by": "fi",
+        "lines": {
+          "hello": { "who": "Guide", "fr": "Bonjour, ici, nou[s] somm[es] à Chamoni[x], en [H]aut[e]-Savoi[e].", "en": "Hello, here we are in Chamonix, in the region of Haute-Savoie.", "ipa": "bɔ̃ʒuʁ isi nu sɔm a ʃamɔni ɑ̃ otsavwa", "clear": -2.7 },
+          "mountains": { "who": "Guide", "fr": "Vou[s] voye[z] le[s] montagn[es] derrièr[e] la vill[e] ?", "en": "Do you see the mountains behind the town?", "ipa": "vu vwaje le mɔ̃taɲ dɛʁjɛʁ la vil" },
+          "station": { "who": "Guide", "fr": "Si vou[s] voyage[z] en train, vous arrive[z] à la gar[e].", "en": "If you travel by train, you arrive at the station.", "ipa": "si vu vwajaʒe ɑ̃ tʁɛ̃ vuz aʁive a la ɡaʁ" },
+          "street": { "who": "Guide", "fr": "Voici un[e] ru[e] dan[s] le centre-vill[e].", "en": "This is a street in the centre.", "ipa": "vwasi yn ʁy dɑ̃ lə sɑ̃tʁəvil" },
+          "post": { "who": "Guide", "fr": "À gauch[e], vou[s] voye[z] le bureau de post[e].", "en": "On the left, you see the post office.", "ipa": "a ɡoʃ vu vwaje lə byʁo də pɔst" },
+          "restaurant": { "who": "Guide", "fr": "Voici un peti[t] restauran[t]. C'e[s]t un[e] brass[e]ri[e].", "en": "This is a small restaurant. It is a brasserie.", "ipa": "vwasi œ̃ pəti ʁɛstoʁɑ̃ sɛt yn bʁasʁi" },
+          "pharmacy": { "who": "Guide", "fr": "Ici, c'e[s]t un[e] pharmaci[e], la pharmaci[e] des Alp[es].", "en": "Here is a pharmacy, the pharmacy of the Alps.", "ipa": "isi sɛt yn faʁmasi la faʁmasi dez alp" },
+          "flag": { "who": "Guide", "fr": "E[t] à droit[e], e[st]-c[e] que vou[s] voye[z] le drapeau françai[s] ?", "en": "And on the right, do you see the French flag?", "ipa": "e a dʁwat ɛs kə vu vwaje lə dʁapo fʁɑ̃sɛ" },
+          "town-hall": { "who": "Guide", "fr": "Ça, c'e[st] l'[h]ôtel de vill[e].", "en": "That is the town hall.", "ipa": "sa sɛ lotɛl də vil" },
+          "visit": { "who": "Guide", "fr": "E[t] maint[e]nan[t], ave[z]-vou[s] envi[e] de visite[r] Chamoni[x] ?", "en": "And now, would you like to visit Chamonix?", "ipa": "e mɛ̃tnɑ̃ avevu ɑ̃vi də vizite ʃamɔni" }
+        }
+      }
+    },
+    "talks": {
+      "guide": {
+        "title": "The guide asks you",
+        "text": ["You walk through the town together. When the guide asks you something, answer."],
+        "turns": [
+          { "play": ["hello"], "cue": "Say hello.", "say": ["bonjour"] },
+          { "play": ["mountains"], "cue": "You see them. Say yes.", "say": ["oui"] },
+          { "play": ["flag"], "cue": "You see it. Say yes.", "say": ["oui"] },
+          { "play": ["town-hall"] },
+          { "play": ["visit"], "cue": "Say that you would like to.", "say": ["daccord", "pourquoi-pas", "oui"] }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask the way",
+        "text": ["You ask, and the guide shows you."],
+        "turns": [
+          { "cue": "You want to send a letter. Ask where the post office is.", "say": ["ou-est-la-poste"] },
+          { "play": ["street", "post"], "cue": "You have a headache. Ask where the pharmacy is.", "say": ["ou-est-la-pharmacie"] },
+          { "play": ["pharmacy"], "cue": "Now you are hungry. Ask if there is a restaurant.", "say": ["est-ce-quil-y-a-un-restaurant"] },
+          { "play": ["restaurant"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "chamonix", "title": "Welcome to Chamonix", "text": [
+        "A guide shows you a small town in the French Alps. You see what the words mean. Tap “Slowly” if you like.",
+        "*L'[h]ôtel de vill[e]* is not a hotel. It is the town hall."
+      ] },
+      { "do": "grasp", "film": "chamonix", "play": ["post"], "ask": "Where is the post office?", "options": ["On the left", "On the right", "Straight on"], "answer": "On the left", "because": "The guide says *à gauch[e]*. On the right would be *à droit[e]*." },
+      { "do": "reply", "film": "chamonix", "talk": "guide" },
+      { "do": "reply", "film": "chamonix", "talk": "guide", "heart": true },
+      { "do": "reply", "film": "chamonix", "talk": "ask" },
+      { "do": "reply", "film": "chamonix", "talk": "ask", "heart": true }
+    ]
+  },
+
   "verbs": {
     "est": ["être", "il"], "sont": ["être", "ils"], "es": ["être", "tu"], "as": ["avoir", "tu"], "ai": ["avoir", "je"], "a": ["avoir", "il"],
     "part": ["partir", "il"], "travaille": ["travailler", "je il"], "pouvez": ["pouvoir", "vous"], "sais": ["savoir", "je tu"], "habites": ["habiter", "tu"]
   },
   "nouns": { "gare": "F", "hôtel": "M", "métro": "M", "train": "M", "heure": "F", "clé": "F" },
-  "confirmed": ["ai", "es", "gare", "la", "le", "les", "là", "ne", "où", "près", "que", "sais", "toilettes", "travaille"],
+  "names": ["Alpes", "Chamonix", "Haute", "Savoie"],
+  "confirmed": ["ai", "centre", "de", "des", "envie", "es", "gare", "la", "le", "les", "là", "ne", "oui", "où", "poste", "près", "que", "rue", "sais", "sommes", "toilettes", "travaille", "ça"],
 
   "sources": [
     { "for": "Three ways to ask, and est-ce que", "name": "Lawless French", "url": "https://www.lawlessfrench.com/grammar/questions/" },

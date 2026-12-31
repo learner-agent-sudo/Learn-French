@@ -154,7 +154,16 @@
     "une-porte-rouge": { "fr": "un[e] port[e] roug[e]", "en": "a red door", "ipa": "ynpɔʁtʁuʒ" },
     "cest-tres-cher": { "fr": "C'e[st] trè[s] cher.", "en": "It’s very expensive.", "ipa": "sɛtʁɛʃɛʁ" },
     "voila-un-sac-noir": { "fr": "Voilà un sac noir.", "en": "Here’s a black bag.", "ipa": "vwalaœ̃saknwaʁ" },
-    "vingt-euros": { "fr": "Vin[g]t euro[s].", "en": "Twenty euros.", "ipa": "vɛ̃tøʁo" }
+    "vingt-euros": { "fr": "Vin[g]t euro[s].", "en": "Twenty euros.", "ipa": "vɛ̃tøʁo" },
+
+    "vous-etes-comment": { "fr": "Vous êt[es] commen[t] ?", "en": "What are you like? (polite)", "ipa": "vuzɛtkɔmɑ̃" },
+    "vous-etes-grand": { "fr": "Vous êt[es] gran[d] !", "en": "You are tall! (to a man)", "ipa": "vuzɛtɡʁɑ̃" },
+    "je-suis-grand": { "fr": "Je sui[s] gran[d].", "en": "I am tall. (a man)", "ipa": "ʒəsɥiɡʁɑ̃" },
+    "je-suis-grande": { "fr": "Je sui[s] grand[e].", "en": "I am tall. (a woman)", "ipa": "ʒəsɥiɡʁɑ̃d" },
+    "je-suis-petit": { "fr": "Je sui[s] peti[t].", "en": "I am small. (a man)", "ipa": "ʒəsɥipəti" },
+    "je-suis-petite": { "fr": "Je sui[s] petit[e].", "en": "I am small. (a woman)", "ipa": "ʒəsɥipətit" },
+    "je-suis-gentil": { "fr": "Je sui[s] genti[l].", "en": "I am kind. (a man)", "ipa": "ʒəsɥiʒɑ̃ti" },
+    "je-suis-gentille": { "fr": "Je sui[s] gentill[e].", "en": "I am kind. (a woman)", "ipa": "ʒəsɥiʒɑ̃tij" }
   },
 
   "names": ["Emma"],
@@ -309,11 +318,78 @@
     ]
   },
 
+  "conversation": {
+    "title": "What are you like?",
+    "minutes": 8,
+    "films": {
+      "jean-charles": {
+        "by": "fi",
+        "lines": {
+          "asks": { "who": "Interviewer", "fr": "Alor[s], commen[t] êt[es]-vou[s], physiqu[e]men[t] e[t] moral[e]men[t] ?", "en": "So, what are you like, in looks and in character?", "ipa": "alɔʁ kɔmɑ̃ ɛtvu fizikmɑ̃ e mɔʁalmɑ̃" },
+          "super": { "who": "Jean-Charles", "fr": "Super !", "en": "Great!", "ipa": "sypɛʁ" },
+          "blond": { "who": "Jean-Charles", "fr": "Je sui[s] blon[d],", "en": "I am blond,", "ipa": "ʒə sɥi blɔ̃" },
+          "eyes": { "who": "Jean-Charles", "fr": "j'ai les yeu[x] bleu[s], e[t] je sui[s] trè[s] minc[e].", "en": "I have blue eyes, and I am very slim.", "ipa": "ʒe lez jø blø e ʒə sɥi tʁɛ mɛ̃s" },
+          "tall": { "who": "Interviewer", "fr": "E[t] trè[s] gran[d].", "en": "And very tall.", "ipa": "e tʁɛ ɡʁɑ̃", "clear": -3 },
+          "tall-too": { "who": "Jean-Charles", "fr": "E[t] trè[s] gran[d].", "en": "And very tall.", "ipa": "e tʁɛ ɡʁɑ̃" },
+          "french": { "who": "Interviewer", "fr": "Oui, surtou[t] pour un Françai[s].", "en": "Yes, above all for a Frenchman.", "ipa": "wi syʁtu puʁ œ̃ fʁɑ̃sɛ" },
+          "very": { "who": "Jean-Charles", "fr": "Surtou[t] pour un Françai[s], trè[s], trè[s] gran[d].", "en": "Above all for a Frenchman, very, very tall.", "ipa": "syʁtu puʁ œ̃ fʁɑ̃sɛ tʁɛ tʁɛ ɡʁɑ̃" }
+        }
+      },
+      "virginie": {
+        "by": "fi",
+        "lines": {
+          "asks-looks": { "who": "Interviewer", "fr": "Commen[t] êt[es]-vou[s] ?", "en": "What are you like?", "ipa": "kɔmɑ̃ ɛtvu" },
+          "asks-mind": { "who": "Interviewer", "fr": "E[t] votr[e] portrai[t] moral ?", "en": "And what is your character like?", "ipa": "e vɔtʁ pɔʁtʁɛ mɔʁal" },
+          "sporty": { "who": "Virginie", "fr": "Je sui[s] sportiv[e], donc très activ[e].", "en": "I do a lot of sport, so I am very active.", "ipa": "ʒə sɥi spɔʁtiv dɔ̃k tʁɛz aktiv" },
+          "ambitious": { "who": "Virginie", "fr": "Je suis ambitieus[e] aussi.", "en": "I am ambitious, too.", "ipa": "ʒə sɥiz ɑ̃bisjøz osi" },
+          "not-patient": { "who": "Virginie", "fr": "Je sui[s] pa[s] trè[s] patient[e],", "en": "I am not very patient,", "ipa": "ʒə sɥi pa tʁɛ pasjɑ̃t" },
+          "kind": { "who": "Virginie", "fr": "mai[s] je sui[s] gentill[e].", "en": "but I am kind.", "ipa": "mɛ ʒə sɥi ʒɑ̃tij" }
+        }
+      }
+    },
+    "talks": {
+      "him": {
+        "title": "You ask Jean-Charles",
+        "text": ["He is 1.95 m tall. You ask him what he is like, and then you say what you see."],
+        "turns": [
+          { "cue": "Ask him what he is like.", "say": ["vous-etes-comment"] },
+          { "play": ["blond", "eyes"], "cue": "He forgets something. Tell him that he is tall.", "say": ["vous-etes-grand"] },
+          { "play": ["very"] }
+        ]
+      },
+      "you": {
+        "title": "Now you say what you are like",
+        "text": ["A man says *gran[d]*, *peti[t]* and *genti[l]*. A woman says *grand[e]*, *petit[e]* and *gentill[e]*, and you hear the last letters."],
+        "turns": [
+          { "play": ["asks-looks"], "cue": "Are you tall or small?", "say": ["je-suis-grand", "je-suis-grande", "je-suis-petit", "je-suis-petite"] },
+          { "play": ["asks-mind"], "cue": "Say that you are kind.", "say": ["je-suis-gentil", "je-suis-gentille"] },
+          { "play": ["sporty", "ambitious", "not-patient", "kind"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "jean-charles", "title": "A very tall man", "text": [
+        "The teacher asks Jean-Charles what he is like. They joke a little.",
+        "*Physiqu[e]men[t]* is about how you look. *Moral[e]men[t]* is about how you are."
+      ] },
+      { "do": "grasp", "film": "jean-charles", "play": ["eyes"], "ask": "What does Jean-Charles say about his eyes?", "options": ["They are blue.", "They are green.", "They are brown."], "answer": "They are blue.", "because": "*Les yeu[x] bleu[s]* are blue eyes. One eye is *un œil*." },
+      { "do": "reply", "film": "jean-charles", "talk": "him" },
+      { "do": "reply", "film": "jean-charles", "talk": "him", "heart": true },
+      { "do": "follow", "film": "virginie", "title": "And Virginie?", "text": [
+        "She is a woman, so you hear the last consonant of each word: *sportiv[e]*, *activ[e]*, *patient[e]*, *gentill[e]*.",
+        "She says *je sui[s] pa[s]*, without *ne*. In everyday talk, most people do."
+      ] },
+      { "do": "grasp", "film": "virginie", "play": ["not-patient", "kind"], "ask": "What does Virginie say about herself?", "options": ["She is not patient, but kind.", "She is patient and kind.", "She is patient, but not kind."], "answer": "She is not patient, but kind.", "because": "*Pa[s] trè[s] patient[e]* is “not very patient”, and *mai[s]* means “but”." },
+      { "do": "reply", "film": "virginie", "talk": "you" },
+      { "do": "reply", "film": "virginie", "talk": "you", "heart": true }
+    ]
+  },
+
   "verbs": {
     "est": ["être", "il"], "sont": ["être", "ils"], "ai": ["avoir", "je"], "cherche": ["chercher", "je il"], "mange": ["manger", "je il"]
   },
   "nouns": { "maison": "F", "café": "M", "sac": "M", "table": "F", "idée": "F", "ville": "F", "jardin": "M", "voiture": "F", "porte": "F", "famille": "F", "mère": "F", "frère": "M" },
-  "confirmed": ["ai", "cherche", "la", "le", "mange", "oui", "porte", "table", "voilà"],
+  "confirmed": ["active", "ai", "cherche", "la", "le", "les", "mais", "mange", "oui", "patiente", "porte", "table", "voilà", "votre", "êtes"],
 
   "sources": [
     { "for": "How adjectives change, and where they stand", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/adj2.html" },

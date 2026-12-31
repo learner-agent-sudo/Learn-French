@@ -2,7 +2,10 @@
   "archives": {
     "vid_01": { "url": "https://laits.utexas.edu/fi_media/zip/vid_01.zip", "sha256": "83205379ccc98ce2c30676497767b2b15b65316cec1f9a1b8fcc234652bf5281" },
     "vid_02": { "url": "https://laits.utexas.edu/fi_media/zip/vid_02.zip", "sha256": "99e51b2eb956a967ac44aa52c3f73d1729047e29a57b310867f58823c574b56e" },
+    "vid_03": { "url": "https://laits.utexas.edu/fi_media/zip/vid_03.zip", "sha256": "28e519755d943c406c2dd3e5c325ad0a7c6954babae549af297278e88db9cd9b" },
+    "vid_04": { "url": "https://laits.utexas.edu/fi_media/zip/vid_04.zip", "sha256": "c9ad66e212b51b7c56f41f9994f426bf6fdc7b617ba6c55a4114c04fa34211d7" },
     "vid_05": { "url": "https://laits.utexas.edu/fi_media/zip/vid_05.zip", "sha256": "85219305d806c1810cc9593cc7d5236cca882166f8c2cded673996250def2849" },
+    "vid_06": { "url": "https://laits.utexas.edu/fi_media/zip/vid_06.zip", "sha256": "f25deb90bf529fc5976461ed55836d08f9cc4cd869e675a2646045ee2370f593" },
     "fsi_01": { "url": "https://dominik-peters.de/fsi/audio/01.01_276_297.mp3", "sha256": "ddff919ccf1f8957c3cd128530cf4ba808a377991a54f08aea578ed7a1021a33" }
   },
   "films": {
@@ -53,6 +56,34 @@
       "breakfast": {
         "cuts": [["vid_05", "05_int_st_repas", 0.85, 11.9], ["vid_05", "05_int_st_repas", 11.9, 12.75]],
         "still": 1.0
+      }
+    },
+    "08-ou-est-la-gare": {
+      "chamonix": {
+        "cuts": [["vid_06", "06_voc_chamonix", 6.6, 10.5], ["vid_06", "06_voc_chamonix", 21.9, 24.9], ["vid_06", "06_voc_chamonix", 32.8, 37.3], ["vid_06", "06_voc_chamonix", 46.0, 52.7], ["vid_06", "06_voc_chamonix", 111.2, 115.5], ["vid_06", "06_voc_chamonix", 121.7, 126.5], ["vid_06", "06_voc_chamonix", 155.5, 159.1], ["vid_06", "06_voc_chamonix", 162.3, 164.7], ["vid_06", "06_voc_chamonix", 174.7, 178.6]],
+        "still": 5.0
+      }
+    },
+    "09-ma-famille": {
+      "families": {
+        "cuts": [["vid_02", "02_me_voici", 46.9, 53.35], ["vid_02", "02_int_jc_fam", 0.1, 2.3], ["vid_02", "02_int_jc_fam", 2.3, 4.7], ["vid_02", "02_int_jc_fam", 5.65, 9.95], ["vid_02", "02_int_jc_fam", 17.05, 23.55]],
+        "still": 8.0
+      }
+    },
+    "10-petit-petite": {
+      "jean-charles": {
+        "cuts": [["vid_04", "04_int_jc_portrait", 0.3, 4.95], ["vid_04", "04_int_jc_portrait", 11.75, 12.54], ["vid_04", "04_int_jc_portrait", 18.42, 26.45]],
+        "still": 3.0
+      },
+      "virginie": {
+        "cuts": [["vid_04", "04_int_vi_portrait", 1.05, 2.15], ["vid_04", "04_int_vi_portrait", 22.05, 37.1]],
+        "still": 1.5
+      }
+    },
+    "11-je-vais-manger": {
+      "weekend": {
+        "cuts": [["vid_03", "03_int_vi_prochain", 0.1, 11.75], ["vid_03", "03_int_st_prochain", 0.1, 5.3]],
+        "still": 2.35
       }
     }
   }

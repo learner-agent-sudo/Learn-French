@@ -152,10 +152,13 @@
     "samedi": { "fr": "sam[e]di", "en": "Saturday", "ipa": "samdi" },
     "dimanche": { "fr": "dimanch[e]", "en": "Sunday", "ipa": "dimɑ̃ʃ" },
     "vous-allez-visiter-paris": { "fr": "Vous alle[z] visite[r] Pari[s] ?", "en": "Are you going to visit Paris? (polite, or several people)", "ipa": "vuzalevizitepaʁi" },
-    "on-va-visiter-paris": { "fr": "On va visite[r] Pari[s] ?", "en": "Shall we visit Paris?", "ipa": "ɔ̃vavizitepaʁi" }
+    "on-va-visiter-paris": { "fr": "On va visite[r] Pari[s] ?", "en": "Shall we visit Paris?", "ipa": "ɔ̃vavizitepaʁi" },
+
+    "quest-ce-que-vous-allez-faire": { "fr": "Qu'e[st]-c[e] que vous alle[z] fair[e] ?", "en": "What are you going to do? (polite)", "ipa": "kɛskəvuzalefɛʁ" },
+    "et-dimanche": { "fr": "E[t] dimanch[e] ?", "en": "And on Sunday?", "ipa": "edimɑ̃ʃ" }
   },
 
-  "names": ["Emma", "Léa", "Paris"],
+  "names": ["David", "Emma", "Léa", "Paris", "Sébastien"],
 
   "lessons": [
     {
@@ -300,6 +303,54 @@
     ]
   },
 
+  "conversation": {
+    "title": "Plans for the weekend",
+    "minutes": 6,
+    "films": {
+      "weekend": {
+        "by": "fi",
+        "lines": {
+          "asks-virginie": { "who": "Interviewer", "fr": "E[t] le week-end prochain, qu'e[st]-c[e] que vous alle[z] fair[e] ?", "en": "And next weekend, what are you going to do?", "ipa": "e lə wikɛnd pʁɔʃɛ̃ kɛs kə vuz ale fɛʁ" },
+          "restaurant": { "who": "Virginie", "fr": "Je vai[s] sortir avec mon mari David au restauran[t].", "en": "I am going to go out to a restaurant with my husband David.", "ipa": "ʒə vɛ sɔʁtiʁ avɛk mɔ̃ maʁi david o ʁɛstoʁɑ̃" },
+          "walks": { "who": "Virginie", "fr": "Je vai[s] fair[e] de[s] prom[e]nad[es] avec Sébastien, e[t] je vai[s] certain[e]men[t] nage[r].", "en": "I am going to go for walks with Sébastien, and I am certainly going to swim.", "ipa": "ʒə vɛ fɛʁ de pʁɔmnad avɛk sebastjɛ̃ e ʒə vɛ sɛʁtɛnmɑ̃ naʒe" },
+          "asks-stephanie": { "who": "Interviewer", "fr": "E[t] ce week-end, par exempl[e], qu'e[st]-c[e] que vous alle[z] fair[e] ?", "en": "And this weekend, for example, what are you going to do?", "ipa": "e sə wikɛnd paʁ ɛɡzɑ̃pl kɛs kə vuz ale fɛʁ" },
+          "film": { "who": "Stéphanie", "fr": "Ce week-end, je vais alle[r] voir un film.", "en": "This weekend, I am going to go and see a film.", "ipa": "sə wikɛnd ʒə vɛz ale vwaʁ œ̃ film" }
+        }
+      }
+    },
+    "talks": {
+      "answer": {
+        "title": "What are your plans?",
+        "text": ["The teacher asks you twice. Give another answer each time."],
+        "turns": [
+          { "play": ["asks-virginie"], "cue": "Say what you are going to do next weekend.", "say": ["je-vais-regarder-un-film", "je-vais-dormir", "je-ne-vais-pas-travailler"] },
+          { "play": ["asks-stephanie"], "cue": "Say that you and your friends are going to visit Paris.", "say": ["nous-allons-visiter-paris"] },
+          { "play": ["film"] }
+        ]
+      },
+      "ask": {
+        "title": "Now you ask Virginie",
+        "text": ["She tells you about her Saturday and her Sunday. Sébastien is her little son."],
+        "turns": [
+          { "cue": "Ask her what she is going to do.", "say": ["quest-ce-que-vous-allez-faire"] },
+          { "play": ["restaurant"], "cue": "Ask about Sunday.", "say": ["et-dimanche"] },
+          { "play": ["walks"] }
+        ]
+      }
+    },
+    "steps": [
+      { "do": "follow", "film": "weekend", "title": "What are they going to do?", "text": [
+        "Listen for *je vai[s]* and the verb after it: *sortir*, *fair[e]*, *nage[r]*, *alle[r]*.",
+        "*Le week-end* is the same word as in English. Many French people use it."
+      ] },
+      { "do": "grasp", "film": "weekend", "play": ["asks-stephanie", "film"], "ask": "What is Stéphanie going to do?", "options": ["See a film", "Eat in a restaurant", "Go for a swim"], "answer": "See a film", "because": "*Alle[r] voir un film* is “go and see a film”." },
+      { "do": "reply", "film": "weekend", "talk": "answer" },
+      { "do": "reply", "film": "weekend", "talk": "answer", "heart": true },
+      { "do": "reply", "film": "weekend", "talk": "ask" },
+      { "do": "reply", "film": "weekend", "talk": "ask", "heart": true }
+    ]
+  },
+
   "verbs": {
     "vais": ["aller", "je"], "vas": ["aller", "tu"], "va": ["aller", "il"], "allons": ["aller", "nous"], "allez": ["aller", "vous"], "vont": ["aller", "ils"],
     "aller": ["aller", "", "W"], "manger": ["manger", "", "W"], "regarder": ["regarder", "", "W"], "sortir": ["sortir", "", "W"], "faire": ["faire", "", "W"], "prendre": ["prendre", "", "W"],
@@ -307,7 +358,7 @@
     "est": ["être", "il"], "sont": ["être", "ils"], "ont": ["avoir", "ils"], "habite": ["habiter", "je il"], "travaille": ["travailler", "je il"], "mange": ["manger", "je il"]
   },
   "nouns": { "film": "M", "café": "M", "thé": "M", "matin": "M", "soir": "M", "idée": "F" },
-  "confirmed": ["habite", "mange", "matin", "ne", "où", "que", "travaille", "ça"],
+  "confirmed": ["des", "habite", "le", "mange", "matin", "ne", "où", "que", "travaille", "ça"],
 
   "sources": [
     { "for": "aller and a second verb, also with ne … pas", "name": "The University of Texas at Austin", "url": "https://www.laits.utexas.edu/tex/gr/taf1.html" },
